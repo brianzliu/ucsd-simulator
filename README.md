@@ -2,7 +2,7 @@
 
 A full-size UC San Diego you can walk around in your browser.
 
-**[Play it now](https://ucsd-simulator.vercel.app)** on a computer or a phone. There is nothing to install.
+**[Play it now](https://www.ucsdsimulator.com)** on a computer or a phone. There is nothing to install.
 
 ![Geisel Library in the simulator, seen from Library Walk](docs/images/geisel.webp)
 
