@@ -137,7 +137,7 @@ function core(room: Room, f: Library, signs: Signs, { cast, dark, light, oak, st
   room.box(cast, x0, x1, SLAB - 0.4, FORUM_Y + 0.2, C - 0.4, C); room.solid(x0, x1, SLAB - 0.4, roof, C - 0.4, C);
   for (const x of [-6.9, -4.4]) f.liftDoors(x, C + 0.02, 0);
   signs.text('Lifts', -5.65, 3.05, C + 0.012, 0, 0.42, { ink: '#2a2521', weight: 700 });
-  signs.text('Floor 6|Quiet study', -5.65, 2.02, C + 0.012, 0, 0.16, { ink: '#f4f1ea', back: '#20384a' }); signs.text('Floor 8|Silent study', -5.65, 1.6, C + 0.012, 0, 0.16, { ink: '#f4f1ea', back: '#7c4a2a' });
+  signs.text('Floor 4|East Asia', -5.65, 2.02, C + 0.012, 0, 0.16, { ink: '#f4f1ea', back: '#20384a' }); signs.text('Floor 8|Silent study', -5.65, 1.6, C + 0.012, 0, 0.16, { ink: '#f4f1ea', back: '#7c4a2a' });
   // Directory.
   signs.picture('directory', -1.35, 1.75, C + 0.014, 0, 1.7, 2.3, 230, (ink, w, h) => {
     ink.fillStyle = '#1d2f3b'; ink.fillRect(0, 0, w, h); ink.textBaseline = 'middle';

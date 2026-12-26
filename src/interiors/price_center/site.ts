@@ -1,4 +1,4 @@
-import type { InteriorSite, Pane } from '../site';
+import { flatViews, type InteriorSite, type Pane } from '../site';
 
 /** Panes on one line of glass that runs from `a` to `b`, given by how far along x each starts and ends. */
 const row = (a: readonly [number, number], b: readonly [number, number], spans: readonly (readonly [number, number])[], y0: number, y1: number): Pane[] => {
@@ -12,7 +12,7 @@ const GLASS = 89.885, LEAF = 89.765;
 export const SITE: InteriorSite = {
   id: 'price_center', title: 'Price Center', note: 'Food court and Starbucks',
   doors: ['price_center_west_sun_court', 'price_center_west_food_court_north', 'price_center_west_starbucks'],
-  views: [
+  views: flatViews([
     { id: 'plaza_north', eye: [91.2, 1.75, 145.1], panes: [front(GLASS, 143.45, 146.35, 0.33, 2.48)] },
     { id: 'plaza_doors', eye: [91.7, 1.7, 148.4], panes: [front(GLASS, 146.8, 150.1, 2.32, 2.46), ...[146.93, 147.68, 148.65, 149.4].map((z) => front(LEAF, z, z + 0.61, 0.14, 2.12))] },
     { id: 'plaza_south', eye: [91.2, 1.75, 152.1], panes: [front(GLASS, 150.65, 154.35, 0.33, 2.48)] },
@@ -24,5 +24,5 @@ export const SITE: InteriorSite = {
       ...row([117.713, 116.472], [116.893, 115.102], [[117.713, 116.893]], 0.1, 2.8),
       ...[117.15, 118.77, 120.39, 122.01].map((z): Pane => ({ from: [117.845 + (z - 117.15) * 0.0255, z + 1.3], to: [117.815 + (z - 117.15) * 0.0255, z], y0: 1.08, y1: 3.53 })),
     ] },
-  ],
+  ]),
 };

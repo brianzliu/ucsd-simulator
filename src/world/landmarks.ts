@@ -7,6 +7,7 @@ import type {
 } from '../types/world';
 import type { UcsdTextureSet } from '../engine/textures';
 import { getVehicleMaterialLibrary } from '../engine/vehicleMaterials';
+import { buildFallenStar } from '../interiors/fallen_star/exterior';
 import { geoToWorld } from './projection';
 import { buildTrolleyStation } from './trolleyStation';
 import { sampleElevation } from './terrain';
@@ -1111,18 +1112,10 @@ export function buildJacobsWithFallenStar(
     }
   }
 
-  // Roof equipment and the small, separate garden terrace at Fallen Star.
+  // Roof equipment.
   addBox(roofing, includeShell ? -25 : -20.5, roofY + 0.55, -24, 12.6, 1.1, 5.8);
   addBox(sunshade, includeShell ? -25 : -20.5, roofY + 0.65, -24, 10.6, 0.35, 6.0);
   addBox(roofing, -28, wingY + 0.55, -56, 7, 1.1, 8);
-  const garden = makeSurfaceProcedural(new THREE.MeshStandardMaterial({ roughness: 0.9 }), 'lawn', SURFACE_TEXTURE_MEAN.campusGrass);
-  const brick = new THREE.MeshStandardMaterial({ map: cloneTex(textures.libraryWalkPavers, 4, 2), color: 0xae6658, roughness: 0.88 });
-  addBox(garden, -30.5, wingY + 0.08, 5.4, 13.5, 0.14, 5.1);
-  addBox(brick, -31.1, wingY + 0.13, 8.85, 12.4, 0.24, 2.0);
-  for (let x = -36.5; x <= -24; x += 2.5) {
-    addBox(sunshade, x, wingY + 0.52, 3, 0.075, 1.05, 0.075);
-  }
-  addBox(sunshade, -30.3, wingY + 1.01, 3, 12.5, 0.075, 0.075);
 
   const unit = new THREE.BoxGeometry(1, 1, 1);
   for (const [mat, matrices] of batch) {
@@ -1132,114 +1125,11 @@ export function buildJacobsWithFallenStar(
     group.add(mesh);
   }
 
-  if (!includeShell) {
-    const plants = new THREE.Group();
-    plants.name = 'jacobs_fallen_star_roof_garden';
-    const stoneEdge = new THREE.Mesh(new THREE.BoxGeometry(12.4, 0.45, 0.42), concrete);
-    stoneEdge.position.set(-30.4, wingY + 0.28, 9.69);
-    plants.add(stoneEdge);
-    const leaves = new THREE.IcosahedronGeometry(1, 2);
-    const ivy = new THREE.MeshStandardMaterial({ color: 0x355229, roughness: 0.95, flatShading: true });
-    const hedge = new THREE.MeshStandardMaterial({ color: 0x657c38, roughness: 0.93, flatShading: true });
-    for (let i = 0; i < 11; i++) {
-      const bush = new THREE.Mesh(leaves, i % 3 === 0 ? ivy : hedge);
-      bush.scale.set(0.86, 0.50 + 0.16 * Math.sin(i * 1.5), 0.63);
-      bush.position.set(-35.5 + i * 1.05, wingY + 0.69, 9.45 + 0.20 * Math.cos(i * 1.7));
-      plants.add(bush);
-    }
-    for (const [x, z, drop] of [[-34.4, 10.16, 1.5], [-30.8, 10.03, 2.4], [-26.8, 10.02, 1.8]]) {
-      for (let row = 0; row < 5; row++) {
-        const strand = new THREE.Mesh(leaves, ivy);
-        strand.scale.set(0.38 - row * 0.042, 0.34, 0.19);
-        strand.position.set(x + row * 0.08, wingY + 0.42 - drop * row / 4, z);
-        plants.add(strand);
-      }
-    }
-    group.add(plants);
-  }
-
   // Fallen Star hangs over the south face of the wing, below the tall glass tower.
-  const cottageGroup = new THREE.Group();
-  cottageGroup.name = 'stuart_fallen_star';
-  cottageGroup.position.set(-32.7, wingY + 0.36, 12.3);
-  cottageGroup.rotation.set(
-    THREE.MathUtils.degToRad(3.2),
-    THREE.MathUtils.degToRad(-14),
-    THREE.MathUtils.degToRad(5.0)
-  );
-
-  const sidingMat = new THREE.MeshStandardMaterial({
-    color: 0x6b92ad, // Weathered New England sky blue
-    roughness: 0.82,
-  });
-  const whiteTrimMat = new THREE.MeshStandardMaterial({
-    color: 0xf4f2eb,
-    roughness: 0.65,
-  });
-  const shingleMat = new THREE.MeshStandardMaterial({
-    color: 0x3b3d42,
-    roughness: 0.92,
-  });
-  const chimneyBrickMat = new THREE.MeshStandardMaterial({
-    color: 0x9b4536,
-    roughness: 0.88,
-  });
-  const warmGlowWinMat = new THREE.MeshStandardMaterial({
-    color: 0xffe4a8,
-    emissive: new THREE.Color(0xffbe55),
-    emissiveIntensity: 0.95,
-    roughness: 0.25,
-  });
-  emissiveMaterials.push(warmGlowWinMat);
-
-  // Cottage body (5.8m x 3.8m x 7.2m)
-  const houseBody = new THREE.Mesh(new THREE.BoxGeometry(5.8, 3.6, 7.2), sidingMat);
-  houseBody.position.set(0, 1.8, 0);
-  cottageGroup.add(houseBody);
-
-  // Pitched gable roof
-  const roofShape = new THREE.Shape();
-  roofShape.moveTo(-3.3, 0);
-  roofShape.lineTo(0, 2.3);
-  roofShape.lineTo(3.3, 0);
-  roofShape.closePath();
-  const roofGeo = new THREE.ExtrudeGeometry(roofShape, { depth: 7.8, bevelEnabled: false });
-  roofGeo.translate(0, 0, -3.9);
-  const roofMesh = new THREE.Mesh(roofGeo, shingleMat);
-  roofMesh.position.set(0, 3.6, 0);
-  cottageGroup.add(roofMesh);
-
-  // White corner trim & eaves
-  for (const sx of [-2.92, 2.92]) {
-    for (const sz of [-3.62, 3.62]) {
-      const corner = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.65, 0.18), whiteTrimMat);
-      corner.position.set(sx, 1.82, sz);
-      cottageGroup.add(corner);
-    }
-  }
-
-  // Red-brick chimney
-  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.85, 2.4, 0.85), chimneyBrickMat);
-  chimney.position.set(1.4, 5.2, -1.2);
-  cottageGroup.add(chimney);
-
-  // Glowing interior windows with white trim on all sides
-  for (const sz of [-1.8, 1.8]) {
-    const frameW = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.45, 1.15), whiteTrimMat);
-    frameW.position.set(-2.92, 2.0, sz);
-    cottageGroup.add(frameW);
-    const paneW = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.15, 0.85), warmGlowWinMat);
-    paneW.position.set(-2.92, 2.0, sz);
-    cottageGroup.add(paneW);
-  }
-  const frontFrame = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.45, 0.18), whiteTrimMat);
-  frontFrame.position.set(-1.1, 2.0, 3.62);
-  cottageGroup.add(frontFrame);
-  const frontPane = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.15, 0.22), warmGlowWinMat);
-  frontPane.position.set(-1.1, 2.0, 3.62);
-  cottageGroup.add(frontPane);
-
-  group.add(cottageGroup);
+  const fallenStar = buildFallenStar(baseY);
+  group.add(fallenStar.group);
+  colliders.push(...fallenStar.colliders);
+  emissiveMaterials.push(...fallenStar.emissiveMaterials);
 
   enableShadows(group, true, true);
   return { group, colliders, emissiveMaterials, animatedCallbacks: [] };

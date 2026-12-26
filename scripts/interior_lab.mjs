@@ -40,6 +40,7 @@ try {
     for (const view of ids) {
       const pictures = await ask({ op: 'bake', view });
       for (const [kind, end] of [['light', ''], ['far', '-far']]) {
+        if (!pictures[kind]) continue;
         const file = path.join(folder, `${view}${end}.webp`), bytes = Buffer.from(pictures[kind].split(',')[1], 'base64');
         fs.writeFileSync(file, bytes); console.log(`${file} ${Math.round(bytes.length / 1024)} KB`);
       }

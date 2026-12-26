@@ -1,4 +1,4 @@
-import type { InteriorSite, Pane, RoomView } from '../site';
+import { flatViews, type InteriorSite, type Pane, type RoomView } from '../site';
 import type { Hole, Wall } from '../sixth_dining/site';
 
 /** The north-east corner of the building. x runs to the road, z to the south, and y = 0 is the floor behind the entrance. */
@@ -48,7 +48,7 @@ const EYE = DINING + 1.75, NORTH = 14, EAST = 13, SOUTH = 12;
 
 export const SITE: InteriorSite = {
   id: 'oceanview', title: 'OceanView Terrace', note: 'Dining hall of Thurgood Marshall College', doors: ['oceanview_terrace_east'],
-  views: [
+  views: flatViews([
     view('stairs', -12.6, 5.3, 2.3, panes([NORTH], 5, 19)),
     view('study', -27.4, STUDY + 1.7, 2.6, panes([NORTH], 21, 37, 4, 5)),
     view('private_room', -2.4, EYE, 5.6, panes([EAST], 30), panes([NORTH], 0, 5, 8)),
@@ -62,5 +62,5 @@ export const SITE: InteriorSite = {
     view('bay_south', -37.8, EYE, 16.4, panes([5, 6])),
     view('bay_north', -38.1, EYE, 9.8, panes([2, 3, 4])),
     view('bay_end', -34.8, EYE, 3.4, panes([0, 1]), panes([NORTH], 19, 37, 8)),
-  ],
+  ]),
 };

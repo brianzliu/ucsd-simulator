@@ -147,7 +147,7 @@ export class Room {
   /** The room as a flat field for people of `campusLife`: u is x and v is z. */
   field(floor = 0): Field { const { x, y, z, yaw } = this.place; return new Field(x, z, yaw, () => y + LIFT + floor); }
   /** People who stay where they are. `at` is { u: x, v: z }, `heading` the yaw they face. On the seat of a chair, give `seat` its height. */
-  people(name: string, who: readonly Sitter[], floor = 0): Company { return this.scene(new Company(`${this.site.id}_${name}`, this.field(floor), who, 60)); }
+  people(name: string, who: readonly Sitter[], floor = 0): Company { return this.scene(new Company(`${this.site.id}_${name}`, this.field(floor), who, Math.max(60, ...who.map(({ at }) => Math.hypot(at.u, at.v))))); }
   /** People walking there and back along a line. They are left out of the pictures for the windows. */
   walkers(name: string, line: readonly (readonly [x: number, z: number])[], count: number, floor = 0): Outing {
     const scene = this.scene(new Outing(`${this.site.id}_${name}`, this.field(floor), line.map(([u, v]) => ({ u, v })), { kind: 'stroll', count, pace: 1.1 }));

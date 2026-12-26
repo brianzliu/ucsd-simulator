@@ -1,4 +1,4 @@
-import type { InteriorSite, Pane, RoomView } from '../site';
+import { flatViews, type InteriorSite, type Pane, type RoomView } from '../site';
 
 /** The south-east corner of the east wing. x runs to the walk, z to the south, and y = 0 is the floor of the sunken hall. */
 export const PLACE = { x: -460.93, y: 10.43, z: 76, yaw: 0.0095 };
@@ -62,7 +62,7 @@ const view = (id: string, x: number, z: number, ...glass: Pane[][]): RoomView =>
 
 export const SITE: InteriorSite = {
   id: 'sixth_dining', title: 'Restaurants at Sixth', note: 'Kaleidoscope, Sixth College', doors: ['sixth_kaleidoscope_east'],
-  views: [
+  views: flatViews([
     view('entrance', -2.3, -2.6, panes(EAST, 0, 8.5), panes(SOUTH, 6.5)),
     view('hall_south', -2.2, -14.6, panes(EAST, 8.5, 20)),
     view('hall_north', -2.2, -25, panes(EAST, 20, 30.6)),
@@ -74,5 +74,5 @@ export const SITE: InteriorSite = {
     view('court', -17.6, -30.4, panes(COURT), panes(FAR_WEST, 8.6), panes(NOTCH[2])),
     view('makai', -17.4, -38.4, panes(FAR_WEST, 0, 8.6), panes(NORTH, 13)),
     view('kitchens', -9.8, -39.3, panes(NORTH, 7, 13)),
-  ],
+  ]),
 };

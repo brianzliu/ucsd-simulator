@@ -40,8 +40,10 @@ try {
     await press('KeyF', 'f');
     const back = await until(`!(${inside})`, 8000);
     if (!back) { console.log(`FAIL ${id}: did not get out`); failed++; }
-    else console.log(`ok   ${id}`);
     await delay(900);
+    const drop = back ? await evaluate(`(() => { const p = ucsdStory.world.portals.find(({ spec }) => spec.id === ${JSON.stringify(id)}); return p.worldPos.y - ucsdStory.player.getState().position.y; })()`) : 0;
+    if (Math.abs(drop) > 1.5) { console.log(`FAIL ${id}: came out ${drop.toFixed(1)} m below the door`); failed++; }
+    else if (back) console.log(`ok   ${id}`);
   }
 } finally { await session?.close(); }
 process.exit(failed ? 1 : 0);

@@ -1884,6 +1884,7 @@ export function buildCampusBuildings(
         const roofAndEntrances = buildJacobsWithFallenStar(spec, baseY, textures, false);
         group.add(roofAndEntrances.group);
         emissiveMaterials.push(...roofAndEntrances.emissiveMaterials);
+        colliders.push(...roofAndEntrances.colliders);
       }
       continue;
     }

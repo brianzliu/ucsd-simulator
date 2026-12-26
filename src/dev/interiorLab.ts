@@ -5,10 +5,10 @@ import { CampusRenderer } from '../engine/renderer';
 import { preloadPeople } from '../game/people/assets';
 import { ColliderSpatialHash, sampleWalkableElevation } from '../game/physics';
 import { ROOMS } from '../interiors/catalog';
-import { LIFT, type InteriorSite } from '../interiors/site';
+import { LIFT, standpoint, type InteriorSite } from '../interiors/site';
 import { SITES } from '../interiors/sites';
-import { bakeView } from '../interiors/viewBake';
-import { lightPane, loadView, paneGeometry, paneMaterial } from '../interiors/windowViews';
+import { bakeFront, bakeView } from '../interiors/viewBake';
+import { hang, lightPane, loadPicture, paneGeometry, paneMaterial } from '../interiors/windowViews';
 import type { ColliderBox } from '../types/world';
 import type { InteriorCellHandle } from '../world/interiorBridge';
 
@@ -86,8 +86,9 @@ function check(): unknown {
   let draws = 0, triangles = 0;
   cell.group.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
-    const { index, attributes } = o.geometry as THREE.BufferGeometry;
-    draws++; triangles += (index?.count ?? attributes.position?.count ?? 0) / 3 * (o instanceof THREE.InstancedMesh ? o.count : 1);
+    // People share one buffer for all their levels of detail and draw a part of it.
+    const { index, attributes, drawRange } = o.geometry as THREE.BufferGeometry;
+    draws++; triangles += Math.min(drawRange.count, index?.count ?? attributes.position?.count ?? 0) / 3 * (o instanceof THREE.InstancedMesh ? o.count : 1);
   });
   return {
     spawnBlocked: blocked(start.x, start.y, start.z), floorMetres2: Math.round(queue.length * STEP * STEP),
@@ -112,7 +113,7 @@ async function run(command: Command): Promise<unknown> {
       const { x, y, z } = cell.spawnCoord;
       look(new THREE.Vector3(x, y + 1.6, z), new THREE.Vector3(x + Math.sin(cell.spawnYawRad), y + 1.6, z + Math.cos(cell.spawnYawRad)));
       settle(60);
-      return { views: site.views.map(({ id }) => id), spawn: room.worldToLocal(new THREE.Vector3(x, y, z)).toArray() };
+      return { views: site.views.filter(({ like }) => !like).map(({ id }) => id), spawn: room.worldToLocal(new THREE.Vector3(x, y, z)).toArray() };
     }
     case 'shot': {
       const at = command.campus ? lifted : inRoom;
@@ -132,19 +133,19 @@ async function run(command: Command): Promise<unknown> {
       return { middle: room.worldToLocal(middle).toArray(), span };
     }
     case 'bake': {
-      const view = site.views.find(({ id }) => id === command.view)!, eye = lifted([...view.eye]);
+      const view = site.views.find(({ id }) => id === command.view)!, place = standpoint(view), eye = lifted([...place.eye]);
       camera.position.copy(eye); settle(60); light();
       unbaked(true);
-      const { light: seen, far } = bakeView(renderer.webglRenderer, scene, eye);
+      const { light: seen, far } = place.glass ? { light: bakeFront(renderer.webglRenderer, scene, eye, place.glass), far: null } : bakeView(renderer.webglRenderer, scene, eye);
       unbaked(false);
-      return { light: seen.toDataURL('image/webp', 0.86), far: far.toDataURL('image/webp', 1) };
+      return { light: seen.toDataURL('image/webp', 0.86), far: far?.toDataURL('image/webp', 1) };
     }
     case 'peep': {
       // The panes alone, or with `real` the room itself seen from the same place through nothing at all.
       const view = site.views.find(({ id }) => id === command.view)!;
       if (command.real) { unbaked(true); await run({ op: 'shot', eye: command.eye, target: command.target, fov: command.fov, campus: true }); unbaked(false); return true; }
       const material = paneMaterial(view), mesh = new THREE.Mesh(paneGeometry(view.panes), material), lighting = computeTimeOfDayLighting(command.hour ?? 12.5);
-      await loadView(material, site.id, view.id);
+      hang(material, await loadPicture(site.id, view.like ?? view.id, !standpoint(view).glass));
       material.uniforms.uShow.value = 1; lightPane(material, view, THREE.MathUtils.smoothstep(lighting.windowEmissiveIntensity, 0.12, 0.8));
       cell.group.visible = false; scene.add(mesh);
       look(new THREE.Vector3(...command.eye), new THREE.Vector3(...command.target), command.fov);

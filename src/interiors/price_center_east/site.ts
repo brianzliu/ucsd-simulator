@@ -1,4 +1,4 @@
-import type { InteriorSite, Pane } from '../site';
+import { flatViews, type InteriorSite, type Pane } from '../site';
 
 type P = readonly [x: number, z: number];
 /** Part of a wall from a to b (left to right from outside), `out` metres in front of it. */
@@ -23,10 +23,11 @@ export const MOSAIC = [[146.6, 6.9, 1.1, 0.8], [148.2, 8.2, 1, 0.24], [150.1, 7.
 
 export const SITE: InteriorSite = {
   id: 'price_center_east', title: 'Price Center East', note: 'Atrium, galleries and The Loft', doors: ['price_center_east_plaza', 'price_center_east_drive'],
-  views: [
+  views: flatViews([
     // One picture for each level, because the floors hide the others from it.
     { id: 'atrium', eye: [164.2, 1.1, 129.4], panes: [on(...FRONT, 0, 18.9, -1.05, 3.35), ...door(...FRONT, 6, -1.02, 2.1, 0.6), ...door(...FRONT, 8.6, -1.02, 2.1, 0.6)] },
-    { id: 'galleries', eye: [166.6, 5.6, 128.6], panes: [on(...FRONT, 0, 18.9, 3.35, 10.1), ...door(...FRONT, 3.2, 3.6, 1.7, 0.1), whole(...CORNER, 3.35, 5.8), whole(...SKEW, 3.35, 5.8)] },
+    { id: 'galleries', eye: [166.6, 5.6, 128.6], panes: [on(...FRONT, 0, 18.9, 3.35, 10.1), ...door(...FRONT, 3.2, 3.6, 1.7, 0.1)] },
+    { id: 'corner_high', eye: [180.9, 5.1, 126.9], panes: [whole(...CORNER, 3.35, 5.8), whole(...SKEW, 3.35, 5.8)] },
     { id: 'corner', eye: [180.9, 0.7, 126.9], panes: [whole(...CORNER, -1.05, 3.35), whole(...SKEW, -1.05, 3.35)] },
     { id: 'lounge', eye: [146.4, 1.5, 111.2], panes: [whole(...LOUNGE_N, -0.05, 3.1), ...door(...LOUNGE_N, 14.6, -0.04, 2.2, 0.08), whole(...LOUNGE_W, -0.05, 3.1)] },
     { id: 'lounge_east', eye: [151, 1.4, 118.6], panes: [whole(...LOUNGE_E, -0.05, 3.1)] },
@@ -39,6 +40,7 @@ export const SITE: InteriorSite = {
     { id: 'link', eye: [180.5, 0.8, 167.4], panes: [whole(...LINK, -1.05, 3.35), ...door(...LINK, 3.6, -1.02, 2.4, 0.08)] },
     { id: 'loft', eye: [157.2, 5.8, 188.9], panes: [whole(...LOFT_W, 3.35, 6.4), whole(...LOFT_S, 3.35, 6.4)] },
     { id: 'den', eye: [158.2, -0.3, 190.8], panes: [whole(...LOFT_W, -1.95, 3.35), whole(...LOFT_S, -1.95, 3.35)] },
-    { id: 'den_east', eye: [169.6, -0.1, 187.4], clear: 0.8, panes: [whole(...BASE_S, -1.95, 2), whole(...BASE_E, -1.05, 2), on(...BASE_E, 0, 18.4, -1.95, -1.05), ...door(...BASE_E, 22.5, -1, 2.2, 0.08)] },
-  ],
+    { id: 'den_south', eye: [165.2, -0.3, 194.4], clear: 0.8, panes: [whole(...BASE_S, -1.95, 2)] },
+    { id: 'den_east', eye: [169.6, -0.1, 187.4], clear: 0.8, panes: [whole(...BASE_E, -1.05, 2), on(...BASE_E, 0, 18.4, -1.95, -1.05), ...door(...BASE_E, 22.5, -1, 2.2, 0.08)] },
+  ]),
 };

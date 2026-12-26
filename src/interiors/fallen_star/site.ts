@@ -15,7 +15,7 @@ function panes(o: Opening): Pane[] {
     return { from, to, y0: y - tall / 2, y1: y + tall / 2 };
   });
 }
-const view = (id: string, sides: readonly Opening['side'][], eye: readonly [number, number, number]): RoomView => ({ id, eye: houseToWorld(eye), panes: OPENINGS.filter((o) => sides.includes(o.side)).flatMap(panes), clear: 0.85 });
+const view = (id: string, sides: readonly Opening['side'][], eye: readonly [number, number, number]): RoomView => ({ id, eye: houseToWorld(eye), panes: OPENINGS.filter((o) => sides.includes(o.side)).flatMap(panes), clear: 0.85, deep: 2.5 });
 
 export const SITE: InteriorSite = {
   id: 'fallen_star', title: 'Fallen Star', note: 'Do Ho Suh, 2012',

@@ -12,6 +12,8 @@ export function clearPanes(cell: InteriorCellHandle): void {
   cell.group.traverse((o) => { const { material } = o as THREE.Mesh; if (material instanceof THREE.ShaderMaterial && material.name === 'outlook') o.visible = false; });
 }
 
+const DARK = new THREE.Color(0x070b14);
+
 export class LiveRoom {
   readonly target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
   private readonly scene = new THREE.Scene();
@@ -59,7 +61,9 @@ export class LiveRoom {
     camera.position.y += LIFT;
     camera.updateMatrixWorld();
     this.cell.update?.(dt, this.clock += dt);
-    this.sky.setHex(outside.ambientSkyColor).multiplyScalar(0.25 + outside.ambientIntensity * 0.5);
+    // Windows on the far side show plain sky by day and dark glass at night.
+    const night = THREE.MathUtils.smoothstep(outside.windowEmissiveIntensity, 0.12, 0.8);
+    this.sky.setHex(0xb4c9de).lerp(DARK, night);
     const before = renderer.getRenderTarget(), auto = renderer.shadowMap.autoUpdate, clear = renderer.autoClear;
     renderer.shadowMap.autoUpdate = false; renderer.autoClear = true;
     target.scissorTest = true; target.scissor.set(left, low, wide, high);

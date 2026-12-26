@@ -21,7 +21,7 @@ export class Signs {
   }
   /** Lines of text on a board `h` metres high for each line. Without `back` the letters stand on the wall itself. */
   text(text: string, x: number, y: number, z: number, yaw: number, h: number, { ink = '#f4f1ea', back = null, weight = 600, align = 'center' }: Style = {}, wide?: number): void {
-    const lines = text.split('|'), px = Math.min(96, Math.max(40, Math.round(h * 220))), probe = document.createElement('canvas').getContext('2d')!;
+    const lines = text.split('|'), px = Math.min(96, Math.max(wide ? 28 : 40, Math.round(h * 220))), probe = document.createElement('canvas').getContext('2d')!;
     const font = `${weight} ${px * 0.66}px ${FONT}`;
     probe.font = font;
     const full = wide ? wide * px / h : Math.max(...lines.map((line) => probe.measureText(line).width)) + px * 0.7;
