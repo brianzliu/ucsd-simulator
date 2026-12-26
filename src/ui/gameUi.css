@@ -27,6 +27,8 @@
 .ucsd-start-stage { padding: 0.1em 0.5em 0.15em; background: var(--iceplant); color: #fff; font-size: 0.78em; }
 .ucsd-start-actions small { display: block; font: 500 1rem/1.25 var(--font); }
 
+.ucsd-start-pair { display: flex; gap: 3px; }
+.ucsd-start-pair button + button { padding-left: 1em; }
 .ucsd-start-quality {
   display: flex;
   flex-wrap: wrap;
@@ -95,6 +97,11 @@
 .game-credits dt { font-weight: 700; }
 .game-credits dd { margin: 0; color: var(--slate); }
 .game-credits a { color: inherit; }
+.game-changelog time { color: var(--slate); font-size: 0.9rem; }
+.game-changelog ul { margin: 0.3rem 0 0; padding: 0; list-style: none; }
+.game-changelog li { padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.game-changelog .by { color: var(--slate); font-size: 0.9rem; white-space: nowrap; }
+.game-changelog-title { margin: 2.5rem 0 1rem; }
 .game-controls h3 { margin-bottom: 0.3rem; color: var(--pacific); font-size: 1rem; font-weight: 700; }
 .game-controls dl > div {
   display: flex;

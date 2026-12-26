@@ -8,7 +8,7 @@ import survey from './outdoorSurvey.json';
 
 const CELL = 16;
 /** Thickest modelled paving above the terrain that still counts as the ground. */
-const PAVING_LIFT = 0.7;
+export const PAVING_LIFT = 0.7;
 
 /** One number for a grid square, which is cheaper to look up than text. */
 const pairKey = (i: number, j: number) => (i + 32768) * 65536 + j + 32768;
@@ -17,7 +17,7 @@ const NO_BOXES: readonly ColliderBox[] = [];
 /** Steps in a metre of lift. */
 const LIFT_STEPS = 200000;
 const COVER_CELL = 0.5;
-const COVER_TILE_BITS = 6;
+const COVER_TILE_BITS = 4;
 const COVER_TILE_MASK = (1 << COVER_TILE_BITS) - 1;
 
 /**
@@ -26,26 +26,26 @@ const COVER_TILE_MASK = (1 << COVER_TILE_BITS) - 1;
  * that `SolidGrid.groundAt` adds for props, so both rest on the drawn surface.
  */
 export class GroundCover {
-  /** Lifts in 32 m tiles, in steps of 5 micrometres. All are below 0.3 m. */
+  /** Lifts in 8 m tiles, small because most paving is narrow, in steps of 5 micrometres. All are below 0.3 m. */
   private readonly tiles = new Map<number, Uint16Array>();
 
-  constructor(groups: readonly THREE.Object3D[]) {
+  /** Marks what a finished part covers. Its meshes may be let go afterwards. */
+  cover(group: THREE.Object3D): this {
     const a = new THREE.Vector3();
     const b = new THREE.Vector3();
     const c = new THREE.Vector3();
-    for (const group of groups) {
-      group.updateMatrixWorld(true);
-      group.traverse((object) => {
-        if (!(object instanceof THREE.Mesh) || object instanceof THREE.InstancedMesh) return;
-        // People and other things that bend are not ground.
-        if (object instanceof THREE.SkinnedMesh || object.geometry.morphAttributes.position) return;
-        const position = (object.geometry as THREE.BufferGeometry).getAttribute('position');
-        const index = (object.geometry as THREE.BufferGeometry).getIndex();
-        const count = index?.count ?? position?.count ?? 0;
-        const at = (i: number, out: THREE.Vector3) => out.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(object.matrixWorld);
-        for (let i = 0; i + 2 < count; i += 3) this.add(at(i, a), at(i + 1, b), at(i + 2, c));
-      });
-    }
+    group.updateMatrixWorld(true);
+    group.traverse((object) => {
+      if (!(object instanceof THREE.Mesh) || object instanceof THREE.InstancedMesh) return;
+      // People and other things that bend are not ground.
+      if (object instanceof THREE.SkinnedMesh || object.geometry.morphAttributes.position) return;
+      const position = (object.geometry as THREE.BufferGeometry).getAttribute('position');
+      const index = (object.geometry as THREE.BufferGeometry).getIndex();
+      const count = index?.count ?? position?.count ?? 0;
+      const at = (i: number, out: THREE.Vector3) => out.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(object.matrixWorld);
+      for (let i = 0; i + 2 < count; i += 3) this.add(at(i, a), at(i + 1, b), at(i + 2, c));
+    });
+    return this;
   }
 
   private tileKey(i: number, j: number): number {

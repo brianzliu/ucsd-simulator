@@ -1,5 +1,7 @@
 import * as THREE from 'three';
+import { graphics } from '../../engine/device';
 import { fetchImage } from '../../engine/download';
+import { phoneTexture } from '../../engine/phoneTextures';
 
 /** Sprays of the leaf atlas in the order of scripts/build_plant_textures.py. */
 export const ATLAS_CELLS = ['gum', 'leaf', 'needle', 'fan', 'flesh', 'strap', 'blossom', 'sage', 'dense', 'plume', 'succulent', 'cover'] as const;
@@ -33,7 +35,7 @@ export function cellUv(cell: AtlasCell, s: number, t: number): [number, number] 
 }
 
 /** Colour and relief of every leaf and bark. The images may arrive after the plants are built. */
-export interface PlantTextures { leaves: THREE.Texture; relief: THREE.Texture; bark: { value: THREE.DataArrayTexture } }
+export interface PlantTextures { leaves: THREE.Texture; relief: THREE.Texture; bark: { value: THREE.Texture } }
 
 const loadImage = (name: string) => fetchImage(`/textures/plants/${name}.webp`);
 let images: Promise<HTMLImageElement[]> | undefined;
@@ -42,7 +44,7 @@ let barkData: Uint8Array<ArrayBuffer> | undefined;
 
 /** Loads the scans before the world is built. */
 export function preloadPlantTextures(): Promise<unknown> {
-  if (typeof document === 'undefined') return Promise.resolve();
+  if (typeof document === 'undefined' || graphics.packed) return Promise.resolve();
   images ??= Promise.all(['leaves', 'leaves_surface', 'bark', 'bark_surface'].map(loadImage)).then((loaded) => {
     // Bark colour fills the first four layers, relief and gloss the next four.
     const canvas = document.createElement('canvas');
@@ -64,6 +66,8 @@ export function preloadPlantTextures(): Promise<unknown> {
 }
 
 export function createPlantTextures(): PlantTextures {
+  const [leaves, relief, trunks] = [phoneTexture('leaves'), phoneTexture('leaves_surface'), phoneTexture('bark')];
+  if (leaves && relief && trunks) return { leaves, relief, bark: { value: trunks } };
   const texture = (image: HTMLImageElement | undefined, colorSpace: THREE.ColorSpace): THREE.Texture => {
     const map = image ? new THREE.Texture(image) : new THREE.DataTexture(new Uint8Array([176, 176, 160, 255]), 1, 1);
     map.flipY = false;

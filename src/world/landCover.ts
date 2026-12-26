@@ -1,5 +1,8 @@
 import * as THREE from 'three';
+import { packLevels, usePacked } from '../engine/blockTexture';
+import { graphics } from '../engine/device';
 import { fetchCampus } from '../engine/download';
+import { letGo } from '../engine/letGo';
 
 /** What the soil is. Natural ground is grove floor, dry grass or scrub, told apart by the broad fields. */
 export type GroundClass = 'natural' | 'lawn' | 'paved' | 'bed' | 'bare';
@@ -64,6 +67,7 @@ export async function preloadLandCover(): Promise<void> {
   const [cover, paving] = await Promise.all([fetchCampus('/data/ucsd_land_cover.bin.gz'), fetchCampus('/data/ucsd_asphalt.bin.gz')]);
   setLandCover(decodeLandCover(cover));
   asphalt = decodeAsphalt(paving);
+  letGo(new Uint8Array(cover), new Uint8Array(paving));
 }
 
 function bilinear(data: Uint8Array, width: number, height: number, u: number, v: number, channel: number): number {
@@ -72,13 +76,39 @@ function bilinear(data: Uint8Array, width: number, height: number, u: number, v:
   return (data[o] * (1 - fx) + data[o + 4] * fx) * (1 - fy) + (data[o + row] * (1 - fx) + data[o + row + 4] * fx) * fy;
 }
 
+/** The pictures of the maps that the shaders read. */
+let pictures: THREE.DataTexture[] = [];
+
+/**
+ * Keeps only what people need to choose a place to stand: the outlines in cells of two metres, a quarter of the size.
+ * For phones, once the campus is built. The graphics card keeps the full map.
+ */
+export function thinLandCover(upload: (texture: THREE.Texture) => void): void {
+  const c = active;
+  if (!c || !pictures.length) return;
+  for (const picture of pictures) {
+    upload(picture);
+    (picture.image as unknown as { data: null }).data = null;
+  }
+  const width = c.width >> 1, height = c.height >> 1, row = c.width * 4, from = c.distances, distances = new Uint8Array(width * height * 4);
+  for (let j = 0, o = 0; j < height; j++) for (let i = 0; i < width; i++) for (let k = 0, at = j * 2 * row + i * 8; k < 4; k++, at++, o++) {
+    distances[o] = (from[at] + from[at + 4] + from[at + row] + from[at + row + 4] + 2) >> 2;
+  }
+  letGo(from);
+  if (asphalt) letGo(asphalt.data);
+  asphalt = null;
+  pictures = [];
+  active = { ...c, width, height, distances };
+}
+
 /** Ground class at a point and the metres to its edge. Null outside the mapped window. */
 export function groundAt(x: number, z: number): { kind: GroundClass; depth: number } | null {
   const c = active;
   if (!c || x < c.minX || x > c.maxX || z < c.minZ || z > c.maxZ) return null;
+  const u = (x - c.minX) * (c.width / (c.maxX - c.minX)), v = (z - c.minZ) * (c.height / (c.maxZ - c.minZ));
   let best = -REACH, kind: GroundClass = 'natural', second = -REACH;
   for (let k = 0; k < 4; k++) {
-    const d = (bilinear(c.distances, c.width, c.height, x - c.minX, z - c.minZ, k) - 128) * REACH / 127;
+    const d = (bilinear(c.distances, c.width, c.height, u, v, k) - 128) * REACH / 127;
     if (d > best) { second = best; best = d; kind = CLASSES[k]; } else if (d > second) second = d;
   }
   return best > -SEAM ? { kind, depth: Math.min(best, -second) } : { kind: 'natural', depth: -best };
@@ -92,11 +122,12 @@ export function broadFieldsAt(x: number, z: number): { canopy: number; green: nu
   return { canopy: bilinear(c.fields, c.fieldWidth, c.fieldHeight, u, v, 0) / 255, green: bilinear(c.fields, c.fieldWidth, c.fieldHeight, u, v, 1) / 255 };
 }
 
-const texture = (data: Uint8Array, width: number, height: number, format: THREE.PixelFormat = THREE.RGBAFormat) => {
+const texture = (data: Uint8Array, width: number, height: number, format: THREE.PixelFormat = THREE.RGBAFormat, packed = false) => {
   const map = new THREE.DataTexture(data, width, height, format);
   map.magFilter = THREE.LinearFilter;
   map.minFilter = THREE.LinearMipmapLinearFilter;
   map.generateMipmaps = true;
+  if (packed) usePacked(map, packLevels(data, width, height, { colour: false }));
   map.needsUpdate = true;
   return map;
 };
@@ -105,8 +136,10 @@ const texture = (data: Uint8Array, width: number, height: number, format: THREE.
 export function landCoverUniforms(): { uniforms: Record<string, THREE.IUniform>; textures: THREE.Texture[] } {
   const c = active;
   const distances = c ? texture(c.distances, c.width, c.height) : texture(new Uint8Array(4), 1, 1);
-  const fields = c ? texture(c.fields, c.fieldWidth, c.fieldHeight) : texture(new Uint8Array([0, 128, 128, 0]), 1, 1);
+  // Only the broad fields are packed. The outlines have to meet to the centimetre, or slivers of other ground show between them.
+  const fields = c ? texture(c.fields, c.fieldWidth, c.fieldHeight, THREE.RGBAFormat, graphics.packed) : texture(new Uint8Array([0, 128, 128, 0]), 1, 1);
   const paving = texture(asphalt?.data ?? new Uint8Array(1), asphalt?.width ?? 1, asphalt?.height ?? 1, THREE.RedFormat);
+  pictures = [distances, fields, paving];
   return {
     textures: [distances, fields, paving],
     uniforms: {

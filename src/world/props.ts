@@ -222,6 +222,11 @@ export function buildCampusProps(
     group,
     colliders,
     emissiveMaterials: [screens, lamps.lensMaterial],
-    animatedCallbacks: [(t) => { beacon.emissiveIntensity = 1.1 + 0.7 * Math.sin(t * 3.2); }, lamps.animate],
+    animatedCallbacks: [pulse(beacon), lamps.animate],
   };
+}
+
+/** Kept apart from the build: a function made in there would hold on to its grids of buildings and colliders during the game. */
+function pulse(beacon: THREE.MeshStandardMaterial): (t: number) => void {
+  return (t) => { beacon.emissiveIntensity = 1.1 + 0.7 * Math.sin(t * 3.2); };
 }

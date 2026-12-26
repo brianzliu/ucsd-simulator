@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { phoneTexture } from '../../engine/phoneTextures';
 import { DAMP_SAND_ASL, OCEAN_Y, WRACK_ASL } from '../shoreline';
 
 /** World rectangle of the survey masks written by scripts/build_coast_masks.py. */
@@ -285,6 +286,13 @@ function loadMasks(owned: THREE.Texture[]): void {
   uniforms.uCoastReady.value = 0;
   owned.push(blank);
   if (typeof document === 'undefined') return;
+  const packed = [phoneTexture('coast_cover'), phoneTexture('coast_relief')];
+  if (packed[0] && packed[1]) {
+    [uniforms.uCoastCover.value, uniforms.uCoastRelief.value] = packed;
+    uniforms.uCoastReady.value = 1;
+    owned.push(packed[0], packed[1]);
+    return;
+  }
   const loader = new THREE.TextureLoader();
   void Promise.all(['cover', 'relief'].map((name) => loader.loadAsync(`/textures/coast_${name}.webp`))).then(([cover, relief]) => {
     for (const texture of [cover, relief]) texture.anisotropy = 4;

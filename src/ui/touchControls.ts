@@ -1,4 +1,7 @@
-/** Playing by touch: a stick under the left thumb, looking with the rest of the screen, and buttons on the right. */
+/**
+ * Playing by touch, laid out like the phone games most students know: a stick that appears under the left thumb, looking
+ * with the rest of the screen, a large round jump button under the right thumb and the ways of moving along the bottom.
+ */
 import type { FollowCameraController } from '../game/camera';
 import type { StudentController } from '../game/player';
 import type { LocomotionMode } from '../types/game';
@@ -15,6 +18,16 @@ const STICK_TOP = 0.35;
 
 const FAST: Record<LocomotionMode, string> = { foot: 'Sprint', skateboard: 'Push', scooter: 'Boost', jetpack: 'Boost' };
 const UP: Record<LocomotionMode, string> = { foot: 'Jump', skateboard: 'Ollie', scooter: 'Hop', jetpack: 'Up' };
+
+const icon = (path: string): string => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+const UP_ICON = icon('M5 14.5 12 7.5l7 7');
+const DOWN_ICON = icon('M5 9.5l7 7 7-7');
+const FAST_ICON = icon('M5 6l6 6-6 6M12.5 6l6 6-6 6');
+
+/** The picture is what players see. The word is read out and names the button in checks. */
+function face(button: HTMLButtonElement, word: string, picture: string): void {
+  button.innerHTML = `${picture}<span>${word}</span>`;
+}
 
 export interface TouchGame {
   canvas: HTMLCanvasElement;
@@ -46,13 +59,14 @@ export class TouchControls {
     this.stick.append(this.knob);
     this.actions.className = 'touch-actions';
     for (const button of [this.fast, this.down, this.up]) button.type = 'button';
-    this.down.textContent = 'Down';
+    face(this.down, 'Down', DOWN_ICON);
+    this.down.className = 'sink';
+    this.fast.className = 'fast';
     this.up.dataset.key = 'Space';
     this.down.dataset.key = 'KeyQ';
     this.up.className = 'main';
     this.actions.append(this.fast, this.up, this.down);
-    game.hud.append(this.stick);
-    game.hud.querySelector('.hud-gears')!.before(this.actions);
+    game.hud.append(this.stick, this.actions);
     // A click comes only from the first finger down, and that one usually holds the stick.
     this.fast.addEventListener('pointerdown', () => this.setSprint(!this.sprint));
 
@@ -81,8 +95,8 @@ export class TouchControls {
     const { mode } = this.game.player.getState();
     if (mode === this.mode) return;
     this.mode = mode;
-    this.fast.textContent = FAST[mode];
-    this.up.textContent = UP[mode];
+    face(this.fast, FAST[mode], FAST_ICON);
+    face(this.up, UP[mode], UP_ICON);
     this.down.hidden = mode !== 'jetpack';
     this.setSprint(false);
   }

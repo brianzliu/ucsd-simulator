@@ -37,23 +37,32 @@ function clamp(v: number, min: number, max: number): number {
 
 /**
  * 25m spatial hash grid over static ColliderBox instances for O(1) broad-phase queries.
+ *
+ * Queries run hundreds of times a frame and must not clear a shared `Set` or `Map`: in Safari a cleared table can stay
+ * linked to all its successors, which leaked some 10 MB a second in about half of the visits.
  */
 export class ColliderSpatialHash {
   private readonly cellSize: number;
-  private readonly cells = new Map<string, ColliderBox[]>();
+  private readonly cells = new Map<number, number[]>();
+  private readonly boxes: readonly ColliderBox[];
+  /** The last query that found each box, so that a box in several cells is collected once. */
+  private readonly found: Uint32Array;
+  private query = 0;
 
   constructor(colliders: readonly ColliderBox[], cellSize = CELL_SIZE) {
     this.cellSize = cellSize;
+    this.boxes = colliders.slice();
+    this.found = new Uint32Array(colliders.length);
     for (let i = 0; i < colliders.length; i++) {
-      this.insert(colliders[i]);
+      this.insert(colliders[i], i);
     }
   }
 
-  private key(cx: number, cz: number): string {
-    return `${cx},${cz}`;
+  private key(cx: number, cz: number): number {
+    return (cx + 32768) * 65536 + cz + 32768;
   }
 
-  private insert(box: ColliderBox): void {
+  private insert(box: ColliderBox, index: number): void {
     const absCos = Math.abs(Math.cos(box.rotY));
     const absSin = Math.abs(Math.sin(box.rotY));
     const extX = box.halfW * absCos + box.halfD * absSin + 0.5;
@@ -72,7 +81,24 @@ export class ColliderSpatialHash {
           bucket = [];
           this.cells.set(k, bucket);
         }
-        bucket.push(box);
+        bucket.push(index);
+      }
+    }
+  }
+
+  private collect(minCellX: number, maxCellX: number, minCellZ: number, maxCellZ: number, out: ColliderBox[]): void {
+    out.length = 0;
+    const query = ++this.query;
+    for (let gx = minCellX; gx <= maxCellX; gx++) {
+      for (let gz = minCellZ; gz <= maxCellZ; gz++) {
+        const bucket = this.cells.get(this.key(gx, gz));
+        if (!bucket) continue;
+        for (let i = 0; i < bucket.length; i++) {
+          const index = bucket[i];
+          if (this.found[index] === query) continue;
+          this.found[index] = query;
+          out.push(this.boxes[index]);
+        }
       }
     }
   }
@@ -80,60 +106,30 @@ export class ColliderSpatialHash {
   /**
    * Collects unique colliders overlapping the XZ AABB [x-radius, x+radius] x [z-radius, z+radius].
    */
-  queryRadius(x: number, z: number, radius: number, out: ColliderBox[], seen: Set<ColliderBox>): void {
-    out.length = 0;
-    seen.clear();
-
+  queryRadius(x: number, z: number, radius: number, out: ColliderBox[]): void {
     const minCellX = Math.floor((x - radius) / this.cellSize);
     const maxCellX = Math.floor((x + radius) / this.cellSize);
     const minCellZ = Math.floor((z - radius) / this.cellSize);
     const maxCellZ = Math.floor((z + radius) / this.cellSize);
 
-    for (let gx = minCellX; gx <= maxCellX; gx++) {
-      for (let gz = minCellZ; gz <= maxCellZ; gz++) {
-        const bucket = this.cells.get(this.key(gx, gz));
-        if (!bucket) continue;
-        for (let i = 0; i < bucket.length; i++) {
-          const box = bucket[i];
-          if (!seen.has(box)) {
-            seen.add(box);
-            out.push(box);
-          }
-        }
-      }
-    }
+    this.collect(minCellX, maxCellX, minCellZ, maxCellZ, out);
   }
 
   /**
    * Collects unique colliders along a segment in XZ (used for camera obstruction clamping).
    */
-  querySegment(ax: number, az: number, bx: number, bz: number, out: ColliderBox[], seen: Set<ColliderBox>): void {
+  querySegment(ax: number, az: number, bx: number, bz: number, out: ColliderBox[]): void {
     const minX = Math.min(ax, bx) - 1.0;
     const maxX = Math.max(ax, bx) + 1.0;
     const minZ = Math.min(az, bz) - 1.0;
     const maxZ = Math.max(az, bz) + 1.0;
-
-    out.length = 0;
-    seen.clear();
 
     const minCellX = Math.floor(minX / this.cellSize);
     const maxCellX = Math.floor(maxX / this.cellSize);
     const minCellZ = Math.floor(minZ / this.cellSize);
     const maxCellZ = Math.floor(maxZ / this.cellSize);
 
-    for (let gx = minCellX; gx <= maxCellX; gx++) {
-      for (let gz = minCellZ; gz <= maxCellZ; gz++) {
-        const bucket = this.cells.get(this.key(gx, gz));
-        if (!bucket) continue;
-        for (let i = 0; i < bucket.length; i++) {
-          const box = bucket[i];
-          if (!seen.has(box)) {
-            seen.add(box);
-            out.push(box);
-          }
-        }
-      }
-    }
+    this.collect(minCellX, maxCellX, minCellZ, maxCellZ, out);
   }
 }
 
@@ -180,7 +176,6 @@ function getBoxTopAt(box: ColliderBox, lz: number): number {
 }
 
 const scratchCandidates: ColliderBox[] = [];
-const scratchSeen = new Set<ColliderBox>();
 
 /**
  * Samples the highest walkable elevation (terrain and paving + walkable ColliderBox tops) at (x, z),
@@ -196,7 +191,7 @@ export function sampleWalkableElevation(
   if (!colliders) return bestY;
 
   const grid = getColliderGrid(colliders);
-  grid.queryRadius(x, z, 2.0, scratchCandidates, scratchSeen);
+  grid.queryRadius(x, z, 2.0, scratchCandidates);
 
   for (let i = 0; i < scratchCandidates.length; i++) {
     const box = scratchCandidates[i];
@@ -323,7 +318,7 @@ export function resolvePlayerPhysics(
 
     // 1. Query broad-phase colliders near current position
     const queryPad = Math.max(Math.hypot(vel.x, vel.z) * stepDt, 1.5) + PLAYER_RADIUS + 1.0;
-    grid.queryRadius(pos.x, pos.z, queryPad, scratchCandidates, scratchSeen);
+    grid.queryRadius(pos.x, pos.z, queryPad, scratchCandidates);
 
     // 2. Integrate horizontal velocity and resolve OBB wall collisions
     pos.x += vel.x * stepDt;
@@ -442,7 +437,7 @@ export function raycastCameraObstruction(
   // 2. Ray-OBB intersection against building colliders
   if (colliders) {
     const grid = getColliderGrid(colliders);
-    grid.querySegment(from.x, from.z, to.x, to.z, scratchCandidates, scratchSeen);
+    grid.querySegment(from.x, from.z, to.x, to.z, scratchCandidates);
 
     const dx = to.x - from.x;
     const dy = to.y - from.y;

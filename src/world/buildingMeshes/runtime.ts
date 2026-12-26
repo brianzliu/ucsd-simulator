@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 import { fetchCampus, fetchCampusJson } from '../../engine/download';
+import { letGo } from '../../engine/letGo';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { UcsdTextureSet } from '../../engine/textures';
@@ -18,7 +19,11 @@ export interface LoadedSurveyMesh {
 export async function loadSurveyMesh(asset: SurveyMeshAsset, site: BuildingSpec, url: string): Promise<LoadedSurveyMesh> {
   if (!matchesSurveyMeshSite(asset, site)) throw new Error(`Outdated surveyed mesh for ${asset.id}.`);
   const loader = new GLTFLoader();
-  const { scene } = await loader.parseAsync(await fetchCampus(url), '');
+  const file = await fetchCampus(url);
+  const { scene, parser } = await loader.parseAsync(file, '');
+  // The loader copied every array out of the file, by way of a copy of its binary part.
+  const { body } = (parser.extensions as Record<string, { body?: ArrayBuffer | null }>).KHR_binary_glTF ?? {};
+  letGo(new Uint8Array(file), ...body ? [new Uint8Array(body)] : []);
   scene.name = `survey_mesh_${asset.id}`;
   scene.userData.sourceFile = `public/building-meshes/${asset.file}`;
   scene.traverse((child) => {

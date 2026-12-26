@@ -89,13 +89,16 @@ export const PICTURES = [
   ...['leaves', 'leaves_surface', 'bark', 'bark_surface'].map((name) => `/textures/plants/${name}.webp`),
 ];
 
+/** What phones fetch in place of the pictures. Written by scripts/build_phone_textures.py. */
+export const PHONE_TEXTURES = ['ground', 'bark', 'leaves', 'leaves_surface', 'people', 'splatmap', 'coast_cover', 'coast_relief'].map((name) => `/textures/phone/${name}.bin.gz`);
+
 /** Every file the campus needs before it can be built, as URLs below `folder`. */
 export function campusAssets(folder: string): string[] {
   const { buildings } = JSON.parse(fs.readFileSync(path.join(folder, 'building-meshes/index.json'), 'utf8')) as { buildings: { file: string }[] };
   return [
     '/data/ucsd_dem_1m.bin.gz', '/data/ucsd_dem_coast_north.bin.gz', '/data/ucsd_land_cover.bin.gz', '/data/ucsd_asphalt.bin.gz', '/data/ucsd_plants.bin.gz', '/data/ucsd_trees.json',
     '/people/people.json', '/people/people.bin.gz', '/people/beachwear.bin.gz', '/building-meshes/index.json',
-    ...buildings.map(({ file }) => `/building-meshes/${file}`),
+    ...buildings.map(({ file }) => `/building-meshes/${file}`), ...PHONE_TEXTURES,
   ];
 }
 

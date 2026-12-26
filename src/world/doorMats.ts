@@ -7,7 +7,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { ColliderBox, DoorPortalWorld } from '../types/world';
 import { hasOwnName } from './buildingNames';
-import type { SolidGrid } from './spotFinder';
+import { PAVING_LIFT, type SolidGrid } from './spotFinder';
+import { sampleElevation } from './terrain';
 import { sampleWalkingGround } from './walkingGround';
 
 const HALF_W = 1.1;
@@ -65,58 +66,90 @@ function letter(ctx: CanvasRenderingContext2D, name: string): void {
   lines.forEach((line, i) => ctx.fillText(line, NAME_W / 2, NAME_H / 2 + (i - (lines.length - 1) / 2) * size * 1.12));
 }
 
-interface Drawn { geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; box: THREE.Box3 }
-
 const SQUARE = 6;
 const square = (x: number, z: number): number => (Math.floor(x / SQUARE) + 4096) * 8192 + Math.floor(z / SQUARE) + 4096;
+/** Triangles are looked up this far from a mat, and a mat moves out from its door by less than 2.5 m. */
+const LOOK = 3, KEEP = LOOK + 2.5;
 
-/** The scenery around the doors as drawn. Colliders and the sampled ground miss some glass fronts, plinths and forecourts. */
-class Surroundings {
-  /** Whatever reaches into each square of the ground around a door. */
-  private readonly cells = new Map<number, Drawn[]>();
+/**
+ * The scenery around the doors as drawn. Colliders and the sampled ground miss some glass fronts, plinths and forecourts.
+ * It copies the few triangles near a door, so that the rest of each part can be let go before the next one is built.
+ */
+export class DoorSurroundings {
+  private readonly cells = new Map<number, number[]>();
+  /** World corners of the triangles near each door, nine numbers each. */
+  private readonly triangles: number[][];
+  private readonly zones: THREE.Box3[];
 
-  constructor(scenery: readonly THREE.Object3D[], doors: readonly DoorPortalWorld[]) {
-    for (const { worldPos: { x, z } } of doors) for (const dx of [-SQUARE, 0, SQUARE]) for (const dz of [-SQUARE, 0, SQUARE]) this.cells.set(square(x + dx, z + dz), []);
-    const box = new THREE.Box3(), matrix = new THREE.Matrix4();
-    for (const part of scenery) {
-      part.updateMatrixWorld(true);
-      part.traverse((mesh) => {
-        if (!(mesh instanceof THREE.Mesh) || mesh instanceof THREE.SkinnedMesh) return;
-        const geometry = mesh.geometry as THREE.BufferGeometry;
-        if (!geometry.boundingBox) geometry.computeBoundingBox();
-        for (let i = 0; i < (mesh instanceof THREE.InstancedMesh ? mesh.count : 1); i++) {
-          if (mesh instanceof THREE.InstancedMesh) { mesh.getMatrixAt(i, matrix); matrix.premultiply(mesh.matrixWorld); } else matrix.copy(mesh.matrixWorld);
-          box.copy(geometry.boundingBox!).applyMatrix4(matrix);
-          let part: Drawn | null = null;
-          for (let x = Math.floor(box.min.x / SQUARE) * SQUARE; x <= box.max.x; x += SQUARE) for (let z = Math.floor(box.min.z / SQUARE) * SQUARE; z <= box.max.z; z += SQUARE) {
-            this.cells.get(square(x, z))?.push(part ??= { geometry, matrix: matrix.clone(), box: box.clone() });
-          }
+  constructor(readonly doors: readonly DoorPortalWorld[]) {
+    this.triangles = doors.map(() => []);
+    // A mat lies on the terrain or on paving a little above it, wherever the door itself is.
+    this.zones = doors.map(({ worldPos: { x, z } }) => {
+      let low = Infinity, high = -Infinity;
+      for (let dx = -4; dx <= 4; dx++) for (let dz = -4; dz <= 4; dz++) {
+        const y = sampleElevation(x + dx, z + dz);
+        low = Math.min(low, y);
+        high = Math.max(high, y);
+      }
+      return new THREE.Box3(new THREE.Vector3(x - KEEP, low - 1.5, z - KEEP), new THREE.Vector3(x + KEEP, high + PAVING_LIFT + 2, z + KEEP));
+    });
+    this.zones.forEach(({ min, max }, door) => {
+      for (let x = Math.floor(min.x / SQUARE) * SQUARE; x <= max.x; x += SQUARE) for (let z = Math.floor(min.z / SQUARE) * SQUARE; z <= max.z; z += SQUARE) {
+        const key = square(x, z), here = this.cells.get(key);
+        if (here) here.push(door); else this.cells.set(key, [door]);
+      }
+    });
+  }
+
+  add(part: THREE.Object3D): void {
+    const box = new THREE.Box3(), matrix = new THREE.Matrix4(), near = new Set<number>();
+    part.updateWorldMatrix(true, true);
+    part.traverse((mesh) => {
+      if (!(mesh instanceof THREE.Mesh) || mesh instanceof THREE.SkinnedMesh) return;
+      const geometry = mesh.geometry as THREE.BufferGeometry;
+      if (!geometry.boundingBox) geometry.computeBoundingBox();
+      for (let i = 0; i < (mesh instanceof THREE.InstancedMesh ? mesh.count : 1); i++) {
+        if (mesh instanceof THREE.InstancedMesh) { mesh.getMatrixAt(i, matrix); matrix.premultiply(mesh.matrixWorld); } else matrix.copy(mesh.matrixWorld);
+        box.copy(geometry.boundingBox!).applyMatrix4(matrix);
+        near.clear();
+        for (let x = Math.floor(box.min.x / SQUARE) * SQUARE; x <= box.max.x; x += SQUARE) for (let z = Math.floor(box.min.z / SQUARE) * SQUARE; z <= box.max.z; z += SQUARE) {
+          for (const door of this.cells.get(square(x, z)) ?? []) if (this.zones[door].intersectsBox(box)) near.add(door);
         }
-      });
+        for (const door of near) this.copy(geometry, matrix, door);
+      }
+    });
+  }
+
+  private copy(geometry: THREE.BufferGeometry, matrix: THREE.Matrix4, door: number): void {
+    const out = this.triangles[door], zone = this.zones[door], corners = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], bounds = new THREE.Box3();
+    // Most triangles are ruled out in the space of the mesh, before any of them is moved into the world.
+    const { min, max } = zone.clone().applyMatrix4(matrix.clone().invert());
+    const position = geometry.getAttribute('position'), index = geometry.getIndex(), count = index?.count ?? position.count;
+    for (let i = 0; i + 2 < count; i += 3) {
+      const ia = index ? index.getX(i) : i, ib = index ? index.getX(i + 1) : i + 1, ic = index ? index.getX(i + 2) : i + 2;
+      const ax = position.getX(ia), bx = position.getX(ib), cx = position.getX(ic);
+      if ((ax < min.x && bx < min.x && cx < min.x) || (ax > max.x && bx > max.x && cx > max.x)) continue;
+      const az = position.getZ(ia), bz = position.getZ(ib), cz = position.getZ(ic);
+      if ((az < min.z && bz < min.z && cz < min.z) || (az > max.z && bz > max.z && cz > max.z)) continue;
+      const ay = position.getY(ia), by = position.getY(ib), cy = position.getY(ic);
+      if ((ay < min.y && by < min.y && cy < min.y) || (ay > max.y && by > max.y && cy > max.y)) continue;
+      corners[0].set(ax, ay, az); corners[1].set(bx, by, bz); corners[2].set(cx, cy, cz);
+      for (const corner of corners) corner.applyMatrix4(matrix);
+      if (bounds.setFromPoints(corners).intersectsBox(zone)) for (const { x, y, z } of corners) out.push(x, y, z);
     }
   }
 
-  /** World corners, nine numbers each, of the triangles within `reach` metres of a door. */
-  around(x: number, y: number, z: number, reach: number): Float64Array {
-    const parts = new Set<Drawn>(), out: number[] = [], local = new THREE.Box3(), inverse = new THREE.Matrix4();
-    const zone = new THREE.Box3(new THREE.Vector3(x - reach, y - 1, z - reach), new THREE.Vector3(x + reach, y + 1.6, z + reach));
-    for (const dx of [-reach, 0, reach]) for (const dz of [-reach, 0, reach]) for (const part of this.cells.get(square(x + dx, z + dz)) ?? []) if (part.box.intersectsBox(zone)) parts.add(part);
-    const corners = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
-    for (const { geometry, matrix } of parts) {
-      // Most triangles are ruled out in the space of the mesh, before any of them is moved into the world.
-      const { min, max } = local.copy(zone).applyMatrix4(inverse.copy(matrix).invert());
-      const position = geometry.getAttribute('position'), index = geometry.getIndex(), count = index?.count ?? position.count;
-      for (let i = 0; i + 2 < count; i += 3) {
-        const ia = index ? index.getX(i) : i, ib = index ? index.getX(i + 1) : i + 1, ic = index ? index.getX(i + 2) : i + 2;
-        const ax = position.getX(ia), bx = position.getX(ib), cx = position.getX(ic);
-        if ((ax < min.x && bx < min.x && cx < min.x) || (ax > max.x && bx > max.x && cx > max.x)) continue;
-        const az = position.getZ(ia), bz = position.getZ(ib), cz = position.getZ(ic);
-        if ((az < min.z && bz < min.z && cz < min.z) || (az > max.z && bz > max.z && cz > max.z)) continue;
-        const ay = position.getY(ia), by = position.getY(ib), cy = position.getY(ic);
-        if ((ay < min.y && by < min.y && cy < min.y) || (ay > max.y && by > max.y && cy > max.y)) continue;
-        corners[0].set(ax, ay, az); corners[1].set(bx, by, bz); corners[2].set(cx, cy, cz);
-        for (const corner of corners) { corner.applyMatrix4(matrix); out.push(corner.x, corner.y, corner.z); }
-      }
+  /** Lets the copies go once the mats are laid. */
+  clear(): void { this.triangles.length = 0; }
+
+  /** The triangles of a door that come near (x, y, z), where its mat may lie. */
+  around(door: number, x: number, y: number, z: number): Float64Array {
+    const from = this.triangles[door], out: number[] = [], bounds = new THREE.Box3(), corner = new THREE.Vector3();
+    const zone = new THREE.Box3(new THREE.Vector3(x - LOOK, y - 1, z - LOOK), new THREE.Vector3(x + LOOK, y + 1.6, z + LOOK));
+    for (let i = 0; i < from.length; i += 9) {
+      bounds.makeEmpty();
+      for (let k = i; k < i + 9; k += 3) bounds.expandByPoint(corner.fromArray(from, k));
+      if (bounds.intersectsBox(zone)) for (let k = i; k < i + 9; k++) out.push(from[k]);
     }
     return Float64Array.from(out);
   }
@@ -159,8 +192,7 @@ function riseOver(triangles: Float64Array, spots: ReadonlyArray<{ x: number; y: 
   return rise;
 }
 
-export function buildDoorMats(doors: readonly DoorPortalWorld[], solids: SolidGrid, scenery: readonly THREE.Object3D[]): DoorMats {
-  const drawn = new Surroundings(scenery, doors);
+export function buildDoorMats(solids: SolidGrid, drawn: DoorSurroundings): DoorMats {
   const group = new THREE.Group();
   group.name = 'ucsd_door_mats';
   const ribs = sheet(64, 64, (ctx) => {
@@ -172,10 +204,10 @@ export function buildDoorMats(doors: readonly DoorPortalWorld[], solids: SolidGr
 
   const pile: THREE.BufferGeometry[] = [], rims: THREE.BufferGeometry[] = [], open: THREE.BufferGeometry[] = [];
   const boards: THREE.BufferGeometry[] = [], sides: THREE.BufferGeometry[] = [], faces: THREE.BufferGeometry[] = [];
-  const words: Array<{ name: string; x: number; z: number; geometry: THREE.BufferGeometry }> = [];
+  const words: Word[] = [];
   const colliders: ColliderBox[] = [], edges = new Map<string, THREE.BufferGeometry>();
 
-  for (const door of doors) {
+  for (const [number, door] of drawn.doors.entries()) {
     let { x: cx, z: cz } = door.worldPos;
     const sin = Math.sin(door.worldYawRad), cos = Math.cos(door.worldYawRad);
     // Local x runs to the right of someone facing the door, z away from it.
@@ -186,7 +218,7 @@ export function buildDoorMats(doors: readonly DoorPortalWorld[], solids: SolidGr
     let moved = 0;
     const out = (by: number) => { cx += sin * by; cz += cos * by; moved += by; };
     while (moved < 1.5 && !clear()) out(0.3);
-    const triangles = drawn.around(cx, ground(0, 0), cz, 3);
+    const triangles = drawn.around(number, cx, ground(0, 0), cz);
     const push = () => pushOut(triangles, new THREE.Matrix4().makeRotationY(door.worldYawRad).setPosition(cx, ground(0, 0), cz));
     for (let by = push(); by > 0 && moved < 2.2; by = push()) out(by);
     if (moved >= 2.2 || !clear()) continue;
@@ -248,6 +280,8 @@ export function buildDoorMats(doors: readonly DoorPortalWorld[], solids: SolidGr
     colliders.push({ id: `door_board_${door.spec.id}`, cx: p.x, cy: y + 0.55, cz: p.z, halfW: 0.36, halfH: 0.55, halfD: 0.3, rotY: yaw, walkableTop: false, tag: 'door_board' });
   }
 
+  drawn.clear();
+
   const add = (parts: THREE.BufferGeometry[], material: THREE.Material, label: string, shadow = false): void => {
     if (!parts.length) { material.dispose(); return; }
     const mesh = new THREE.Mesh(mergeGeometries(parts), material);
@@ -272,6 +306,13 @@ export function buildDoorMats(doors: readonly DoorPortalWorld[], solids: SolidGr
     ctx.fillRect(28, 470, 264, 8);
   }) }), 'board_faces');
 
+  return { group, colliders, update: lightMats(group, words, edges) };
+}
+
+interface Word { name: string; x: number; z: number; geometry: THREE.BufferGeometry }
+
+/** The lettering and lit edge that follow the player. Apart from the laying of the mats, so as not to keep the collider grid. */
+function lightMats(group: THREE.Group, words: readonly Word[], edges: ReadonlyMap<string, THREE.BufferGeometry>): DoorMats['update'] {
   const glow = new THREE.MeshBasicMaterial({ color: 0x4d9bff, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const lit = new THREE.Mesh(new THREE.BufferGeometry(), glow);
   lit.name = 'door_mats_lit_edge';
@@ -312,16 +353,12 @@ export function buildDoorMats(doors: readonly DoorPortalWorld[], solids: SolidGr
     }
   };
   let shown: string | null = null, wait = 0;
-  return {
-    group,
-    colliders,
-    update(dt, player, nearbyId) {
-      wait -= dt;
-      if (wait <= 0) { wait = 0.3; write(player); }
-      const next = nearbyId !== null && edges.has(nearbyId) ? nearbyId : null;
-      if (next && next !== shown) { shown = next; lit.geometry = edges.get(next)!; glow.opacity = 0; }
-      glow.opacity = Math.min(1, Math.max(0, glow.opacity + (next ? dt : -dt) / 0.3));
-      lit.visible = glow.opacity > 0;
-    },
+  return (dt, player, nearbyId) => {
+    wait -= dt;
+    if (wait <= 0) { wait = 0.3; write(player); }
+    const next = nearbyId !== null && edges.has(nearbyId) ? nearbyId : null;
+    if (next && next !== shown) { shown = next; lit.geometry = edges.get(next)!; glow.opacity = 0; }
+    glow.opacity = Math.min(1, Math.max(0, glow.opacity + (next ? dt : -dt) / 0.3));
+    lit.visible = glow.opacity > 0;
   };
 }

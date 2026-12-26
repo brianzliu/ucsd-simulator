@@ -2,12 +2,14 @@
  * Fetches the files the campus is built from. A slow connection is given all the time it needs, but one that has gone quiet
  * is dropped and tried again, and the loading screen hears of every part that arrives.
  */
+import { graphics } from './device';
 import { inflate } from './packed';
+import { letGo } from './letGo';
 import { unpack } from './packFormat';
 
 /** Set by vite.config.ts. Scripts that bundle parts of the game leave it out, and then files come as they are in `public`. */
 const assets: typeof __CAMPUS_ASSETS__ = typeof __CAMPUS_ASSETS__ === 'undefined' ? {} : __CAMPUS_ASSETS__;
-const total = Object.values(assets).reduce((sum, { bytes }) => sum + bytes, 0);
+const total = () => Object.values(assets).reduce((sum, { bytes, only }) => sum + (only && (only === 'phone') !== graphics.packed ? 0 : bytes), 0);
 
 /** Fewer at a time means that a dropped connection costs less finished work. */
 const AT_ONCE = 8;
@@ -26,7 +28,7 @@ function arrived(url: string, share: number): void {
   shares.set(url, Math.min(1, share));
   let done = 0;
   for (const [name, part] of shares) done += part * assets[name].bytes;
-  listener(done, total);
+  listener(done, total());
 }
 
 const running = new Set<AbortController>();
@@ -55,20 +57,26 @@ async function attempt(url: string): Promise<Uint8Array<ArrayBuffer>> {
       throw response.status >= 400 && response.status < 500 && response.status !== 408 && response.status !== 429 ? new Refused(message) : new Error(message);
     }
     quiet = 0;
-    const chunks: Uint8Array[] = [];
-    let size = 0;
+    // The size is known beforehand, so the parts go where they belong instead of being held twice.
+    let whole = new Uint8Array(assets[url]?.size ?? 1 << 16), size = 0;
     for (const reader = response.body!.getReader(); ;) {
       const { done, value } = await reader.read();
       if (done) break;
       quiet = 0;
-      chunks.push(value);
+      if (size + value.length > whole.length) {
+        const wider = new Uint8Array(Math.max(whole.length * 2, size + value.length));
+        wider.set(whole);
+        letGo(whole);
+        whole = wider;
+      }
+      whole.set(value, size);
       size += value.length;
       if (assets[url]) arrived(url, size / assets[url].size);
     }
-    const whole = new Uint8Array(size);
-    let at = 0;
-    for (const chunk of chunks) { whole.set(chunk, at); at += chunk.length; }
-    return whole;
+    if (size === whole.length) return whole;
+    const exact = whole.slice(0, size);
+    letGo(whole);
+    return exact;
   } finally {
     running.delete(request);
     if (running.size === 0) window.clearInterval(watch);
@@ -100,7 +108,10 @@ async function download(url: string): Promise<ArrayBuffer> {
 /** The contents of a campus file, unpacked. Give the name it has in `public`. */
 export async function fetchCampus(url: string): Promise<ArrayBuffer> {
   const data = await download(url);
-  return assets[url]?.packed ? unpack(data) : inflate(data);
+  if (!assets[url]?.packed) return inflate(data);
+  const plain = unpack(data);
+  letGo(new Uint8Array(data));
+  return plain;
 }
 
 export async function fetchCampusJson<T>(url: string): Promise<T> {

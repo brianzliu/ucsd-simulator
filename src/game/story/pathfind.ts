@@ -9,10 +9,9 @@ const VISITS_PER_METRE = 220;
 const TURNS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const;
 
 const nearby: ColliderBox[] = [];
-const seen = new Set<ColliderBox>();
 
 function blocked(grid: ColliderSpatialHash, x: number, z: number, y: number): boolean {
-  grid.queryRadius(x, z, BODY + 0.1, nearby, seen);
+  grid.queryRadius(x, z, BODY + 0.1, nearby);
   for (const box of nearby) {
     const dx = x - box.cx, dz = z - box.cz, cos = Math.cos(box.rotY), sin = Math.sin(box.rotY);
     const lx = Math.abs(dx * cos - dz * sin) - box.halfW;

@@ -23,6 +23,7 @@ import { BugReportClient } from './bugReportClient';
 import { BugReportModal } from './bugReportPanel';
 import { CampusMapModal } from './campusMapModal';
 import { hasOwnName } from '../world/buildingNames';
+import { buildChangelogMarkup } from './changelog';
 import { buildControlsMarkup } from './controls';
 import { buildCreditsMarkup } from './credits';
 import { sendKey, tapKey } from './touch';
@@ -534,7 +535,7 @@ export class CampusHud {
           <h2 id="hud-help-title">Controls</h2>
           <button id="hud-help-close" class="button" type="button">Close <kbd aria-hidden="true">H</kbd></button>
         </header>
-        <div class="sheet-body">${buildControlsMarkup(true)}${buildCreditsMarkup()}</div>
+        <div class="sheet-body">${buildControlsMarkup(true)}${buildCreditsMarkup()}<h2 class="game-changelog-title">What’s new</h2>${buildChangelogMarkup()}</div>
       </dialog>
 
       <div id="hud-npc-modal" class="hud-npc">

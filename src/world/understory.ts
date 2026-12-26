@@ -8,7 +8,7 @@ import type { createArchetypes } from './vegetation/archetypes';
 import { mulberry32 } from './vegetation/atlas';
 import type { AuthoredKind, AuthoredPlants } from './vegetation/authoredPlants';
 import { coastPlanted } from './coast/plants';
-import type { PlantInstance, VegetationField } from './vegetation/field';
+import { PlantStand, type VegetationField } from './vegetation/field';
 import { isSunGodLawn } from './sunGodLawn';
 import { libraryWalkHedge } from './libraryWalk';
 import { theatreBeds } from './districts/theatre/planting';
@@ -117,7 +117,8 @@ export function buildUnderstory(
   const nearDoor = doorCells(doors);
   const onLaid = (x: number, z: number, r: number) => laid.some((cover) => cover.liftAt(x, z) > 0 || cover.liftAt(x + r, z) > 0
     || cover.liftAt(x - r, z) > 0 || cover.liftAt(x, z + r) > 0 || cover.liftAt(x, z - r) > 0);
-  const stands = SPECIES.map((): PlantInstance[] => []);
+  const stands = SPECIES.map(() => new PlantStand());
+  const tones = SPECIES.map((kind) => LOOKS[kind].tints.map((hex) => new THREE.Color(hex)));
   if (table) {
     for (let i = 0; i < table.count; i++) {
       const x = table.x[i] / 10, z = table.z[i] / 10;
@@ -133,10 +134,9 @@ export function buildUnderstory(
       // Sit on the low side of a slope, so the downhill edge is not left hanging.
       const reach = radius * 0.7;
       const low = Math.min(y, sampleElevation(x - reach, z), sampleElevation(x + reach, z), sampleElevation(x, z - reach), sampleElevation(x, z + reach));
-      stands[SPECIES.indexOf(kind)].push({
-        x, y: Math.max(low, y - 0.35) - look.sink * size, z, yaw: table.yaw[i] / 256 * Math.PI * 2, scaleXZ: size,
-        scaleY: kind === 'hedge' ? 1 : size * (0.85 + 0.3 * lift), color: new THREE.Color(look.tints[Math.floor(tint * look.tints.length)]),
-      });
+      const which = SPECIES.indexOf(kind);
+      stands[which].add(x, Math.max(low, y - 0.35) - look.sink * size, z, table.yaw[i] / 256 * Math.PI * 2, size,
+        kind === 'hedge' ? 1 : size * (0.85 + 0.3 * lift), tones[which][Math.floor(tint * look.tints.length)]);
     }
   }
   for (const { x, z } of libraryWalkHedge()) {
@@ -154,10 +154,10 @@ export function buildUnderstory(
   covered.clear();
   SPECIES.forEach((kind, i) => {
     const cells = LOW.has(kind) ? covered : planted;
-    for (const { x, z, scaleXZ } of stands[i]) {
+    stands[i].forEach((x, z, scaleXZ) => {
       const r = LOOKS[kind].radius * scaleXZ;
       for (let cx = halfMetre(x - r); cx <= halfMetre(x + r); cx++) for (let cz = halfMetre(z - r); cz <= halfMetre(z + r); cz++) cells.add(cx, cz);
-    }
+    });
   });
   SPECIES.forEach((kind, i) => {
     const { shadow = false, reach } = LOOKS[kind];

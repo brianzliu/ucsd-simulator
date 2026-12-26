@@ -2,10 +2,11 @@
  * Loads the people built by scripts/build_people.py (MakeHuman CC0 assets, see docs/people.md).
  * Every person of one template shares its geometry. Colours and hidden add-ons live in the bone texture.
  */
-import { letGo } from '../../engine/letGo';
-import { handheld } from '../../engine/device';
 import * as THREE from 'three';
+import { graphics, handheld } from '../../engine/device';
 import { fetchBlob, fetchCampus, fetchCampusJson } from '../../engine/download';
+import { letGo } from '../../engine/letGo';
+import { loadPhoneTextures, phoneTexture } from '../../engine/phoneTextures';
 import { loadBeachwear, type Beachwear } from './beachwear';
 
 export type PartName =
@@ -54,7 +55,7 @@ export interface PeopleAssets {
   templates: PersonTemplate[];
   byId: Map<string, PersonTemplate>;
   beachwear: Beachwear;
-  layers: THREE.DataArrayTexture;
+  layers: THREE.Texture;
   /** Average linear colour of each layer, used to turn a wanted colour into a tint. */
   layerMean(name: string): [number, number, number];
   layerMeanAt(index: number): [number, number, number];
@@ -84,7 +85,8 @@ function halved({ data, width, height }: ImageData): ImageData {
   return small;
 }
 
-async function loadLayers(manifest: PeopleManifest): Promise<THREE.DataArrayTexture> {
+async function loadLayers(manifest: PeopleManifest): Promise<THREE.Texture> {
+  if (graphics.packed) { await loadPhoneTextures(); return phoneTexture('people')!; }
   const size = manifest.layerSize / (handheld ? 2 : 1);
   const depth = manifest.layers.length;
   const data = new Uint8Array(size * size * 4 * depth);

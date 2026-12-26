@@ -1,6 +1,7 @@
 import { applyCoastMaterial } from './coast/coastMaterial';
 import * as THREE from 'three';
 import { GROUND_DETAIL_GLSL, GROUND_LAYERS, groundDetailUniforms, loadGroundDetail } from '../engine/groundDetail';
+import { phoneTexture } from '../engine/phoneTextures';
 import { ASPHALT_GLSL, LAND_COVER_GLSL, LAND_SEAM, landCoverUniforms } from './landCover';
 
 /** Ground kinds in the shaders: the four mapped classes in `landDistances` order, then the unmapped ones. */
@@ -196,13 +197,16 @@ export function createTerrainMaterial(oceanY: number, splat: { minX: number; min
   const textures: THREE.Texture[] = [grey, ...land.textures];
   if (typeof document !== 'undefined') {
     void loadGroundDetail();
-    new THREE.TextureLoader().load('/textures/ucsd_splatmap.png', (map) => {
+    const show = (map: THREE.Texture): void => {
       map.colorSpace = THREE.NoColorSpace;
       map.minFilter = THREE.LinearMipmapLinearFilter;
       uniforms.uSplatMap.value = map;
       uniforms.uHasLandCover.value = 1;
       textures.push(map);
-    }, undefined, () => { /* The surveyed window still covers the campus. */ });
+    };
+    const packed = phoneTexture('splatmap');
+    if (packed) show(packed);
+    else new THREE.TextureLoader().load('/textures/ucsd_splatmap.png', show, undefined, () => { /* The surveyed window still covers the campus. */ });
   }
 
   const material = new THREE.MeshStandardMaterial({ roughness: 0.94, metalness: 0 });

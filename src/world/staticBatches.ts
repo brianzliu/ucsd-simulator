@@ -10,6 +10,8 @@ const BAKED_TRIANGLES = 6000;
 const SAMPLE_SECONDS = [0, 1.7, 23.3, 131.9];
 /** How much is joined in one go. */
 const CORNERS_PER_REST = 600_000;
+/** Unjoined geometry that may pile up. Joining more at once gives fewer, larger meshes. */
+const PENDING_BYTES = 40e6;
 const VARYING = ['position', 'normal', 'tangent', 'uv', 'uv1', 'color'];
 /** Surface shaders (proceduralSurface.ts) that vary around the base colour. */
 const PAINTED_SURFACES = new Set(['hard', 'slabs', 'asphalt']);
@@ -18,8 +20,8 @@ const MATERIAL_IDENTITY = new Set(['uuid', 'id', 'name', 'version', '_listeners'
 const IDENTITY = new THREE.Matrix4();
 
 type Animate = (seconds: number) => void;
-/** Hands a finished mesh to the graphics card, which frees the page's copy (`releaseAfterUpload`). */
-export type Upload = (geometry: THREE.BufferGeometry) => void;
+/** Hands finished geometry or a picture to the graphics card. The page's copy of a joined mesh is freed then (`releaseAfterUpload`). */
+export type Upload = (item: THREE.BufferGeometry | THREE.Texture) => void;
 
 /** Lets the browser clear away what the last piece of work left behind, and draw. */
 export type Rest = () => Promise<void> | void;
@@ -55,11 +57,12 @@ function stateOf(object: THREE.Object3D): number {
   return (high >>> 0) * 2 ** 20 + (low >>> 12);
 }
 
-function findMoving(root: THREE.Object3D, callbacks: readonly Animate[]): Set<THREE.Object3D> {
+function findMoving(roots: readonly THREE.Object3D[], callbacks: readonly Animate[]): Set<THREE.Object3D> {
   const moving = new Set<THREE.Object3D>(), seen = new Map<THREE.Object3D, number>();
+  if (!callbacks.length) return moving;
   for (const seconds of SAMPLE_SECONDS) {
     for (const animate of callbacks) animate(seconds);
-    root.traverse((object) => {
+    for (const root of roots) root.traverse((object) => {
       const state = stateOf(object), before = seen.get(object);
       if (before === undefined) seen.set(object, state);
       else if (before !== state) moving.add(object);
@@ -105,129 +108,179 @@ function lookOf(material: THREE.Material, emissive: ReadonlySet<THREE.Material>)
 }
 
 /**
- * Joins the static meshes of the finished world into one mesh per material and map square.
+ * Joins static meshes into one mesh per material and map square.
  * The campus has some 8,000 separate pieces, and drawing them one by one costs more than the triangles do.
  * Skips whatever moves (`userData.moves` marks a group that `callbacks` do not always move), bends, is see-through, switches detail or has a shader that reads local positions.
+ *
+ * `add` takes the parts of the world as they are finished, and joins what has piled up once it is large. Holding
+ * every piece of the campus until the end took 700 MB, and phones closed the page. Nothing may read the vertices of
+ * a part after it has been added.
  */
-export async function batchStaticMeshes(
-  world: THREE.Group, callbacks: readonly Animate[], emissive: readonly THREE.Material[], keep: readonly THREE.Object3D[], upload: Upload, rest: Rest,
-): Promise<void> {
-  const moving = findMoving(world, callbacks);
-  await rest();
-  const kept = new Set(keep), glowing = new Set(emissive);
-  const paints = new Map<string, THREE.Material>();
-  const looks = new Map<THREE.Material, string>(), batches = new Map<string, TileBatch>(), joined: THREE.Mesh[] = [];
-  const centre = new THREE.Vector3();
-  world.updateMatrixWorld(true);
+export class StaticBatcher {
+  private readonly group = new THREE.Group();
+  private readonly paints = new Map<string, THREE.Material>();
+  private readonly looks = new Map<THREE.Material, string>();
+  private readonly batches = new Map<string, TileBatch>();
+  private readonly moving = new Set<THREE.Object3D>();
+  /** Geometry waiting to be joined, and its size. */
+  private readonly waiting = new Set<THREE.BufferGeometry>();
+  private bytes = 0;
+  /** Fixed geometry with a shader of its own, such as roads. It stays apart but leaves the page as well. */
+  private readonly apart = new Set<THREE.BufferGeometry>();
 
-  const paintFor = (look: string, from: THREE.Material): THREE.Material => {
-    let paint = paints.get(look);
-    if (!paint) {
-      paint = from.clone();
-      (paint as THREE.MeshStandardMaterial).color.set(0xffffff);
-      paint.vertexColors = true;
-      // Copies leave the shader behind.
-      if (hasOwnShader(from)) Object.assign(paint, { onBeforeCompile: from.onBeforeCompile, customProgramCacheKey: from.customProgramCacheKey });
-      paints.set(look, paint);
-    }
-    return paint;
-  };
+  constructor(private readonly world: THREE.Group, private readonly upload: Upload, private readonly rest: Rest) {
+    this.group.name = 'static_batches';
+  }
 
-  const collect = (mesh: THREE.Mesh, area: string): void => {
-    const geometry = mesh.geometry as THREE.BufferGeometry;
-    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    const { position } = geometry.attributes, total = geometry.index?.count ?? position?.count ?? 0;
-    const instanced = mesh instanceof THREE.InstancedMesh ? mesh : null;
-    if (!total || mesh instanceof THREE.SkinnedMesh || Object.keys(geometry.morphAttributes).length || geometry instanceof THREE.InstancedBufferGeometry) return;
-    if (mesh.customDepthMaterial || !mesh.frustumCulled || mesh.layers.mask !== 1 || geometry.drawRange.count !== Infinity) return;
-    if (Object.hasOwn(mesh, 'onBeforeRender') || Object.hasOwn(mesh, 'onBeforeShadow')) return;
-    if (instanced && (instanced.instanceColor || instanced.count * total / 3 > BAKED_TRIANGLES)) return;
-    const atOrigin = !instanced && mesh.matrixWorld.equals(IDENTITY);
-    if (!materials.every((material) => canBatch(material, atOrigin))) return;
-    // Extra attributes feed a custom shader.
-    if (Object.keys(geometry.attributes).some((name) => !VARYING.includes(name)) && materials.some(hasOwnShader)) return;
+  /** Notes what `callbacks` move in these parts. Call it before `add`. */
+  watch(parts: readonly THREE.Object3D[], callbacks: readonly Animate[]): void {
+    for (const object of findMoving(parts, callbacks)) this.moving.add(object);
+  }
 
-    const groups = Array.isArray(mesh.material) ? geometry.groups : [{ start: 0, count: total, materialIndex: 0 }];
-    if (!geometry.boundingBox) geometry.computeBoundingBox();
-    const places = instanced ? Array.from({ length: instanced.count }, (_, i) => {
-      const matrix = new THREE.Matrix4();
-      instanced.getMatrixAt(i, matrix);
-      return matrix.premultiply(instanced.matrixWorld);
-    }) : [mesh.matrixWorld];
-    for (const matrix of places) {
-      geometry.boundingBox!.getCenter(centre).applyMatrix4(matrix);
-      const tile = `${Math.floor(centre.x / TILE_METERS)},${Math.floor(centre.z / TILE_METERS)}`;
-      for (const { start, count: size, materialIndex } of groups) {
-        const material = materials[materialIndex ?? 0], count = Math.min(size, total - start);
-        if (!material || count <= 0) continue;
-        let look = looks.get(material);
-        if (!look) looks.set(material, look = lookOf(material, glowing));
-        const textured = (hasOwnShader(material) && !isPaint(material, glowing)) || Object.values(material).some((value) => value instanceof THREE.Texture);
-        const paint = isPaint(material, glowing) ? material.color : null;
-        const attributes = VARYING.filter((name) => geometry.attributes[name] && (textured || !(name.startsWith('uv') || name === 'tangent'))
-          && (name !== 'color' || (material.vertexColors && !paint)));
-        const shape = attributes.map((name) => name + geometry.attributes[name].itemSize).join();
-        const key = [area, tile, look, shape, mesh.castShadow, mesh.receiveShadow, mesh.renderOrder].join('|');
-        let batch = batches.get(key);
-        if (!batch) batches.set(key, batch = {
-          material: paint ? paintFor(look, material) : material, attributes, pieces: [], indices: 0,
-          castShadow: mesh.castShadow, receiveShadow: mesh.receiveShadow, renderOrder: mesh.renderOrder,
-        });
-        batch.pieces.push({ paint, pieceColours: material.vertexColors, geometry, matrix, start, count });
-        batch.indices += count;
+  /** `part` hangs directly on the world. `keep` stays apart. */
+  async add(part: THREE.Object3D, emissive: readonly THREE.Material[], keep?: THREE.Object3D): Promise<void> {
+    this.collect(part, new Set(emissive), keep);
+    dropEmpty(part, this.moving);
+    if (this.bytes > PENDING_BYTES) await this.flush();
+    else await this.rest();
+  }
+
+  private collect(part: THREE.Object3D, glowing: ReadonlySet<THREE.Material>, keep?: THREE.Object3D): void {
+    const { paints, looks, batches, moving } = this, joined: THREE.Mesh[] = [];
+    const centre = new THREE.Vector3();
+    part.updateWorldMatrix(true, true);
+
+    const paintFor = (look: string, from: THREE.Material): THREE.Material => {
+      let paint = paints.get(look);
+      if (!paint) {
+        paint = from.clone();
+        (paint as THREE.MeshStandardMaterial).color.set(0xffffff);
+        paint.vertexColors = true;
+        // Copies leave the shader behind.
+        if (hasOwnShader(from)) Object.assign(paint, { onBeforeCompile: from.onBeforeCompile, customProgramCacheKey: from.customProgramCacheKey });
+        paints.set(look, paint);
       }
+      return paint;
+    };
+
+    const take = (mesh: THREE.Mesh, area: string): void => {
+      const geometry = mesh.geometry as THREE.BufferGeometry;
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      const { position } = geometry.attributes, total = geometry.index?.count ?? position?.count ?? 0;
+      const instanced = mesh instanceof THREE.InstancedMesh ? mesh : null;
+      if (!total || mesh instanceof THREE.SkinnedMesh || Object.keys(geometry.morphAttributes).length || geometry instanceof THREE.InstancedBufferGeometry) return;
+      if (mesh.customDepthMaterial || !mesh.frustumCulled || mesh.layers.mask !== 1 || geometry.drawRange.count !== Infinity) return;
+      if (Object.hasOwn(mesh, 'onBeforeRender') || Object.hasOwn(mesh, 'onBeforeShadow')) return;
+      if (instanced && (instanced.instanceColor || instanced.count * total / 3 > BAKED_TRIANGLES)) return;
+      const atOrigin = !instanced && mesh.matrixWorld.equals(IDENTITY);
+      if (!materials.every((material) => canBatch(material, atOrigin))) return;
+      // Extra attributes feed a custom shader.
+      if (Object.keys(geometry.attributes).some((name) => !VARYING.includes(name)) && materials.some(hasOwnShader)) {
+        if (!instanced) this.apart.add(geometry);
+        return;
+      }
+
+      const groups = Array.isArray(mesh.material) ? geometry.groups : [{ start: 0, count: total, materialIndex: 0 }];
+      if (!geometry.boundingBox) geometry.computeBoundingBox();
+      const places = instanced ? Array.from({ length: instanced.count }, (_, i) => {
+        const matrix = new THREE.Matrix4();
+        instanced.getMatrixAt(i, matrix);
+        return matrix.premultiply(instanced.matrixWorld);
+      }) : [mesh.matrixWorld];
+      for (const matrix of places) {
+        geometry.boundingBox!.getCenter(centre).applyMatrix4(matrix);
+        const tile = `${Math.floor(centre.x / TILE_METERS)},${Math.floor(centre.z / TILE_METERS)}`;
+        for (const { start, count: size, materialIndex } of groups) {
+          const material = materials[materialIndex ?? 0], count = Math.min(size, total - start);
+          if (!material || count <= 0) continue;
+          let look = looks.get(material);
+          if (!look) looks.set(material, look = lookOf(material, glowing));
+          const textured = (hasOwnShader(material) && !isPaint(material, glowing)) || Object.values(material).some((value) => value instanceof THREE.Texture);
+          const paint = isPaint(material, glowing) ? material.color : null;
+          const attributes = VARYING.filter((name) => geometry.attributes[name] && (textured || !(name.startsWith('uv') || name === 'tangent'))
+            && (name !== 'color' || (material.vertexColors && !paint)));
+          const shape = attributes.map((name) => name + geometry.attributes[name].itemSize).join();
+          const key = [area, tile, look, shape, mesh.castShadow, mesh.receiveShadow, mesh.renderOrder].join('|');
+          let batch = batches.get(key);
+          if (!batch) batches.set(key, batch = {
+            material: paint ? paintFor(look, material) : material, attributes, pieces: [], indices: 0,
+            castShadow: mesh.castShadow, receiveShadow: mesh.receiveShadow, renderOrder: mesh.renderOrder,
+          });
+          batch.pieces.push({ paint, pieceColours: material.vertexColors, geometry, matrix, start, count });
+          batch.indices += count;
+        }
+      }
+      joined.push(mesh);
+      if (this.waiting.has(geometry)) return;
+      this.waiting.add(geometry);
+      for (const attribute of [...Object.values(geometry.attributes), geometry.index]) this.bytes += attribute?.array.byteLength ?? 0;
+    };
+
+    const visit = (object: THREE.Object3D, area: string): void => {
+      if (object === keep || moving.has(object) || !object.visible || object instanceof THREE.LOD) return;
+      if (object instanceof THREE.Mesh) take(object, area);
+      for (const child of object.children) visit(child, area);
+    };
+    visit(part, part.name === 'ucsd_buildings_group' ? 'building' : 'ground');
+
+    for (const mesh of joined) {
+      // Children that stay, such as glass, hang on where the mesh was.
+      if (mesh.children.length) {
+        const holder = new THREE.Group();
+        holder.name = mesh.name;
+        holder.position.copy(mesh.position);
+        holder.quaternion.copy(mesh.quaternion);
+        holder.scale.copy(mesh.scale);
+        mesh.parent!.add(holder);
+        holder.add(...mesh.children);
+      }
+      mesh.removeFromParent();
     }
-    joined.push(mesh);
-  };
+  }
 
-  const visit = (object: THREE.Object3D, area: string): void => {
-    if (kept.has(object) || moving.has(object) || !object.visible || object instanceof THREE.LOD) return;
-    if (object instanceof THREE.Mesh) collect(object, area);
-    for (const child of object.children) visit(child, area);
-  };
-  for (const child of world.children) visit(child, child.name === 'ucsd_buildings_group' ? 'building' : 'ground');
-
-  for (const mesh of joined) {
-    // Children that stay, such as glass, hang on where the mesh was.
-    if (mesh.children.length) {
-      const holder = new THREE.Group();
-      holder.name = mesh.name;
-      holder.position.copy(mesh.position);
-      holder.quaternion.copy(mesh.quaternion);
-      holder.scale.copy(mesh.scale);
-      mesh.parent!.add(holder);
-      holder.add(...mesh.children);
+  /** Joins what has piled up. The pieces are let go batch by batch. */
+  async flush(): Promise<void> {
+    let corners = 0;
+    this.waiting.clear();
+    this.bytes = 0;
+    await this.rest();
+    for (const [key, batch] of this.batches) {
+      const mesh = new THREE.Mesh(joinPieces(batch), batch.material);
+      mesh.name = `${key.slice(0, key.indexOf('|'))}_batch`;
+      mesh.castShadow = batch.castShadow;
+      mesh.receiveShadow = batch.receiveShadow;
+      mesh.renderOrder = batch.renderOrder;
+      this.group.add(mesh);
+      this.batches.delete(key);
+      this.upload(mesh.geometry);
+      corners += batch.indices;
+      if (corners > CORNERS_PER_REST) { corners = 0; await this.rest(); }
     }
-    mesh.removeFromParent();
+    for (const geometry of this.apart) {
+      geometry.computeBoundingSphere();
+      releaseAfterUpload(geometry);
+      this.upload(geometry);
+    }
+    this.apart.clear();
+    await this.rest();
   }
-  joined.length = 0;
 
-  // The pieces are let go batch by batch. Holding all of them next to the result made phones and Safari close the page.
-  const group = new THREE.Group();
-  group.name = 'static_batches';
-  let corners = 0;
-  await rest();
-  for (const [key, batch] of batches) {
-    const mesh = new THREE.Mesh(joinPieces(batch), batch.material);
-    mesh.name = `${key.slice(0, key.indexOf('|'))}_batch`;
-    mesh.castShadow = batch.castShadow;
-    mesh.receiveShadow = batch.receiveShadow;
-    mesh.renderOrder = batch.renderOrder;
-    group.add(mesh);
-    batches.delete(key);
-    upload(mesh.geometry);
-    corners += batch.indices;
-    if (corners > CORNERS_PER_REST) { corners = 0; await rest(); }
+  /** Joins the last pieces and puts the result in the world, whose fixed objects need no new matrices after this. */
+  async finish(): Promise<void> {
+    await this.flush();
+    const { world, moving } = this;
+    world.add(this.group);
+    world.updateMatrixWorld(true);
+    dropEmpty(world, moving);
+    const settle = (object: THREE.Object3D): void => {
+      if (object.userData.moves) return;
+      if (!moving.has(object)) object.matrixAutoUpdate = false;
+      object.children.forEach(settle);
+    };
+    settle(world);
+    slotTable = new Uint32Array(1 << 12);
+    knownCorners = new Uint32Array(1 << 12);
   }
-  world.add(group);
-  world.updateMatrixWorld(true);
-  dropEmpty(world, moving);
-  const settle = (object: THREE.Object3D): void => {
-    if (object.userData.moves) return;
-    if (!moving.has(object)) object.matrixAutoUpdate = false;
-    object.children.forEach(settle);
-  };
-  settle(world);
 }
 
 /** Joins neighbouring patches of a group whose children share one material and sit at the origin. */
@@ -247,12 +300,17 @@ export async function joinPatches(group: THREE.Object3D, tileMeters: number, upl
     first.geometry = joinPieces({ material, attributes, pieces, indices: pieces.reduce((sum, { count }) => sum + count, 0) });
     for (const mesh of others) mesh.removeFromParent();
     others.length = 0;
+    // Nothing else uses the arrays of a patch.
+    for (const { geometry } of pieces) letGo(...[...Object.values(geometry.attributes), geometry.index!].map(({ array }) => array));
     upload(first.geometry);
     await rest();
   }
 }
 
+/** Removes groups that joining has emptied. What moves by itself may fill up later, like the beach once the player is near. */
 function dropEmpty(object: THREE.Object3D, moving: ReadonlySet<THREE.Object3D>): void {
+  // People are added to these groups later, when the player comes near.
+  if (object.userData.moves) return;
   for (const child of [...object.children]) {
     dropEmpty(child, moving);
     if (child.type === 'Group' && !child.children.length && !moving.has(child)) child.removeFromParent();

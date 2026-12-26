@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {
   BlendFunction,
   BloomEffect,
+  EffectAttribute,
   EffectComposer,
   EffectPass,
   RenderPass,
@@ -12,6 +13,7 @@ import {
 } from 'postprocessing';
 import type { GraphicsSettings, TimeOfDayLighting } from '../types/engine';
 import { ColourGrade } from './colourGrade';
+import { handheld } from './device';
 import { drawn, pixelRatio } from './quality';
 
 const DEFAULT_SETTINGS: GraphicsSettings = {
@@ -25,6 +27,14 @@ const NEAREST_VIEW = 0.55;
 /** Seconds of smooth play before the view opens up again. Doubles each time that turns out to be too much. */
 const REOPEN_SECONDS = 6;
 const MAX_GAME_PIXELS = 1920 * 1080;
+
+/** Finds edges by colour. The library asks for the depth of the scene all the same, which costs two more full-size buffers. */
+class ColourSmoothing extends SMAAEffect {
+  constructor(options: ConstructorParameters<typeof SMAAEffect>[0]) {
+    super(options);
+    this.setAttributes(EffectAttribute.CONVOLUTION);
+  }
+}
 
 /** Draws the scene: smoothing, bloom, tone mapping and the colour grade, with a view distance the machine can hold. */
 export class CampusRenderer {
@@ -71,6 +81,8 @@ export class CampusRenderer {
       canvas: isCanvas ? containerOrCanvas : undefined,
       // The scene is smoothed before the final pass. Only draft reviews draw straight to the canvas.
       antialias: new URLSearchParams(window.location.search).has('buildingDraft'),
+      // Everything is drawn into the composer's buffers first, which have their own depth.
+      depth: !handheld,
       powerPreference: 'high-performance',
       stencil: false,
     });
@@ -107,7 +119,9 @@ export class CampusRenderer {
     this.toneMappingEffect = new ToneMappingEffect({
       mode: ToneMappingMode.ACES_FILMIC,
     });
-    this.smoothing = new SMAAEffect({ preset: SMAAPreset.MEDIUM });
+    this.smoothing = new ColourSmoothing({ preset: SMAAPreset.MEDIUM });
+    // The glow is blurred anyway, and at full size its source takes as much memory as the picture itself.
+    if (handheld) this.bloomEffect.luminancePass.resolution.scale = 0.5;
 
     this.effectPass = new EffectPass(
       camera,
@@ -170,7 +184,9 @@ export class CampusRenderer {
   }
 
   /** Sends a geometry to the graphics card now, by drawing it into a single pixel, instead of when it is first seen. */
-  public readonly upload = (geometry: THREE.BufferGeometry): void => {
+  public readonly upload = (item: THREE.BufferGeometry | THREE.Texture): void => {
+    if (item instanceof THREE.Texture) { this.webglRenderer.initTexture(item); return; }
+    const geometry = item;
     this.uploadMesh ??= new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
     this.uploadMesh.frustumCulled = false;
     this.uploadMesh.geometry = geometry;

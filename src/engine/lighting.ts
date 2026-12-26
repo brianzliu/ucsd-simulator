@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { handheld } from './device';
 import type { TimeOfDayLighting } from '../types/engine';
 import { sideFogColour, updateSky } from './skyColours';
 
@@ -345,6 +346,14 @@ export class LightingRig {
     this.sunLight.shadow.camera.bottom = -this.shadowExtent;
     this.sunLight.shadow.camera.near = 12;
     this.sunLight.shadow.camera.far = 430;
+    if (handheld) {
+      // Sixteen bits of depth are 6 mm over this distance, and take half the memory.
+      const size = this.shadowMapSize;
+      this.sunLight.shadow.map = new THREE.WebGLRenderTarget(size, size, {
+        minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: new THREE.DepthTexture(size, size, THREE.UnsignedShortType),
+      });
+      this.sunLight.shadow.camera.updateProjectionMatrix();
+    }
     this.sunLight.shadow.bias = -0.00045;
     this.sunLight.shadow.normalBias = 0.035;
 

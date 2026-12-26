@@ -9,11 +9,10 @@ const SPACING = 1.5;
 const ELBOW = 0.45;
 
 const nearby: ColliderBox[] = [];
-const seen = new Set<ColliderBox>();
 
 /** Vector out of the nearest obstacle at body height, or null when there is room. `out` receives x, z. */
 export function wallPush(grid: ColliderSpatialHash, x: number, y: number, z: number, radius: number, out: { x: number; z: number }): boolean {
-  grid.queryRadius(x, z, radius + 0.1, nearby, seen);
+  grid.queryRadius(x, z, radius + 0.1, nearby);
   out.x = out.z = 0;
   let hit = false;
   for (const box of nearby) {

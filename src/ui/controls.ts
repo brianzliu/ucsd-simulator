@@ -41,8 +41,8 @@ const TOUCH: Record<string, readonly (readonly [action: string, how: string])[]>
     ['Look around', 'drag anywhere else'],
     ['Zoom', 'pinch'],
     ['Sprint, push or boost', 'tap once, again to stop'],
-    ['Walk, skateboard, scooter, jetpack', 'the pictures, bottom right'],
-    ['Jetpack', 'hold Up or Down'],
+    ['Walk, skateboard, scooter, jetpack', 'the pictures at the bottom'],
+    ['Jetpack', 'hold the up or down arrow'],
     ['Campus map and fast travel', 'tap the small map'],
   ],
   'People and story': [

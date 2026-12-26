@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { Match } from '../../world/campusLife/match';
 import { NUMBERS } from '../../world/campusLife/kits';
+import { markRedrawn } from '../../engine/canvasRelease';
 import { CARDINAL, FONT, GOLD, NAVY, picture, trident } from './graphics';
 
 const W = 1216, H = 368, WHITE = '#f7f7f2', SKY = '#4f86bd', DEEP = '#0b1830', USC = '#ffc72c';
@@ -39,6 +40,7 @@ export class BoardShow {
     canvas.width = W; canvas.height = H;
     this.c = canvas.getContext('2d')!;
     this.texture = picture(canvas);
+    markRedrawn(this.texture);
     this.texture.generateMipmaps = false; this.texture.minFilter = THREE.LinearFilter;
   }
 

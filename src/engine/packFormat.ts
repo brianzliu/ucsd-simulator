@@ -19,13 +19,15 @@ export function unpack(packed: ArrayBuffer): ArrayBuffer {
     const source = bytes.subarray(from, from + size);
     if (width === 0) out.set(source, to);
     else {
-      const n = size / width, values = width === 2 ? new Uint16Array(n) : width === 4 ? new Uint32Array(n) : new Uint8Array(n);
+      // Straight into the result where the numbers line up with it.
+      const n = size / width, [home, start] = to % width ? [new ArrayBuffer(size), 0] : [out.buffer, to];
+      const values = width === 2 ? new Uint16Array(home, start, n) : width === 4 ? new Uint32Array(home, start, n) : new Uint8Array(home, start, n);
       for (let i = 0; i < n; i++) {
         let value = source[i];
         for (let k = 1; k < width; k++) value |= source[k * n + i] << (8 * k);
         values[i] = lag > 0 && i >= lag ? value + values[i - lag] : value;
       }
-      out.set(new Uint8Array(values.buffer), to);
+      if (home !== out.buffer) out.set(new Uint8Array(home), to);
     }
     from += size;
     to += size;

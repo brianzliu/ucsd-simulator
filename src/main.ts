@@ -1,11 +1,12 @@
 import { releaseCanvases } from './engine/canvasRelease';
-import { handheld } from './engine/device';
+import { graphics, handheld } from './engine/device';
 import * as THREE from 'three';
 import { onDownload } from './engine/download';
 import { groundDetailUniforms, loadGroundDetail } from './engine/groundDetail';
 import { LightingRig, computeTimeOfDayLighting } from './engine/lighting';
 import { HazeCulling } from './engine/hazeCulling';
 import { drawn, loadQuality, QUALITY_LEVELS, saveQuality, setQuality, type QualityLevel } from './engine/quality';
+import { drawsPacked, loadPhoneTextures } from './engine/phoneTextures';
 import { CampusRenderer } from './engine/renderer';
 import { createSkyDome } from './engine/skyShader';
 import { createTextureSet, disposeTextureSet } from './engine/textures';
@@ -61,6 +62,10 @@ function nearestBuilding({ x, z }: WorldCoord): string {
   return buildingCentres.reduce((best, item) => (away(item) < away(best) ? item : best)).name;
 }
 
+/** Set once there is something to save. */
+let saveBeforeLeaving = (): void => {};
+let leaving = false;
+
 async function bootstrap(): Promise<void> {
   const appEl = document.getElementById('app');
   if (!appEl) {
@@ -75,6 +80,21 @@ async function bootstrap(): Promise<void> {
   const camera = new THREE.PerspectiveCamera(60, aspect, 0.25, 3600);
 
   const renderer = new CampusRenderer(appEl, scene, camera);
+  const { webglRenderer } = renderer;
+  // The campus geometry lives only on the graphics card, so it cannot be drawn again after the browser takes the card away.
+  webglRenderer.domElement.addEventListener('webglcontextlost', () => {
+    if (leaving) return;
+    saveBeforeLeaving();
+    loading.fail({ kind: 'graphics' });
+  });
+  // Gives the graphics memory back at once. Safari keeps it for a while otherwise, and then holds two campuses after a reload.
+  window.addEventListener('pagehide', () => {
+    leaving = true;
+    saveBeforeLeaving();
+    webglRenderer.forceContextLoss();
+  });
+  // The page came back from the browser's history without its graphics.
+  window.addEventListener('pageshow', (event) => { if (event.persisted) window.location.reload(); });
 
   // 2. Procedural Textures & 1:1 UCSD Campus World
   const params = new URLSearchParams(window.location.search);
@@ -89,6 +109,7 @@ async function bootstrap(): Promise<void> {
     draft = await response.json() as BuildingDraft;
     if (draft.recipe) validateRecipe(draft.recipe, draft.site);
   }
+  graphics.packed = handheld && drawsPacked(renderer.webglRenderer);
   onDownload(loading.downloaded);
   const [textures, , surveyMeshes] = await Promise.all([
     Promise.resolve(createTextureSet()), preloadCampusSurveyData(),
@@ -99,6 +120,7 @@ async function bootstrap(): Promise<void> {
     })() : params.get('buildingEngine') === 'legacy' || draft?.buildingEngine === 'legacy'
       ? undefined : loadSurveyMeshes(BUILDINGS),
     preloadPeople(),
+    graphics.packed ? loadPhoneTextures(renderer.webglRenderer) : undefined,
   ]);
   // The close-up ground scans may arrive after the ground is drawn, so a slow connection does not wait for them.
   await Promise.race([loadGroundDetail(), new Promise((resolve) => window.setTimeout(resolve, 4000))]);
@@ -115,8 +137,12 @@ async function bootstrap(): Promise<void> {
         resolve();
       };
     }) : undefined;
+  // Patterns and signs go to the graphics card as they are finished, not all at the end next to everything else.
+  const release = (built: THREE.Object3D) => { if (graphics.packed) releaseCanvases(renderer.webglRenderer, built, [], Object.values(textures)); };
+  const pause = (built: THREE.Object3D) => { release(built); return rest(); };
+  release(scene);
   const world = await buildUcsdWorld(textures, draft, surveyMeshes, interactive && params.get('batched') !== '0',
-    (stage) => interactive ? loading.stage(stage) : undefined, renderer.upload, interactive ? rest : undefined);
+    (stage) => interactive ? loading.stage(stage) : undefined, renderer.upload, interactive || graphics.packed ? pause : undefined);
   scene.add(world.group);
 
   // 3. Sky Dome & Dynamic Southern California Lighting Rig
@@ -316,7 +342,11 @@ async function bootstrap(): Promise<void> {
   const arenaSound = new ArenaSound(() => audio.desk());
   registerInteriorCell({
     interiorSceneId: 'liontree_arena', displayName: 'LionTree Arena', status: 'ready',
-    load: async () => (await import('./interiors/liontree')).openLionTree(arenaSound, (title, text) => hud.showToast(title, text)),
+    load: async () => {
+      const cell = (await import('./interiors/liontree')).openLionTree(arenaSound, (title, text) => hud.showToast(title, text));
+      release(cell.group);
+      return cell;
+    },
   });
 
   // A quest step can rule out the board, the jetpack or fast travel. Say why instead of ignoring the key.
@@ -350,7 +380,7 @@ async function bootstrap(): Promise<void> {
       if (refuseMode(mode)) return;
       audio.playModeSwitch();
       const [title, how] = isTouch() ? {
-        foot: ['On foot', ''], skateboard: ['Skateboard', ''], scooter: ['Scooter', ''], jetpack: ['Jetpack', 'Hold Up to rise.'],
+        foot: ['On foot', ''], skateboard: ['Skateboard', ''], scooter: ['Scooter', ''], jetpack: ['Jetpack', 'Hold the up arrow to rise.'],
       }[mode] : {
         foot: ['On foot', 'Hold Shift to sprint.'],
         skateboard: ['Skateboard', 'Hold Shift to push.'],
@@ -561,7 +591,7 @@ async function bootstrap(): Promise<void> {
   // The game in the arena is one of the views. It is played in silence, and the room goes once the player starts.
   let preview: InteriorCellHandle | null = null;
   const startCamera = new StartCamera(camera, renderer.domElement, loading.arrivedAt, {
-    load: async () => { const { openLionTree } = await import('./interiors/liontree'); return () => { preview ??= openLionTree(new ArenaSound(() => null), () => {}); }; },
+    load: async () => { const { openLionTree } = await import('./interiors/liontree'); return () => { if (preview) return; preview = openLionTree(new ArenaSound(() => null), () => {}); release(preview.group); }; },
     show: (on) => stage.preview(on ? preview : null),
     done: () => { stage.preview(null); preview?.dispose(); preview = null; },
   });
@@ -714,37 +744,10 @@ async function bootstrap(): Promise<void> {
   };
   document.addEventListener('visibilitychange', saveOnHide);
 
-  // The campus geometry lives only on the graphics card, so it cannot be drawn again after the browser takes the card away.
-  renderer.domElement.addEventListener('webglcontextlost', () => {
+  saveBeforeLeaving = () => {
     director.save();
     window.cancelAnimationFrame(rafId);
-    loading.fail('The browser stopped the graphics. Reload to carry on.');
-  });
-
-  // Clean disposal on page teardown
-  window.addEventListener('beforeunload', () => {
-    director.save();
-    document.removeEventListener('visibilitychange', saveOnHide);
-    window.cancelAnimationFrame(rafId);
-    window.removeEventListener('resize', onResize);
-    if (dapHintTimer !== null) window.clearTimeout(dapHintTimer);
-    splash.dispose();
-    touchControls.dispose();
-    hud.dispose();
-    audio.dispose();
-    stage.dispose();
-    storyUi.dispose();
-    director.dispose();
-    rider.dispose();
-    traffic.dispose();
-    cameraController.dispose();
-    player.dispose();
-    lightingRig.dispose(scene);
-    skyDome.dispose();
-    world.dispose();
-    disposeTextureSet(textures);
-    renderer.dispose();
-  });
+  };
 }
 
 function showStartupError(error: unknown): void {
@@ -752,7 +755,7 @@ function showStartupError(error: unknown): void {
     const app = document.getElementById('app');
     if (app) app.dataset.worldInspectError = error instanceof Error ? error.message : String(error);
   }
-  loading.fail();
+  loading.fail({ kind: 'error', error });
   console.error('Campus simulator failed to start or render.', error);
 }
 

@@ -14,7 +14,26 @@ export interface TerrainGeometryOptions {
   sample: (x: number, z: number) => number;
   /** Moves a grid point onto a sharp edge that the grid would otherwise cut across. */
   place?: (x: number, z: number) => { x: number; y: number; z: number } | null;
+  /** May hand back the same object every time. */
   normal: (x: number, z: number) => { x: number; y: number; z: number };
+}
+
+/** A list of numbers, added three at a time, that keeps its memory when it is emptied. */
+class Room<T extends Float64Array | Float32Array | Uint32Array> {
+  values: T;
+  length = 0;
+  constructor(private readonly Kind: new (length: number) => T) { this.values = new Kind(3 << 12); }
+  push(a: number, b: number, c: number): void {
+    if (this.length + 3 > this.values.length) {
+      const wider = new this.Kind(this.values.length * 2);
+      wider.set(this.values);
+      this.values = wider;
+    }
+    this.values[this.length++] = a;
+    this.values[this.length++] = b;
+    this.values[this.length++] = c;
+  }
+  used(): T { return this.values.subarray(0, this.length) as T; }
 }
 
 /**
@@ -58,23 +77,25 @@ export function buildTerrainGeometries({ bounds, splits, sample, place, normal }
     }
   }
 
-  return leaves.map((list) => {
-    const positions: number[] = [], normals: number[] = [], indices: number[] = [];
-    const seen = new Map<number, number>();
+  // The arrays below serve one patch after another: lists of plain numbers piled up by the hundred megabytes.
+  const side = 2 * UNITS + 1, seen = new Int32Array(side * side), up = { x: 0, y: 1, z: 0 };
+  const positions = new Room(Float64Array), normals = new Room(Float32Array), indices = new Room(Uint32Array), keys = new Room(Uint32Array);
+  return leaves.map((list, patch) => {
+    const u0 = patch % nx * UNITS, v0 = Math.floor(patch / nx) * UNITS;
     const add = (u: number, v: number) => {
-      const key = v * 2 * width * 2 + u * 2;
-      const known = seen.get(key);
-      if (known !== undefined) return known;
+      const key = (v - v0) * 2 * side + (u - u0) * 2;
+      if (seen[key]) return seen[key] - 1;
       const gx = xFor(u), gz = zFor(v), moved = place?.(gx, gz);
       const x = moved?.x ?? gx, z = moved?.z ?? gz, y = moved?.y ?? sample(x, z);
-      const direction = moved ? { x: 0, y: 1, z: 0 } : normal(x, z);
+      const direction = moved ? up : normal(x, z);
       const index = positions.length / 3;
-      seen.set(key, index);
+      seen[key] = index + 1;
+      keys.push(key, 0, 0);
       positions.push(x, y, z);
       normals.push(direction.x, direction.y, direction.z);
       return index;
     };
-    const height = (index: number) => positions[index * 3 + 1];
+    const height = (index: number) => positions.values[index * 3 + 1];
     /** Lattice points other cells placed strictly between two corners, in order. */
     const between = (u0: number, v0: number, u1: number, v1: number, out: number[]) => {
       if (Math.abs(u1 - u0) + Math.abs(v1 - v0) < 2) return;
@@ -94,18 +115,21 @@ export function buildTerrainGeometries({ bounds, splits, sample, place, normal }
       between(u + size, v, u, v, rim); rim.push(a);
       if (rim.length === 5) {
         // Pick the gentler diagonal of the sampled heights to avoid a checkerboard on ridges.
-        if (Math.abs(height(a) - height(c)) < Math.abs(height(b) - height(d))) indices.push(a, b, c, a, c, d);
-        else indices.push(a, b, d, b, c, d);
+        if (Math.abs(height(a) - height(c)) < Math.abs(height(b) - height(d))) { indices.push(a, b, c); indices.push(a, c, d); }
+        else { indices.push(a, b, d); indices.push(b, c, d); }
         continue;
       }
       const centre = add(u + size / 2, v + size / 2);
       for (let i = 0; i < rim.length - 1; i++) indices.push(centre, rim[i], rim[i + 1]);
     }
     const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
-    geometry.setIndex(indices);
+    const count = positions.length / 3, places = positions.used(), order = indices.used();
+    geometry.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(places), 3));
+    geometry.setAttribute('normal', new THREE.BufferAttribute(normals.used().slice(), 3));
+    geometry.setIndex(new THREE.BufferAttribute(count > 65535 ? order.slice() : Uint16Array.from(order), 1));
     geometry.computeBoundingSphere();
+    for (let k = 0; k < keys.length; k += 3) seen[keys.values[k]] = 0;
+    positions.length = normals.length = indices.length = keys.length = 0;
     return geometry;
   });
 }

@@ -63,6 +63,8 @@ export function peopleReady(): boolean {
 /** Metres from the camera at which a body drops to its next level of detail. */
 const LEVELS = [14, 34, 80];
 const HIDDEN = 420;
+/** Metres at which a cast starts to get ready, one person a frame. Whoever cuts straight to them finds them all there. */
+const PREPARE = 700;
 
 /**
  * Root of everything on the coast that changes with distance. It extends LOD because the renderer calls `update(camera)`
@@ -94,42 +96,27 @@ export function showAt(person: Person, distance: number): void {
   person.body.mesh.castShadow = distance < 90;
 }
 
-/** Keeps a set of people busy with their routines and games, at a rate that falls with distance. */
+/**
+ * Keeps a set of people busy with their routines and games, at a rate that falls with distance.
+ * Nobody has a body until the eye first comes near, because the clothes and swimwear cut to each of them are large.
+ */
 export class Cast {
   readonly group = new THREE.Group();
   readonly colliders: ColliderBox[] = [];
   private readonly people: { person: Person; who: Bystander; extra: Extra; y: number; due: number; walked: number; routine: Routine | null; game: boolean }[] = [];
   private readonly games: { rally: Rally; players: Player[]; due: number }[] = [];
 
-  constructor(name: string, extras: readonly Extra[], private readonly eye: Eye, sky?: THREE.Vector3, private readonly ground: (x: number, z: number) => number = sampleElevation) {
+  private readonly near: string[] = [];
+
+  constructor(private readonly name: string, private readonly extras: readonly Extra[], private readonly eye: Eye, private readonly sky?: THREE.Vector3, private readonly ground: (x: number, z: number) => number = sampleElevation) {
     this.group.name = name;
-    if (!peopleReady()) return;
-    const near: string[] = [];
     extras.forEach((extra, i) => {
-      const person = unpickable(new Person(`${name}_${i}`, { bag: null, not: near.slice(-6), ...extra.look }));
-      near.push(person.body.template.id);
-      person.pose = extra.pose ?? 'stand';
-      if (extra.seat !== undefined) person.sit(extra.seat);
-      if (extra.skyward && sky) person.gaze = sky;
-      const y = extra.asl === undefined ? ground(extra.x, extra.z) : extra.asl + OCEAN_Y;
-      this.group.add(person.group);
-      const towel = extra.seat !== undefined && extra.seat < 0.2;
-      const routine = extra.stroll || extra.plays ? null : new Routine(person, extra.does ?? idle(extra, i), extra.x, extra.z, extra.yaw, towel, extra.does ? 0 : i);
-      const entry = { person, who: new Bystander(person.group.name = `${name}_${i}`, extra.who, person, person.pose, extra.seat), extra, y, due: i * 0.05, walked: extra.x * 7, routine, game: extra.plays !== undefined };
-      this.people.push(entry);
-      if (!entry.game) for (let k = 0; k < 8; k++) this.pose(entry, 0.12);
-      if (!extra.stroll && !entry.game && !extra.does?.some((beat) => beat.at)) this.colliders.push({ id: `${name}_${i}`, cx: extra.x, cy: y + 0.85, cz: extra.z, halfW: 0.2, halfH: 0.85, halfD: 0.2, rotY: extra.yaw, walkableTop: false, tag: 'person' });
+      const y = this.floor(extra);
+      if (!extra.stroll && !extra.plays && !extra.does?.some((beat) => beat.at)) this.colliders.push({ id: `${name}_${i}`, cx: extra.x, cy: y + 0.85, cz: extra.z, halfW: 0.2, halfH: 0.85, halfD: 0.2, rotY: extra.yaw, walkableTop: false, tag: 'person' });
     });
-    const names = new Set(extras.flatMap(({ plays }) => plays?.game ?? []));
-    for (const name of names) {
-      const members = this.people.filter(({ extra }) => extra.plays?.game === name);
-      const players = members.map(({ person, who, y, extra: { x, z, yaw } }) => ({ person, who, x, z, y, feet: new Feet(x, z, yaw) }));
-      const rally = new Rally(members[0].extra.plays!.kind, players, ground);
-      this.group.add(rally.thing);
-      for (let k = 0; k < 12; k++) rally.update(0.12);
-      this.games.push({ rally, players, due: 0 });
-    }
+    if (!peopleReady()) { this.extras = []; return; }
     eye.watchers.push(() => {
+      this.gather();
       for (const { person } of this.people) {
         const distance = eye.distance(person.group.position);
         person.group.visible = distance < HIDDEN;
@@ -137,6 +124,47 @@ export class Cast {
       }
       for (const { rally, players } of this.games) rally.thing.visible = eye.distance(players[0].person.group.position) < 220;
     });
+  }
+
+  private floor({ asl, x, z }: Extra): number { return asl === undefined ? this.ground(x, z) : asl + OCEAN_Y; }
+
+  /** Brings in the next person when the eye is on its way here, or everyone left when it is already close. */
+  private gather(): void {
+    const { extras, people, eye } = this;
+    if (people.length === extras.length) return;
+    let distance = Infinity;
+    for (const { x, z } of extras) distance = Math.min(distance, Math.hypot(eye.at.x - x, eye.at.z - z));
+    if (distance > PREPARE) return;
+    do this.join(extras[people.length], people.length); while (distance < HIDDEN && people.length < extras.length);
+    if (people.length === extras.length) this.startGames();
+    // The renderer has already placed everything else for this picture.
+    this.group.updateMatrixWorld(true);
+  }
+
+  private join(extra: Extra, i: number): void {
+    const { name, near } = this, person = unpickable(new Person(`${name}_${i}`, { bag: null, not: near.slice(-6), ...extra.look }));
+    near.push(person.body.template.id);
+    person.pose = extra.pose ?? 'stand';
+    if (extra.seat !== undefined) person.sit(extra.seat);
+    if (extra.skyward && this.sky) person.gaze = this.sky;
+    this.group.add(person.group);
+    const towel = extra.seat !== undefined && extra.seat < 0.2;
+    const routine = extra.stroll || extra.plays ? null : new Routine(person, extra.does ?? idle(extra, i), extra.x, extra.z, extra.yaw, towel, extra.does ? 0 : i);
+    const entry = { person, who: new Bystander(person.group.name = `${name}_${i}`, extra.who, person, person.pose, extra.seat), extra, y: this.floor(extra), due: i * 0.05, walked: extra.x * 7, routine, game: extra.plays !== undefined };
+    this.people.push(entry);
+    if (!entry.game) for (let k = 0; k < 8; k++) this.pose(entry, 0.12);
+  }
+
+  private startGames(): void {
+    const names = new Set(this.extras.flatMap(({ plays }) => plays?.game ?? []));
+    for (const name of names) {
+      const members = this.people.filter(({ extra }) => extra.plays?.game === name);
+      const players = members.map(({ person, who, y, extra: { x, z, yaw } }) => ({ person, who, x, z, y, feet: new Feet(x, z, yaw) }));
+      const rally = new Rally(members[0].extra.plays!.kind, players, this.ground);
+      this.group.add(rally.thing);
+      for (let k = 0; k < 12; k++) rally.update(0.12);
+      this.games.push({ rally, players, due: 0 });
+    }
   }
 
   private pose(entry: Cast['people'][number], dt: number): void {
@@ -160,6 +188,7 @@ export class Cast {
   }
 
   update(dt: number): void {
+    this.gather();
     for (const game of this.games) {
       const distance = this.eye.distance(game.players[0].person.group.position);
       game.due += dt;

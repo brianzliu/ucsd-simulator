@@ -66,6 +66,7 @@ export function hasHighResDem1m(): boolean {
   return highResDem1m !== null;
 }
 
+/** Undoes the row-wise differences in place, so the grid takes over the buffer. */
 export function decodeDem1mBuffer(buffer: ArrayBuffer): HighResDem1mGrid {
   const view = new DataView(buffer);
   const magic = String.fromCharCode(
@@ -85,13 +86,12 @@ export function decodeDem1mBuffer(buffer: ArrayBuffer): HighResDem1mGrid {
   const rows = view.getUint32(24, true);
   const originAslMm = view.getInt32(28, true);
 
-  const deltas = new Int16Array(buffer, 32, cols * rows);
-  const units = new Int16Array(cols * rows);
+  const units = new Int16Array(buffer, 32, cols * rows);
   for (let r = 0; r < rows; r++) {
     const rowOff = r * cols;
     let acc = 0;
     for (let c = 0; c < cols; c++) {
-      acc += deltas[rowOff + c];
+      acc += units[rowOff + c];
       units[rowOff + c] = acc;
     }
   }
@@ -393,7 +393,7 @@ export function sampleUngradedElevation(x: number, z: number): number {
 /**
  * Computes unit terrain surface normal via central finite differences.
  */
-export function sampleTerrainNormal(x: number, z: number): { x: number; y: number; z: number } {
+export function sampleTerrainNormal(x: number, z: number, out = { x: 0, y: 1, z: 0 }): { x: number; y: number; z: number } {
   const eps = 0.75;
   const hL = sampleElevation(x - eps, z);
   const hR = sampleElevation(x + eps, z);
@@ -405,11 +405,10 @@ export function sampleTerrainNormal(x: number, z: number): { x: number; y: numbe
   const nz = (hD - hU) / (2 * eps);
   const len = Math.hypot(nx, ny, nz) || 1;
 
-  return {
-    x: nx / len,
-    y: ny / len,
-    z: nz / len,
-  };
+  out.x = nx / len;
+  out.y = ny / len;
+  out.z = nz / len;
+  return out;
 }
 
 /**
@@ -518,8 +517,9 @@ export function createTerrainMesh(
     ...COURT_RIM_ZONES,
   ];
   const drawnGround = (x: number, z: number) => sampleElevation(x, z) - (roadNetwork()?.bedAt(x, z) ?? 0);
+  const slope = { x: 0, y: 1, z: 0 };
   const geometries = buildTerrainGeometries({
-    bounds, normal: sampleTerrainNormal,
+    bounds, normal: (x, z) => sampleTerrainNormal(x, z, slope),
     sample: drawnGround,
     place: (x, z) => placeAtCourtRim(x, z, drawnGround),
     splits(cell) {

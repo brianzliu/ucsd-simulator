@@ -1,5 +1,6 @@
 /** Painted pictures of LionTree Arena: the hardwood, the video board, the small clocks, banners and flags. */
 import * as THREE from 'three';
+import { markRedrawn } from '../../engine/canvasRelease';
 
 export const HALF_W = 7.62, HALF_L = 14.33, RIM = 12.755, APRON_U = 9.25, APRON_V = 17.5;
 export const NAVY = '#14294b', GOLD = '#ffcd00', CARDINAL = '#7e1220';
@@ -95,7 +96,7 @@ export class ShotClock {
   readonly texture: THREE.CanvasTexture;
   private readonly c: CanvasRenderingContext2D;
   private last = '';
-  constructor() { const [canvas, c] = board(128, 128); this.c = c; this.texture = picture(canvas); }
+  constructor() { const [canvas, c] = board(128, 128); this.c = c; this.texture = picture(canvas); markRedrawn(this.texture); }
   draw(clock: number, shot: number | null): void {
     const a = time(clock), b = shot === null ? '' : String(Math.max(0, Math.ceil(shot)));
     if (a + b === this.last) return;

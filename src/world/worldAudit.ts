@@ -131,7 +131,6 @@ function routeIssues(world: BuiltUcsdWorld, grid: ColliderSpatialHash, bounds: B
   }
 
   const nearby: ColliderBox[] = [];
-  const seen = new Set<ColliderBox>();
   for (const box of world.colliders) {
     if (!inside(bounds, box.cx, box.cz)) continue;
     const source = box.source ?? box.id;
@@ -160,7 +159,7 @@ function routeIssues(world: BuiltUcsdWorld, grid: ColliderSpatialHash, bounds: B
             axis === 1 ? sign * (edge + 0.45) : along, deckY);
           const drop = deckY - sampleWalkableElevation(outside.x, outside.z, grid, deckY + STEP_UP_HEIGHT);
           if (drop <= 0.75) continue;
-          grid.queryRadius(point.x, point.z, 0.55, nearby, seen);
+          grid.queryRadius(point.x, point.z, 0.55, nearby);
           const guarded = nearby.some((barrier) => {
             if (barrier === box || barrier.walkableTop || barrier.cy + barrier.halfH < deckY + 0.7 ||
                 barrier.cy - barrier.halfH > deckY + 1) return false;
@@ -186,7 +185,6 @@ const SWEEP_DIRECTIONS = Array.from({ length: 8 }, (_, i) => [Math.cos(i * Math.
 
 function terrainDropIssues(grid: ColliderSpatialHash, bounds: Bounds, add: (issue: Issue) => void) {
   const nearby: ColliderBox[] = [];
-  const seen = new Set<ColliderBox>();
   const contains = (box: ColliderBox, x: number, z: number, pad: number) => {
     const [lx, lz] = local(box, x, z);
     return Math.abs(lx) <= box.halfW + pad && Math.abs(lz) <= box.halfD + pad;
@@ -204,8 +202,7 @@ function terrainDropIssues(grid: ColliderSpatialHash, bounds: Bounds, add: (issu
     for (let z = Math.ceil(bounds[1]) + 0.5; z < bounds[3]; z += 1) {
       const ground = sampleElevation(x, z);
       nearby.length = 0;
-      seen.clear();
-      grid.queryRadius(x, z, 2.6, nearby, seen);
+      grid.queryRadius(x, z, 2.6, nearby);
       const levels: Array<{ y: number; box?: ColliderBox }> = [];
       const gradient = Math.max(Math.abs(sampleElevation(x + 0.5, z) - sampleElevation(x - 0.5, z)),
         Math.abs(sampleElevation(x, z + 0.5) - sampleElevation(x, z - 0.5)));

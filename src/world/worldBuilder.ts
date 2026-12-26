@@ -4,20 +4,23 @@ import type { UcsdTextureSet } from '../engine/textures';
 import { BUILDINGS, GROVES, PATHS, STUART_ARTWORKS } from './campusData';
 import { createTerrainMesh } from './terrain';
 import { prepareCampusGround } from './campusGround';
+import { roadNetwork } from './roadNetwork';
 import { SCRIPPS_DRIVES } from './districts/sio/landscape';
 import { tagColliders, tagSource } from './provenance';
-import { buildCampusBuildings, buildCampusPaths } from './buildings';
+import { buildCampusBuildings, buildCampusPaths, placeDoorPortals } from './buildings';
 import { buildStuartArtwork } from './landmarks';
 import { THEATRE_TREES } from './districts/theatre/planting';
 import { CENTER_HALL_TREES } from './districts/central/courtyard';
 import { buildCampusLife } from './campusLife';
 import { buildSportsCourts } from './sportsCourts';
 import { buildCampusFoliage } from './foliage';
-import { batchStaticMeshes, joinPatches, type Rest, type Upload } from './staticBatches';
+import { handheld } from '../engine/device';
+import { thinLandCover } from './landCover';
+import { StaticBatcher, joinPatches, type Rest, type Upload } from './staticBatches';
 import { takeAuthoredShrubs, type AuthoredKind } from './vegetation/authoredPlants';
 import { createGroundCarpet } from './vegetation/groundCarpet';
 import { buildCampusProps } from './props';
-import { buildDoorMats, type DoorMats } from './doorMats';
+import { buildDoorMats, DoorSurroundings, type DoorMats } from './doorMats';
 import { GroundCover, SolidGrid } from './spotFinder';
 import { setWalkingCover } from './walkingGround';
 import { buildWarrenCourtyard } from './warrenCourtyard';
@@ -52,11 +55,14 @@ export interface BuiltUcsdWorld {
  */
 /**
  * `batched` joins static meshes for faster drawing. Inspection tools leave them apart to keep their names and sources.
- * `onStage` runs before each part, so a page can repaint between them. `rest` is awaited more often, inside the
- * parts: Safari throws nothing away while the page stays busy, and used to reach many gigabytes here.
+ * `onStage` runs before each part, so a page can repaint between them. `pause` is awaited more often, inside the
+ * parts, and gets what stands so far: Safari throws nothing away while the page stays busy, and used to reach many gigabytes here.
+ *
+ * A phone closes a page that holds too much, so each part is finished before the next is built: whatever later parts
+ * need to know about it is copied out (`finish` below), and its geometry goes to the graphics card. `surveyMeshes` is emptied.
  */
-export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingDraft, surveyMeshes?: ReadonlyMap<string, LoadedSurveyMesh>, batched = false, onStage: (stage: BuildStage) => Promise<void> | void = () => {}, upload: Upload = () => {}, rest: Rest = () => {}): Promise<BuiltUcsdWorld> {
-  const group = new THREE.Group();
+export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingDraft, surveyMeshes?: Map<string, LoadedSurveyMesh>, batched = false, onStage: (stage: BuildStage) => Promise<void> | void = () => {}, upload: Upload = () => {}, pause: (built: THREE.Group) => Promise<void> | void = () => {}): Promise<BuiltUcsdWorld> {
+  const group = new THREE.Group(), rest: Rest = () => pause(group);
   group.name = 'ucsd_world_root';
 
   const colliders: ColliderBox[] = [];
@@ -67,6 +73,25 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
     ? [...BUILDINGS, draft.site] : BUILDINGS;
   const buildings = sites;
 
+  const batcher = batched ? new StaticBatcher(group, upload, rest) : null;
+  /** Paving to walk on and stand things on, and lawns and beds that bring their own planting. */
+  const groundCover = new GroundCover(), pathCover = new GroundCover(), tracedCover = new GroundCover();
+  const authoredPlants = takeAuthoredShrubs(new THREE.Group());
+  let animated = 0;
+  const takeShrubs = (part: THREE.Object3D): void => {
+    for (const [kind, plants] of Object.entries(takeAuthoredShrubs(part))) for (const plant of plants) authoredPlants[kind as AuthoredKind].push(plant);
+  };
+  /** Call for every part of the world, in order, when it is complete. Nothing may read its vertices afterwards. */
+  const finish = async (part: THREE.Object3D, covers: readonly GroundCover[] = [], keep?: THREE.Object3D): Promise<void> => {
+    surroundings.add(part);
+    for (const cover of covers) cover.cover(part);
+    takeShrubs(part);
+    batcher?.watch([part], animatedMeshes.slice(animated));
+    animated = animatedMeshes.length;
+    if (batcher) await batcher.add(part, emissiveWindowMaterials, keep);
+    else await rest();
+  };
+
   await onStage('ground');
   // 1. Coastal Mesa Terrain & Pacific Ocean (with 1 m USGS DEM, semantic land cover and shoreline surf)
   // Recipe-authored foundation pads must be registered before the heightfield is sampled or meshed.
@@ -75,23 +100,36 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   const terrainGroup = createTerrainMesh(4200, 360, textures, animatedMeshes);
   sinkTerrainUnderSite(terrainGroup);
   group.add(tagSource(terrainGroup, 'terrain'));
+  const surroundings = new DoorSurroundings(placeDoorPortals(buildings));
+  surroundings.add(terrainGroup);
+  takeShrubs(terrainGroup);
+  if (batcher) {
+    batcher.watch([terrainGroup], animatedMeshes);
+    await joinPatches(terrainGroup.getObjectByName('ucsd_terrain_mesh')!, 300, upload, rest);
+    roadNetwork()?.dropBeds();
+  }
+  animated = animatedMeshes.length;
 
   await onStage('paths');
   // 2. Roads, Library Walk, Ridge Walk, Snake Path & Elevated Blue Line Trolley Viaduct
   const pathsResult = buildCampusPaths(PATHS, textures, draft?.libraryWalk);
   group.add(pathsResult.group);
   colliders.push(...pathsResult.colliders);
+  await finish(pathsResult.group, [pathCover]);
   const warrenCourtyard = buildWarrenCourtyard(textures);
   group.add(warrenCourtyard.group);
+  await finish(warrenCourtyard.group, [groundCover]);
   if (surveyMeshes?.has('rimac_arena')) {
     const rimacGrounds = buildRimacGrounds(textures);
     group.add(tagSource(rimacGrounds, 'module:rimacGrounds'));
     colliders.push(...tagColliders(rimacGrounds.userData.colliders ?? [], 'module:rimacGrounds'));
+    await finish(rimacGrounds);
   }
   colliders.push(...warrenCourtyard.colliders);
   const seventhSite = buildSeventhLandscape(textures);
   group.add(seventhSite.group);
   colliders.push(...seventhSite.colliders);
+  await finish(seventhSite.group, [tracedCover]);
 
   await onStage('buildings');
   // 3. Signature UCSD Landmarks, Campus Buildings & Exterior Door Portals
@@ -100,6 +138,9 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   colliders.push(...buildingsResult.colliders);
   emissiveWindowMaterials.push(...buildingsResult.emissiveMaterials);
   animatedMeshes.push(...buildingsResult.animatedCallbacks);
+  // Jacobs Hall's glass is found by name when its reflection is captured.
+  await finish(buildingsResult.group, [], group.getObjectByName('survey_mesh_jacobs_hall'));
+  surveyMeshes?.clear();
 
   await onStage('landscape');
   // 4. Stuart Collection Public Artworks
@@ -113,44 +154,42 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
     animatedMeshes.push(...art.animatedCallbacks);
   }
   group.add(stuartGroup);
+  await finish(stuartGroup);
 
-  await rest();
   // 5. Marshall College surroundings: furniture, rails, planting and planted trees
   const marshallLandscape = buildMarshallLandscape(textures);
   group.add(marshallLandscape.group);
   colliders.push(...marshallLandscape.colliders);
   emissiveWindowMaterials.push(...marshallLandscape.emissiveMaterials);
+  groundCover.cover(marshallLandscape.ground);
+  await finish(marshallLandscape.group, [tracedCover]);
 
-  await rest();
   // 6. Triton Center plaza, terrace steps, planting, furniture and trees
   const tritonLandscape = buildTritonCenterLandscape(textures);
   group.add(tritonLandscape.group);
   colliders.push(...tritonLandscape.colliders);
   emissiveWindowMaterials.push(...tritonLandscape.emissiveMaterials);
+  await finish(tritonLandscape.group, [tracedCover]);
 
   // 7. Authored district grounds (src/world/districts)
   const districtMaterials = new DistrictMaterials(emissiveWindowMaterials);
-  const districtGrounds: THREE.Object3D[] = [];
   for (const district of DISTRICT_MODULES) {
     const landscape = district.buildLandscape?.(textures, districtMaterials);
     if (!landscape) continue;
     const source = `module:districts/${district.id}`;
     group.add(tagSource(landscape.group, source));
-    districtGrounds.push(landscape.group);
     colliders.push(...tagColliders(landscape.colliders, source));
     animatedMeshes.push(...landscape.animatedCallbacks ?? []);
-    await rest();
+    await finish(landscape.group, [groundCover]);
   }
 
   const courts = buildSportsCourts(districtMaterials);
   group.add(tagSource(courts.group, 'module:sportsCourts'));
   colliders.push(...tagColliders(courts.colliders, 'module:sportsCourts'));
-  districtGrounds.push(courts.group);
+  await finish(courts.group, [groundCover]);
 
-  await rest();
-  const groundCover = new GroundCover([warrenCourtyard.group, marshallLandscape.ground, ...districtGrounds]);
-  const pathCover = new GroundCover([pathsResult.group]);
   setWalkingCover(groundCover, pathCover);
+  if (batcher && handheld) thinLandCover(upload);
 
   await onStage('plants');
   // 8. Surveyed trees and understory
@@ -167,7 +206,7 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   animatedMeshes.push(...propsResult.animatedCallbacks);
 
   await rest();
-  const doorMats = buildDoorMats(buildingsResult.portals, new SolidGrid(colliders, groundCover), group.children.filter((part) => ![foliageResult.group, propsResult.group].includes(part as THREE.Group)));
+  const doorMats = buildDoorMats(new SolidGrid(colliders, groundCover), surroundings);
   group.add(tagSource(doorMats.group, 'module:doorMats'));
   colliders.push(...tagColliders(doorMats.colliders, 'module:doorMats'));
   await rest();
@@ -176,19 +215,19 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   group.add(tagSource(life.group, 'module:campusLife'));
   colliders.push(...tagColliders(life.colliders, 'module:campusLife'));
   animatedMeshes.push(life.update);
+  if (batcher && handheld) thinLandCover(upload);
 
   await rest();
-  // Traced plazas, lawns and beds bring their own planting, so the surveyed beds stop at their edge.
-  const tracedCover = new GroundCover([seventhSite.group, marshallLandscape.group, tritonLandscape.group]);
-  const authoredPlants = takeAuthoredShrubs(group);
+  for (const part of [foliageResult.group, propsResult.group, doorMats.group, life.group]) takeShrubs(part);
   for (const [kind, plants] of Object.entries(marshallLandscape.bedPlants)) authoredPlants[kind as AuthoredKind].push(...plants);
+  // Traced plazas, lawns and beds bring their own planting, so the surveyed beds stop at their edge.
   foliageResult.plantUnderstory(propsResult.colliders, authoredPlants, [pathCover, tracedCover]);
   await rest();
-  if (batched) {
-    // Jacobs Hall's glass is found by name when its reflection is captured.
-    const jacobs = group.getObjectByName('survey_mesh_jacobs_hall');
-    await batchStaticMeshes(group, animatedMeshes, emissiveWindowMaterials, [terrainGroup, foliageResult.group, ...jacobs ? [jacobs] : []], upload, rest);
-    await joinPatches(terrainGroup.getObjectByName('ucsd_terrain_mesh')!, 300, upload, rest);
+  if (batcher) {
+    const parts = [propsResult.group, doorMats.group, life.group];
+    batcher.watch(parts, animatedMeshes.slice(animated));
+    for (const part of parts) await batcher.add(part, emissiveWindowMaterials);
+    await batcher.finish();
   }
   // Grass blades and litter read the finished ground around the camera.
   group.add(createGroundCarpet(group, terrainGroup));
@@ -210,6 +249,11 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   tagColliders(tritonLandscape.colliders, 'module:tritonCenterLandscape');
   tagColliders(colliders, 'unknown');
 
+  return finishedWorld({ group, colliders, portals: buildingsResult.portals, doorMats, emissiveWindowMaterials, animatedMeshes }, textures);
+}
+
+/** Kept apart from the build: a function made in there would hold on to everything the build used, for as long as the game runs. */
+function finishedWorld(world: Omit<BuiltUcsdWorld, 'dispose'>, textures: UcsdTextureSet): BuiltUcsdWorld {
   const sharedTextures = new Set<THREE.Texture>(Object.values(textures));
 
   const disposeMaterial = (mat: THREE.Material, disposedMats: Set<THREE.Material>): void => {
@@ -232,15 +276,10 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   };
 
   return {
-    group,
-    colliders,
-    portals: buildingsResult.portals,
-    doorMats,
-    emissiveWindowMaterials,
-    animatedMeshes,
+    ...world,
     dispose() {
       const disposedMats = new Set<THREE.Material>();
-      group.traverse((obj) => {
+      world.group.traverse((obj) => {
         if (obj instanceof THREE.Mesh || obj instanceof THREE.LineSegments || obj instanceof THREE.Points) {
           obj.geometry.dispose();
           const extraTex = obj.userData?.extraDisposableTextures as THREE.Texture[] | undefined;

@@ -1,4 +1,5 @@
 import { drawn, QUALITY, QUALITY_LEVELS, type QualityLevel } from '../engine/quality';
+import { buildChangelogMarkup } from './changelog';
 import { buildControlsMarkup } from './controls';
 import { buildCreditsMarkup } from './credits';
 import './gameUi.css';
@@ -22,7 +23,7 @@ export function createStartScreen(saved: string | null, onQuality: (level: Quali
       </button>
       ${saved === null ? '' : '<button type="button" data-start="new">New story</button>'}
       <button type="button" class="ucsd-start-controls" aria-haspopup="dialog">Controls</button>
-      <button type="button" class="ucsd-start-credits" aria-haspopup="dialog">Credits</button>
+      <div class="ucsd-start-pair"><button type="button" class="ucsd-start-news" aria-haspopup="dialog">What’s new</button><button type="button" class="ucsd-start-credits" aria-haspopup="dialog">Credits</button></div>
     </div>
     <div class="ucsd-start-quality" role="radiogroup" aria-labelledby="ucsd-quality-title">
       <p id="ucsd-quality-title">Graphics</p>
@@ -36,6 +37,14 @@ export function createStartScreen(saved: string | null, onQuality: (level: Quali
         <form method="dialog"><button type="submit" class="button" autofocus>Close</button></form>
       </header>
       ${buildControlsMarkup()}
+    </dialog>
+
+    <dialog class="sheet ucsd-start-changes" aria-labelledby="ucsd-news-title">
+      <header class="sheet-head">
+        <h2 id="ucsd-news-title">What’s new</h2>
+        <form method="dialog"><button type="submit" class="button" autofocus>Close</button></form>
+      </header>
+      <div class="sheet-body">${buildChangelogMarkup()}</div>
     </dialog>
 
     <dialog class="sheet ucsd-start-people" aria-labelledby="ucsd-credits-title">
@@ -62,9 +71,11 @@ export function createStartScreen(saved: string | null, onQuality: (level: Quali
 
   const controls = element.querySelector<HTMLDialogElement>('.ucsd-start-help')!;
   const credits = element.querySelector<HTMLDialogElement>('.ucsd-start-people')!;
+  const news = element.querySelector<HTMLDialogElement>('.ucsd-start-changes')!;
   const confirm = element.querySelector<HTMLDialogElement>('.ucsd-start-confirm')!;
   element.querySelector('.ucsd-start-controls')!.addEventListener('click', () => controls.showModal());
   element.querySelector('.ucsd-start-credits')!.addEventListener('click', () => credits.showModal());
+  element.querySelector('.ucsd-start-news')!.addEventListener('click', () => news.showModal());
   confirm.addEventListener('close', () => {
     if (confirm.returnValue === 'new') launch('new');
   });
@@ -74,7 +85,7 @@ export function createStartScreen(saved: string | null, onQuality: (level: Quali
   });
 
   const launch = (mode: StartMode) => {
-    if (element.inert || controls.open || credits.open || confirm.open) return;
+    if (element.inert || controls.open || news.open || credits.open || confirm.open) return;
     element.inert = true;
     element.classList.add('dismissed');
     window.removeEventListener('keydown', onKeyDown, true);
@@ -104,6 +115,7 @@ export function createStartScreen(saved: string | null, onQuality: (level: Quali
     dispose: () => {
       window.removeEventListener('keydown', onKeyDown, true);
       controls.close();
+      news.close();
       credits.close();
       element.remove();
     },

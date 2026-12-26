@@ -14,8 +14,10 @@ export function createOcean(ground: (x: number, z: number) => number, animate?: 
   const group = new THREE.Group();
   group.name = 'ucsd_ocean';
   const { material, uniforms, textures } = createWaterMaterial(ground, shoreX);
-  const near = buildWaterGeometry(false), far = buildWaterGeometry(true);
-  const water = new THREE.Mesh(near, material);
+  // The full sheet has 180,000 vertices, so it is made when the player first comes to the shore.
+  let near: THREE.BufferGeometry | null = null;
+  const far = buildWaterGeometry(true);
+  const water = new THREE.Mesh(far, material);
   water.name = 'pacific_ocean';
   water.frustumCulled = false;
   // Before other see-through things, which stand on it or in front of it.
@@ -30,7 +32,7 @@ export function createOcean(ground: (x: number, z: number) => number, animate?: 
     uniforms.uColumnZ.value = Math.round(Math.min(Math.max(eye.z, -1900), 2400) / (COLUMN_STEP * 8)) * COLUMN_STEP * 8;
     // Waves are only drawn in full from the shore, the cliffs and the air above them.
     const close = eye.x < shoreX(eye.z) + 560;
-    water.geometry = close ? near : far;
+    water.geometry = close ? near ??= buildWaterGeometry(false) : far;
     uniforms.uChange.value.set(close ? 1.135 : 1.27, close ? 64 : 34);
     material.uniformsNeedUpdate = true;
   };

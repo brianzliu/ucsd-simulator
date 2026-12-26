@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { defineConfig, type Plugin } from 'vite';
-import { campusAssets, packAssets, PICTURES, type PackedAsset } from './build/packAssets';
+import { campusAssets, packAssets, PHONE_TEXTURES, PICTURES, type PackedAsset } from './build/packAssets';
 
 const DATA_DIR = path.resolve('data');
 const BUGS_FILE = path.join(DATA_DIR, 'bug_reports.json');
@@ -168,13 +168,14 @@ function campusAssetsPlugin(): Plugin {
     name: 'ucsd-campus-assets',
     async config(_, { command, isPreview }) {
       if (isPreview) return undefined;
-      const assets: Record<string, { bytes: number; size: number; packed?: string }> = {};
+      const assets: typeof __CAMPUS_ASSETS__ = {};
       const plain = (url: string) => { const bytes = fs.statSync(path.join(folder, url)).size; assets[url] = { bytes, size: bytes }; };
-      PICTURES.forEach(plain);
+      PICTURES.forEach((url) => { plain(url); assets[url].only = 'computer'; });
       if (command === 'build') {
         packed = await packAssets(folder, path.resolve('node_modules/.cache/ucsd-campus-assets'));
         for (const { url, file, bytes, size } of packed) assets[url] = { bytes: bytes.length, size, packed: file };
       } else campusAssets(folder).forEach(plain);
+      for (const url of PHONE_TEXTURES) assets[url].only = 'phone';
       return { define: { __CAMPUS_ASSETS__: JSON.stringify(assets) } };
     },
     configResolved(config) { output = path.resolve(config.root, config.build.outDir); },

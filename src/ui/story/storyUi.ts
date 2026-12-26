@@ -44,7 +44,7 @@ const isCast = (who: Speaker): who is CastId => who in CAST;
 
 /** Lines that name keys, for players without any. */
 const TOUCH_LINES: Record<string, string> = {
-  'Okay. Press 2, that’s the board. Hold Shift if you want to push.': 'Okay. Tap the board, bottom right. Then tap Push if you want to go faster.',
+  'Okay. Press 2, that’s the board. Hold Shift if you want to push.': 'Okay. Tap the board, down at the bottom. Then tap the two arrows if you want to go faster.',
 };
 
 /** Everything the story draws on screen, and the keys that drive it. */

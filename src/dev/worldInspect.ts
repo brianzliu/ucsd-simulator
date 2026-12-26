@@ -318,7 +318,7 @@ export function installWorldInspector({ world, scene, camera, renderer, lighting
         const { x, z, ceiling } = command;
         numbers(ceiling === undefined ? [x, z] : [x, z, ceiling], 'Probe coordinates');
         const nearby: ColliderBox[] = [];
-        grid.queryRadius(x, z, 2, nearby, new Set());
+        grid.queryRadius(x, z, 2, nearby);
         const distance = (box: ColliderBox) => {
           const dx = x - box.cx, dz = z - box.cz;
           const cos = Math.cos(box.rotY), sin = Math.sin(box.rotY);

@@ -1,0 +1,65 @@
+[
+  {
+    "date": "2026-12-26",
+    "title": "Open to everyone",
+    "changes": [
+      { "text": "The project is open source. Anyone can detail a building and be named in the credits.", "by": ["brianzliu"] },
+      { "text": "Loading needs far less memory, so phones and Safari are less likely to reload the page.", "by": ["brianzliu"] },
+      { "text": "If loading goes wrong, the game now says why and offers a way to try again.", "by": ["brianzliu"] },
+      { "text": "Play by touch: a stick under your left thumb, a big jump button on the right and a bar for the skateboard, scooter and jetpack.", "by": ["brianzliu"] },
+      { "text": "Sun God Lawn is a proper lawn, the Natatorium is there, and you can cross the Mesa Housing bridge.", "by": ["brianzliu"] },
+      { "text": "Car parks have painted stalls and parked cars.", "by": ["brianzliu"] }
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "title": "Trolleys, basketball and beach days",
+    "changes": [
+      { "text": "Ride the Blue Line trolley and the Triton Transit buses, with live arrival boards and announcements in English and Spanish.", "by": ["brianzliu"] },
+      { "text": "Walk into LionTree Arena during a basketball game, and sit in the student section.", "by": ["brianzliu"] },
+      { "text": "Students play sports on the fields, and people swim and play at the beach.", "by": ["brianzliu"] },
+      { "text": "Geisel Library, Price Center, Seventh College and the paths of Marshall College were rebuilt in more detail.", "by": ["brianzliu"] },
+      { "text": "New neighbourhoods to the east, south and west of campus.", "by": ["brianzliu"] },
+      { "text": "People walk and climb stairs more naturally, and you can run without getting tired.", "by": ["brianzliu"] },
+      { "text": "A new look for the menus, and a small campus that builds itself while you wait.", "by": ["brianzliu"] },
+      { "text": "The download is half the size.", "by": ["brianzliu"] }
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "title": "The colleges and the coast",
+    "changes": [
+      { "text": "Detailed buildings for Muir, Revelle, Warren, Pepper Canyon, Eighth College, central campus, health sciences and Scripps.", "by": ["brianzliu"] },
+      { "text": "The Gliderport, its cliffs and Black’s Beach, with paragliders overhead.", "by": ["brianzliu"] },
+      { "text": "Real waves with surfers on them, and sunsets over the Pacific.", "by": ["brianzliu"] },
+      { "text": "The first version of Low Tide, a story about old cassettes hidden around campus.", "by": ["brianzliu"] },
+      { "text": "Smooth roads and footpaths, sharper ground, and trees and plants where they really grow.", "by": ["brianzliu"] },
+      { "text": "More realistic people.", "by": ["brianzliu"] }
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Landmarks from the survey",
+    "changes": [
+      { "text": "Geisel’s terraces, the Snake Path, Warren Mall and Price Center were rebuilt from measurements and photos.", "by": ["brianzliu"] },
+      { "text": "A new start screen, and graphics that adjust to your computer.", "by": ["brianzliu"] }
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "True to the ground",
+    "changes": [
+      { "text": "Hills and building heights now come from laser surveys.", "by": ["brianzliu"] },
+      { "text": "Talk to the students you pass.", "by": ["brianzliu"] },
+      { "text": "A campus map with fast travel, and a way to report problems from inside the game.", "by": ["brianzliu"] }
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "title": "The first steps",
+    "changes": [
+      { "text": "UC San Diego at full size, with Geisel Library, Fallen Star, Sun God and Scripps Pier.", "by": ["brianzliu"] },
+      { "text": "Get around on foot, by skateboard, scooter or jetpack.", "by": ["brianzliu"] }
+    ]
+  }
+]

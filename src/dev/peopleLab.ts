@@ -238,7 +238,7 @@ function drawnSurface(): DrawnSurface {
   return (surface = new DrawnSurface(world.group, spots));
 }
 
-function crowdContacts(boxes: ColliderBox[], seen: Set<ColliderBox>) {
+function crowdContacts(boxes: ColliderBox[]) {
   let overlaps = 0;
   let walls = 0;
   const wallSpots: string[] = [];
@@ -249,7 +249,7 @@ function crowdContacts(boxes: ColliderBox[], seen: Set<ColliderBox>) {
       const b = peds[j].position;
       if (Math.abs(a.x - b.x) < 0.45 && Math.abs(a.z - b.z) < 0.45 && Math.hypot(a.x - b.x, a.z - b.z) < 0.45 && Math.abs(a.y - b.y) < 1.5) overlaps++;
     }
-    grid.queryRadius(a.x, a.z, 1, boxes, seen);
+    grid.queryRadius(a.x, a.z, 1, boxes);
     for (const box of boxes) {
       const dx = a.x - box.cx;
       const dz = a.z - box.cz;
@@ -400,7 +400,6 @@ const ops: Record<string, (c: Command) => unknown> = {
     const meter = new GaitMeter(ground);
     const tracks = crowdTracks(traffic, grid);
     const boxes: ColliderBox[] = [];
-    const seen = new Set<ColliderBox>();
     let overlaps = 0;
     let walls = 0;
     let samples = 0;
@@ -409,7 +408,7 @@ const ops: Record<string, (c: Command) => unknown> = {
       traffic.update(1 / 60, player.getState().position);
       for (const t of tracks) if (t.moving() && t.distanceTo(x, z) < near) meter.sample(t);
       if (f % 12 === 0) {
-        const c = crowdContacts(boxes, seen);
+        const c = crowdContacts(boxes);
         overlaps += c.overlaps;
         walls += c.walls;
         samples++;

@@ -25,9 +25,8 @@ export function buildCampusLife(colliders: readonly ColliderBox[], portals: read
   root.name = 'campus_life'; group.name = 'campus_life_people'; fixtures.name = 'campus_life_goals';
   group.userData.moves = true;
   root.add(group, fixtures);
-  let last = -1;
   if (!peopleReady()) return { group: root, colliders: solids, update: () => {} };
-  const grid = new ColliderSpatialHash(colliders, 12), near: ColliderBox[] = [], seen = new Set<ColliderBox>();
+  const grid = new ColliderSpatialHash(colliders, 12), near: ColliderBox[] = [];
   const quests = (Object.keys(PLACES) as PlaceId[]).map((id) => anchorOf(id, portals));
 
   /** Turf and court sheets lie a little above the ground that the district modules know about. */
@@ -50,7 +49,7 @@ export function buildCampusLife(colliders: readonly ColliderBox[], portals: read
       if (quests.some((q) => Math.hypot(q.x - px, q.z - pz) < radius + 2.5) || inPlay(px, pz)) continue;
       // The middle and the edge have to be on the same kind of ground, and level.
       if ([0, 1, 2, 3, 4].some((i) => { const ex = px + (i ? Math.sin(i * E) * radius * 0.8 : 0), ez = pz + (i ? Math.cos(i * E) * radius * 0.8 : 0); return (groundAt(ex, ez)?.kind ?? on) !== on || Math.abs(sampleWalkingGround(ex, ez) - y) > 0.1 + radius * 0.09; })) continue;
-      grid.queryRadius(px, pz, radius, near, seen);
+      grid.queryRadius(px, pz, radius, near);
       const hit = near.some((c) => {
         if (c.cy + c.halfH < y + 0.25 || c.cy - c.halfH > y + 2.4) return false;
         const dx = px - c.cx, dz = pz - c.cz, cs = Math.cos(c.rotY), sn = Math.sin(c.rotY);
@@ -195,14 +194,17 @@ export function buildCampusLife(colliders: readonly ColliderBox[], portals: read
   for (const [name, f, n] of [['coffee_queue', cart, 6], ['ticket_queue', tickets, 4]] as const) add(new Queue(name, new Field(f.worldX(0.5, 1.9), f.worldZ(0.5, 1.9), f.yaw + Math.PI, sampleWalkingGround), n));
 
   root.userData.places = scenes.map(({ name, field: { x, z, yaw } }) => ({ name, x, z, yaw }));
-  const from = (x: number, z: number): number => group.distance({ x, y: group.at.y, z });
-  return {
-    group: root, colliders: solids,
-    update: (t) => {
-      const dt = last < 0 ? 0 : Math.min(0.1, t - last);
-      last = t;
-      if (dt > 0) for (const scene of scenes) scene.update(dt, from);
-    },
+  return { group: root, colliders: solids, update: playing(group, scenes) };
+}
+
+/** Kept apart from the build, so that its grid of colliders can go. */
+function playing(eye: Eye, scenes: readonly Scene[]): (t: number) => void {
+  let last = -1;
+  const from = (x: number, z: number): number => eye.distance({ x, y: eye.at.y, z });
+  return (t) => {
+    const dt = last < 0 ? 0 : Math.min(0.1, t - last);
+    last = t;
+    if (dt > 0) for (const scene of scenes) scene.update(dt, from);
   };
 }
 

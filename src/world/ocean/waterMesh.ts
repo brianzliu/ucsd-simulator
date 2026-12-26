@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { letGo } from '../../engine/letGo';
 import { SLOTS } from './surf';
 
 /** What a row of vertices follows. */
@@ -53,5 +54,11 @@ export function buildWaterGeometry(coarse: boolean): THREE.BufferGeometry {
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
   geometry.setAttribute('aKind', new THREE.Float32BufferAttribute(kinds, 1));
   geometry.setIndex(index);
+  // Asked for when the picture is sorted, by which time the numbers are gone.
+  geometry.computeBoundingSphere();
+  // Only the shader reads the sheet, and it stays on the graphics card.
+  for (const attribute of [geometry.getAttribute('position'), geometry.getAttribute('aKind'), geometry.getIndex()!]) {
+    (attribute as THREE.BufferAttribute).onUpload(function (this: THREE.BufferAttribute) { letGo(this.array); });
+  }
   return geometry;
 }

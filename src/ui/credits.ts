@@ -10,8 +10,8 @@ interface Contributor {
   made: string[];
 }
 
-const plain = (text: string) => text.replace(/[&<>"]/g, (sign) => `&#${sign.charCodeAt(0)};`);
-const link = (url: string, text: string) => `<a href="${url}" target="_blank" rel="noopener">${plain(text)}</a>`;
+export const plain = (text: string) => text.replace(/[&<>"]/g, (sign) => `&#${sign.charCodeAt(0)};`);
+export const link = (url: string, text: string) => `<a href="${url}" target="_blank" rel="noopener">${plain(text)}</a>`;
 const REPO = 'https://github.com/brianzliu/ucsd-simulator';
 
 /** Who made the campus, shown from the start screen and below the controls in the game. */

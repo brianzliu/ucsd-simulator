@@ -7,7 +7,6 @@ const ROOM = 0.62;
 const SEARCH = 9;
 
 const nearby: ColliderBox[] = [];
-const seen = new Set<ColliderBox>();
 
 /** Distance from a point to a box in plan, 0 inside it. */
 function gap(box: ColliderBox, x: number, z: number): number {
@@ -22,7 +21,7 @@ export function standingHeight(colliders: ColliderBox[], x: number, z: number, l
 
 /** Whether someone can stand here: level ground, nothing solid in the way, no roof at head height and no shrub. */
 export function isClear(colliders: ColliderBox[], x: number, z: number, y: number, room = ROOM): boolean {
-  getColliderGrid(colliders).queryRadius(x, z, room + 0.5, nearby, seen);
+  getColliderGrid(colliders).queryRadius(x, z, room + 0.5, nearby);
   for (const box of [...nearby]) {
     if (gap(box, x, z) >= room) continue;
     const top = box.cy + box.halfH + Math.abs(box.rampSlopeZ ?? 0) * box.halfD;

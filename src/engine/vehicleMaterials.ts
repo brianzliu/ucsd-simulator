@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { handheld } from './device';
 
 export interface VehicleTextures {
   envMap: THREE.Texture;
@@ -105,6 +106,14 @@ function createWheelRimTexture(): THREE.Texture {
   return tex;
 }
 
+function smaller(img: HTMLImageElement): HTMLImageElement | HTMLCanvasElement {
+  const made = createCanvas2D(img.naturalWidth / 2, img.naturalHeight / 2);
+  if (!made) return img;
+  made.ctx.imageSmoothingQuality = 'high';
+  made.ctx.drawImage(img, 0, 0, made.canvas.width, made.canvas.height);
+  return made.canvas;
+}
+
 function hydrateTextureAsync(
   target: THREE.Texture,
   url: string,
@@ -135,7 +144,8 @@ function hydrateTextureAsync(
         // Dispose any existing WebGL2 immutable texStorage2D allocation first so
         // the 1024x1024 generated texture uploads cleanly instead of failing texSubImage2D.
         target.dispose();
-        target.image = img;
+        // The reflections of a phone are a quarter of the size, which its small screen does not show.
+        target.image = handheld ? smaller(img) : img;
         target.needsUpdate = true;
       },
       undefined,

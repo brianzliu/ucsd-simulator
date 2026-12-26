@@ -14,7 +14,7 @@ export class HazeCulling {
   constructor(world: THREE.Object3D) {
     world.updateMatrixWorld();
     const visit = (object: THREE.Object3D, still: boolean): void => {
-      // `batchStaticMeshes` leaves this on for whatever moves.
+      // `StaticBatcher` leaves this on for whatever moves.
       still &&= !object.matrixAutoUpdate;
       // From high up, the sea would show through missing ground.
       if (object.name === 'ucsd_terrain_mesh') return;

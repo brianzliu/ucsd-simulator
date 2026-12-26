@@ -35,7 +35,7 @@ function canopyGeometry(size: typeof SOLO, colors: Colors, pattern: Pattern): TH
   const TOP = [0, 0.02, 0.07, 0.16, 0.3, 0.48, 0.68, 0.86, 1], profile = [...TOP.map((c) => [c, 1]), ...TOP.map((c) => [1 - c, 0])];
   const camber = (c: number): number => 0.60 * (0.2969 * Math.sqrt(c) - 0.126 * c - 0.3516 * c * c + 0.2843 * c ** 3 - 0.1036 * c ** 4) / 0.2 * 0.17;
   const columns = cells * SUB + 1, rows = profile.length;
-  const flown: number[] = [], limp: number[] = [], left: number[] = [], right: number[] = [], index: number[] = [], tone: number[] = [];
+  const flown: number[] = [], limp: number[] = [], left: number[] = [], right: number[] = [], index: number[] = [];
   const palette = [...colors, 0x15171b].map((hex) => new THREE.Color(hex));
   for (let i = 0; i < columns; i++) {
     const u = i / (columns - 1) * 2 - 1, angle = u * ARC, wide = chord * Math.sqrt(1 - (0.9 * u) ** 2) * 1.0;
@@ -56,28 +56,40 @@ function canopyGeometry(size: typeof SOLO, colors: Colors, pattern: Pattern): TH
       right.push(0, u < 0 ? pull * Math.sin(Math.min(1, -u * 2.2) * Math.PI / 2) : 0, 0);
     }
   }
+  // Corners are shared by every face of one colour around them, so a canopy keeps about a fifth of its loose corners.
+  const corners: number[] = [], tones: number[] = [], painted: number[] = [], seen = new Map<number, number>();
   for (let i = 0; i + 1 < columns; i++) for (let j = 0; j + 1 < rows; j++) {
     const a = i * rows + j, b = a + rows;
     index.push(a, a + 1, b, b, a + 1, b + 1);
     const cell = (Math.floor(i / SUB) + 0.5) / cells * 2 - 1, c = (profile[j][0] + profile[j + 1][0]) / 2, top = profile[j][1] === 1 && profile[j + 1][1] === 1;
     // Cell mouths gape on the underside of the nose, except in the closed tips.
-    const color = palette[!top && c < 0.05 && Math.abs(cell) < 0.9 ? 3 : paint(pattern, cell, c, top)];
-    for (let k = 0; k < 6; k++) tone.push(color.r, color.g, color.b);
+    const color = !top && c < 0.05 && Math.abs(cell) < 0.9 ? 3 : paint(pattern, cell, c, top);
+    for (let k = index.length - 6; k < index.length; k++) {
+      const key = index[k] * palette.length + color;
+      let corner = seen.get(key);
+      if (corner === undefined) { seen.set(key, (corner = corners.length)); corners.push(index[k]); tones.push(color); }
+      painted.push(corner);
+    }
   }
-  const shape = (delta?: number[]): THREE.BufferGeometry => {
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(delta ? flown.map((v, i) => v + delta[i]) : flown, 3));
-    geometry.setIndex(index);
-    geometry.computeVertexNormals();
-    return geometry.toNonIndexed();
+  const shape = (delta?: number[]): { position: ArrayLike<number>; normal: ArrayLike<number> } => {
+    const whole = new THREE.BufferGeometry();
+    whole.setAttribute('position', new THREE.Float32BufferAttribute(delta ? flown.map((v, i) => v + delta[i]) : flown, 3));
+    whole.setIndex(index);
+    whole.computeVertexNormals();
+    return { position: whole.getAttribute('position').array, normal: whole.getAttribute('normal').array };
   };
-  const geometry = shape(), base = geometry.getAttribute('normal').array;
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(tone, 3));
-  const targets = [limp, left, right].map((delta) => shape(delta));
-  const relative = (name: 'position' | 'normal', from: ArrayLike<number>) => targets.map((target) =>
-    new THREE.Float32BufferAttribute(Array.from(target.getAttribute(name).array, (v, i) => v - from[i]), 3));
-  geometry.morphAttributes.position = relative('position', geometry.getAttribute('position').array);
-  geometry.morphAttributes.normal = relative('normal', base);
+  const pick = (from: ArrayLike<number>, less?: ArrayLike<number>): THREE.BufferAttribute => {
+    const out = new Float32Array(corners.length * 3);
+    corners.forEach((v, i) => { for (let k = 0; k < 3; k++) out[i * 3 + k] = from[v * 3 + k] - (less ? less[v * 3 + k] : 0); });
+    return new THREE.BufferAttribute(out, 3);
+  };
+  const base = shape(), targets = [limp, left, right].map((delta) => shape(delta)), geometry = new THREE.BufferGeometry();
+  geometry.setIndex(painted);
+  geometry.setAttribute('position', pick(base.position));
+  geometry.setAttribute('normal', pick(base.normal));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(tones.flatMap((k) => palette[k].toArray()), 3));
+  geometry.morphAttributes.position = targets.map(({ position }) => pick(position, base.position));
+  geometry.morphAttributes.normal = targets.map(({ normal }) => pick(normal, base.normal));
   geometry.morphTargetsRelative = true;
   // Large enough for the canopy lying downwind as well as overhead.
   geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 4.5, 0), 10);

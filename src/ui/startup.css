@@ -129,7 +129,20 @@ kbd {
 .ucsd-front-foot a { color: inherit; }
 
 .ucsd-loading { z-index: 100; overflow: hidden; background: var(--ink); transition: opacity 1.2s ease-in-out; }
-.ucsd-loading.still { background: #7fb2dc url('/images/geisel-loading.webp') center 30% / cover no-repeat; }
+/* Behind a message, a sharp picture taken in the game drifts slowly nearer. A video would need memory and a connection, and one of them has often just run out. */
+.ucsd-loading.still { background: #7fb2dc; }
+.ucsd-loading.still::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--still, url('/images/geisel-wide.webp')) center / cover no-repeat;
+  transform-origin: 50% 55%;
+  animation: still-drift 40s ease-in-out infinite alternate;
+}
+@media (max-aspect-ratio: 1) { .ucsd-loading.still::before { background-image: var(--still, url('/images/geisel-tall.webp')); } }
+@media (prefers-reduced-motion: reduce) { .ucsd-loading.still::before { animation: none; } }
+@keyframes still-drift { to { transform: scale(1.14); } }
 .ucsd-loading.done { opacity: 0; pointer-events: none; }
 .ucsd-loading canvas { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.5s linear; }
 .ucsd-loading canvas.drawn { opacity: 1; }
@@ -150,7 +163,10 @@ kbd {
   transform-origin: left;
   transition: transform 1s linear;
 }
-#ucsd-loading-retry { min-height: 52px; padding-left: var(--edge); font-size: 1.1rem; }
+#ucsd-loading-help { width: min(100%, 25rem); padding: 0.7rem 1rem 0.8rem var(--edge); background: var(--foam); line-height: 1.4; }
+#ucsd-loading-help small { display: block; margin-top: 0.4rem; opacity: 0.75; font-size: 0.85rem; user-select: text; -webkit-user-select: text; }
+:is(#ucsd-loading-help, #ucsd-loading-retry)[hidden] { display: none; }
+#ucsd-loading-retry { touch-action: manipulation;  min-height: 52px; padding-left: var(--edge); font-size: 1.1rem; }
 
 /* A phone held sideways has no height to spare. */
 @media (max-height: 520px) {

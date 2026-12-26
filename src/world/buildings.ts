@@ -1147,7 +1147,8 @@ function buildStandardBuilding(
 }
 
 /** World position and direction of every entrance. `doorMats.ts` draws them. */
-function placeDoorPortals(buildings: BuildingSpec[]): DoorPortalWorld[] {
+/** Where the doors are. Known as soon as the ground is, before the buildings stand. */
+export function placeDoorPortals(buildings: BuildingSpec[]): DoorPortalWorld[] {
   return buildings.flatMap((building) => {
     const center = geoToWorld(building.coord, 0), rotY = THREE.MathUtils.degToRad(building.rotationDeg);
     return building.doorPortals.map((spec) => {

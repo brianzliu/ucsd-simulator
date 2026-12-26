@@ -1,3 +1,4 @@
+import { letGo } from '../engine/letGo';
 import type { PathSpec } from '../types/world';
 import { geoToWorld } from './projection';
 
@@ -239,8 +240,8 @@ interface Tile {
   y: Float32Array;
   mask: Float32Array;
   bed: Float32Array;
-  /** Lift of the lowest pavement drawn here above the ground, or -1 where no pavement covers the node. */
-  cover: Float32Array;
+  /** 0 where a road covers the node, 1 where a walk does, -1 where no pavement does. */
+  cover: Int8Array;
   /** Metres to the nearest carriageway edge, negative on the carriageway. */
   edge: Float32Array;
 }
@@ -268,6 +269,28 @@ export class RoadNetwork {
     this.flareCorners();
     this.rasterise(footprints);
     this.cutWalkBeds(walks);
+    this.shareFlat();
+  }
+
+  /** Tiles beside a single walk or road hold one number throughout most of their channels, so they share those arrays. */
+  private shareFlat(): void {
+    const flat = new Map<string, Float32Array | Int8Array>();
+    for (const tile of this.tiles) {
+      if (!tile) continue;
+      for (const channel of ['y', 'mask', 'bed', 'cover', 'edge'] as const) {
+        const values = tile[channel], [first] = values;
+        if (!values.every((value) => value === first)) continue;
+        const key = `${values.constructor.name} ${first}`;
+        if (!flat.has(key)) flat.set(key, values);
+        else (tile as Record<typeof channel, Float32Array | Int8Array>)[channel] = flat.get(key)!;
+      }
+    }
+  }
+
+  /** Drops what only the terrain mesh needs, once it is drawn: `bedAt` and `coverAt` answer nothing useful after this. */
+  dropBeds(): void {
+    const bed = new Float32Array(NODES * NODES), cover = new Int8Array(NODES * NODES).fill(-1);
+    for (const tile of this.tiles) if (tile) { tile.bed = bed; tile.cover = cover; }
   }
 
   near(x: number, z: number, reach: number): RoadHit[] { return this.index.near(x, z, reach); }
@@ -417,7 +440,7 @@ export class RoadNetwork {
 
   private ensureTile(key: number): Tile {
     return this.tiles[key] ??= { y: new Float32Array(NODES * NODES), mask: new Float32Array(NODES * NODES),
-      bed: new Float32Array(NODES * NODES), cover: new Float32Array(NODES * NODES).fill(-1), edge: new Float32Array(NODES * NODES).fill(FAR) };
+      bed: new Float32Array(NODES * NODES), cover: new Int8Array(NODES * NODES).fill(-1), edge: new Float32Array(NODES * NODES).fill(FAR) };
   }
 
   private rasterise(footprints: readonly Ring[]): void {
@@ -425,6 +448,8 @@ export class RoadNetwork {
     // Per-node running composites, kept only while building: pavement-level and bank-level sums.
     const banks = new Map<number, Float32Array>();
     const solid = new Map<number, Float32Array>();
+    /** Scratch tiles go from road to road, because new ones for every road came to hundreds of megabytes. */
+    const spare: { d: Float32Array; y: Float32Array }[] = [];
     for (let r = this.roads.length - 1; r >= 0; r--) {
       const road = this.roads[r];
       const terraced = new Set<number>();
@@ -445,7 +470,10 @@ export class RoadNetwork {
             if (tx < 0 || tz < 0 || tx >= GRID || tz >= GRID) continue;
             const key = tz * GRID + tx;
             let scratch = nearest.get(key);
-            if (!scratch) nearest.set(key, scratch = { d: new Float32Array(NODES * NODES).fill(1e9), y: new Float32Array(NODES * NODES) });
+            if (!scratch) {
+              nearest.set(key, scratch = spare.pop() ?? { d: new Float32Array(NODES * NODES), y: new Float32Array(NODES * NODES) });
+              scratch.d.fill(1e9);
+            }
             const ox = ORIGIN + tx * TILE, oz = ORIGIN + tz * TILE;
             const i0 = Math.max(0, Math.ceil(p.x - reach - ox)), i1 = Math.min(TILE, Math.floor(p.x + reach - ox));
             const j0 = Math.max(0, Math.ceil(p.z - reach - oz)), j1 = Math.min(TILE, Math.floor(p.z + reach - oz));
@@ -499,6 +527,7 @@ export class RoadNetwork {
           tile.bed[n] = Math.max(tile.bed[n], ROAD_BED * clamp((0.5 - e) / 1.3, 0, 1));
           if (e < 0.05) tile.cover[n] = 0;
         }
+        spare.push(nearest.get(key)!);
       }
     }
     for (const [key, bank] of banks) {
@@ -515,6 +544,7 @@ export class RoadNetwork {
           tile.mask[n] *= Math.max(pavement, smoothstep(0.4, 2.5, wall));
         }
       }
+      letGo(bank, core);
     }
   }
 
@@ -548,7 +578,7 @@ export class RoadNetwork {
         const tile = this.ensureTile(tz * GRID + tx);
         const n = (gz - tz * TILE) * NODES + gx - tx * TILE;
         tile.bed[n] = Math.max(tile.bed[n], bed);
-        if (covered && tile.cover[n] < 0) tile.cover[n] = 0.05;
+        if (covered && tile.cover[n] < 0) tile.cover[n] = 1;
       }
     }
   }

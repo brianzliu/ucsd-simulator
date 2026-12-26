@@ -170,6 +170,7 @@ const ops: Record<string, (c: Command) => unknown> = {
   cast({ extras, frames = 8, every = 1, start = 0, views = [{ position: [3, 1.4, 3], target: [0, 0.8, 0], fov: 30 }], w = 260, h = 260, hour = 14.5 }) {
     const eye = new Eye(), cast = new Cast('studio', extras as Extra[], eye, undefined, () => 0);
     eye.at.set(0, 1, 0);
+    for (const watch of eye.watchers) watch();
     scene.add(cast.group);
     const canvas = document.createElement('canvas');
     canvas.width = w * frames;

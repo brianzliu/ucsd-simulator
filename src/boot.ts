@@ -1,11 +1,13 @@
 /** First code on the page. The loading screen starts here, while the game itself is still downloading. */
-import { loading } from './ui/loading/loadingScreen';
+import { keepStill, loading } from './ui/loading/loadingScreen';
+import { arrive } from './ui/loading/trouble';
 import { watchInput } from './ui/touch';
 
 /** Review and inspection pages only need the finished world. */
 const REVIEWS = ['buildingDraft', 'buildingReview', 'areaReview', 'reviewCamera', 'worldInspect'];
 const params = new URLSearchParams(window.location.search);
-if (!REVIEWS.some((key) => params.has(key))) loading.open();
+const review = REVIEWS.some((key) => params.has(key));
+const { closed } = arrive();
 watchInput();
 
 /** The campus is drawn with WebGL 2. Asking first avoids a long download that ends in nothing. */
@@ -19,15 +21,23 @@ function canDraw(): boolean {
   }
 }
 
-if (canDraw()) {
+async function start(): Promise<void> {
+  if (!review) void keepStill();
+  if (!canDraw()) { loading.fail({ kind: 'webgl' }); return; }
+  if (closed && !review) {
+    console.warn('The browser closed the campus last time.');
+    await loading.ask('The browser closed the campus', 'It probably ran out of memory, and the page reloaded by itself. Close other tabs and apps before you try again.', 'Load the campus');
+  }
+  if (!review) loading.open();
   void loading.stage('download');
-  import('./main').catch((error) => {
+  try {
+    await import('./main');
+  } catch (error) {
     console.error('The game could not be downloaded.', error);
-    loading.fail();
-  });
-} else {
-  loading.fail('This browser can’t show the campus, because WebGL 2 is missing or turned off. Update the browser, turn on hardware acceleration, or try another device.');
+    loading.fail({ kind: 'error', error });
+  }
 }
+void start();
 
 // Vercel Web Analytics counts visits without cookies. Vercel serves this script, so it only exists on the live site.
 if (import.meta.env.PROD) {

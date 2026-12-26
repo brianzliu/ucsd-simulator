@@ -1,5 +1,6 @@
-import { letGo } from './letGo';
 import * as THREE from 'three';
+import { letGo } from './letGo';
+import { phoneTexture } from './phoneTextures';
 import { fetchImage } from './download';
 
 /**
@@ -16,7 +17,7 @@ const SIZE = 1024;
 const DEPTH = 6;
 
 /** Shared by every ground material, so the texture may arrive after they compile. */
-export const groundDetailUniforms = { uGroundDetail: { value: neutral() as THREE.DataArrayTexture } };
+export const groundDetailUniforms = { uGroundDetail: { value: neutral() as THREE.Texture } };
 
 function neutral(): THREE.DataArrayTexture {
   const flat = new Uint8Array(DEPTH * 4);
@@ -31,6 +32,8 @@ let loading: Promise<void> | undefined;
 /** Loads the scans once. Ground materials show plain colours until it settles. */
 export function loadGroundDetail(): Promise<void> {
   if (typeof document === 'undefined') return Promise.resolve();
+  const packed = phoneTexture('ground');
+  if (packed) { groundDetailUniforms.uGroundDetail.value = packed; return Promise.resolve(); }
   loading ??= (async () => {
     const [surface, chroma] = await Promise.all([fetchImage('/textures/ground/surface.webp'), fetchImage('/textures/ground/chroma.webp')]);
     const canvas = document.createElement('canvas');
