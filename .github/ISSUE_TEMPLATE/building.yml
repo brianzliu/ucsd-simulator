@@ -1,0 +1,30 @@
+name: Detail a building
+description: Claim any building you want to make look like the real one, or share photos for someone else to build from
+title: "Building: "
+labels: [building]
+body:
+  - type: input
+    id: building
+    attributes:
+      label: Which building?
+      placeholder: Center Hall
+    validations: { required: true }
+  - type: dropdown
+    id: role
+    attributes:
+      label: How would you like to help?
+      options:
+        - I want to build it
+        - I have photos or details for someone else to build from
+        - I'd like someone to build it
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: What should it look like?
+      description: Windows, doors, materials, roof, signs. Only add photos you took yourself, without recognisable faces. Link to any others.
+  - type: input
+    id: credit
+    attributes:
+      label: Name for the game's credits (optional)
+      description: Your name, a nickname or your GitHub user name. Leave it empty if you don't want to be listed.

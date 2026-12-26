@@ -1,0 +1,126 @@
+/*
+ * Playing by touch. The thumbs need the lower corners: the stick on the left, the buttons on the right.
+ * The map and the time move up to the right, and prompts become buttons that come out of the right edge.
+ */
+.touch-stick, .touch-actions, .touch-only { display: none; }
+.touch .touch-only { display: revert; }
+.touch :is(kbd, .keys-only, .hud-hint, .hud-gear-num) { display: none; }
+
+.touch .hud-root {
+  --map: 104px;
+  --right: env(safe-area-inset-right, 0px);
+  --gears: calc(50px + var(--foot));
+}
+
+.touch .touch-stick {
+  position: absolute;
+  bottom: calc(var(--foot) + 40px);
+  left: calc(env(safe-area-inset-left, 0px) + 32px);
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  outline: 1px solid var(--ink);
+  background: rgb(11 31 75 / 30%);
+}
+.touch-stick i { width: 52px; height: 52px; border-radius: 50%; background: var(--foam); }
+.touch-stick.held i { background: var(--pacific); outline: 3px solid #fff; }
+
+.touch .touch-actions { display: grid; gap: 3px; margin-top: 3px; margin-bottom: 3px; }
+.touch-actions button {
+  min-width: 7.2rem;
+  min-height: 52px;
+  border: 0;
+  padding: 0.3em var(--edge) 0.35em 1em;
+  background: var(--foam);
+  color: var(--ink);
+  font: 600 1.1rem/1.2 var(--font);
+  text-align: left;
+  pointer-events: auto;
+  touch-action: none;
+}
+.touch-actions .main { min-height: 60px; }
+.touch-actions button:active, .touch-actions [aria-pressed='true'] { background: var(--pacific); color: #fff; }
+.touch .hud-gear { width: 48px; aspect-ratio: auto; height: 50px; }
+.touch .hud-gears { padding: 0 var(--right) var(--foot) 0; }
+.touch :is(.hud-gears, .hud-radar, .hud-menu button) { touch-action: none; }
+
+/* Taking a seat in a train or bus leaves only looking, and the prompts of the ride. */
+.touch .riding :is(.touch-stick, .hud-moving) { display: none; }
+
+/* ---- Where and when, in the top right corner ---- */
+.touch .hud-where { top: env(safe-area-inset-top, 0px); right: var(--right); bottom: auto; left: auto; display: grid; justify-items: end; }
+.touch .hud-radar { order: -1; width: var(--map); }
+.touch .hud-where > p { line-height: 1.4; }
+.touch #hud-place { display: none; }
+.touch .hud-arrival { position: fixed; bottom: calc(var(--foot) + 23.5rem); left: 0; max-width: 100vw; --tape-in: var(--edge); }
+.touch .hud-menu { top: calc(env(safe-area-inset-top, 0px) + var(--map) + 2.1rem); }
+.touch .hud-menu button { min-height: 44px; }
+.touch .hud-now { width: calc(100vw - var(--map) - 12px); }
+
+/* ---- Prompts are buttons ---- */
+.touch :is(.hud-prompts, .story-prompt) {
+  --above: calc(var(--foot) + 12rem);
+  right: 0;
+  bottom: var(--above);
+  left: auto;
+  justify-items: end;
+  max-width: 100vw;
+  transform: none;
+}
+.touch .key-prompt { flex-direction: column; align-items: flex-end; gap: 3px; max-width: none; font-size: 1.1rem; }
+.touch .key-prompt > span { min-height: 0; padding: 0.4em var(--edge) 0.45em 1em; }
+.touch .key-prompt > span:has(kbd) { min-height: 50px; background: var(--pacific); color: #fff; pointer-events: auto; touch-action: none; cursor: pointer; }
+.touch .key-prompt > span:has(kbd):active { background: var(--ink); }
+.touch .ride-strip { padding-right: var(--edge); }
+.touch :is(.hud-root:has([data-mode='jetpack'].active) .hud-prompts, body:has(.hud-gear[data-mode='jetpack'].active) .story-prompt) { --above: calc(var(--foot) + 15.6rem); }
+.touch .hud-root.riding .hud-prompts { --above: calc(var(--foot) + 1.6rem); }
+/* The story's prompt stands above those of doors, rides and passers-by. */
+.touch body:has(.hud-prompts .visible) .story-prompt { bottom: calc(var(--foot) + 19rem); }
+.touch .story-bark, .touch body:has(.hud-prompts .visible) .story-bark { bottom: calc(var(--foot) + 25rem); }
+
+/* ---- Conversations and panels ---- */
+.touch .talk-replies button { min-height: 48px; padding-left: 1em; }
+.touch .talk-replies button:focus:not(:active, :disabled) { background: var(--mist); color: var(--ink); outline: 0; box-shadow: none; }
+.touch .story-next { min-height: 44px; padding: 0.4em 1em; background: var(--pacific); color: #fff; }
+.touch .narration .story-next { background: #fff; color: var(--ink); }
+.touch .hud-npc-tools .button { min-height: 44px; }
+.touch .game-controls dl > div { min-height: 2.9rem; padding-block: 0.35rem; }
+.touch .game-controls dd { flex: 0 1 auto; text-align: right; }
+.touch .game-controls .button-row { margin-top: 0.4rem; }
+
+/* Something tapped keeps the hover colour until the next tap. */
+@media (hover: none) {
+  .button:hover:not(.primary, [aria-expanded='true']) { background: var(--mist); color: var(--ink); }
+  .hud-map-toolbar .button:hover:not(.primary) { background: var(--foam); }
+  .hud-menu button:hover { background: var(--foam); color: var(--ink); }
+  .hud-gear:hover:not(.active) { background: transparent; }
+}
+
+/* ---- A phone held sideways ---- */
+@media (max-height: 520px) {
+  .touch .hud-root { --map: 88px; }
+  .touch .hud-now { width: min(27rem, 46vw); gap: 6px; }
+  .touch .hud-menu { top: env(safe-area-inset-top, 0px); right: calc(var(--right) + var(--map) + 3px); grid-auto-flow: column; }
+  .touch .hud-menu button { padding-right: 0.8em; }
+  .touch .touch-stick { bottom: calc(var(--foot) + 20px); }
+  .touch .touch-actions button { min-height: 46px; }
+  .touch .touch-actions .main { min-height: 52px; }
+  .touch :is(.hud-prompts, .story-prompt) { right: auto; left: 50%; justify-items: center; transform: translateX(-50%); --above: calc(var(--foot) + 12px); }
+  .touch .hud-root:has([data-mode='jetpack'].active) .hud-prompts,
+  .touch body:has(.hud-gear[data-mode='jetpack'].active) .story-prompt,
+  .touch .hud-root.riding .hud-prompts { --above: calc(var(--foot) + 12px); }
+  .touch .key-prompt { flex-flow: row wrap; justify-content: center; width: max-content; max-width: calc(100vw - 2 * var(--edge) - 20rem); }
+  .touch .riding .key-prompt { max-width: 92vw; }
+  .touch .key-prompt > span { padding-inline: 1em; }
+  .touch .ride-strip { padding-inline: 0.9em; }
+  .touch :is(.npc-talking, body:has(.story-dialogue:not([hidden]))) .hud-toast { display: none; }
+  .touch .hud-arrival { bottom: calc(var(--foot) + 10.5rem); }
+  .touch .talk { padding-bottom: calc(0.7rem + var(--foot)); }
+  .touch .talk-replies button { min-height: 44px; }
+  .touch .talk-replies button > span { padding-block: 0.3em; }
+  .touch body:has(.hud-prompts .visible) .story-prompt { bottom: calc(var(--foot) + 7.4rem); }
+  .touch .story-bark, .touch body:has(.hud-prompts .visible) .story-bark { bottom: calc(var(--foot) + 10.8rem); }
+}

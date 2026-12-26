@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "terrain": {
+    "demSource": "data/raw/usgs_ned10m_dem.json",
+    "meshSizeMeters": 4200,
+    "meshSegments": 240,
+    "preserveGeiselOriginZero": true,
+    "landmarkPlateauBlendRadius": 26,
+    "coastalTransitionX": -1420,
+    "seabedDepthMeters": 18,
+    "worldBounds": {
+      "minX": -2400,
+      "maxX": 1320,
+      "minZ": -1400,
+      "maxZ": 2100
+    }
+  },
+  "buildings": {
+    "osmSource": "data/raw/osm_ucsd.json",
+    "minAreaSqM": 90,
+    "maxBuildings": 750,
+    "prioritizeCoreCampus": true,
+    "maxOffCampusUnnamedBuildings": 60,
+    "campusCoreBounds": {
+      "main": { "minX": -1050, "maxX": 650, "minZ": -900, "maxZ": 1200 },
+      "sio": { "minX": -1750, "maxX": -1000, "minZ": 900, "maxZ": 1800 },
+      "eastCampus": { "minX": 650, "maxX": 1300, "minZ": -800, "maxZ": 1000 }
+    },
+    "defaultStoryHeightMeters": 3.8,
+    "maxUnleveledOsmHeightMeters": 36,
+    "defaultStoriesByType": {
+      "university": 3,
+      "college": 3,
+      "dormitory": 5,
+      "residential": 4,
+      "apartments": 5,
+      "parking": 4,
+      "hospital": 6,
+      "commercial": 2,
+      "retail": 1,
+      "hotel": 5,
+      "roof": 1,
+      "yes": 2
+    },
+    "landmarkOverlapThresholdMeters": 24,
+    "curatedNameDedupeRadiusMeters": 650,
+    "requireNameMatchForNamedProximityDedupe": true,
+    "preferOsmGeometryForNonLandmarks": true,
+    "includeUnnamedBuildings": true,
+    "enablePolygonExtrusion": true,
+    "enableDoorPortalsForNamedBuildings": true,
+    "enableInstancedPortalBeacons": true
+  },
+  "paths": {
+    "osmSource": "data/raw/osm_ucsd.json",
+    "minPathLengthMeters": 25,
+    "maxOsmPaths": 420,
+    "prioritizeCoreCampus": true,
+    "includeHighwayTypes": [
+      "primary",
+      "primary_link",
+      "secondary",
+      "secondary_link",
+      "tertiary",
+      "unclassified",
+      "residential",
+      "living_street",
+      "pedestrian",
+      "footway",
+      "cycleway",
+      "path"
+    ],
+    "excludeServiceDriveways": true,
+    "simplifyToleranceMeters": 2.5
+  }
+}

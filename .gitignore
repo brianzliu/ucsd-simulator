@@ -1,0 +1,46 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.vercel
+map-agents/building-runs/
+
+.env
+
+# Raw survey rasters are large and regenerable via `scripts/fetch_*` / `scripts/build_1m_dem_asset.py`.
+data/raw/*.tif
+data/raw/naip_*.png
+
+# Local survey files. The game runs without them.
+data/raw/ucsd_*
+data/raw/lidar_building_heights.json
+map-agents/resources/building_inventory.json
+
+# Photogrammetry and laser scans.
+*.ply
+*.las
+*.laz
+*.npz
+*.npy
+
+# Local bug-report state written by the dev server (`/api/bug-reports`).
+data/bug_reports.json
+data/bug_screenshots/
+
+# Aerial tiles, outlines and rasters used by scripts/build_land_cover.py.
+data/raw/land_cover/
+
+# Reference photographs, plans and renders stay on your machine: most belong to other people.
+# Record where each came from in the area's refs/SOURCES.md instead.
+map-agents/**/*.jpg
+map-agents/**/*.JPG
+map-agents/**/*.jpeg
+map-agents/**/*.png
+map-agents/**/*.webp
+map-agents/**/*.pdf
+map-agents/areas/seventh/trace/site-trace.svg
+
+# Trailers and other local videos in the project folder.
+/*.mp4
+/dist.png
+/scratchpad/

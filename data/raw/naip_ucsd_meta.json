@@ -1,0 +1,21 @@
+{
+  "source": "USGS NAIP Imagery (imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer)",
+  "fetchedAt": "2026-11-30T11:21:23.085Z",
+  "sizePx": 2048,
+  "metersPerPixel": 2.0508,
+  "worldBounds": {
+    "minX": -2550,
+    "maxX": 1650,
+    "minZ": -1850,
+    "maxZ": 2350,
+    "centerX": -450,
+    "centerZ": 250,
+    "sizeMeters": 4200
+  },
+  "geoBounds": {
+    "minLat": 32.85997,
+    "maxLat": 32.897842,
+    "minLon": -117.264929,
+    "maxLon": -117.219999
+  }
+}

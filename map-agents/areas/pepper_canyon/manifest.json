@@ -1,0 +1,534 @@
+{
+  "districtId": "pepper_canyon",
+  "name": "Pepper Canyon & Transit",
+  "centerWorld": {
+    "x": 4.7,
+    "z": 417.0
+  },
+  "radiusMeters": 190,
+  "aerialReference": "map-agents/areas/pepper_canyon/aerial_ref.png",
+  "aerialWorldSpanMeters": 475.0,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=pepper_canyon&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=pepper_canyon&view=oblique"
+  },
+  "buildingCount": 82,
+  "lidarHeightCount": 68,
+  "treeCount": 336,
+  "topTreeSpecies": [
+    [
+      "Sugar Gum",
+      254
+    ],
+    [
+      "Chinese Elm",
+      52
+    ],
+    [
+      "California Sycamore",
+      14
+    ],
+    [
+      "Indian Laurel Fig",
+      5
+    ],
+    [
+      "Torrey Pine",
+      4
+    ],
+    [
+      "Coral Tree",
+      3
+    ],
+    [
+      "Jacaranda",
+      2
+    ],
+    [
+      "Mexican Fan Palm",
+      1
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "pepper_canyon_hall",
+      "name": "Pepper Canyon Hall",
+      "heightMeters": 13,
+      "stories": 3,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "epstein_amphitheater",
+      "name": "Epstein Family Amphitheater",
+      "heightMeters": 14,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "trolley_station",
+      "name": "UC San Diego Central Campus Trolley Station",
+      "heightMeters": 9,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "pepper_canyon_west_tower",
+      "name": "Pepper Canyon West Living & Learning Tower",
+      "heightMeters": 68,
+      "stories": 22,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_va_medical_center_449875234",
+      "name": "VA Medical Center",
+      "heightMeters": 26.6,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_cellular_and_molecular_medicine_east_31818522",
+      "name": "Cellular and Molecular Medicine East",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_biomedical_sciences_building_31842565",
+      "name": "Biomedical Sciences Building",
+      "heightMeters": 29.9,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_wongavery_library_42854054",
+      "name": "WongAvery Library",
+      "heightMeters": 29.9,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_conrad_prebys_music_center_15074291",
+      "name": "Conrad Prebys Music Center",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_rya_1263054988",
+      "name": "Rya",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_biomedical_research_facility_ii_brf__103615500",
+      "name": "Biomedical Research Facility II (BRF II)",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_vela_1263054989",
+      "name": "Vela",
+      "heightMeters": 70.1,
+      "stories": 23,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_leichtag_family_foundation_biomedica_31819120",
+      "name": "Leichtag Family Foundation Biomedical Research Building",
+      "heightMeters": 29.9,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_medical_education_and_telemedicine_b_130101300",
+      "name": "Medical Education and Telemedicine Building",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_student_success_building_1423937815",
+      "name": "Student Success Building",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_the_strauss_1423937816",
+      "name": "The Strauss",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_medical_teaching_31840070",
+      "name": "Medical Teaching",
+      "heightMeters": 29.9,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_student_center_139958506",
+      "name": "Student Center",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_skaggs_school_of_pharmacy_and_pharma_103615499",
+      "name": "Skaggs School of Pharmacy and Pharmaceutical Sciences",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_stein_clinical_research_15068156",
+      "name": "Stein Clinical Research",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_student_health_and_well_being_buildi_1423937814",
+      "name": "Student Health and Well-Being Building",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_triton_parking_structure_1423937818",
+      "name": "Triton Parking Structure",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_409_university_center_31816327",
+      "name": "409 University Center",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_central_research_services_facility_362880551",
+      "name": "Central Research Services Facility",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_school_of_medicine_building_4_31818737",
+      "name": "School of Medicine Building 4",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_visual_arts_facility_building_2_31843857",
+      "name": "Visual Arts Facility - Building 2",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_guava_964484490",
+      "name": "Guava",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_1700_31843591",
+      "name": "1700",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_a_31844360",
+      "name": "A",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_c_581651691",
+      "name": "C",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_career_services_center_31819178",
+      "name": "Career Services Center",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_400_31810537",
+      "name": "400",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_1500_911401518",
+      "name": "1500",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_school_of_medicine_building_1_31844239",
+      "name": "School of Medicine Building 1",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_100_911401516",
+      "name": "100",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_medical_genetics_31816878",
+      "name": "Medical Genetics",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_stage_room_at_the_pub_99148767",
+      "name": "Stage Room at the Pub",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_900_31844002",
+      "name": "900",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_e_585267153",
+      "name": "E",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_b_581651690",
+      "name": "B",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_d_585267154",
+      "name": "D",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_visual_arts_facility_building_4_31841431",
+      "name": "Visual Arts Facility - Building 4",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_1600_31842936",
+      "name": "1600",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_965_university_center_566764805",
+      "name": "965 University Center",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_school_of_medicine_building_2_31816463",
+      "name": "School of Medicine Building 2",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_triton_alumni_and_welcome_center_1423937817",
+      "name": "Triton Alumni and Welcome Center",
+      "heightMeters": 18.3,
+      "stories": 6,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_1100_31844295",
+      "name": "1100",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_1200_31839344",
+      "name": "1200",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_1400_31816432",
+      "name": "1400",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_1000_31843377",
+      "name": "1000",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_lodge_585280407",
+      "name": "Lodge",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_visual_arts_facility_building_3_31842162",
+      "name": "Visual Arts Facility - Building 3",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_800_31816857",
+      "name": "800",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_holly_964484491",
+      "name": "Holly",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_300_31842149",
+      "name": "300",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_1800_31843608",
+      "name": "1800",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_pepper_canyon_assistant_dean_s_resid_31819817",
+      "name": "Pepper Canyon Assistant Dean's Residence",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_laurel_964484494",
+      "name": "Laurel",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_jacaranda_964484492",
+      "name": "Jacaranda",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_1300_911401519",
+      "name": "1300",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    }
+  ]
+}

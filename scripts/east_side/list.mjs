@@ -1,0 +1,25 @@
+import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';
+const root=process.cwd();const esbuild=await import(pathToFileURL(root+'/node_modules/esbuild/lib/main.js').href);
+const out=root+'/.tmp_list.mjs';
+await (esbuild.build??esbuild.default.build)({stdin:{contents:`export { PATHS, BUILDINGS } from './src/world/campusData';export { geoToWorld } from './src/world/projection';export {sampleElevation} from './src/world/terrain';`,resolveDir:root,loader:'ts'},bundle:true,format:'esm',platform:'node',external:['three'],outfile:out,logLevel:'error'});
+const w=await import(pathToFileURL(out).href);fs.unlinkSync(out);
+const ids=new Set(JSON.parse(fs.readFileSync('public/building-meshes/index.json')).buildings.map(b=>b.id));
+const rec=JSON.stringify(JSON.parse(fs.readFileSync('src/world/buildingPipeline/recipes.json')));
+let src='';const walk=d=>{for(const f of fs.readdirSync(d)){const p=d+'/'+f;if(fs.statSync(p).isDirectory()){walk(p)}else if(/\.ts$/.test(f)&&!p.includes('eastSide'))src+=fs.readFileSync(p,'utf8')}};walk('src/world/districts');
+const r=v=>Math.round(v*10)/10;
+const osm=JSON.parse(fs.readFileSync('data/raw/osm_ucsd.json')).buildings;const tags=new Map(osm.map(e=>[e.osmId,{building:e.buildingType+'/'+e.amenity+'/L'+e.levels}]));
+const list=[];
+for(const b of w.BUILDINGS){if(ids.has(b.id)||b.landmarkKind)continue;
+ const bare=b.id.replace(/^osm_/,'');
+ if(src.includes(b.id)||(bare.length>3&&src.includes(`'${bare}'`))||(bare.length>3&&src.includes(bare+':'))||rec.includes(`"${b.id}"`))continue;
+ const o=w.geoToWorld(b.coord,0);
+ const ring=(b.footprint??[]).map(p=>{const q=w.geoToWorld(p,0);return [r(q.x),r(q.z)]});
+ let a=0;ring.forEach(([x,z],i)=>{const [X,Z]=ring[(i+1)%ring.length];a+=x*Z-X*z});a=Math.abs(a/2)||b.width*b.depth;
+ list.push({id:b.id,name:b.name,x:r(o.x),z:r(o.z),w:r(b.width),d:r(b.depth),h:r(b.height),st:b.stories,src:b.heightSource,style:b.style,area:Math.round(a),n:ring.length,ring,add:b.additionalFootprints?.length??0,roof:b.roofColor?.toString(16),rk:b.roofKind,portals:b.doorPortals.length,osm:b.osmId,tags:tags.get(b.osmId)});
+}
+const mine=list.filter(b=>!(b.x<800&&b.z<850)||b.z<-900);
+fs.writeFileSync(process.argv[2],JSON.stringify(mine));
+fs.writeFileSync(process.argv[2]+'.all',JSON.stringify(w.BUILDINGS.map(b=>{const o=w.geoToWorld(b.coord,0);return{id:b.id,name:b.name,x:o.x,z:o.z,ring:(b.footprint??[]).map(p=>{const q=w.geoToWorld(p,0);return [r(q.x),r(q.z)]})}})));
+fs.writeFileSync(process.argv[2]+'.paths',JSON.stringify(w.PATHS.map(p=>({id:p.id,name:p.name,surface:p.surface,w:p.widthMeters,road:!!p.road,pts:p.points.map(g=>{const q=w.geoToWorld(g,0);return [r(q.x),r(q.z)]})}))));
+console.log(list.length,mine.length);
+for(const b of mine.sort((a,b)=>a.z-b.z))console.log([b.id.slice(4),b.x,b.z,b.w+'x'+b.d,'h'+b.h,'s'+b.st,'A'+b.area,'n'+b.n,b.src,b.roof,b.rk,b.portals,b.tags?.building,b.tags?.['addr:housenumber']??'',b.tags?.['addr:street']??''].join('|'));

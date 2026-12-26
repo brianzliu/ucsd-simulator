@@ -1,0 +1,10 @@
+{
+  "districtId": "sio",
+  "name": "Scripps Institution of Oceanography",
+  "hasRenderedScreenshot": false,
+  "aerialVegetationFraction": 0.5511,
+  "buildingCount": 126,
+  "lidarCoveragePct": 39.7,
+  "treeCount": 242,
+  "needsScreenshotCheck": true
+}

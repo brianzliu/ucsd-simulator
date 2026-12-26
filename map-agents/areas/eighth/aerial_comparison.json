@@ -1,0 +1,10 @@
+{
+  "districtId": "eighth",
+  "name": "Eighth College",
+  "hasRenderedScreenshot": false,
+  "aerialVegetationFraction": 0.2964,
+  "buildingCount": 124,
+  "lidarCoveragePct": 11.3,
+  "treeCount": 271,
+  "needsScreenshotCheck": true
+}

@@ -1,0 +1,526 @@
+{
+  "districtId": "east_campus",
+  "name": "East Campus Health & Science",
+  "centerWorld": {
+    "x": 1033.0,
+    "z": 372.6
+  },
+  "radiusMeters": 280,
+  "aerialReference": "map-agents/areas/east_campus/aerial_ref.png",
+  "aerialWorldSpanMeters": 700.0,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=east_campus&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=east_campus&view=oblique"
+  },
+  "buildingCount": 100,
+  "lidarHeightCount": 32,
+  "treeCount": 242,
+  "topTreeSpecies": [
+    [
+      "California Sycamore",
+      102
+    ],
+    [
+      "Sugar Gum",
+      80
+    ],
+    [
+      "Torrey Pine",
+      29
+    ],
+    [
+      "Lemon-Scented Gum",
+      20
+    ],
+    [
+      "Sydney Golden Wattle",
+      6
+    ],
+    [
+      "Valley Oak",
+      5
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "osm_the_john_m_and_sally_b_thornton_hosp_31842883",
+      "name": "The John M and Sally B Thornton Hospital",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_campus_point_parking_structure_6729677",
+      "name": "Campus Point Parking Structure",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_qualcomm_bb_31842463",
+      "name": "Qualcomm BB",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_altman_clinical_and_translational_re_8725479",
+      "name": "Altman Clinical and Translational Research Institute",
+      "heightMeters": 29.9,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_jacobs_medical_center_370126090",
+      "name": "Jacobs Medical Center",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_scripps_parking_garage_c_454684039",
+      "name": "Scripps Parking Garage C",
+      "heightMeters": 26.6,
+      "stories": 7,
+      "style": "brutalist",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_scripps_parking_garage_b_179978708",
+      "name": "Scripps Parking Garage B",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "brutalist",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_spinal_cord_injury_building_1294794937",
+      "name": "Spinal Cord Injury Building",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_sulpizio_cardiovascular_center_332225880",
+      "name": "Sulpizio Cardiovascular Center",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_electric_shop_31842784",
+      "name": "Electric Shop",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_brisa_605106219",
+      "name": "Brisa",
+      "heightMeters": 21.3,
+      "stories": 7,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_spinal_cord_injury_building_39337936",
+      "name": "Spinal Cord Injury Building",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_east_campus_utility_plant_455148510",
+      "name": "East Campus Utility Plant",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_one_miramar_street_building_4_234850952",
+      "name": "One Miramar Street, building 4",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_one_miramar_parking_structure_234850625",
+      "name": "One Miramar Parking Structure",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_one_miramar_street_building_2_234850789",
+      "name": "One Miramar Street, building 2",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_one_miramar_street_building_3_234850944",
+      "name": "One Miramar Street, building 3",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_east_campus_office_building_370126097",
+      "name": "East Campus Office Building",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_ximed_building_179979906",
+      "name": "XIMED Building",
+      "heightMeters": 30.4,
+      "stories": 8,
+      "style": "stucco_modern",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_viento_605106218",
+      "name": "Viento",
+      "heightMeters": 36.6,
+      "stories": 12,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_one_miramar_street_building_1_234850739",
+      "name": "One Miramar Street, building 1",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_perlman_ambulatory_care_center_31841369",
+      "name": "Perlman Ambulatory Care Center",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_veterans_medical_research_foundation_733429712",
+      "name": "Veterans Medical Research Foundation",
+      "heightMeters": 26.6,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_sheraton_la_jolla_hotel_6089138",
+      "name": "Sheraton La Jolla Hotel",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_administration_building_770906387",
+      "name": "Administration Building",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_csc_fleet_services_31810081",
+      "name": "CSC Fleet Services",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_street_corner_urban_market_765872086",
+      "name": "Street Corner Urban Market",
+      "heightMeters": 3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_200_911401515",
+      "name": "200",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_i_5_switch_station_913007447",
+      "name": "I-5 Switch Station",
+      "heightMeters": 4.6,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_residential_services_building_234850953",
+      "name": "Residential Services Building",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_hyatt_regency_la_jolla_at_aventine_31818137",
+      "name": "Hyatt Regency La Jolla at Aventine",
+      "heightMeters": 64.6,
+      "stories": 17,
+      "style": "stucco_modern",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_la_jolla_medical_surgical_center_31842272",
+      "name": "La Jolla Medical & Surgical Center",
+      "heightMeters": 26.6,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_san_diego_california_temple_33647441",
+      "name": "San Diego California Temple",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_verano_fitness_center_51129926",
+      "name": "Verano Fitness Center",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_559995281",
+      "name": "OSM Building (hospital)",
+      "heightMeters": 26.6,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_781452528",
+      "name": "OSM Building (parking)",
+      "heightMeters": 19,
+      "stories": 5,
+      "style": "brutalist",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_bldg_1076434094",
+      "name": "OSM Building (hospital)",
+      "heightMeters": 26.6,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_559995280",
+      "name": "OSM Building (hospital)",
+      "heightMeters": 22.8,
+      "stories": 6,
+      "style": "glass_tech",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_bldg_560001225",
+      "name": "OSM Building (hospital)",
+      "heightMeters": 26.6,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_275142186",
+      "name": "OSM Building (apartments)",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1353960172",
+      "name": "OSM Building (grandstand)",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_275142179",
+      "name": "OSM Building (apartments)",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_275142167",
+      "name": "OSM Building (apartments)",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1075921946",
+      "name": "OSM Building (construction)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_31817205",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_31800491",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_560001223",
+      "name": "OSM Building (industrial)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_781452538",
+      "name": "OSM Building (yes)",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_454684040",
+      "name": "OSM Building (yes)",
+      "heightMeters": 11.4,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_bldg_559995286",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_bldg_733429707",
+      "name": "OSM Building (industrial)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_559978233",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_bldg_559995283",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1160099609",
+      "name": "OSM Building (roof)",
+      "heightMeters": 3.8,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_559995282",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1353960174",
+      "name": "OSM Building (yes)",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1001881110",
+      "name": "OSM Building (yes)",
+      "heightMeters": 4.6,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_733429709",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_733429708",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_444171236",
+      "name": "OSM Building (yes)",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    }
+  ]
+}

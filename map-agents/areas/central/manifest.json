@@ -1,0 +1,134 @@
+{
+  "districtId": "central",
+  "name": "Central Campus",
+  "centerWorld": {
+    "x": 23.4,
+    "z": 95.4
+  },
+  "radiusMeters": 220,
+  "aerialReference": "map-agents/areas/central/aerial_ref.png",
+  "aerialWorldSpanMeters": 550.0,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=central&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=central&view=oblique"
+  },
+  "buildingCount": 10,
+  "lidarHeightCount": 3,
+  "treeCount": 467,
+  "topTreeSpecies": [
+    [
+      "Sugar Gum",
+      346
+    ],
+    [
+      "Chinese Elm",
+      74
+    ],
+    [
+      "California Sycamore",
+      21
+    ],
+    [
+      "Torrey Pine",
+      9
+    ],
+    [
+      "Brisbane Box",
+      7
+    ],
+    [
+      "Jacaranda",
+      4
+    ],
+    [
+      "Coral Tree",
+      3
+    ],
+    [
+      "Mexican Fan Palm",
+      2
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "geisel",
+      "name": "Geisel Library",
+      "heightMeters": 35,
+      "stories": 8,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "price_center_west",
+      "name": "Price Center West",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "price_center_east",
+      "name": "Price Center East",
+      "heightMeters": 17.07,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "center_hall",
+      "name": "Center Hall",
+      "heightMeters": 14,
+      "stories": 3,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "solis_hall",
+      "name": "Solis Hall",
+      "heightMeters": 13,
+      "stories": 3,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_student_services_center_31842124",
+      "name": "Student Services Center",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_ida_and_cecil_green_faculty_club_7201001",
+      "name": "Ida and Cecil Green Faculty Club",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_student_health_services_31802320",
+      "name": "Student Health Services",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_chancellor_s_complex_439620064",
+      "name": "Chancellor's Complex",
+      "heightMeters": 11.4,
+      "stories": 3,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_31817284",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    }
+  ]
+}

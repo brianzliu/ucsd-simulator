@@ -1,0 +1,18 @@
+[
+  {"id":"walk_to_south_portal","points":[[5.7,110],[5.7,86],[5.7,60],[5.7,40],[5.7,31],[6.53,33.4]],"startY":3.19,"endY":-0.02,"minY":-0.15,"bidirectional":true},
+  {"id":"forum_to_west_bridge_to_garden","points":[[-14.7,30],[-14.7,36],[-14.7,41],[-14.7,43.5],[-12.8,45.1]],"startY":5.4,"endY":6.58,"minY":5.36,"bidirectional":true},
+  {"id":"forum_to_east_bridge_to_garden","points":[[30.5,30],[30.5,36],[30.5,41],[30.5,42.5]],"startY":5.4,"endY":6.58,"minY":5.36,"bidirectional":true},
+  {"id":"east_entrance","points":[[66,14],[52,13],[40,13],[34,13]],"startY":6.91,"endY":5.4,"minY":5.36,"bidirectional":true},
+  {"id":"west_bridge","points":[[-48.5,3],[-36,3],[-30,3],[-25,3]],"startY":6.72,"endY":5.4,"minY":5.36,"bidirectional":true},
+  {"id":"statue","points":[[-20,22],[-25,22],[-28,19.5]],"startY":5.4,"endY":5.66,"minY":5.36,"bidirectional":false},
+  {"id":"stair_w_up","points":[[-4.8,84],[-4.8,83],[-1.9,72],[-1.9,70]],"startY":2.59,"endY":6.47,"minY":2.55,"bidirectional":true},
+  {"id":"stair_e_up","points":[[18.8,84],[18.8,83],[17.8,72],[17.8,70]],"startY":2.63,"endY":6.49,"minY":2.57,"bidirectional":true},
+  {"id":"garden_and_stair_west","points":[[-12.8,45.1],[-8.3,47.2],[-6.2,50.4],[-3.7,54.8],[-2,59],[-1.2,64.6],[-1.45,68.5],[-1.9,72],[-4.8,83],[0.9,86]],"startY":6.58,"endY":2.69,"minY":2.55,"bidirectional":true},
+  {"id":"garden_and_stair_east","points":[[30.5,41.7],[27.7,44.5],[24.1,46.4],[20.3,50.9],[17.9,54.9],[16.5,60.6],[16.1,65],[16.6,68.6],[17.8,72],[18.8,83],[10.15,86]],"startY":6.58,"endY":2.69,"minY":2.55,"bidirectional":true},
+  {"id":"upper_garden_west","points":[[-12.8,45.1],[-8.3,47.2],[-6.2,50.4],[-3.7,54.8],[-2,59],[-1.2,64.6],[-1.45,68.5],[-1.9,72]],"startY":6.58,"endY":6.46,"minY":6.38,"bidirectional":true},
+  {"id":"upper_garden_east","points":[[30.5,41.7],[27.7,44.5],[24.1,46.4],[20.3,50.9],[17.9,54.9],[16.5,60.6],[16.1,65],[16.6,68.6],[17.8,72]],"startY":6.58,"endY":6.48,"minY":6.38,"bidirectional":true},
+  {"id":"west_apron","points":[[-13.7,31.4],[-13.7,28],[-13.7,24],[-13.7,22.1]],"startY":5.4,"endY":5.4,"minY":5.36,"bidirectional":true},
+  {"id":"east_apron","points":[[26.5,31.4],[26.5,28],[26.5,24],[26.5,22.1]],"startY":5.4,"endY":5.4,"minY":5.36,"bidirectional":true},
+  {"id":"north_forum","points":[[-9,-10.8],[-4,-10.8],[7,-10.8],[17,-10.8],[20,-10.8]],"startY":5.4,"endY":5.4,"minY":5.36,"bidirectional":true},
+  {"id":"ne_canyon_stair_to_east_bridge","points":[[82,-41],[80.3,-36.6],[77.2,-30.8],[73.4,-25],[70,-20.9],[64.9,-16.4],[62.7,-11.9],[62.9,-10.1],[62.6,-4],[62,3],[61.5,9],[61.3,14.2],[58,15],[50,15]],"startY":-3.46,"endY":6.65,"minY":-3.6,"bidirectional":true}
+]

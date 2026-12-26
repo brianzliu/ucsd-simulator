@@ -1,0 +1,166 @@
+{
+  "districtId": "marshall",
+  "name": "Thurgood Marshall College",
+  "centerWorld": {
+    "x": -294.5,
+    "z": -26.6
+  },
+  "radiusMeters": 200,
+  "aerialReference": "map-agents/areas/marshall/aerial_ref.png",
+  "aerialWorldSpanMeters": 500.0,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=marshall&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=marshall&view=oblique"
+  },
+  "buildingCount": 14,
+  "lidarHeightCount": 10,
+  "treeCount": 291,
+  "topTreeSpecies": [
+    [
+      "Sugar Gum",
+      74
+    ],
+    [
+      "Torrey Pine",
+      54
+    ],
+    [
+      "Chinese Elm",
+      50
+    ],
+    [
+      "California Sycamore",
+      38
+    ],
+    [
+      "Brisbane Box",
+      36
+    ],
+    [
+      "Carrotwood",
+      19
+    ],
+    [
+      "Valley Oak",
+      7
+    ],
+    [
+      "Sydney Golden Wattle",
+      5
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "peterson_hall",
+      "name": "Peterson Hall",
+      "heightMeters": 10,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "marshall_res_1",
+      "name": "Marshall Residence Halls",
+      "heightMeters": 15,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "oceanview_terrace",
+      "name": "Oceanview Terrace",
+      "heightMeters": 12,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "cog_sci_building",
+      "name": "Cognitive Science Building",
+      "heightMeters": 12,
+      "stories": 3,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_coalition_1274990080",
+      "name": "Coalition",
+      "heightMeters": 36,
+      "stories": 10,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_brian_c_malk_hall_1274990078",
+      "name": "Brian C. Malk Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_alianza_1274990079",
+      "name": "Alianza",
+      "heightMeters": 59.2,
+      "stories": 18,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_social_sciences_research_building_31841883",
+      "name": "Social Sciences Research Building",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_arts_and_humanities_893580777",
+      "name": "Arts and Humanities",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_umoja_1274990081",
+      "name": "Umoja",
+      "heightMeters": 51.9,
+      "stories": 16,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_communications_31839391",
+      "name": "Communications",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_social_sciences_public_engagement_bu_893580778",
+      "name": "Social Sciences Public Engagement Building",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_justice_31841304",
+      "name": "Justice",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_human_rights_1125942520",
+      "name": "Human Rights",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "ucsd-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A full-size UC San Diego to walk around in the browser. Unofficial.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "building": "node scripts/building_pipeline.mjs",
+    "typecheck": "tsc --noEmit",
+    "building-mesh": "node scripts/build_survey_mesh.mjs"
+  },
+  "dependencies": {
+    "postprocessing": "^6.36.7",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}

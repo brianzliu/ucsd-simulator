@@ -1,0 +1,10 @@
+{
+  "districtId": "sixth",
+  "name": "Sixth College (NTPLLN)",
+  "hasRenderedScreenshot": false,
+  "aerialVegetationFraction": 0.3463,
+  "buildingCount": 28,
+  "lidarCoveragePct": 17.9,
+  "treeCount": 204,
+  "needsScreenshotCheck": true
+}

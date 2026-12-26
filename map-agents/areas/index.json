@@ -1,0 +1,76 @@
+{
+  "areas": [
+    {
+      "id": "central",
+      "buildings": 10,
+      "lidar": 3,
+      "trees": 467
+    },
+    {
+      "id": "revelle",
+      "buildings": 67,
+      "lidar": 31,
+      "trees": 348
+    },
+    {
+      "id": "muir",
+      "buildings": 43,
+      "lidar": 13,
+      "trees": 226
+    },
+    {
+      "id": "marshall",
+      "buildings": 14,
+      "lidar": 10,
+      "trees": 291
+    },
+    {
+      "id": "warren",
+      "buildings": 42,
+      "lidar": 35,
+      "trees": 510
+    },
+    {
+      "id": "erc",
+      "buildings": 82,
+      "lidar": 31,
+      "trees": 153
+    },
+    {
+      "id": "sixth",
+      "buildings": 28,
+      "lidar": 5,
+      "trees": 204
+    },
+    {
+      "id": "seventh",
+      "buildings": 72,
+      "lidar": 47,
+      "trees": 544
+    },
+    {
+      "id": "eighth",
+      "buildings": 124,
+      "lidar": 14,
+      "trees": 271
+    },
+    {
+      "id": "pepper_canyon",
+      "buildings": 82,
+      "lidar": 68,
+      "trees": 336
+    },
+    {
+      "id": "sio",
+      "buildings": 126,
+      "lidar": 50,
+      "trees": 242
+    },
+    {
+      "id": "east_campus",
+      "buildings": 100,
+      "lidar": 32,
+      "trees": 242
+    }
+  ]
+}

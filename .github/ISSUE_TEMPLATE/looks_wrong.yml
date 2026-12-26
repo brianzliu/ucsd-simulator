@@ -1,0 +1,16 @@
+name: Something looks wrong
+description: A building, path, tree or sign doesn't match the real campus
+labels: [campus]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Where is it?
+      placeholder: South steps of Geisel Library
+    validations: { required: true }
+  - type: textarea
+    id: difference
+    attributes:
+      label: What is different from the real place?
+      description: Add a screenshot of the game. Only add photos you took yourself. Link to any others.
+    validations: { required: true }

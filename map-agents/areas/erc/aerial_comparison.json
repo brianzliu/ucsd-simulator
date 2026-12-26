@@ -1,0 +1,10 @@
+{
+  "districtId": "erc",
+  "name": "Eleanor Roosevelt College",
+  "hasRenderedScreenshot": false,
+  "aerialVegetationFraction": 0.3458,
+  "buildingCount": 82,
+  "lidarCoveragePct": 37.8,
+  "treeCount": 153,
+  "needsScreenshotCheck": true
+}

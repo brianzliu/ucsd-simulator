@@ -1,0 +1,526 @@
+{
+  "districtId": "eighth",
+  "name": "Eighth College",
+  "centerWorld": {
+    "x": -331.9,
+    "z": 1038.0
+  },
+  "radiusMeters": 185,
+  "aerialReference": "map-agents/areas/eighth/aerial_ref.png",
+  "aerialWorldSpanMeters": 462.5,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=eighth&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=eighth&view=oblique"
+  },
+  "buildingCount": 124,
+  "lidarHeightCount": 14,
+  "treeCount": 271,
+  "topTreeSpecies": [
+    [
+      "Sugar Gum",
+      222
+    ],
+    [
+      "Torrey Pine",
+      22
+    ],
+    [
+      "California Sycamore",
+      21
+    ],
+    [
+      "Lemon-Scented Gum",
+      3
+    ],
+    [
+      "Sydney Golden Wattle",
+      2
+    ],
+    [
+      "Valley Oak",
+      1
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "eighth_theatre_tower",
+      "name": "Eighth College Tower (Theatre District)",
+      "heightMeters": 55,
+      "stories": 18,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_survivance_1109903209",
+      "name": "Survivance",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_sheila_and_hughes_potiker_theatre_335148528",
+      "name": "Sheila and Hughes Potiker Theatre",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_rita_atkinson_residences_120908913",
+      "name": "Rita Atkinson Residences",
+      "heightMeters": 27.4,
+      "stories": 9,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_ucsd_extended_studies_1125916343",
+      "name": "UCSD Extended Studies",
+      "heightMeters": 26.6,
+      "stories": 7,
+      "style": "residential_tower",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_mandell_weiss_theatre_31819876",
+      "name": "Mandell Weiss Theatre",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_mandell_weiss_forum_947605124",
+      "name": "Mandell Weiss Forum",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_sankofa_1078326951",
+      "name": "Sankofa",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_pulse_1109903211",
+      "name": "Pulse",
+      "heightMeters": 30.5,
+      "stories": 10,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_molli_and_arthur_wagner_dance_buildi_31816001",
+      "name": "Molli and Arthur Wagner Dance Building",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_theodore_and_adele_shank_theatre_947605125",
+      "name": "Theodore and Adele Shank Theatre",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_azad_1109903210",
+      "name": "Azad",
+      "heightMeters": 27.4,
+      "stories": 9,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_8_11_15_583603027",
+      "name": "8,11,15",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_6_13_17_583603032",
+      "name": "6,13,17",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_7_12_16_583603033",
+      "name": "7,12,16",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_uc_san_diego_health_villa_la_jolla_d_31803057",
+      "name": "UC San Diego Health \u2013 Villa La Jolla Drive",
+      "heightMeters": 26.6,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_29_30_583602242",
+      "name": "29,30",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_19_20_583602243",
+      "name": "19,20",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_21_22_583602244",
+      "name": "21,22",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_27_28_583602245",
+      "name": "27,28",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_23_24_583602246",
+      "name": "23,24",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_25_26_583602247",
+      "name": "25,26",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_che_caf_collective_1468611685",
+      "name": "Che Caf\u00e9 Collective",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_9_583603028",
+      "name": "9",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_10_583603029",
+      "name": "10",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_14_583603030",
+      "name": "14",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_mobil_mart_948293880",
+      "name": "Mobil Mart",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_la_jolla_village_square_shopping_cen_31844357",
+      "name": "La Jolla Village Square Shopping Center",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_whole_foods_market_478380118",
+      "name": "Whole Foods Market",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_nordstrom_rack_627265681",
+      "name": "Nordstrom Rack",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_cvs_pharmacy_31842842",
+      "name": "CVS Pharmacy",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_residence_inn_583603037",
+      "name": "Residence Inn",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_urban_plates_31803382",
+      "name": "Urban Plates",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_32_35_583603263",
+      "name": "32,35",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_31_36_583603262",
+      "name": "31,36",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_33_34_583603264",
+      "name": "33,34",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_chick_fil_a_31802590",
+      "name": "Chick-fil-A",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_uc_cyclery_48654906",
+      "name": "UC Cyclery",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_5_583603034",
+      "name": "5",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_3_583603265",
+      "name": "3",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_1_583603266",
+      "name": "1",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_2_583603267",
+      "name": "2",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_18_583603035",
+      "name": "18",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_4_583603036",
+      "name": "4",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_union_bank_31843323",
+      "name": "Union Bank",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_31818889",
+      "name": "OSM Building (commercial)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_31816792",
+      "name": "OSM Building (commercial)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_54928792",
+      "name": "OSM Building (commercial)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_51371260",
+      "name": "OSM Building (hotel)",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_31818195",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_31840599",
+      "name": "OSM Building (office)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_31841271",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162236",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162280",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162288",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162282",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162295",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162293",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162276",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162327",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    }
+  ]
+}

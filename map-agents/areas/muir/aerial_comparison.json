@@ -1,0 +1,10 @@
+{
+  "districtId": "muir",
+  "name": "John Muir College",
+  "hasRenderedScreenshot": false,
+  "aerialVegetationFraction": 0.3625,
+  "buildingCount": 43,
+  "lidarCoveragePct": 30.2,
+  "treeCount": 226,
+  "needsScreenshotCheck": true
+}

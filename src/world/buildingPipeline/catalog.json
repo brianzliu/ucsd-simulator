@@ -1,0 +1,220 @@
+{
+  "parts": {
+    "cylindrical-led-screen": {
+      "kind": "led-wrap",
+      "material": "triton-led-display",
+      "collision": "none",
+      "description": "Open cylindrical LED display with a Welcome Home graphic. Width and depth are diameters and Y is the bottom."
+    },
+    "solid-wall": {
+      "kind": "box",
+      "material": "concrete",
+      "collision": "solid",
+      "description": "Wall, foundation, beam or rectilinear solid mass (supports pitch/roll)"
+    },
+    "walkable-slab": {
+      "kind": "box",
+      "material": "concrete",
+      "collision": "walkable",
+      "description": "Floor or landing with a walkable top"
+    },
+    "glass-panel": {
+      "kind": "box",
+      "material": "curtain-glass",
+      "collision": "solid",
+      "description": "Glazing panel; add aluminum framing with trim strips"
+    },
+    "trim-strip": {
+      "kind": "box",
+      "material": "aluminum",
+      "collision": "none",
+      "description": "Fascia, mullion, coping or nonstructural finish (supports pitch/roll)"
+    },
+    "fabric-awning": {
+      "kind": "box",
+      "material": "navy",
+      "collision": "none",
+      "description": "Rectilinear shade canopy (supports pitch/roll)"
+    },
+    "round-column": {
+      "kind": "column",
+      "material": "concrete",
+      "collision": "solid",
+      "description": "Circular structural column (supports pitch/roll)"
+    },
+    "gallery": {
+      "kind": "gallery",
+      "material": "concrete",
+      "collision": "walkable",
+      "description": "Continuous gallery slab with fascia, support posts and rail along local positive Z; optional unrailed ends"
+    },
+    "stair-flight": {
+      "kind": "stairs",
+      "material": "concrete",
+      "collision": "walkable",
+      "description": "Walkable steps rising along local positive Z; size specifies stair width, total rise and run"
+    },
+    "octagon-slab": {
+      "kind": "octagon",
+      "material": "geisel-concrete",
+      "collision": "walkable",
+      "description": "Chamfered octagonal floor or terrace slab with walkable top"
+    },
+    "octagon-solid": {
+      "kind": "octagon",
+      "material": "geisel-concrete",
+      "collision": "solid",
+      "description": "Solid chamfered octagonal core, soffit or spandrel tier"
+    },
+    "octagon-glass": {
+      "kind": "octagon",
+      "material": "bronze-glass",
+      "collision": "solid",
+      "description": "Chamfered octagonal curtain-wall glass band"
+    },
+    "walkable-ramp": {
+      "kind": "ramp",
+      "material": "geisel-concrete",
+      "collision": "walkable",
+      "description": "Walkable sloped ramp rising +Y along local +Z; size specifies width, rise and horizontal run"
+    },
+    "steel-beam": {
+      "kind": "box",
+      "material": "steel-dark",
+      "collision": "none",
+      "description": "Structural steel truss, mullion, rib or canopy beam (supports pitch/roll)"
+    },
+    "concrete-bent": {
+      "kind": "box",
+      "material": "geisel-concrete",
+      "collision": "solid",
+      "description": "Angled or vertical structural concrete pier/beam (supports pitch/roll)"
+    },
+    "triton-fountain": {
+      "kind": "triton-fountain",
+      "material": "steel-dark",
+      "collision": "none",
+      "description": "The bronze Triton with curled fish tail, trident and conch, in a circular inset basin with small jets. Set bottom Y to the surveyed paving elevation. Nominal size [4.16,2.88,4.16]."
+    }
+  },
+  "materials": {
+    "triton-led-display": {
+      "color": "#1b3248",
+      "description": "Emissive blue LED display with UC San Diego gold lettering"
+    },
+    "concrete": {
+      "color": "#ddd3be",
+      "texture": "sidewalkConcrete",
+      "description": "Warm exterior concrete"
+    },
+    "dark-concrete": {
+      "color": "#9b958b",
+      "texture": "geiselConcrete",
+      "description": "Darker board-formed architectural concrete"
+    },
+    "price-stone": {
+      "color": "#ffffff",
+      "texture": "priceWestStone",
+      "description": "Photo-referenced Price Center West banded stone"
+    },
+    "price-stucco": {
+      "color": "#ffffff",
+      "texture": "priceEastStucco",
+      "description": "Photo-referenced Price Center East stucco"
+    },
+    "geisel-concrete": {
+      "color": "#ffffff",
+      "texture": "geiselConcrete",
+      "description": "Photo-referenced board-formed concrete"
+    },
+    "catalyst-panels": {
+      "color": "#ffffff",
+      "texture": "catalystPanels",
+      "description": "Photo-referenced concrete and wood panels"
+    },
+    "aluminum": {
+      "color": "#d5d2c9",
+      "description": "Pale aluminum frames and guards"
+    },
+    "steel-dark": {
+      "color": "#393d42",
+      "description": "Dark anodized architectural steel"
+    },
+    "glass": {
+      "color": "#8cbcd4",
+      "description": "Blue-green architectural glass"
+    },
+    "bronze-glass": {
+      "color": "#c6dff0",
+      "texture": "darkBronzeGlass",
+      "description": "Reflective coastal bronze-tinted curtain glass"
+    },
+    "curtain-glass": {
+      "color": "#c8e2f2",
+      "texture": "modernGlassCurtain",
+      "description": "Coastal blue-silver curtain glazing"
+    },
+    "navy": {
+      "color": "#183d72",
+      "description": "Dark blue exterior canopy fabric"
+    },
+    "trolley-blue": {
+      "color": "#0066b2",
+      "description": "MTS Blue Line transit blue"
+    },
+    "tactile-yellow": {
+      "color": "#e5b822",
+      "description": "ADA tactile platform warning strip"
+    },
+    "timber": {
+      "color": "#c6996b",
+      "texture": "pierConcreteTimber",
+      "description": "Warm architectural cedar timber"
+    },
+    "lawn-turf": {
+      "color": "#557d42",
+      "texture": "campusGrass",
+      "description": "Campus lawn turf"
+    },
+    "vggt-geisel-concrete": {
+      "color": "#ffffff",
+      "image": "vggt-geisel-concrete.png",
+      "description": "VGGT-sampled warm sunlit Pereira concrete (sampled #d9dbd8)"
+    },
+    "vggt-geisel-soffit": {
+      "color": "#ffffff",
+      "image": "vggt-geisel-soffit.png",
+      "description": "VGGT-sampled shaded architectural concrete core (sampled #e9e7d9)"
+    },
+    "vggt-geisel-glass": {
+      "color": "#ffffff",
+      "image": "vggt-geisel-glass.png",
+      "description": "VGGT-sampled sky-reflective curtain glazing (sampled #90aec6)"
+    },
+    "geisel-court-glass": {
+      "color": "#2e373d",
+      "description": "Smoked mirror curtain glass of the Birkerts lower-level light courts (reads near black with sky reflections in the 2019 and 2014 photographs)"
+    },
+    "geisel-roof-membrane": {
+      "color": "#827766",
+      "description": "Warm gray weathered roof membrane inside Geisel's concrete fascia"
+    },
+    "vggt-geisel-plaza": {
+      "color": "#ffffff",
+      "image": "vggt-geisel-plaza.png",
+      "description": "VGGT-sampled Forum terrace concrete paving (sampled #d4d0cb)"
+    },
+    "ribbon-glass": {
+      "color": "#567c90",
+      "description": "Smoked blue-grey ribbon glazing"
+    },
+    "pale-roof-metal": {
+      "color": "#e6e5dc",
+      "description": "Off-white Price Center standing seam roof metal and pale edge trim"
+    },
+    "roof-skylight-glass": {
+      "color": "#889f9e",
+      "description": "Muted blue-gray roof glazing, subdivide into alternating panes and mullions"
+    }
+  }
+}

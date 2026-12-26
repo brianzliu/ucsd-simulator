@@ -1,0 +1,99 @@
+{
+  "version": 2,
+  "districtRules": {
+    "central": {
+      "defaultStyle": "brutalist",
+      "primaryColor": "0xc4beb2",
+      "accentColor": "0x182b49",
+      "glassColor": "0x4e6c78"
+    },
+    "revelle": {
+      "defaultStyle": "midcentury_modern",
+      "primaryColor": "0xc9c0ae",
+      "accentColor": "0x2d5a88",
+      "glassColor": "0x526d7a"
+    },
+    "muir": {
+      "defaultStyle": "brutalist",
+      "primaryColor": "0xbab3a6",
+      "accentColor": "0x4d7c47",
+      "glassColor": "0x4a646e"
+    },
+    "marshall": {
+      "defaultStyle": "stucco_modern",
+      "primaryColor": "0xd4c2a5",
+      "accentColor": "0xa63a33",
+      "glassColor": "0x5c8094"
+    },
+    "warren": {
+      "defaultStyle": "glass_tech",
+      "primaryColor": "0xc7ccd1",
+      "accentColor": "0x7c3b4c",
+      "glassColor": "0x6a9ab0"
+    },
+    "erc": {
+      "defaultStyle": "stucco_modern",
+      "primaryColor": "0xd8bfa2",
+      "accentColor": "0xb85a32",
+      "glassColor": "0x5f8296"
+    },
+    "sixth": {
+      "defaultStyle": "residential_tower",
+      "primaryColor": "0xd6cec2",
+      "accentColor": "0x00859b",
+      "glassColor": "0x72a3b8"
+    },
+    "seventh": {
+      "defaultStyle": "residential_tower",
+      "primaryColor": "0xc9c6be",
+      "accentColor": "0xd4a024",
+      "glassColor": "0x6c9bb0"
+    },
+    "eighth": {
+      "defaultStyle": "residential_tower",
+      "primaryColor": "0xd2ccc0",
+      "accentColor": "0x3b7a75",
+      "glassColor": "0x6ea0b2"
+    },
+    "pepper_canyon": {
+      "defaultStyle": "glass_tech",
+      "primaryColor": "0xc4c9cf",
+      "accentColor": "0x0066b2",
+      "glassColor": "0x6798b2"
+    },
+    "sio": {
+      "defaultStyle": "coastal_wood",
+      "primaryColor": "0xb99d7a",
+      "accentColor": "0x1e7694",
+      "glassColor": "0x6c9eb5"
+    },
+    "east_campus": {
+      "defaultStyle": "glass_tech",
+      "primaryColor": "0xc7cdd4",
+      "accentColor": "0x1e5c78",
+      "glassColor": "0x6a9ab0"
+    }
+  },
+  "buildingTypeOverrides": {
+    "hospital": { "style": "glass_tech", "stories": 7 },
+    "parking": { "style": "brutalist", "stories": 5 },
+    "dormitory": { "style": "residential_tower" },
+    "apartments": { "style": "residential_tower" },
+    "residential": { "style": "residential_tower" },
+    "commercial": { "style": "stucco_modern", "stories": 2 },
+    "retail": { "style": "stucco_modern", "stories": 1 },
+    "hotel": { "style": "stucco_modern", "stories": 5 }
+  },
+  "keywordOverrides": [
+    { "pattern": "hospital|medical|health|jacobs medical|thornton|moores|sulpizio|perlman|altman", "style": "glass_tech", "stories": 7 },
+    { "pattern": "parking|structure|garage", "style": "brutalist", "stories": 5 },
+    { "pattern": "hubbs|nierenberg|vaughan|eckart|ritter|scholander|sverdrup|sumner|munk|igpp|birch|aquarium|fisheries|deep sea|marine|scripps institution|scripps pier|scripps seaside|scripps oceanography", "style": "coastal_wood", "stories": 3 },
+    { "pattern": "hotel|inn|hyatt|residence inn|estancia|lodge", "style": "stucco_modern", "stories": 4 },
+    { "pattern": "shopping|retail|market|whole foods|nordstrom|pharmacy|cvs|store|restaurant|cafe|dining|bistro|food|bakery|bank|commercial", "style": "stucco_modern", "stories": 2 },
+    { "pattern": "temple|church|chapel|synagogue|mosque", "style": "stucco_modern", "stories": 2 },
+    { "pattern": "theater|theatre|playhouse|auditorium|concert|music|forum|museum|gallery|arts", "style": "glass_tech", "stories": 3 },
+    { "pattern": "gym|rimac|natatorium|rec|recreation|canyonview|main gym|spanos|track", "style": "athletic_metal" },
+    { "pattern": "lab|engineering|cse|bio|biomed|chem|phys|qualcomm|calit2|atkinson|research|institute|science", "style": "glass_tech", "stories": 4 },
+    { "pattern": "residence hall|apartments|apartment|housing|dorm|dormitory|residential|tower|mesa|alianza|umoja|coalition|brisa|nuevo|tuolumne|tioga|tenaya|argo|blake|catalyst|kaleidoscope|tapestry|village west|village east|international house|north america hall|latin america|africa hall|europe hall|asia hall|earth hall|middle east", "style": "residential_tower" }
+  ]
+}

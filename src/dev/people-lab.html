@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>People lab</title>
+    <style>html, body { margin: 0; height: 100%; background: #111; overflow: hidden } #app { position: fixed; inset: 0 }</style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">import(location.search.includes("studio") ? "/src/dev/peopleStudio.ts" : "/src/dev/peopleLab.ts")</script>
+  </body>
+</html>

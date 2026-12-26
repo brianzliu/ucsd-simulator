@@ -1,0 +1,23 @@
+# Local agent runs, VGGT-Omega reconstructions, and area captures (~2.8 GB, 37k+ files)
+/map-agents/
+
+# Raw survey/LIDAR/satellite datasets and local bug reports (~78 MB; runtime data lives in public/data/)
+/data/
+
+# Local build output (Vercel runs `npm run build` remotely)
+/dist/
+
+# Offline pipeline & data-generation scripts
+/scripts/
+
+# Local environment files, logs, and OS metadata
+.env
+.env.*
+*.log
+.DS_Store
+
+# Trailer renders kept beside the project (too large to upload) and local scratch files
+/*.mp4
+/dist.png
+/scratchpad/
+/.verify-dap.mjs

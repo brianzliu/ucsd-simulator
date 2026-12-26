@@ -1,0 +1,196 @@
+.story-root {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--ink);
+  font: 500 1rem/1.45 var(--font);
+}
+
+/* ---- Tracker ---- */
+.story-tracker { --tape-in: var(--edge); line-height: 1.5; }
+.story-tracker h2 { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.story-tracker small { font: inherit; font-weight: 500; }
+.story-objective { font-size: 1.32rem; font-weight: 700; line-height: 1.42; text-wrap: balance; }
+.story-time { font-size: 2.6rem; font-weight: 700; line-height: 1.26; letter-spacing: -0.02em; }
+.story-time .tape { padding-block: 0 0.04em; }
+.story-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  width: 17rem;
+  max-width: 100%;
+  padding: 0.25em 0.8em 0.3em var(--edge);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+.story-notice i { flex: 1; height: 8px; background: rgb(255 255 255 / 28%); }
+.story-notice b { display: block; height: 100%; background: #ff7aa9; }
+
+/* ---- Prompt, passing remarks ---- */
+.story-prompt { position: absolute; bottom: clamp(20px, 5vh, 56px); left: 50%; transform: translateX(-50%); }
+/* Make room when a door or a passer-by has a prompt too. */
+body:has(.hud-prompts .visible) .story-prompt { bottom: calc(clamp(20px, 5vh, 56px) + 5.6rem); }
+body:has(.hud-prompts .visible) .story-bark { bottom: calc(clamp(20px, 5vh, 56px) + 8.6rem); }
+.story-prompt > span:not(:has(kbd)) { padding-left: 0.75em; font-weight: 500; }
+
+.story-bark {
+  position: absolute;
+  bottom: calc(clamp(20px, 5vh, 56px) + 3.6rem);
+  left: 50%;
+  width: max-content;
+  max-width: min(34rem, 92vw);
+  font-size: 1.22rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.story-bark strong { margin-right: 0.35em; font-weight: 700; color: var(--pacific); }
+
+/* ---- Conversation (the band itself is .talk in gameUi.css) ---- */
+.story-dialogue { cursor: pointer; }
+.story-dialogue.narration { padding-top: 1.5rem; background: var(--ink); color: #fff; }
+.story-dialogue.narration header { display: none; }
+.story-untyped { opacity: 0; }
+.story-next { display: block; margin: 0.5rem 0 0 auto; border: 0; padding: 0.3em 0; background: none; color: inherit; font: 600 1rem/1.3 var(--font); cursor: pointer; }
+.story-next kbd { margin-left: 0.3em; }
+.narration .story-next kbd, .narration .talk-replies kbd { background: #fff; color: var(--ink); }
+
+/* ---- Cards: act titles and time passing ---- */
+.story-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  overflow: hidden;
+  background: var(--ink);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: story-card-leave 1.9s ease both;
+  --tape-in: max(var(--edge), 8vw);
+}
+.story-card.act { background: var(--pacific); animation-duration: 4.6s; }
+.story-card h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); font-weight: 700; line-height: 1.14; letter-spacing: -0.035em; }
+.story-card.act h2 { font-size: clamp(3.2rem, 9.2vw, 9rem); line-height: 1.12; }
+.story-card h2 .tape { padding-block: 0 0.05em; padding-right: 0.25em; }
+.story-card > :not(svg) { position: relative; animation: tape-out 420ms var(--out) both; }
+.story-card > :nth-child(3) { animation-delay: 110ms; }
+.story-card > :nth-child(n + 4) { animation-delay: 200ms; }
+@keyframes story-card-leave { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
+
+.story-reels { position: absolute; right: -5vw; bottom: 0; width: min(74vw, 150vh); fill: var(--ink); }
+.reel-tape { fill: none; stroke: var(--ink); stroke-width: 3; }
+.reel-hub { fill: var(--foam); }
+.reel-tooth { fill: var(--ink); }
+.reel { animation: reel-turn 9s linear infinite; }
+@keyframes reel-turn { to { transform: rotate(-360deg); } }
+
+/* ---- Phone camera: the phone held sideways, its frame at both ends ---- */
+.story-finder { position: absolute; inset: 0; border: solid var(--ink); border-width: 0 max(56px, 7vw); }
+.story-finder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --rule: linear-gradient(rgb(255 255 255 / 55%) 0 0);
+  background:
+    var(--rule) 33.33% 0 / 1px 100%, var(--rule) 66.67% 0 / 1px 100%,
+    var(--rule) 0 33.33% / 100% 1px, var(--rule) 0 66.67% / 100% 1px;
+  background-repeat: no-repeat;
+}
+.story-finder i { position: absolute; inset: 0; width: 76px; height: 76px; margin: auto; border: 3px solid #fff; outline: 1px solid var(--ink); clip-path: polygon(-2px -2px, 24px -2px, 24px 8px, calc(100% - 24px) 8px, calc(100% - 24px) -2px, calc(100% + 2px) -2px, calc(100% + 2px) 24px, calc(100% - 8px) 24px, calc(100% - 8px) calc(100% - 24px), calc(100% + 2px) calc(100% - 24px), calc(100% + 2px) calc(100% + 2px), calc(100% - 24px) calc(100% + 2px), calc(100% - 24px) calc(100% - 8px), 24px calc(100% - 8px), 24px calc(100% + 2px), -2px calc(100% + 2px), -2px calc(100% - 24px), 8px calc(100% - 24px), 8px 24px, -2px 24px); }
+.story-finder p { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; max-width: 34rem; padding-top: 0.15em; font-size: 1.22rem; font-weight: 600; line-height: 1.5; }
+
+.story-photo {
+  position: absolute;
+  top: 16vh;
+  right: 0;
+  width: min(27rem, 72vw);
+  margin: 0;
+  background: var(--foam);
+  animation: story-photo-in 260ms var(--out) both;
+}
+.story-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: solid var(--foam); border-width: 10px 0 0 10px; }
+.story-photo.missed img { filter: grayscale(1); }
+.story-photo figcaption { padding: 0.6rem 0.9rem 0.75rem; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
+@keyframes story-photo-in { from { transform: translateX(100%); } }
+
+/* ---- Panels ---- */
+.story-dialog h2 + p { font-size: 1.1rem; }
+
+.story-code input {
+  display: block;
+  margin: 1.1rem 0 0.5rem;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  padding: 0.05em 0 0.1em 0.3em;
+  background: #fff;
+  color: var(--ink);
+  font: 700 3rem/1.3 var(--font);
+  letter-spacing: 0.3em;
+}
+.strait .story-hint { min-height: 1.45em; margin-block: 0 1rem; color: var(--flare); font-weight: 600; }
+
+.story-journal .sheet-body { display: grid; align-content: start; gap: 2.1rem; }
+.story-journal h3 { margin-bottom: 0.6rem; color: var(--pacific); font-size: 1rem; font-weight: 700; }
+.story-journal ul { display: grid; gap: 1.1rem; padding: 0; list-style: none; }
+.story-journal h4 { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.story-journal h4 small { margin-left: 0.4em; padding: 0.1em 0.5em 0.14em; background: var(--poppy); color: #fff; font-size: 0.85rem; font-weight: 600; }
+.story-journal .story-now { margin: 0.35rem 0; font-size: 1.1rem; font-weight: 600; line-height: 1.5; }
+.story-journal li .button { margin-top: 0.4rem; }
+.story-journal .story-done { gap: 0; }
+.story-journal summary { padding: 0.45rem 0; font-weight: 600; cursor: pointer; }
+.story-journal details p { padding-bottom: 0.6rem; }
+.story-journal .story-tapes { gap: 4px; }
+.story-tapes summary { padding: 0.6rem 0.9rem 0.65rem; background: var(--ink); color: #fff; }
+.story-tapes summary:hover { background: var(--pacific); }
+.story-tapes details p { padding: 0.8rem 0.9rem 1rem; background: var(--mist); }
+.story-journal footer { padding: 0.8rem var(--edge) calc(0.8rem + var(--foot)); background: var(--mist); }
+
+.story-ending {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  padding: max(clamp(28px, 9vh, 120px), env(safe-area-inset-top, 0px)) var(--edge) calc(32px + var(--foot)) max(var(--edge), 8vw);
+  overflow: hidden auto;
+  touch-action: pan-y;
+  background: var(--pacific);
+  color: #fff;
+  pointer-events: auto;
+}
+.story-ending > :not(svg) { position: relative; }
+.story-ending .story-reels { position: fixed; right: auto; left: 52vw; width: 56vw; }
+.story-ending > p { z-index: 1; margin-left: calc(-1 * max(var(--edge), 8vw)); font-size: 1.2rem; line-height: 1.68; --tape-in: max(var(--edge), 8vw); }
+.story-ending h2 { margin: 0 0 1.6rem calc(-1 * max(var(--edge), 8vw)); font-size: clamp(2.8rem, 7vw, 6.4rem); font-weight: 700; line-height: 1.16; letter-spacing: -0.035em; --tape-in: max(var(--edge), 8vw); }
+.story-ending h2 .tape { padding-block: 0 0.05em; padding-right: 0.25em; }
+.story-ending .story-lines { max-width: 40rem; }
+.story-ending .story-lines p + p { margin-top: 0.6rem; }
+.story-ending .story-lines p { font-size: 1.2rem; line-height: 1.45; }
+.story-ending dl { display: flex; flex-wrap: wrap; gap: 4px; margin: 1.3rem 0 1.6rem; }
+.story-ending dl div { display: flex; align-items: baseline; gap: 0.45em; padding: 0.3rem 0.8rem 0.4rem; background: var(--ink); }
+.story-ending dd { font-size: 1.4rem; font-weight: 700; }
+.story-ending .button.primary { background: var(--iceplant); }
+.story-ending .button.primary:hover { background: var(--ink); }
+
+@media (max-width: 640px) {
+  .story-prompt { bottom: calc(clamp(120px, 27vmin, 250px) + 3.4rem); flex-wrap: wrap; justify-content: center; }
+  body:has(.hud-prompts .visible) .story-prompt { bottom: calc(clamp(120px, 27vmin, 250px) + 8.4rem); }
+  body .story-bark { bottom: calc(clamp(120px, 27vmin, 250px) + 9rem); }
+  .story-card.act .story-reels { right: -30vw; width: 150vw; }
+  .story-ending .story-reels { display: none; }
+  html:not(.touch) body:has(.hud-arrival.visible) .story-prompt { bottom: calc(clamp(120px, 27vmin, 250px) + 9rem); }
+  html:not(.touch) body:has(.hud-arrival.visible):has(.hud-prompts .visible) .story-prompt { bottom: calc(clamp(120px, 27vmin, 250px) + 14rem); }
+  html:not(.touch) body:has(.hud-arrival.visible) .story-bark { bottom: calc(clamp(120px, 27vmin, 250px) + 14rem); }
+  .story-finder { border-width: 64px 0; }
+  .story-objective { font-size: 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-root :is(.story-card, .story-card > *, .reel, .story-photo) { animation: none !important; }
+}

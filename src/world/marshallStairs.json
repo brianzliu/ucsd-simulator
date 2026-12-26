@@ -1,0 +1,1004 @@
+{
+ "version": 1,
+ "source": "map-agents/areas/marshall/trace/gen_marshall_stairs.mjs",
+ "flights": [
+  {
+   "id": "oceanview_osm_1125905750",
+   "label": "OceanView Terrace area stair (OSM way/1125905750)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1125905750 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 10,
+   "riserHeight": 0.159,
+   "osmPath": "osm_steps_1125905750",
+   "nodes": [
+    {
+     "x": -450.7,
+     "z": -247.96,
+     "y": 11.94
+    },
+    {
+     "x": -452.67,
+     "z": -247.97,
+     "y": 11.94
+    },
+    {
+     "x": -453.87,
+     "z": -247.97,
+     "y": 11.145
+    },
+    {
+     "x": -455.47,
+     "z": -247.97,
+     "y": 11.145
+    },
+    {
+     "x": -456.67,
+     "z": -247.98,
+     "y": 10.35
+    },
+    {
+     "x": -459.08,
+     "z": -247.98,
+     "y": 10.35
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 5
+    },
+    {
+     "kind": "landing"
+    },
+    {
+     "kind": "stairs",
+     "risers": 5
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "oceanview_osm_1125905752",
+   "label": "OceanView Terrace area stair (OSM way/1125905752)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1125905752 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 5,
+   "riserHeight": 0.178,
+   "osmPath": "osm_steps_1125905752",
+   "nodes": [
+    {
+     "x": -453.87,
+     "z": -237.47,
+     "y": 13.68
+    },
+    {
+     "x": -452.69,
+     "z": -237.48,
+     "y": 13.68
+    },
+    {
+     "x": -451.49,
+     "z": -237.5,
+     "y": 12.79
+    },
+    {
+     "x": -450.04,
+     "z": -237.53,
+     "y": 12.79
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 5
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "oceanview_osm_1125907898",
+   "label": "OceanView Terrace area stair (OSM way/1125907898)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1125907898 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "none",
+   "risers": 3,
+   "riserHeight": 0.14,
+   "osmPath": "osm_steps_1125907898",
+   "nodes": [
+    {
+     "x": -454.28,
+     "z": -191.66,
+     "y": 12.63
+    },
+    {
+     "x": -456.27,
+     "z": -191.91,
+     "y": 12.63
+    },
+    {
+     "x": -456.86,
+     "z": -191.99,
+     "y": 12.21
+    },
+    {
+     "x": -459.3,
+     "z": -192.3,
+     "y": 12.21
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 3
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "oceanview_osm_1125907900_1",
+   "label": "OceanView Terrace area stair (OSM way/1125907900)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1125907900 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 10,
+   "riserHeight": 0.171,
+   "osmPath": "osm_steps_1125907900",
+   "nodes": [
+    {
+     "x": -479.6,
+     "z": -197.8,
+     "y": 10.93
+    },
+    {
+     "x": -479.86,
+     "z": -197.8,
+     "y": 10.93
+    },
+    {
+     "x": -481.06,
+     "z": -197.8,
+     "y": 10.075
+    },
+    {
+     "x": -482.66,
+     "z": -197.8,
+     "y": 10.075
+    },
+    {
+     "x": -483.86,
+     "z": -197.8,
+     "y": 9.22
+    },
+    {
+     "x": -484.18,
+     "z": -197.8,
+     "y": 9.22
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 5
+    },
+    {
+     "kind": "landing"
+    },
+    {
+     "kind": "stairs",
+     "risers": 5
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "oceanview_osm_1125907900_2",
+   "label": "OceanView Terrace area stair (OSM way/1125907900)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1125907900 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 8,
+   "riserHeight": 0.169,
+   "osmPath": "osm_steps_1125907900",
+   "nodes": [
+    {
+     "x": -484.18,
+     "z": -197.8,
+     "y": 9.22
+    },
+    {
+     "x": -484.97,
+     "z": -198.89,
+     "y": 9.22
+    },
+    {
+     "x": -486.2,
+     "z": -200.59,
+     "y": 7.87
+    },
+    {
+     "x": -487.17,
+     "z": -201.92,
+     "y": 7.87
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 8
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "oceanview_osm_1112668816",
+   "label": "OceanView Terrace area stair (OSM way/1112668816)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1112668816 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 15,
+   "riserHeight": 0.169,
+   "osmPath": "osm_steps_1112668816",
+   "nodes": [
+    {
+     "x": -507.83,
+     "z": -247.92,
+     "y": 7.31
+    },
+    {
+     "x": -509.79,
+     "z": -247.22,
+     "y": 5.955
+    },
+    {
+     "x": -511.29,
+     "z": -246.69,
+     "y": 5.955
+    },
+    {
+     "x": -512.97,
+     "z": -246.1,
+     "y": 4.77
+    }
+   ],
+   "legs": [
+    {
+     "kind": "stairs",
+     "risers": 8
+    },
+    {
+     "kind": "landing"
+    },
+    {
+     "kind": "stairs",
+     "risers": 7
+    }
+   ]
+  },
+  {
+   "id": "oceanview_osm_1112668817",
+   "label": "OceanView Terrace area stair (OSM way/1112668817)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1112668817 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 16,
+   "riserHeight": 0.17,
+   "osmPath": "osm_steps_1112668817",
+   "nodes": [
+    {
+     "x": -494.8,
+     "z": -162.6,
+     "y": 10.77
+    },
+    {
+     "x": -496.44,
+     "z": -162.57,
+     "y": 9.41
+    },
+    {
+     "x": -498.04,
+     "z": -162.54,
+     "y": 9.41
+    },
+    {
+     "x": -499.69,
+     "z": -162.51,
+     "y": 8.05
+    }
+   ],
+   "legs": [
+    {
+     "kind": "stairs",
+     "risers": 8
+    },
+    {
+     "kind": "landing"
+    },
+    {
+     "kind": "stairs",
+     "risers": 8
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_1131300933_1",
+   "label": "Marshall / Cognitive Science link stair (OSM way/1131300933)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1131300933 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 5,
+   "riserHeight": 0.168,
+   "osmPath": "osm_steps_1131300933",
+   "nodes": [
+    {
+     "x": -225.96,
+     "z": 92.79,
+     "y": 18.28
+    },
+    {
+     "x": -224.74,
+     "z": 94.3,
+     "y": 18.28
+    },
+    {
+     "x": -223.98,
+     "z": 95.23,
+     "y": 17.44
+    },
+    {
+     "x": -222.49,
+     "z": 97.07,
+     "y": 17.44
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 5
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_1131300933_2",
+   "label": "Marshall / Cognitive Science link stair (OSM way/1131300933)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1131300933 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 5,
+   "riserHeight": 0.152,
+   "osmPath": "osm_steps_1131300933",
+   "nodes": [
+    {
+     "x": -226.08,
+     "z": 89.85,
+     "y": 19.04
+    },
+    {
+     "x": -226.05,
+     "z": 90.64,
+     "y": 19.04
+    },
+    {
+     "x": -226,
+     "z": 91.83,
+     "y": 18.28
+    },
+    {
+     "x": -225.96,
+     "z": 92.79,
+     "y": 18.28
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 5
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_989744698",
+   "label": "Marshall / Cognitive Science link stair (OSM way/989744698)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/989744698 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "none",
+   "risers": 2,
+   "riserHeight": 0.115,
+   "osmPath": "osm_steps_989744698",
+   "nodes": [
+    {
+     "x": -146.02,
+     "z": 102.39,
+     "y": 14.46
+    },
+    {
+     "x": -145.44,
+     "z": 102.4,
+     "y": 14.46
+    },
+    {
+     "x": -145.14,
+     "z": 102.41,
+     "y": 14.23
+    },
+    {
+     "x": -144.44,
+     "z": 102.42,
+     "y": 14.23
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 2
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_989744700",
+   "label": "Marshall / Cognitive Science link stair (OSM way/989744700)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/989744700 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "none",
+   "risers": 3,
+   "riserHeight": 0.16,
+   "osmPath": "osm_steps_989744700",
+   "nodes": [
+    {
+     "x": -137.98,
+     "z": 102.5,
+     "y": 13.5
+    },
+    {
+     "x": -137.43,
+     "z": 102.52,
+     "y": 13.5
+    },
+    {
+     "x": -136.83,
+     "z": 102.54,
+     "y": 13.02
+    },
+    {
+     "x": -136.15,
+     "z": 102.56,
+     "y": 13.02
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 3
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_989744707",
+   "label": "Marshall / Cognitive Science link stair (OSM way/989744707)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/989744707 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 4,
+   "riserHeight": 0.145,
+   "osmPath": "osm_steps_989744707",
+   "nodes": [
+    {
+     "x": -124.94,
+     "z": 102.74,
+     "y": 12.02
+    },
+    {
+     "x": -124.59,
+     "z": 102.75,
+     "y": 12.02
+    },
+    {
+     "x": -123.69,
+     "z": 102.78,
+     "y": 11.44
+    },
+    {
+     "x": -123.26,
+     "z": 102.79,
+     "y": 11.44
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 4
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_1125905716",
+   "label": "Marshall residences and west side stair (OSM way/1125905716)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1125905716 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 8,
+   "riserHeight": 0.164,
+   "osmPath": "osm_steps_1125905716",
+   "nodes": [
+    {
+     "x": -504.23,
+     "z": -273.18,
+     "y": 7.36
+    },
+    {
+     "x": -504.2,
+     "z": -275.55,
+     "y": 7.36
+    },
+    {
+     "x": -504.18,
+     "z": -277.65,
+     "y": 6.05
+    },
+    {
+     "x": -504.15,
+     "z": -280.55,
+     "y": 6.05
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 8
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_1125905719",
+   "label": "Marshall residences and west side stair (OSM way/1125905719)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1125905719 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 14,
+   "riserHeight": 0.168,
+   "osmPath": "osm_steps_1125905719",
+   "nodes": [
+    {
+     "x": -484.13,
+     "z": -274.91,
+     "y": 10.1
+    },
+    {
+     "x": -484.15,
+     "z": -275.72,
+     "y": 10.1
+    },
+    {
+     "x": -484.18,
+     "z": -277.52,
+     "y": 8.925
+    },
+    {
+     "x": -484.21,
+     "z": -279.12,
+     "y": 8.925
+    },
+    {
+     "x": -484.24,
+     "z": -280.92,
+     "y": 7.75
+    },
+    {
+     "x": -484.25,
+     "z": -281.91,
+     "y": 7.75
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 7
+    },
+    {
+     "kind": "landing"
+    },
+    {
+     "kind": "stairs",
+     "risers": 7
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_1125942492",
+   "label": "Marshall residences and west side stair (OSM way/1125942492)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1125942492 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 10,
+   "riserHeight": 0.168,
+   "osmPath": "osm_steps_1125942492",
+   "nodes": [
+    {
+     "x": -378.49,
+     "z": -276.26,
+     "y": 19.1
+    },
+    {
+     "x": -378.5,
+     "z": -276.97,
+     "y": 19.1
+    },
+    {
+     "x": -378.51,
+     "z": -278.17,
+     "y": 18.26
+    },
+    {
+     "x": -378.52,
+     "z": -279.77,
+     "y": 18.26
+    },
+    {
+     "x": -378.53,
+     "z": -280.97,
+     "y": 17.42
+    },
+    {
+     "x": -378.54,
+     "z": -281.83,
+     "y": 17.42
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 5
+    },
+    {
+     "kind": "landing"
+    },
+    {
+     "kind": "stairs",
+     "risers": 5
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_1125907912",
+   "label": "Marshall residences and west side stair (OSM way/1125907912)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1125907912 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "none",
+   "risers": 2,
+   "riserHeight": 0.13,
+   "osmPath": "osm_steps_1125907912",
+   "nodes": [
+    {
+     "x": -514.9,
+     "z": -231.95,
+     "y": 5.09
+    },
+    {
+     "x": -515.47,
+     "z": -231.92,
+     "y": 5.09
+    },
+    {
+     "x": -515.77,
+     "z": -231.9,
+     "y": 4.83
+    },
+    {
+     "x": -516.48,
+     "z": -231.87,
+     "y": 4.83
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 2
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_964532661",
+   "label": "Marshall residences and west side stair (OSM way/964532661)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/964532661 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "none",
+   "risers": 3,
+   "riserHeight": 0.183,
+   "osmPath": "osm_steps_964532661",
+   "nodes": [
+    {
+     "x": -559.01,
+     "z": -244.62,
+     "y": 4.16
+    },
+    {
+     "x": -559.58,
+     "z": -244.64,
+     "y": 4.16
+    },
+    {
+     "x": -560.18,
+     "z": -244.66,
+     "y": 3.61
+    },
+    {
+     "x": -560.87,
+     "z": -244.68,
+     "y": 3.61
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 3
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_1274956668",
+   "label": "Marshall residences and west side stair (OSM way/1274956668)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1274956668 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 5,
+   "riserHeight": 0.15,
+   "osmPath": "osm_steps_1274956668",
+   "nodes": [
+    {
+     "x": -490.1,
+     "z": -79.46,
+     "y": 10.29
+    },
+    {
+     "x": -492.43,
+     "z": -79.53,
+     "y": 10.29
+    },
+    {
+     "x": -493.63,
+     "z": -79.56,
+     "y": 9.54
+    },
+    {
+     "x": -496.48,
+     "z": -79.65,
+     "y": 9.54
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 5
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_1274956672",
+   "label": "Marshall residences and west side stair (OSM way/1274956672)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1274956672 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "both",
+   "risers": 6,
+   "riserHeight": 0.175,
+   "osmPath": "osm_steps_1274956672",
+   "nodes": [
+    {
+     "x": -507.92,
+     "z": -44.36,
+     "y": 10.06
+    },
+    {
+     "x": -507.94,
+     "z": -46.06,
+     "y": 10.06
+    },
+    {
+     "x": -507.96,
+     "z": -47.56,
+     "y": 9.01
+    },
+    {
+     "x": -507.98,
+     "z": -49.64,
+     "y": 9.01
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 6
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_1581730808_1",
+   "label": "Marshall residences and west side stair (OSM way/1581730808)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1581730808 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "none",
+   "risers": 2,
+   "riserHeight": 0.19,
+   "osmPath": "osm_steps_1581730808",
+   "nodes": [
+    {
+     "x": -561.81,
+     "z": -113.32,
+     "y": 6.97
+    },
+    {
+     "x": -562.25,
+     "z": -113.67,
+     "y": 6.97
+    },
+    {
+     "x": -562.49,
+     "z": -113.85,
+     "y": 6.59
+    },
+    {
+     "x": -563.02,
+     "z": -114.28,
+     "y": 6.59
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    },
+    {
+     "kind": "stairs",
+     "risers": 2
+    },
+    {
+     "kind": "walk"
+    }
+   ]
+  },
+  {
+   "id": "marshall_osm_1581730808_2",
+   "label": "Marshall residences and west side stair (OSM way/1581730808)",
+   "confidence": "surveyed (OSM highway=steps, DEM heights)",
+   "evidence": "OSM way/1581730808 endpoints and 1 m DEM; flight rebuilt with measured risers",
+   "width": 2.2,
+   "rails": "none",
+   "risers": 0,
+   "riserHeight": 0,
+   "osmPath": "osm_steps_1581730808",
+   "nodes": [
+    {
+     "x": -563.02,
+     "z": -114.28,
+     "y": 6.59
+    },
+    {
+     "x": -563.96,
+     "z": -114.79,
+     "y": 6.41
+    }
+   ],
+   "legs": [
+    {
+     "kind": "walk"
+    }
+   ]
+  }
+ ]
+}

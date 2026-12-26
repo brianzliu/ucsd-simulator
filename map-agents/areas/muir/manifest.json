@@ -1,0 +1,398 @@
+{
+  "districtId": "muir",
+  "name": "John Muir College",
+  "centerWorld": {
+    "x": -444.0,
+    "z": 239.5
+  },
+  "radiusMeters": 200,
+  "aerialReference": "map-agents/areas/muir/aerial_ref.png",
+  "aerialWorldSpanMeters": 500.0,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=muir&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=muir&view=oblique"
+  },
+  "buildingCount": 43,
+  "lidarHeightCount": 13,
+  "treeCount": 226,
+  "topTreeSpecies": [
+    [
+      "Torrey Pine",
+      88
+    ],
+    [
+      "California Sycamore",
+      46
+    ],
+    [
+      "Sugar Gum",
+      34
+    ],
+    [
+      "Chinese Elm",
+      25
+    ],
+    [
+      "Carrotwood",
+      19
+    ],
+    [
+      "Brisbane Box",
+      5
+    ],
+    [
+      "Lemon-Scented Gum",
+      3
+    ],
+    [
+      "Jacaranda",
+      2
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "tioga_hall",
+      "name": "Tioga Hall",
+      "heightMeters": 32,
+      "stories": 10,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "tenaya_hall",
+      "name": "Tenaya Hall",
+      "heightMeters": 28,
+      "stories": 9,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "mandeville_center",
+      "name": "Mandeville Center",
+      "heightMeters": 13,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "applied_physics_math",
+      "name": "Applied Physics & Mathematics (AP&M)",
+      "heightMeters": 26,
+      "stories": 7,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_main_gym_275171540",
+      "name": "Main Gym",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "athletic_metal",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_tuolumne_apartments_31818307",
+      "name": "Tuolumne Apartments",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_stewart_commons_640363498",
+      "name": "Stewart Commons",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_biology_31839879",
+      "name": "Biology",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_mcgill_hall_295155740",
+      "name": "McGill Hall",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_tamarack_apartments_334733487",
+      "name": "Tamarack Apartments",
+      "heightMeters": 30.5,
+      "stories": 10,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_mandler_hall_295155741",
+      "name": "Mandler Hall",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_humanities_social_sciences_31816208",
+      "name": "Humanities & Social Sciences",
+      "heightMeters": 29.9,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_print_labs_614406859",
+      "name": "Print Labs",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_stewart_commons_annex_339300248",
+      "name": "Stewart Commons Annex",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_275171538",
+      "name": "OSM Building (university)",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_275171537",
+      "name": "OSM Building (university)",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_275171542",
+      "name": "OSM Building (university)",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1339938164",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938166",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938165",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938155",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938159",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938171",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938160",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938163",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938173",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938158",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938153",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938172",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438029",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438017",
+      "name": "OSM Building (house)",
+      "heightMeters": 3.8,
+      "stories": 1,
+      "style": "brutalist",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_bldg_1074705224",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438018",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438012",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438005",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438013",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438007",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438004",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438011",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145437998",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438026",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1145438008",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1586659555",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    }
+  ]
+}

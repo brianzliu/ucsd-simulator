@@ -1,0 +1,10 @@
+{
+  "districtId": "revelle",
+  "name": "Revelle College",
+  "hasRenderedScreenshot": false,
+  "aerialVegetationFraction": 0.2834,
+  "buildingCount": 67,
+  "lidarCoveragePct": 46.3,
+  "treeCount": 348,
+  "needsScreenshotCheck": true
+}

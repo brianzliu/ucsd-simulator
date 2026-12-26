@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>UC San Diego Campus Simulator</title>
+    <meta name="description" content="Walk a full-size UC San Diego in your browser, and follow an old cassette tape across campus." />
+    <meta name="theme-color" content="#1747d1" />
+    <link rel="preload" href="/fonts/radio-canada-big.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/ui/startup.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body,
+      #app {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+        touch-action: none;
+        background: #0b1f4b;
+        font-family: var(--font, system-ui);
+        color: #0b1f4b;
+      }
+      /* Follows the address bar of a phone as it slides away. */
+      #app {
+        position: fixed;
+        inset: 0;
+        height: 100dvh;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <section id="ucsd-loading" class="ucsd-loading ucsd-front" aria-label="Campus loading">
+      <h1><span class="tape blue">Campus<br />Simulator</span></h1>
+      <div class="ucsd-loading-state">
+        <p id="ucsd-loading-status" role="status">Starting…</p>
+        <p id="ucsd-loading-amount" aria-hidden="true"></p>
+        <div id="ucsd-loading-progress" role="progressbar" aria-label="Campus loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      </div>
+      <button id="ucsd-loading-retry" class="button primary" type="button" hidden>Reload</button>
+      <footer class="ucsd-front-foot"><p>Unofficial project. Not affiliated with or endorsed by UC San Diego.</p><p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p></footer>
+    </section>
+    <script type="module" src="/src/boot.ts"></script>
+  </body>
+</html>

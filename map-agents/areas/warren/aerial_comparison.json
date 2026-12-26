@@ -1,0 +1,10 @@
+{
+  "districtId": "warren",
+  "name": "Earl Warren College",
+  "hasRenderedScreenshot": false,
+  "aerialVegetationFraction": 0.3613,
+  "buildingCount": 42,
+  "lidarCoveragePct": 83.3,
+  "treeCount": 510,
+  "needsScreenshotCheck": true
+}

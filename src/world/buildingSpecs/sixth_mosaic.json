@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "id": "sixth_mosaic",
+  "survey": "northCampusTrace.json",
+  "heightBase": "facility-grade",
+  "references": [
+    "sixth_ntplln_aerial.jpg",
+    "web/ntplln_3.jpg",
+    "web/ntplln_4.jpg",
+    "web/ntplln_8.jpg",
+    "sixth_at_ucsd_2.jpg",
+    "web/commons_sixth_kaleidoscope.png"
+  ],
+  "volumes": {
+    "sixth_mosaic_podium_1": {
+      "facade": "podium",
+      "evidence": "inferred",
+      "roof": {
+        "surface": "membrane",
+        "parapetMeters": 0.21
+      },
+      "parts": [
+        {
+          "part": "canopy",
+          "at": "door",
+          "depth": 1.2,
+          "evidence": "inferred",
+          "note": "Lobby canopy over the surveyed entrance. Depth and fascia height are inferred."
+        },
+        {
+          "part": "guard-rail",
+          "at": "roof",
+          "style": "glass",
+          "inset": 0.25,
+          "evidence": "inferred",
+          "reference": "web/ntplln_4.jpg",
+          "note": "Glass guard rails around the podium roof terraces. The photo shows one terrace; the run along every exposed podium edge is inferred."
+        }
+      ]
+    },
+    "sixth_mosaic_tower_1": {
+      "facade": "residential",
+      "evidence": "inferred",
+      "overhang": {
+        "treatment": "extend-to-grade",
+        "porchRadius": 7
+      },
+      "roof": {
+        "surface": "membrane",
+        "parapetMeters": 0.21
+      },
+      "edges": {
+        "1": {
+          "facade": "residential",
+          "evidence": "photo-fitted",
+          "reference": "sixth_at_ucsd_2.jpg"
+        },
+        "3": {
+          "facade": "residential",
+          "evidence": "photo-fitted",
+          "reference": "sixth_at_ucsd_2.jpg"
+        }
+      },
+      "parts": [
+        {
+          "part": "slab-edge",
+          "edges": [
+            1,
+            3
+          ],
+          "everyFloors": 3,
+          "depth": 0.3,
+          "thickness": 0.25,
+          "evidence": "inferred",
+          "reference": "sixth_at_ucsd_2.jpg",
+          "note": "Floor bands about every third storey on a tower end cap in the photo. Which tower it is, and the band rhythm on this one, are inferred."
+        },
+        {
+          "part": "fin",
+          "edges": [
+            1,
+            3
+          ],
+          "range": [
+            0.38,
+            0.62
+          ],
+          "spacing": 1.0,
+          "depth": 0.2,
+          "width": 0.06,
+          "evidence": "inferred",
+          "reference": "sixth_at_ucsd_2.jpg",
+          "note": "Aluminum fins on the central glazed stack of a tower end cap. Stack width inferred."
+        },
+        {
+          "part": "guard-rail",
+          "at": "roof",
+          "style": "picket",
+          "inset": 0.3,
+          "evidence": "inferred",
+          "reference": "web/ntplln_3.jpg",
+          "note": "Thin rooftop rails are visible on the towers. Post spacing inferred."
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "entry": "Mosaic lobby",
+      "portal": "sixth_mosaic_west",
+      "width": 4.6,
+      "canopy": 1.2,
+      "landingDepth": 0.8
+    }
+  ]
+}

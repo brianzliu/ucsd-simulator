@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "shell": "existing",
+  "yOrigin": "world",
+  "parts": [
+    {
+      "id": "library-walk-garden-stairs-west",
+      "asset": "stair-flight",
+      "material": "vggt-geisel-plaza",
+      "position": [-9.875, 2.59, 75.094],
+      "size": [2.8, 3.87, 11.376],
+      "yaw": 165.231,
+      "estimated": true
+    },
+    {
+      "id": "library-walk-garden-stairs-east",
+      "asset": "stair-flight",
+      "material": "vggt-geisel-plaza",
+      "position": [11.775, 2.63, 75.094],
+      "size": [2.8, 3.85, 11.045],
+      "yaw": -174.806,
+      "estimated": true
+    },
+    {
+      "id": "entrance-court-west-1-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-15.375, -0.882, 42.343],
+      "size": [5.908, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -56.041
+    },
+    {
+      "id": "entrance-court-west-1-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [-15.375, -0.282, 42.343],
+      "size": [5.908, 6.723, 0.25],
+      "estimated": true,
+      "yaw": -56.041
+    },
+    {
+      "id": "entrance-court-west-1-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-15.375, 6.441, 42.343],
+      "size": [5.908, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -56.041
+    },
+    {
+      "id": "entrance-court-west-2-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-12.475, -0.554, 45.994],
+      "size": [3.466, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -43.831
+    },
+    {
+      "id": "entrance-court-west-2-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [-12.475, 0.046, 45.994],
+      "size": [3.466, 6.384, 0.25],
+      "estimated": true,
+      "yaw": -43.831
+    },
+    {
+      "id": "entrance-court-west-2-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-12.475, 6.43, 45.994],
+      "size": [3.466, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -43.831
+    },
+    {
+      "id": "entrance-court-west-3-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-10.1, -0.221, 49.694],
+      "size": [5.483, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -65.772
+    },
+    {
+      "id": "entrance-court-west-3-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [-10.1, 0.379, 49.694],
+      "size": [5.483, 6.04, 0.25],
+      "estimated": true,
+      "yaw": -65.772
+    },
+    {
+      "id": "entrance-court-west-3-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-10.1, 6.419, 49.694],
+      "size": [5.483, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -65.772
+    },
+    {
+      "id": "entrance-court-west-4-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-8.025, 0.2, 54.369],
+      "size": [4.747, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -66.405
+    },
+    {
+      "id": "entrance-court-west-4-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [-8.025, 0.8, 54.369],
+      "size": [4.747, 5.605, 0.25],
+      "estimated": true,
+      "yaw": -66.405
+    },
+    {
+      "id": "entrance-court-west-4-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-8.025, 6.405, 54.369],
+      "size": [4.747, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -66.405
+    },
+    {
+      "id": "entrance-court-west-5-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-6.55, 0.641, 59.269],
+      "size": [5.55, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -79.095
+    },
+    {
+      "id": "entrance-court-west-5-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [-6.55, 1.241, 59.269],
+      "size": [5.55, 5.149, 0.25],
+      "estimated": true,
+      "yaw": -79.095
+    },
+    {
+      "id": "entrance-court-west-5-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-6.55, 6.39, 59.269],
+      "size": [5.55, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -79.095
+    },
+    {
+      "id": "entrance-court-west-6-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-5.975, 1.066, 63.994],
+      "size": [4.001, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -88.568
+    },
+    {
+      "id": "entrance-court-west-6-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [-5.975, 1.666, 63.994],
+      "size": [4.001, 4.71, 0.25],
+      "estimated": true,
+      "yaw": -88.568
+    },
+    {
+      "id": "entrance-court-west-6-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [-5.975, 6.376, 63.994],
+      "size": [4.001, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -88.568
+    },
+    {
+      "id": "entrance-court-east-1-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [18.725, -0.918, 41.944],
+      "size": [6.507, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -133.755
+    },
+    {
+      "id": "entrance-court-east-1-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [18.725, -0.318, 41.944],
+      "size": [6.507, 6.76, 0.25],
+      "estimated": true,
+      "yaw": -133.755
+    },
+    {
+      "id": "entrance-court-east-1-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [18.725, 6.442, 41.944],
+      "size": [6.507, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -133.755
+    },
+    {
+      "id": "entrance-court-east-2-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [14.075, -0.496, 46.643],
+      "size": [6.718, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -135.603
+    },
+    {
+      "id": "entrance-court-east-2-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [14.075, 0.104, 46.643],
+      "size": [6.718, 6.324, 0.25],
+      "estimated": true,
+      "yaw": -135.603
+    },
+    {
+      "id": "entrance-court-east-2-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [14.075, 6.428, 46.643],
+      "size": [6.718, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -135.603
+    },
+    {
+      "id": "entrance-court-east-3-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [10.375, -0.095, 51.093],
+      "size": [4.94, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -121.759
+    },
+    {
+      "id": "entrance-court-east-3-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [10.375, 0.505, 51.093],
+      "size": [4.94, 5.91, 0.25],
+      "estimated": true,
+      "yaw": -121.759
+    },
+    {
+      "id": "entrance-court-east-3-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [10.375, 6.415, 51.093],
+      "size": [4.94, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -121.759
+    },
+    {
+      "id": "entrance-court-east-4-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [8.675, 0.346, 55.994],
+      "size": [5.657, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -98.13
+    },
+    {
+      "id": "entrance-court-east-4-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [8.675, 0.946, 55.994],
+      "size": [5.657, 5.454, 0.25],
+      "estimated": true,
+      "yaw": -98.13
+    },
+    {
+      "id": "entrance-court-east-4-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [8.675, 6.4, 55.994],
+      "size": [5.657, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -98.13
+    },
+    {
+      "id": "entrance-court-east-5-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [8.05, 0.769, 60.694],
+      "size": [3.827, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -96.754
+    },
+    {
+      "id": "entrance-court-east-5-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [8.05, 1.369, 60.694],
+      "size": [3.827, 5.017, 0.25],
+      "estimated": true,
+      "yaw": -96.754
+    },
+    {
+      "id": "entrance-court-east-5-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [8.05, 6.386, 60.694],
+      "size": [3.827, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -96.754
+    },
+    {
+      "id": "entrance-court-east-6-sill",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [8.1, 1.12, 64.594],
+      "size": [4.038, 0.6, 0.48],
+      "estimated": true,
+      "yaw": -82.171
+    },
+    {
+      "id": "entrance-court-east-6-glass",
+      "asset": "glass-panel",
+      "material": "geisel-court-glass",
+      "position": [8.1, 1.72, 64.594],
+      "size": [4.038, 4.654, 0.25],
+      "estimated": true,
+      "yaw": -82.171
+    },
+    {
+      "id": "entrance-court-east-6-cap",
+      "asset": "solid-wall",
+      "material": "vggt-geisel-concrete",
+      "position": [8.1, 6.374, 64.594],
+      "size": [4.038, 0.19, 0.48],
+      "estimated": true,
+      "yaw": -82.171
+    }
+  ]
+}

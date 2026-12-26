@@ -1,0 +1,10 @@
+{
+  "districtId": "east_campus",
+  "name": "East Campus Health & Science",
+  "hasRenderedScreenshot": false,
+  "aerialVegetationFraction": 0.2966,
+  "buildingCount": 100,
+  "lidarCoveragePct": 32.0,
+  "treeCount": 242,
+  "needsScreenshotCheck": true
+}

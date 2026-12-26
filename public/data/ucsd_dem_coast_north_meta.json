@@ -1,0 +1,18 @@
+{
+  "source": "USGS 3DEP 1 m, elevation.nationalmap.gov 3DEPElevation ImageServer, fetched 2026-12-24",
+  "resolutionMeters": 1.0,
+  "verticalUnitMeters": 0.02,
+  "minX": -1650,
+  "maxX": -754,
+  "minZ": -1850,
+  "maxZ": -978,
+  "cols": 897,
+  "rows": 873,
+  "fittedOffsetMeters": [
+    -1.11,
+    -0.54,
+    -0.0
+  ],
+  "seamRmsMeters": 0.051,
+  "maxAslMeters": 113.08
+}

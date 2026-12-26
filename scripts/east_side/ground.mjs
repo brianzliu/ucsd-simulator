@@ -1,0 +1,10 @@
+import fs from 'node:fs';import {pathToFileURL} from 'node:url';
+const root=process.cwd();const {build}=await import(pathToFileURL(root+'/node_modules/esbuild/lib/main.js').href).then(m=>m.default??m);
+const out=root+'/.tmp_ground.mjs';
+await build({stdin:{contents:`export {preloadCampusSurveyData} from './src/world/surveyDataLoader';export {sampleElevation} from './src/world/terrain';export {prepareCampusGround} from './src/world/campusGround'`,resolveDir:root,loader:'ts'},bundle:true,format:'esm',platform:'node',external:['three'],outfile:out,logLevel:'error',loader:{'.json':'json'}});
+globalThis.fetch=async u=>{const b=fs.readFileSync(root+'/public'+String(u).split('?')[0]);return new Response(b)};
+const w=await import(pathToFileURL(out).href);fs.unlinkSync(out);
+await w.preloadCampusSurveyData();
+const [x0,z0,W,H,st]=[-1400,-1260,1390,1640,2];const a=new Float32Array(W*H);
+for(let j=0;j<H;j++)for(let i=0;i<W;i++)a[j*W+i]=w.sampleElevation(x0+i*st,z0+j*st);
+fs.writeFileSync(process.argv[2],Buffer.from(a.buffer));

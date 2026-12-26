@@ -1,0 +1,14 @@
+{
+  "source": "USGS 3DEP 1m CA_SanDiegoCo_D24 (2024)",
+  "resolutionMeters": 1.0,
+  "verticalUnitMeters": 0.02,
+  "minX": -1650,
+  "maxX": 1300,
+  "minZ": -1000,
+  "maxZ": 1980,
+  "cols": 2951,
+  "rows": 2981,
+  "geiselAslMeters": 114.257,
+  "minAslMeters": 0.55,
+  "maxAslMeters": 135.948
+}

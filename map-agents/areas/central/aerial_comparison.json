@@ -1,0 +1,10 @@
+{
+  "districtId": "central",
+  "name": "Central Campus",
+  "hasRenderedScreenshot": true,
+  "luminanceCorrelation": 0.1847,
+  "rgbMae": 0.1679,
+  "vegetationIoU": 0.3337,
+  "visualScore": 44.1,
+  "comparisonImage": "map-agents/areas/central/comparison.png"
+}

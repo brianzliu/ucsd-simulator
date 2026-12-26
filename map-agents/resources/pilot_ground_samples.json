@@ -1,0 +1,85 @@
+{
+  "source": "https://www.fisheries.noaa.gov/inport/item/80431",
+  "tiles": [
+    "11SMS477637",
+    "11SMS477638"
+  ],
+  "collected": "2024-11 to 2024-12",
+  "cellSizeMeters": 0.5,
+  "verticalDatum": "NAVD88 (Geoid 18)",
+  "method": "GDAL gdallocationinfo -wgs84 -valonly, nearest raster cell",
+  "points": [
+    {
+      "name": "Geisel origin",
+      "x": 0,
+      "z": 0,
+      "lon": -117.23765,
+      "lat": 32.88116,
+      "surveyedGroundMeters": 114.297
+    },
+    {
+      "name": "Geisel south approach",
+      "x": 0,
+      "z": 36,
+      "lon": -117.23765,
+      "lat": 32.88083538322813,
+      "surveyedGroundMeters": 119.084
+    },
+    {
+      "name": "Geisel east approach",
+      "x": 44,
+      "z": 0,
+      "lon": -117.23717931108258,
+      "lat": 32.88116,
+      "surveyedGroundMeters": 115.71
+    },
+    {
+      "name": "Library Walk west of Price Center",
+      "x": 12,
+      "z": 128,
+      "lon": -117.23752163029525,
+      "lat": 32.88000580703336,
+      "surveyedGroundMeters": 115.91
+    },
+    {
+      "name": "Price Center West open plaza",
+      "x": 60,
+      "z": 156,
+      "lon": -117.23700815147626,
+      "lat": 32.879753327321914,
+      "surveyedGroundMeters": 112.19
+    },
+    {
+      "name": "Lyman Walk south of Price Center",
+      "x": 103,
+      "z": 217,
+      "lon": -117.23654816003423,
+      "lat": 32.87920328223625,
+      "surveyedGroundMeters": 112.657
+    },
+    {
+      "name": "Price Center East south recess",
+      "x": 151,
+      "z": 180,
+      "lon": -117.23603468121523,
+      "lat": 32.879536916140665,
+      "surveyedGroundMeters": 116.155
+    },
+    {
+      "name": "Catalyst north approach",
+      "x": -365,
+      "z": 25,
+      "lon": -117.24155457851947,
+      "lat": 32.880934571686204,
+      "surveyedGroundMeters": 128.201
+    },
+    {
+      "name": "Catalyst inter-wing passage",
+      "x": -407,
+      "z": 43,
+      "lon": -117.2420038724861,
+      "lat": 32.88077226330027,
+      "surveyedGroundMeters": 126.075
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "districtId": "pepper_canyon",
+  "name": "Pepper Canyon & Transit",
+  "hasRenderedScreenshot": true,
+  "luminanceCorrelation": 0.2749,
+  "rgbMae": 0.1606,
+  "vegetationIoU": 0.317,
+  "visualScore": 48.1,
+  "comparisonImage": "map-agents/areas/pepper_canyon/comparison.png"
+}

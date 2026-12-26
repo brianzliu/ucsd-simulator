@@ -1,0 +1,278 @@
+{
+  "districtId": "sixth",
+  "name": "Sixth College (NTPLLN)",
+  "centerWorld": {
+    "x": -425.3,
+    "z": 73.2
+  },
+  "radiusMeters": 155,
+  "aerialReference": "map-agents/areas/sixth/aerial_ref.png",
+  "aerialWorldSpanMeters": 387.5,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=sixth&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=sixth&view=oblique"
+  },
+  "buildingCount": 28,
+  "lidarHeightCount": 5,
+  "treeCount": 204,
+  "topTreeSpecies": [
+    [
+      "Torrey Pine",
+      61
+    ],
+    [
+      "Chinese Elm",
+      49
+    ],
+    [
+      "Brisbane Box",
+      34
+    ],
+    [
+      "California Sycamore",
+      24
+    ],
+    [
+      "Carrotwood",
+      19
+    ],
+    [
+      "Sugar Gum",
+      10
+    ],
+    [
+      "Valley Oak",
+      4
+    ],
+    [
+      "Coral Tree",
+      2
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "sixth_catalyst",
+      "name": "Sixth College Catalyst Hall",
+      "heightMeters": 6.096,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "sixth_kaleidoscope",
+      "name": "Sixth College Kaleidoscope Hall",
+      "heightMeters": 30,
+      "stories": 9,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "sixth_mosaic",
+      "name": "Sixth College Mosaic Hall",
+      "heightMeters": 21,
+      "stories": 6,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "sixth_tapestry",
+      "name": "Sixth College Tapestry Hall",
+      "heightMeters": 33,
+      "stories": 10,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_scholars_parking_structure_989774306",
+      "name": "Scholars Parking Structure",
+      "heightMeters": 0.35,
+      "stories": 1,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_the_jeannie_911401512",
+      "name": "The Jeannie",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_a_1112668821",
+      "name": "A",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_782902693",
+      "name": "OSM Building (university)",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_782902694",
+      "name": "OSM Building (university)",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_782902692",
+      "name": "OSM Building (university)",
+      "heightMeters": 11.4,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938147",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938149",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938151",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938150",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1586659557",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769214",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1586659556",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1585094545",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769223",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1586000054",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769224",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1586659558",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769222",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769236",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769228",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769218",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1586659559",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1586000055",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    }
+  ]
+}

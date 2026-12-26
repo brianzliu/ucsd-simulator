@@ -1,0 +1,518 @@
+{
+  "districtId": "sio",
+  "name": "Scripps Institution of Oceanography",
+  "centerWorld": {
+    "x": -1547.1,
+    "z": 1537.1
+  },
+  "radiusMeters": 330,
+  "aerialReference": "map-agents/areas/sio/aerial_ref.png",
+  "aerialWorldSpanMeters": 825.0,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=sio&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=sio&view=oblique"
+  },
+  "buildingCount": 126,
+  "lidarHeightCount": 50,
+  "treeCount": 242,
+  "topTreeSpecies": [
+    [
+      "Torrey Pine",
+      149
+    ],
+    [
+      "Sugar Gum",
+      80
+    ],
+    [
+      "Sydney Golden Wattle",
+      9
+    ],
+    [
+      "Mexican Fan Palm",
+      4
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "scripps_pier",
+      "name": "Ellen Browning Scripps Memorial Pier",
+      "heightMeters": 7,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "sio_hubbs_hall",
+      "name": "Hubbs Hall (Scripps Oceanography)",
+      "heightMeters": 14,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_noaa_southwest_fisheries_science_cen_379700390",
+      "name": "NOAA - Southwest Fisheries Science Center Laboratory",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_marine_conservation_facility_31819901",
+      "name": "Marine Conservation Facility",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_birch_aquarium_39315120",
+      "name": "Birch Aquarium",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_nierenberg_hall_31842334",
+      "name": "Nierenberg Hall",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_vaughan_hall_31815979",
+      "name": "Vaughan Hall",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_igpp_munk_laboratory_31817376",
+      "name": "IGPP, Munk Laboratory",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_eckart_building_31816846",
+      "name": "Eckart Building",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_deep_sea_drilling_west_31841722",
+      "name": "Deep Sea Drilling West",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_hydraulics_laboratory_31840902",
+      "name": "Hydraulics Laboratory",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_marine_ecosystem_sensing_observation_379700389",
+      "name": "Marine Ecosystem Sensing, Observation and Modeling Laboratory (MESOM)",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_eelgrass_379782063",
+      "name": "Eelgrass",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_spiess_hall_31817925",
+      "name": "Spiess Hall",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_ritter_hall_31817642",
+      "name": "Ritter Hall",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_msdc_building_d_31843267",
+      "name": "MSDC Building D",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_new_scripps_building_administration_31819805",
+      "name": "New Scripps Building / Administration",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_isaacs_hall_31816526",
+      "name": "Isaacs Hall",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_deep_sea_drilling_east_31817469",
+      "name": "Deep Sea Drilling East",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_coralina_379782062",
+      "name": "Coralina",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_igpp_revelle_lab_building_4000_31817466",
+      "name": "IGPP, Revelle Lab Building 4000",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_keck_oar_building_1_379782059",
+      "name": "Keck OAR Building 1",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_scholander_hall_31818686",
+      "name": "Scholander Hall",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_igpp_revelle_lab_building_2000_31817368",
+      "name": "IGPP, Revelle Lab Building 2000",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_kaplan_lab_experimental_aquarium_31843519",
+      "name": "Kaplan Lab / Experimental Aquarium",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_msdc_building_c_379782022",
+      "name": "MSDC Building C",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_keck_oar_building_3_31818072",
+      "name": "Keck OAR Building 3",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_keck_oar_building_2_379782060",
+      "name": "Keck OAR Building 2",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_igpp_revelle_lab_building_1000_31844221",
+      "name": "IGPP, Revelle Lab Building 1000",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_center_for_coastal_studies_31816951",
+      "name": "Center for Coastal Studies",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_old_scripps_building_379795793",
+      "name": "Old Scripps Building",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_igpp_revelle_lab_building_3000_379782040",
+      "name": "IGPP, Revelle Lab Building 3000",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_nigella_hillgarth_education_center_1010774418",
+      "name": "Nigella Hillgarth Education Center",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_hubbs_hall_confrence_center_379782018",
+      "name": "Hubbs Hall Confrence Center",
+      "heightMeters": 11.4,
+      "stories": 3,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_msdc_building_b_379782026",
+      "name": "MSDC Building B",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_kelp_31843033",
+      "name": "Kelp",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_odp_core_building_379782036",
+      "name": "ODP Core Building",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_msdc_building_a_31843111",
+      "name": "MSDC Building A",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_old_director_s_house_t_16_379795783",
+      "name": "Old Director's House/T-16",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "athletic_metal",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_shark_shores_1005474519",
+      "name": "Shark Shores",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_martin_johnson_house_t_29_379700394",
+      "name": "Martin Johnson House (T-29)",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_deep_sea_drilling_building_c_31844763",
+      "name": "Deep Sea Drilling Building C",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_t_31_379700393",
+      "name": "T-31",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_nigella_hillgarth_education_center_1010769834",
+      "name": "Nigella Hillgarth Education Center",
+      "heightMeters": 3.8,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_scripps_seaside_forum_409231198",
+      "name": "Scripps Seaside Forum",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_sverdrup_hall_379795785",
+      "name": "Sverdrup Hall",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_audrey_geisel_university_house_399551289",
+      "name": "Audrey Geisel University House",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_rockweed_379782064",
+      "name": "Rockweed",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_limu_31818092",
+      "name": "Limu",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_sumner_auditorium_379795787",
+      "name": "Sumner Auditorium",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_scripps_director_s_office_379795794",
+      "name": "Scripps Director's Office",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "athletic_metal",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_scripps_seaside_forum_362880340",
+      "name": "Scripps Seaside Forum",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_31841961",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938146",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938120",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162237",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938123",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1016646115",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162240",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938144",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "coastal_wood",
+      "heightSource": "estimated"
+    }
+  ]
+}

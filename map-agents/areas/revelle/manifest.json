@@ -1,0 +1,534 @@
+{
+  "districtId": "revelle",
+  "name": "Revelle College",
+  "centerWorld": {
+    "x": -313.2,
+    "z": 705.3
+  },
+  "radiusMeters": 220,
+  "aerialReference": "map-agents/areas/revelle/aerial_ref.png",
+  "aerialWorldSpanMeters": 550.0,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=revelle&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=revelle&view=oblique"
+  },
+  "buildingCount": 67,
+  "lidarHeightCount": 31,
+  "treeCount": 348,
+  "topTreeSpecies": [
+    [
+      "Sugar Gum",
+      218
+    ],
+    [
+      "California Sycamore",
+      59
+    ],
+    [
+      "Torrey Pine",
+      36
+    ],
+    [
+      "Chinese Elm",
+      13
+    ],
+    [
+      "Sydney Golden Wattle",
+      7
+    ],
+    [
+      "Indian Laurel Fig",
+      4
+    ],
+    [
+      "Valley Oak",
+      3
+    ],
+    [
+      "Coral Tree",
+      2
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "york_hall",
+      "name": "York Hall",
+      "heightMeters": 16,
+      "stories": 4,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "galbraith_hall",
+      "name": "Galbraith Hall",
+      "heightMeters": 13,
+      "stories": 3,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "urey_hall",
+      "name": "Urey Hall",
+      "heightMeters": 26,
+      "stories": 7,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "gilman_parking",
+      "name": "Gilman Parking Structure",
+      "heightMeters": 19,
+      "stories": 6,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_south_parking_structure_587047714",
+      "name": "South Parking Structure",
+      "heightMeters": 25.6,
+      "stories": 6,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_mayer_hall_295142027",
+      "name": "Mayer Hall",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_central_utilities_building_31819982",
+      "name": "Central Utilities Building",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_pacific_hall_31818239",
+      "name": "Pacific Hall",
+      "heightMeters": 25.6,
+      "stories": 6,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_podemos_1078326952",
+      "name": "Podemos",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bonner_hall_295155737",
+      "name": "Bonner Hall",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_natural_science_building_295142031",
+      "name": "Natural Science Building",
+      "heightMeters": 25.6,
+      "stories": 6,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_revelle_commons_295142030",
+      "name": "Revelle Commons",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_tata_hall_for_the_sciences_821246683",
+      "name": "Tata Hall for the Sciences",
+      "heightMeters": 25.6,
+      "stories": 6,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_rec_gym_31842194",
+      "name": "Rec Gym",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "athletic_metal",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_blake_hall_295154441",
+      "name": "Blake Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_housing_dining_and_hospitality_admin_331459770",
+      "name": "Housing Dining and Hospitality Administration Building",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_64_degrees_331424980",
+      "name": "64 Degrees",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_keeling_apartments_west_bar_331423271",
+      "name": "Keeling Apartments West Bar",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_keeling_apartments_north_tower_331423269",
+      "name": "Keeling Apartments North Tower",
+      "heightMeters": 30.5,
+      "stories": 10,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_keeling_apartments_south_tower_331423272",
+      "name": "Keeling Apartments South Tower",
+      "heightMeters": 24.4,
+      "stories": 8,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_atlantis_hall_31841606",
+      "name": "Atlantis Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_beagle_hall_31842191",
+      "name": "Beagle Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_meteor_hall_31844551",
+      "name": "Meteor Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_challenger_hall_31842540",
+      "name": "Challenger Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_galathea_hall_31843384",
+      "name": "Galathea Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_discovery_hall_31838973",
+      "name": "Discovery Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_sixty_four_north_399594735",
+      "name": "Sixty Four North",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1339938177",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_651638363",
+      "name": "OSM Building (yes)",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_75836839",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_39390497",
+      "name": "OSM Building (industrial)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938178",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938175",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938174",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938176",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_39390496",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_75836842",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162226",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162232",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_892822220",
+      "name": "OSM Building (industrial)",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1340162223",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162225",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162224",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162298",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162235",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162301",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162230",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162299",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162300",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162227",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162233",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_39390499",
+      "name": "OSM Building (industrial)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162305",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162306",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1340162302",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "midcentury_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1158871491",
+      "name": "OSM Building (roof)",
+      "heightMeters": 25.6,
+      "stories": 6,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1158871492",
+      "name": "OSM Building (roof)",
+      "heightMeters": 25.6,
+      "stories": 6,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1158871490",
+      "name": "OSM Building (roof)",
+      "heightMeters": 25.6,
+      "stories": 6,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1158871487",
+      "name": "OSM Building (roof)",
+      "heightMeters": 25.6,
+      "stories": 6,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1158871488",
+      "name": "OSM Building (roof)",
+      "heightMeters": 25.6,
+      "stories": 6,
+      "style": "midcentury_modern",
+      "heightSource": "ucsd_lidar"
+    }
+  ]
+}

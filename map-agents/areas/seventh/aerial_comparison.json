@@ -1,0 +1,10 @@
+{
+  "districtId": "seventh",
+  "name": "Seventh College & North Campus",
+  "hasRenderedScreenshot": false,
+  "aerialVegetationFraction": 0.4115,
+  "buildingCount": 72,
+  "lidarCoveragePct": 65.3,
+  "treeCount": 544,
+  "needsScreenshotCheck": true
+}

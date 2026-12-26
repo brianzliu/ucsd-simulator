@@ -1,0 +1,134 @@
+[
+  {
+    "id": "seventh_west_lawn_2",
+    "note": "West Lawn 2 was classified scrub/hardscape; photos show lawn.",
+    "bounds": [
+      -496,
+      -711,
+      -489,
+      -695
+    ],
+    "class": "lawn"
+  },
+  {
+    "id": "marshall_coalition_east_bank",
+    "note": "Planted, mulched bank east of the Coalition stairs (wc_marshall_2014.jpg); was pale hardscape.",
+    "bounds": [
+      -180,
+      -148,
+      -150,
+      -108
+    ],
+    "class": "scrub"
+  },
+  {
+    "id": "revelle_fleischner_lawn",
+    "note": "Lawn round La Jolla Project; the aerial shows grass, the raster had hardscape.",
+    "bounds": [
+      -292,
+      890,
+      -228,
+      949
+    ],
+    "class": "lawn"
+  },
+  {
+    "id": "revelle_galbraith_south_lawn",
+    "note": "Grass under the trees south of Galbraith Hall.",
+    "bounds": [
+      -345,
+      876,
+      -266,
+      896
+    ],
+    "class": "lawn"
+  },
+  {
+    "id": "revelle_fleet_quad_lawn",
+    "note": "Rectangular lawn between the Fleet halls.",
+    "bounds": [
+      -423,
+      759,
+      -412,
+      784
+    ],
+    "class": "lawn"
+  },
+  {
+    "id": "revelle_keeling_lawn",
+    "note": "Courtyard lawn inside the Keeling Apartments.",
+    "bounds": [
+      -507,
+      793,
+      -468,
+      819
+    ],
+    "class": "lawn"
+  },
+  {
+    "id": "revelle_mayer_court_lawn",
+    "note": "Lawn in the court east of the Bonner-Mayer breezeway.",
+    "bounds": [
+      -236,
+      601,
+      -222,
+      620
+    ],
+    "class": "lawn"
+  },
+  {
+    "id": "theatre_grove_north",
+    "note": "Eucalyptus grove floor is bark mulch in the photographs; was lawn green.",
+    "bounds": [
+      -398,
+      962,
+      -200,
+      1064
+    ],
+    "class": "scrub"
+  },
+  {
+    "id": "theatre_grove_south",
+    "note": "Eucalyptus grove floor is bark mulch in the photographs; was lawn green.",
+    "bounds": [
+      -400,
+      1064,
+      -202,
+      1168
+    ],
+    "class": "scrub"
+  },
+  {
+    "id": "theatre_forum_yard",
+    "note": "Paved service yard.",
+    "bounds": [
+      -304,
+      984,
+      -276,
+      1014
+    ],
+    "class": "hardscape"
+  },
+  {
+    "id": "theatre_forum_drive",
+    "note": "Paved drive.",
+    "bounds": [
+      -297,
+      1014,
+      -280,
+      1048
+    ],
+    "class": "hardscape"
+  },
+  {
+    "id": "theatre_shop_yard",
+    "note": "Paved service yard.",
+    "bounds": [
+      -312,
+      1104,
+      -290,
+      1132
+    ],
+    "class": "hardscape"
+  }
+]

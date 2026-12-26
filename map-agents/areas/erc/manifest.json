@@ -1,0 +1,534 @@
+{
+  "districtId": "erc",
+  "name": "Eleanor Roosevelt College",
+  "centerWorld": {
+    "x": -528.2,
+    "z": -248.4
+  },
+  "radiusMeters": 190,
+  "aerialReference": "map-agents/areas/erc/aerial_ref.png",
+  "aerialWorldSpanMeters": 475.0,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=erc&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=erc&view=oblique"
+  },
+  "buildingCount": 82,
+  "lidarHeightCount": 31,
+  "treeCount": 153,
+  "topTreeSpecies": [
+    [
+      "Torrey Pine",
+      61
+    ],
+    [
+      "Sugar Gum",
+      43
+    ],
+    [
+      "Brisbane Box",
+      23
+    ],
+    [
+      "Lemon-Scented Gum",
+      8
+    ],
+    [
+      "Sydney Golden Wattle",
+      6
+    ],
+    [
+      "Chinese Elm",
+      4
+    ],
+    [
+      "Carrotwood",
+      2
+    ],
+    [
+      "California Sycamore",
+      2
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "erc_great_hall",
+      "name": "ERC Great Hall & Asante",
+      "heightMeters": 14,
+      "stories": 3,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "erc_earth_hall",
+      "name": "ERC Earth & North America Halls",
+      "heightMeters": 22,
+      "stories": 6,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_estancia_la_jolla_hotel_spa_111780341",
+      "name": "Estancia La Jolla Hotel & Spa",
+      "heightMeters": 15.2,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_pangea_parking_structure_165682124",
+      "name": "Pangea Parking Structure",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "brutalist",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_asante_hall_628638100",
+      "name": "Asante Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_knowledge_1125914284",
+      "name": "Knowledge",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_movement_31841267",
+      "name": "Movement",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_grassroots_31810077",
+      "name": "Grassroots",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_liberation_1125914285",
+      "name": "Liberation",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_north_america_hall_1122460203",
+      "name": "North America Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_b_31838907",
+      "name": "B",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_unity_1577965883",
+      "name": "Unity",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_peace_1577965876",
+      "name": "Peace",
+      "heightMeters": 18.3,
+      "stories": 6,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_revolutionary_1577965880",
+      "name": "Revolutionary",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_erc_laundry_south_31842197",
+      "name": "ERC Laundry South",
+      "heightMeters": 3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_quest_1577965879",
+      "name": "Quest",
+      "heightMeters": 18.3,
+      "stories": 6,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_opportunity_1577965877",
+      "name": "Opportunity",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_k_31808523",
+      "name": "K",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_voice_1577965884",
+      "name": "Voice",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_d_31840760",
+      "name": "D",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_c_1581730804",
+      "name": "C",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_h_1112153938",
+      "name": "H",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_j_31809850",
+      "name": "J",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_truth_1577965882",
+      "name": "Truth",
+      "heightMeters": 6.1,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_narrative_1577965878",
+      "name": "Narrative",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_solidarity_1577965881",
+      "name": "Solidarity",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_e_31808133",
+      "name": "E",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_o_west_1581730799",
+      "name": "O - West",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_n_31844528",
+      "name": "N",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_g_31839469",
+      "name": "G",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_f_31841108",
+      "name": "F",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_o_east_1581730800",
+      "name": "O - East",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_m_31841321",
+      "name": "M",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_p_628631363",
+      "name": "P",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_31839360",
+      "name": "OSM Building (yes)",
+      "heightMeters": 22.8,
+      "stories": 6,
+      "style": "stucco_modern",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_bldg_111780347",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938132",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938102",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938115",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938095",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938101",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938093",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938134",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_111780340",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_111780343",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938094",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938118",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1112137803",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938133",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_111780337",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769244",
+      "name": "OSM Building (terrace)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769250",
+      "name": "OSM Building (terrace)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1124225191",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1339938135",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1112146518",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1112137808",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_111780339",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1074705221",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769209",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_667769212",
+      "name": "OSM Building (house)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    }
+  ]
+}

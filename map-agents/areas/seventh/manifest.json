@@ -1,0 +1,534 @@
+{
+  "districtId": "seventh",
+  "name": "Seventh College & North Campus",
+  "centerWorld": {
+    "x": -331.9,
+    "z": -536.8
+  },
+  "radiusMeters": 240,
+  "aerialReference": "map-agents/areas/seventh/aerial_ref.png",
+  "aerialWorldSpanMeters": 600.0,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=seventh&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=seventh&view=oblique"
+  },
+  "buildingCount": 72,
+  "lidarHeightCount": 47,
+  "treeCount": 544,
+  "topTreeSpecies": [
+    [
+      "Torrey Pine",
+      233
+    ],
+    [
+      "Sugar Gum",
+      196
+    ],
+    [
+      "Brisbane Box",
+      57
+    ],
+    [
+      "Lemon-Scented Gum",
+      20
+    ],
+    [
+      "California Sycamore",
+      19
+    ],
+    [
+      "Valley Oak",
+      8
+    ],
+    [
+      "Sydney Golden Wattle",
+      7
+    ],
+    [
+      "Jacaranda",
+      2
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "rimac_arena",
+      "name": "RIMAC Arena (LionTree Arena)",
+      "heightMeters": 22,
+      "stories": 3,
+      "style": "athletic_metal",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "hopkins_parking",
+      "name": "Hopkins Parking Structure",
+      "heightMeters": 20,
+      "stories": 6,
+      "style": "brutalist",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "rady_otterson",
+      "name": "Rady School of Management (Otterson Hall)",
+      "heightMeters": 18,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "seventh_tower",
+      "name": "Seventh College East Tower",
+      "heightMeters": 48,
+      "stories": 15,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_mesa_verde_hall_15011371",
+      "name": "Mesa Verde Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_san_diego_supercomputer_center_4736608",
+      "name": "San Diego Supercomputer Center",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_caf_ventanas_15010844",
+      "name": "Caf\u00e9 Ventanas",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_institute_of_the_americas_31817981",
+      "name": "Institute of the Americas",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_geneva_hall_8749222",
+      "name": "Geneva Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_west_building_8_67750294",
+      "name": "Village West Building 8",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_west_building_3_67750295",
+      "name": "Village West Building 3",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_east_building_1_180765923",
+      "name": "Village East Building 1",
+      "heightMeters": 39.6,
+      "stories": 13,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_earth_hall_31839732",
+      "name": "Earth Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_cuzco_hall_628638101",
+      "name": "Cuzco Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_west_building_6_67750293",
+      "name": "Village West Building 6",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_kathmandu_hall_628638102",
+      "name": "Kathmandu Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_gildred_latin_american_studies_31817670",
+      "name": "Gildred Latin American Studies",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_copley_international_conference_cent_31819984",
+      "name": "Copley International Conference Center",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_west_building_1_67750298",
+      "name": "Village West Building 1",
+      "heightMeters": 45.7,
+      "stories": 15,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_erc_administration_6036434",
+      "name": "ERC Administration",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_west_building_2_67750296",
+      "name": "Village West Building 2",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_wells_fargo_hall_15054707",
+      "name": "Wells Fargo Hall",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_rimac_annex_280216854",
+      "name": "RIMAC Annex",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "athletic_metal",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_latin_america_hall_1122460202",
+      "name": "Latin America Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_africa_hall_31840682",
+      "name": "Africa Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_asia_hall_1122460200",
+      "name": "Asia Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_europe_hall_1122460201",
+      "name": "Europe Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_east_building_4_180765929",
+      "name": "Village East Building 4",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_east_building_3_180765926",
+      "name": "Village East Building 3",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_robinson_auditorium_31808835",
+      "name": "Robinson Auditorium",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_the_bistro_at_the_strand_180765922",
+      "name": "The Bistro at the Strand",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_east_building_2_180765928",
+      "name": "Village East Building 2",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_west_building_7_67750297",
+      "name": "Village West Building 7",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_middle_earth_lounge_15035254",
+      "name": "Middle Earth Lounge",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_west_building_5_449875235",
+      "name": "Village West Building 5",
+      "heightMeters": 9.1,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_west_building_4_67750292",
+      "name": "Village West Building 4",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_erc_laundry_east_1122512042",
+      "name": "ERC Laundry East",
+      "heightMeters": 3,
+      "stories": 1,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_oceania_hall_31843296",
+      "name": "Oceania Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_middle_east_hall_31842387",
+      "name": "Middle East Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_village_east_building_5_180765919",
+      "name": "Village East Building 5",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_torrey_pines_center_south_18938148",
+      "name": "Torrey Pines Center South",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_sanford_consortium_for_regenerative__289500542",
+      "name": "Sanford Consortium for Regenerative Medicine",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_torry_pines_center_north_31839388",
+      "name": "Torry Pines Center North",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_spanos_athletic_performance_center_31842998",
+      "name": "Spanos Athletic Performance Center",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "athletic_metal",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_west_health_institute_31810565",
+      "name": "West Health Institute",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_fire_station_52_1316224302",
+      "name": "Fire Station 52",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_spanos_athletic_performance_center_640363497",
+      "name": "Spanos Athletic Performance Center",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "athletic_metal",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_31840140",
+      "name": "OSM Building (university)",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_31841387",
+      "name": "OSM Building (university)",
+      "heightMeters": 9.1,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_867464123",
+      "name": "OSM Building (grandstand)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1124459354",
+      "name": "OSM Building (grandstand)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_31844744",
+      "name": "OSM Building (yes)",
+      "heightMeters": 22.8,
+      "stories": 6,
+      "style": "residential_tower",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_bldg_31844209",
+      "name": "OSM Building (yes)",
+      "heightMeters": 10,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_bldg_31842306",
+      "name": "OSM Building (yes)",
+      "heightMeters": 10,
+      "stories": 3,
+      "style": "residential_tower",
+      "heightSource": "osm"
+    },
+    {
+      "id": "osm_bldg_1112146515",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_180765925",
+      "name": "OSM Building (yes)",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_180765924",
+      "name": "OSM Building (yes)",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1122467070",
+      "name": "OSM Building (yes)",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_1112146514",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1112146516",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "residential_tower",
+      "heightSource": "estimated"
+    }
+  ]
+}

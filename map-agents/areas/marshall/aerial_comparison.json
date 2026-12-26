@@ -1,0 +1,10 @@
+{
+  "districtId": "marshall",
+  "name": "Thurgood Marshall College",
+  "hasRenderedScreenshot": false,
+  "aerialVegetationFraction": 0.3145,
+  "buildingCount": 14,
+  "lidarCoveragePct": 71.4,
+  "treeCount": 291,
+  "needsScreenshotCheck": true
+}

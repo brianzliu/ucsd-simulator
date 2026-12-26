@@ -1,0 +1,8560 @@
+{
+  "price_center_west": {
+    "recipe": {
+      "version": 1,
+      "shell": "existing",
+      "yOrigin": "world",
+      "parts": [
+        {
+          "id": "south-bookstore-gallery",
+          "asset": "gallery",
+          "position": [
+            -13,
+            3.16,
+            7.7
+          ],
+          "size": [
+            35,
+            0.38,
+            2.55
+          ],
+          "yaw": 180,
+          "rails": [
+            "front",
+            "end"
+          ],
+          "supports": true,
+          "estimated": true,
+          "frontOpenings": [
+            [
+              -17.5,
+              -12.15
+            ]
+          ]
+        },
+        {
+          "id": "east-food-court-gallery",
+          "asset": "gallery",
+          "position": [
+            19.25,
+            3.16,
+            -18.1
+          ],
+          "size": [
+            24.4,
+            0.38,
+            2.1
+          ],
+          "yaw": -90,
+          "rails": [
+            "front",
+            "end"
+          ],
+          "supports": true,
+          "estimated": true,
+          "frontOpenings": [
+            [
+              4.3,
+              11.7
+            ]
+          ]
+        },
+        {
+          "id": "north-theater-gallery",
+          "asset": "gallery",
+          "position": [
+            -0.2,
+            3.16,
+            -27.85
+          ],
+          "size": [
+            23.4,
+            0.38,
+            1.92
+          ],
+          "rails": [
+            "front",
+            "start",
+            "end"
+          ],
+          "estimated": true
+        },
+        {
+          "id": "south-stair-join",
+          "asset": "walkable-slab",
+          "position": [
+            3.3,
+            3.16,
+            7
+          ],
+          "size": [
+            3.8,
+            0.32,
+            2.8
+          ],
+          "estimated": true
+        },
+        {
+          "id": "east-stair-join",
+          "asset": "walkable-slab",
+          "position": [
+            17.6,
+            3.16,
+            -11.3
+          ],
+          "size": [
+            3.15,
+            0.32,
+            3.3
+          ],
+          "estimated": true
+        },
+        {
+          "id": "paving-band-01",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -26,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-02",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -23,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-03",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -20,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-04",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -17,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-05",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -14,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-06",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -11,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-07",
+          "asset": "steel-beam",
+          "material": "dark-concrete",
+          "position": [
+            -8,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-08",
+          "asset": "steel-beam",
+          "material": "dark-concrete",
+          "position": [
+            -5,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-09",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -2,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-10",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            1,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-11",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            4,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-12",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-13",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            10,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-14",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            13,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "paving-band-15",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            16,
+            0.04,
+            -10
+          ],
+          "size": [
+            0.8,
+            0.03,
+            36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "planter-sw-wall",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            -24,
+            -0.25,
+            4.6
+          ],
+          "size": [
+            16,
+            0.95,
+            2.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "planter-sw-hedge",
+          "asset": "solid-wall",
+          "material": "lawn-turf",
+          "position": [
+            -24,
+            0.12,
+            4.6
+          ],
+          "size": [
+            15.2,
+            0.55,
+            1.7
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "planter-sw-coping",
+          "asset": "trim-strip",
+          "material": "steel-dark",
+          "position": [
+            -24,
+            0.68,
+            4.6
+          ],
+          "size": [
+            16.3,
+            0.08,
+            2.6
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "planter-east-wall",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            12.5,
+            -0.25,
+            -6
+          ],
+          "size": [
+            2.2,
+            0.95,
+            13
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "planter-east-hedge",
+          "asset": "solid-wall",
+          "material": "lawn-turf",
+          "position": [
+            12.5,
+            0.12,
+            -6
+          ],
+          "size": [
+            1.5,
+            0.55,
+            12.2
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "planter-east-coping",
+          "asset": "trim-strip",
+          "material": "steel-dark",
+          "position": [
+            12.5,
+            0.68,
+            -6
+          ],
+          "size": [
+            2.4,
+            0.08,
+            13.2
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "planter-north-wall",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            -2,
+            -0.25,
+            -22.5
+          ],
+          "size": [
+            12,
+            0.95,
+            2.2
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "planter-north-hedge",
+          "asset": "solid-wall",
+          "material": "lawn-turf",
+          "position": [
+            -2,
+            0.12,
+            -22.5
+          ],
+          "size": [
+            11.2,
+            0.55,
+            1.5
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "planter-north-coping",
+          "asset": "trim-strip",
+          "material": "steel-dark",
+          "position": [
+            -2,
+            0.68,
+            -22.5
+          ],
+          "size": [
+            12.3,
+            0.08,
+            2.5
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-post-nw",
+          "asset": "steel-beam",
+          "position": [
+            -24.2,
+            -0.4,
+            -9.2
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-post-ne",
+          "asset": "steel-beam",
+          "position": [
+            -14.8,
+            -0.4,
+            -9.2
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-post-sw",
+          "asset": "steel-beam",
+          "position": [
+            -24.2,
+            -0.4,
+            -0.8
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-post-se",
+          "asset": "steel-beam",
+          "position": [
+            -14.8,
+            -0.4,
+            -0.8
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-beam-north",
+          "asset": "steel-beam",
+          "position": [
+            -19.5,
+            4.3,
+            -9.2
+          ],
+          "size": [
+            10.1,
+            0.36,
+            0.36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-beam-south",
+          "asset": "steel-beam",
+          "position": [
+            -19.5,
+            4.3,
+            -0.8
+          ],
+          "size": [
+            10.1,
+            0.36,
+            0.36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-beam-west",
+          "asset": "steel-beam",
+          "position": [
+            -24.2,
+            4.3,
+            -5
+          ],
+          "size": [
+            0.36,
+            0.36,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-beam-east",
+          "asset": "steel-beam",
+          "position": [
+            -14.8,
+            4.3,
+            -5
+          ],
+          "size": [
+            0.36,
+            0.36,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-01",
+          "asset": "steel-beam",
+          "position": [
+            -23.8,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-02",
+          "asset": "steel-beam",
+          "position": [
+            -22.9,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-03",
+          "asset": "steel-beam",
+          "position": [
+            -22,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-04",
+          "asset": "steel-beam",
+          "position": [
+            -21.1,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-05",
+          "asset": "steel-beam",
+          "position": [
+            -20.2,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-06",
+          "asset": "steel-beam",
+          "position": [
+            -19.3,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-07",
+          "asset": "steel-beam",
+          "position": [
+            -18.4,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-08",
+          "asset": "steel-beam",
+          "position": [
+            -17.5,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-09",
+          "asset": "steel-beam",
+          "position": [
+            -16.6,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-10",
+          "asset": "steel-beam",
+          "position": [
+            -15.7,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-west-slat-11",
+          "asset": "steel-beam",
+          "position": [
+            -14.8,
+            4.66,
+            -5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-post-nw",
+          "asset": "steel-beam",
+          "position": [
+            -13.2,
+            -0.4,
+            -18.2
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-post-ne",
+          "asset": "steel-beam",
+          "position": [
+            -4.2,
+            -0.4,
+            -18.2
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-post-sw",
+          "asset": "steel-beam",
+          "position": [
+            -13.2,
+            -0.4,
+            -9.8
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-post-se",
+          "asset": "steel-beam",
+          "position": [
+            -4.2,
+            -0.4,
+            -9.8
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-beam-north",
+          "asset": "steel-beam",
+          "position": [
+            -8.7,
+            4.3,
+            -18.2
+          ],
+          "size": [
+            9.6,
+            0.36,
+            0.36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-beam-south",
+          "asset": "steel-beam",
+          "position": [
+            -8.7,
+            4.3,
+            -9.8
+          ],
+          "size": [
+            9.6,
+            0.36,
+            0.36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-beam-west",
+          "asset": "steel-beam",
+          "position": [
+            -13.2,
+            4.3,
+            -14
+          ],
+          "size": [
+            0.36,
+            0.36,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-beam-east",
+          "asset": "steel-beam",
+          "position": [
+            -4.2,
+            4.3,
+            -14
+          ],
+          "size": [
+            0.36,
+            0.36,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-01",
+          "asset": "steel-beam",
+          "position": [
+            -12.8,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-02",
+          "asset": "steel-beam",
+          "position": [
+            -11.9,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-03",
+          "asset": "steel-beam",
+          "position": [
+            -11,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-04",
+          "asset": "steel-beam",
+          "position": [
+            -10.1,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-05",
+          "asset": "steel-beam",
+          "position": [
+            -9.2,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-06",
+          "asset": "steel-beam",
+          "position": [
+            -8.3,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-07",
+          "asset": "steel-beam",
+          "position": [
+            -7.4,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-08",
+          "asset": "steel-beam",
+          "position": [
+            -6.5,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-09",
+          "asset": "steel-beam",
+          "position": [
+            -5.6,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-10",
+          "asset": "steel-beam",
+          "position": [
+            -4.7,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-center-slat-11",
+          "asset": "steel-beam",
+          "position": [
+            -3.8,
+            4.66,
+            -14
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-post-nw",
+          "asset": "steel-beam",
+          "position": [
+            0.8,
+            -0.4,
+            -21.2
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-post-ne",
+          "asset": "steel-beam",
+          "position": [
+            9.2,
+            -0.4,
+            -21.2
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-post-sw",
+          "asset": "steel-beam",
+          "position": [
+            0.8,
+            -0.4,
+            -12.8
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-post-se",
+          "asset": "steel-beam",
+          "position": [
+            9.2,
+            -0.4,
+            -12.8
+          ],
+          "size": [
+            0.26,
+            4.7,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-beam-north",
+          "asset": "steel-beam",
+          "position": [
+            5,
+            4.3,
+            -21.2
+          ],
+          "size": [
+            9.6,
+            0.36,
+            0.36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-beam-south",
+          "asset": "steel-beam",
+          "position": [
+            5,
+            4.3,
+            -12.8
+          ],
+          "size": [
+            9.6,
+            0.36,
+            0.36
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-beam-west",
+          "asset": "steel-beam",
+          "position": [
+            0.8,
+            4.3,
+            -17
+          ],
+          "size": [
+            0.36,
+            0.36,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-beam-east",
+          "asset": "steel-beam",
+          "position": [
+            9.2,
+            4.3,
+            -17
+          ],
+          "size": [
+            0.36,
+            0.36,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-slat-01",
+          "asset": "steel-beam",
+          "position": [
+            1.2,
+            4.66,
+            -17
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-slat-02",
+          "asset": "steel-beam",
+          "position": [
+            2.1,
+            4.66,
+            -17
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-slat-03",
+          "asset": "steel-beam",
+          "position": [
+            3,
+            4.66,
+            -17
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-slat-04",
+          "asset": "steel-beam",
+          "position": [
+            3.9,
+            4.66,
+            -17
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-slat-05",
+          "asset": "steel-beam",
+          "position": [
+            4.8,
+            4.66,
+            -17
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-slat-06",
+          "asset": "steel-beam",
+          "position": [
+            5.7,
+            4.66,
+            -17
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-slat-07",
+          "asset": "steel-beam",
+          "position": [
+            6.6,
+            4.66,
+            -17
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-slat-08",
+          "asset": "steel-beam",
+          "position": [
+            7.5,
+            4.66,
+            -17
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-slat-09",
+          "asset": "steel-beam",
+          "position": [
+            8.4,
+            4.66,
+            -17
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "pergola-east-slat-10",
+          "asset": "steel-beam",
+          "position": [
+            9.2,
+            4.66,
+            -17
+          ],
+          "size": [
+            0.12,
+            0.14,
+            8.8
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-glass-01",
+          "asset": "glass-panel",
+          "position": [
+            -26.75,
+            0,
+            6.3
+          ],
+          "size": [
+            4.7,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-glass-02",
+          "asset": "glass-panel",
+          "position": [
+            -21.75,
+            0,
+            6.3
+          ],
+          "size": [
+            4.7,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-glass-03",
+          "asset": "glass-panel",
+          "position": [
+            -16.75,
+            0,
+            6.3
+          ],
+          "size": [
+            4.7,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-glass-04",
+          "asset": "glass-panel",
+          "position": [
+            -11.75,
+            0,
+            6.3
+          ],
+          "size": [
+            4.7,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-glass-05",
+          "asset": "glass-panel",
+          "position": [
+            -6.75,
+            0,
+            6.3
+          ],
+          "size": [
+            4.7,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-glass-06",
+          "asset": "glass-panel",
+          "position": [
+            -1.75,
+            0,
+            6.3
+          ],
+          "size": [
+            4.7,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-mullion-01",
+          "asset": "trim-strip",
+          "position": [
+            -29.1,
+            0,
+            6.31
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-mullion-02",
+          "asset": "trim-strip",
+          "position": [
+            -24.1,
+            0,
+            6.31
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-mullion-03",
+          "asset": "trim-strip",
+          "position": [
+            -19.1,
+            0,
+            6.31
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-mullion-04",
+          "asset": "trim-strip",
+          "position": [
+            -14.1,
+            0,
+            6.31
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-mullion-05",
+          "asset": "trim-strip",
+          "position": [
+            -9.1,
+            0,
+            6.31
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-mullion-06",
+          "asset": "trim-strip",
+          "position": [
+            -4.1,
+            0,
+            6.31
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-mullion-07",
+          "asset": "trim-strip",
+          "position": [
+            0.9,
+            0,
+            6.31
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-transom",
+          "asset": "trim-strip",
+          "position": [
+            -13,
+            2.5,
+            6.31
+          ],
+          "size": [
+            35,
+            0.1,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-storefront-sign-band",
+          "asset": "trim-strip",
+          "material": "steel-dark",
+          "position": [
+            -13,
+            3.05,
+            6.31
+          ],
+          "size": [
+            35,
+            0.55,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-glass-01",
+          "asset": "glass-panel",
+          "position": [
+            18.3,
+            0,
+            -28.5
+          ],
+          "size": [
+            0.16,
+            3,
+            4.5
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-glass-02",
+          "asset": "glass-panel",
+          "position": [
+            18.3,
+            0,
+            -23.9
+          ],
+          "size": [
+            0.16,
+            3,
+            4.5
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-glass-03",
+          "asset": "glass-panel",
+          "position": [
+            18.3,
+            0,
+            -19.3
+          ],
+          "size": [
+            0.16,
+            3,
+            4.5
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-glass-04",
+          "asset": "glass-panel",
+          "position": [
+            18.3,
+            0,
+            -14.7
+          ],
+          "size": [
+            0.16,
+            3,
+            4.5
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-glass-05",
+          "asset": "glass-panel",
+          "position": [
+            18.3,
+            0,
+            -10.1
+          ],
+          "size": [
+            0.16,
+            3,
+            4.5
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-mullion-01",
+          "asset": "trim-strip",
+          "position": [
+            18.31,
+            0,
+            -30.8
+          ],
+          "size": [
+            0.24,
+            3.05,
+            0.1
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-mullion-02",
+          "asset": "trim-strip",
+          "position": [
+            18.31,
+            0,
+            -26.2
+          ],
+          "size": [
+            0.24,
+            3.05,
+            0.1
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-mullion-03",
+          "asset": "trim-strip",
+          "position": [
+            18.31,
+            0,
+            -21.6
+          ],
+          "size": [
+            0.24,
+            3.05,
+            0.1
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-mullion-04",
+          "asset": "trim-strip",
+          "position": [
+            18.31,
+            0,
+            -17
+          ],
+          "size": [
+            0.24,
+            3.05,
+            0.1
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-mullion-05",
+          "asset": "trim-strip",
+          "position": [
+            18.31,
+            0,
+            -12.4
+          ],
+          "size": [
+            0.24,
+            3.05,
+            0.1
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-mullion-06",
+          "asset": "trim-strip",
+          "position": [
+            18.31,
+            0,
+            -7.8
+          ],
+          "size": [
+            0.24,
+            3.05,
+            0.1
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-transom",
+          "asset": "trim-strip",
+          "position": [
+            18.31,
+            2.5,
+            -19.3
+          ],
+          "size": [
+            0.24,
+            0.1,
+            23
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-storefront-sign-band",
+          "asset": "trim-strip",
+          "material": "steel-dark",
+          "position": [
+            18.31,
+            3.05,
+            -19.3
+          ],
+          "size": [
+            0.26,
+            0.55,
+            23
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-glass-01",
+          "asset": "glass-panel",
+          "position": [
+            -9.3,
+            0,
+            -26.9
+          ],
+          "size": [
+            4.4,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-glass-02",
+          "asset": "glass-panel",
+          "position": [
+            -4.9,
+            0,
+            -26.9
+          ],
+          "size": [
+            4.4,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-glass-03",
+          "asset": "glass-panel",
+          "position": [
+            -0.5,
+            0,
+            -26.9
+          ],
+          "size": [
+            4.4,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-glass-04",
+          "asset": "glass-panel",
+          "position": [
+            3.9,
+            0,
+            -26.9
+          ],
+          "size": [
+            4.4,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-glass-05",
+          "asset": "glass-panel",
+          "position": [
+            8.3,
+            0,
+            -26.9
+          ],
+          "size": [
+            4.4,
+            3,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-mullion-01",
+          "asset": "trim-strip",
+          "position": [
+            -11.5,
+            0,
+            -26.91
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-mullion-02",
+          "asset": "trim-strip",
+          "position": [
+            -7.1,
+            0,
+            -26.91
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-mullion-03",
+          "asset": "trim-strip",
+          "position": [
+            -2.7,
+            0,
+            -26.91
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-mullion-04",
+          "asset": "trim-strip",
+          "position": [
+            1.7,
+            0,
+            -26.91
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-mullion-05",
+          "asset": "trim-strip",
+          "position": [
+            6.1,
+            0,
+            -26.91
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-mullion-06",
+          "asset": "trim-strip",
+          "position": [
+            10.5,
+            0,
+            -26.91
+          ],
+          "size": [
+            0.1,
+            3.05,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-transom",
+          "asset": "trim-strip",
+          "position": [
+            -0.2,
+            2.5,
+            -26.91
+          ],
+          "size": [
+            23,
+            0.1,
+            0.24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "north-storefront-sign-band",
+          "asset": "trim-strip",
+          "material": "steel-dark",
+          "position": [
+            -0.2,
+            3.05,
+            -26.91
+          ],
+          "size": [
+            23,
+            0.55,
+            0.26
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-glass-01",
+          "asset": "glass-panel",
+          "position": [
+            -27,
+            2.96,
+            5.15
+          ],
+          "size": [
+            4.4,
+            0.12,
+            2.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-glass-02",
+          "asset": "glass-panel",
+          "position": [
+            -22.5,
+            2.96,
+            5.15
+          ],
+          "size": [
+            4.4,
+            0.12,
+            2.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-glass-03",
+          "asset": "glass-panel",
+          "position": [
+            -18,
+            2.96,
+            5.15
+          ],
+          "size": [
+            4.4,
+            0.12,
+            2.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-glass-04",
+          "asset": "glass-panel",
+          "position": [
+            -13.5,
+            2.96,
+            5.15
+          ],
+          "size": [
+            4.4,
+            0.12,
+            2.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-glass-05",
+          "asset": "glass-panel",
+          "position": [
+            -9,
+            2.96,
+            5.15
+          ],
+          "size": [
+            4.4,
+            0.12,
+            2.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-glass-06",
+          "asset": "glass-panel",
+          "position": [
+            -4.5,
+            2.96,
+            5.15
+          ],
+          "size": [
+            4.4,
+            0.12,
+            2.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-glass-07",
+          "asset": "glass-panel",
+          "position": [
+            0,
+            2.96,
+            5.15
+          ],
+          "size": [
+            4.4,
+            0.12,
+            2.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-edge-beam",
+          "asset": "steel-beam",
+          "from": [
+            -29,
+            3.02,
+            3.95
+          ],
+          "to": [
+            1.5,
+            3.02,
+            3.95
+          ],
+          "size": [
+            0.14,
+            0.18,
+            0.14
+          ],
+          "estimated": true,
+          "position": [
+            -29,
+            3.02,
+            3.95
+          ]
+        },
+        {
+          "id": "south-canopy-post-west",
+          "asset": "steel-beam",
+          "position": [
+            -29,
+            0,
+            3.95
+          ],
+          "size": [
+            0.14,
+            3,
+            0.14
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-post-mid",
+          "asset": "steel-beam",
+          "position": [
+            -13.5,
+            0,
+            3.95
+          ],
+          "size": [
+            0.14,
+            3,
+            0.14
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-post-east",
+          "asset": "steel-beam",
+          "position": [
+            1.5,
+            0,
+            3.95
+          ],
+          "size": [
+            0.14,
+            3,
+            0.14
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-canopy-glass-01",
+          "asset": "glass-panel",
+          "position": [
+            17,
+            2.96,
+            -28.5
+          ],
+          "size": [
+            2.4,
+            0.12,
+            4.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-canopy-glass-02",
+          "asset": "glass-panel",
+          "position": [
+            17,
+            2.96,
+            -23.9
+          ],
+          "size": [
+            2.4,
+            0.12,
+            4.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-canopy-glass-03",
+          "asset": "glass-panel",
+          "position": [
+            17,
+            2.96,
+            -19.3
+          ],
+          "size": [
+            2.4,
+            0.12,
+            4.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-canopy-glass-04",
+          "asset": "glass-panel",
+          "position": [
+            17,
+            2.96,
+            -14.7
+          ],
+          "size": [
+            2.4,
+            0.12,
+            4.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "east-canopy-edge-beam",
+          "asset": "steel-beam",
+          "from": [
+            15.9,
+            3.02,
+            -30.8
+          ],
+          "to": [
+            15.9,
+            3.02,
+            -7.8
+          ],
+          "size": [
+            0.14,
+            0.18,
+            0.14
+          ],
+          "estimated": true,
+          "position": [
+            15.9,
+            3.02,
+            -30.8
+          ]
+        },
+        {
+          "id": "tower-shaft",
+          "asset": "solid-wall",
+          "material": "price-stone",
+          "position": [
+            -24,
+            -2,
+            -31.5
+          ],
+          "size": [
+            7,
+            18.5,
+            7
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "tower-cap",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            -24,
+            16.5,
+            -31.5
+          ],
+          "size": [
+            7.7,
+            0.45,
+            7.7
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "tower-glass-east",
+          "asset": "glass-panel",
+          "position": [
+            -20.45,
+            0.8,
+            -31.5
+          ],
+          "size": [
+            0.16,
+            14.4,
+            2.2
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "tower-mullion-east-01",
+          "asset": "trim-strip",
+          "position": [
+            -20.34,
+            0.8,
+            -32.5
+          ],
+          "size": [
+            0.2,
+            14.4,
+            0.08
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "tower-mullion-east-02",
+          "asset": "trim-strip",
+          "position": [
+            -20.34,
+            0.8,
+            -31.5
+          ],
+          "size": [
+            0.2,
+            14.4,
+            0.08
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "tower-mullion-east-03",
+          "asset": "trim-strip",
+          "position": [
+            -20.34,
+            0.8,
+            -30.5
+          ],
+          "size": [
+            0.2,
+            14.4,
+            0.08
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "tower-transom-east-01",
+          "asset": "trim-strip",
+          "position": [
+            -20.34,
+            3.2,
+            -31.5
+          ],
+          "size": [
+            0.22,
+            0.1,
+            2.3
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "tower-transom-east-02",
+          "asset": "trim-strip",
+          "position": [
+            -20.34,
+            6.2,
+            -31.5
+          ],
+          "size": [
+            0.22,
+            0.1,
+            2.3
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "tower-transom-east-03",
+          "asset": "trim-strip",
+          "position": [
+            -20.34,
+            9.2,
+            -31.5
+          ],
+          "size": [
+            0.22,
+            0.1,
+            2.3
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "tower-transom-east-04",
+          "asset": "trim-strip",
+          "position": [
+            -20.34,
+            12.2,
+            -31.5
+          ],
+          "size": [
+            0.22,
+            0.1,
+            2.3
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "tower-glass-south",
+          "asset": "glass-panel",
+          "position": [
+            -24,
+            0.8,
+            -27.95
+          ],
+          "size": [
+            2.2,
+            14.4,
+            0.16
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "roof-hvac-01",
+          "asset": "solid-wall",
+          "material": "pale-roof-metal",
+          "position": [
+            10,
+            12.8,
+            -24
+          ],
+          "size": [
+            5,
+            1.4,
+            3
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "roof-hvac-02",
+          "asset": "solid-wall",
+          "material": "pale-roof-metal",
+          "position": [
+            28,
+            12.8,
+            -10
+          ],
+          "size": [
+            4,
+            1.2,
+            4
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "roof-hvac-03",
+          "asset": "solid-wall",
+          "material": "pale-roof-metal",
+          "position": [
+            20,
+            12.8,
+            8
+          ],
+          "size": [
+            3,
+            1,
+            3
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "roof-edge-trim-south",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            -13,
+            12.8,
+            8.2
+          ],
+          "size": [
+            35,
+            0.4,
+            0.3
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "roof-edge-trim-east",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            19.8,
+            12.8,
+            -18
+          ],
+          "size": [
+            0.3,
+            0.4,
+            24
+          ],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-canopy-roof",
+          "asset": "fabric-awning",
+          "material": "steel-dark",
+          "position": [
+            -13.5,
+            3.05,
+            5.15
+          ],
+          "size": [
+            31.4,
+            0.12,
+            2.4
+          ],
+          "yaw": 0,
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "trolley_station": {
+    "recipe": {
+      "version": 1,
+      "shell": "recipe",
+      "yOrigin": "ground",
+      "parts": [
+        {
+          "id": "viaduct-deck",
+          "asset": "walkable-slab",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            5.8,
+            0
+          ],
+          "size": [
+            8.4,
+            0.6,
+            86
+          ]
+        },
+        {
+          "id": "track-rail-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -2.1,
+            5.8,
+            0
+          ],
+          "size": [
+            0.14,
+            0.1,
+            86
+          ]
+        },
+        {
+          "id": "track-rail-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -0.7,
+            5.8,
+            0
+          ],
+          "size": [
+            0.14,
+            0.1,
+            86
+          ]
+        },
+        {
+          "id": "track-rail-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            0.7,
+            5.8,
+            0
+          ],
+          "size": [
+            0.14,
+            0.1,
+            86
+          ]
+        },
+        {
+          "id": "track-rail-4",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            2.1,
+            5.8,
+            0
+          ],
+          "size": [
+            0.14,
+            0.1,
+            86
+          ]
+        },
+        {
+          "id": "ypier-stem-1",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            -2.6,
+            -36
+          ],
+          "size": [
+            2.4,
+            5.4,
+            2.2
+          ]
+        },
+        {
+          "id": "ypier-arm-west-1",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            -0.55,
+            2.5,
+            -36
+          ],
+          "size": [
+            1.35,
+            3.7,
+            2
+          ],
+          "roll": 42
+        },
+        {
+          "id": "ypier-arm-east-1",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0.55,
+            2.5,
+            -36
+          ],
+          "size": [
+            1.35,
+            3.7,
+            2
+          ],
+          "roll": -42
+        },
+        {
+          "id": "ypier-cap-1",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            4.9,
+            -36
+          ],
+          "size": [
+            18.2,
+            0.75,
+            1.9
+          ]
+        },
+        {
+          "id": "ypier-stem-2",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            -2.6,
+            -18
+          ],
+          "size": [
+            2.4,
+            5.4,
+            2.2
+          ]
+        },
+        {
+          "id": "ypier-arm-west-2",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            -0.55,
+            2.5,
+            -18
+          ],
+          "size": [
+            1.35,
+            3.7,
+            2
+          ],
+          "roll": 42
+        },
+        {
+          "id": "ypier-arm-east-2",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0.55,
+            2.5,
+            -18
+          ],
+          "size": [
+            1.35,
+            3.7,
+            2
+          ],
+          "roll": -42
+        },
+        {
+          "id": "ypier-cap-2",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            4.9,
+            -18
+          ],
+          "size": [
+            18.2,
+            0.75,
+            1.9
+          ]
+        },
+        {
+          "id": "ypier-stem-3",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            -2.6,
+            0
+          ],
+          "size": [
+            2.4,
+            5.4,
+            2.2
+          ]
+        },
+        {
+          "id": "ypier-arm-west-3",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            -0.55,
+            2.5,
+            0
+          ],
+          "size": [
+            1.35,
+            3.7,
+            2
+          ],
+          "roll": 42
+        },
+        {
+          "id": "ypier-arm-east-3",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0.55,
+            2.5,
+            0
+          ],
+          "size": [
+            1.35,
+            3.7,
+            2
+          ],
+          "roll": -42
+        },
+        {
+          "id": "ypier-cap-3",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            4.9,
+            0
+          ],
+          "size": [
+            18.2,
+            0.75,
+            1.9
+          ]
+        },
+        {
+          "id": "ypier-stem-4",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            -2.6,
+            18
+          ],
+          "size": [
+            2.4,
+            5.4,
+            2.2
+          ]
+        },
+        {
+          "id": "ypier-arm-west-4",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            -0.55,
+            2.5,
+            18
+          ],
+          "size": [
+            1.35,
+            3.7,
+            2
+          ],
+          "roll": 42
+        },
+        {
+          "id": "ypier-arm-east-4",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0.55,
+            2.5,
+            18
+          ],
+          "size": [
+            1.35,
+            3.7,
+            2
+          ],
+          "roll": -42
+        },
+        {
+          "id": "ypier-cap-4",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            4.9,
+            18
+          ],
+          "size": [
+            18.2,
+            0.75,
+            1.9
+          ]
+        },
+        {
+          "id": "ypier-stem-5",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            -2.6,
+            36
+          ],
+          "size": [
+            2.4,
+            5.4,
+            2.2
+          ]
+        },
+        {
+          "id": "ypier-arm-west-5",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            -0.55,
+            2.5,
+            36
+          ],
+          "size": [
+            1.35,
+            3.7,
+            2
+          ],
+          "roll": 42
+        },
+        {
+          "id": "ypier-arm-east-5",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0.55,
+            2.5,
+            36
+          ],
+          "size": [
+            1.35,
+            3.7,
+            2
+          ],
+          "roll": -42
+        },
+        {
+          "id": "ypier-cap-5",
+          "asset": "concrete-bent",
+          "material": "geisel-concrete",
+          "position": [
+            0,
+            4.9,
+            36
+          ],
+          "size": [
+            18.2,
+            0.75,
+            1.9
+          ]
+        },
+        {
+          "id": "west-platform-slab",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            -7.3,
+            6.25,
+            0
+          ],
+          "size": [
+            5,
+            0.6,
+            82.8
+          ]
+        },
+        {
+          "id": "east-platform-slab",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            7.3,
+            6.25,
+            0
+          ],
+          "size": [
+            5,
+            0.6,
+            82.8
+          ]
+        },
+        {
+          "id": "west-platform-rail-gallery",
+          "asset": "gallery",
+          "material": "concrete",
+          "position": [
+            -10.1,
+            6.25,
+            0
+          ],
+          "size": [
+            84,
+            0.6,
+            0.6
+          ],
+          "yaw": -90,
+          "rails": [
+            "front",
+            "start",
+            "end"
+          ],
+          "frontOpenings": [
+            [
+              -37.4,
+              -34.6
+            ],
+            [
+              -11.25,
+              -8.75
+            ]
+          ],
+          "supports": false
+        },
+        {
+          "id": "east-platform-rail-gallery",
+          "asset": "gallery",
+          "material": "concrete",
+          "position": [
+            10.1,
+            6.25,
+            0
+          ],
+          "size": [
+            84,
+            0.6,
+            0.6
+          ],
+          "yaw": 90,
+          "rails": [
+            "front",
+            "start",
+            "end"
+          ],
+          "supports": false
+        },
+        {
+          "id": "west-north-end-rail",
+          "asset": "gallery",
+          "material": "concrete",
+          "position": [
+            -7.3,
+            6.25,
+            -41.7
+          ],
+          "size": [
+            5,
+            0.6,
+            0.6
+          ],
+          "yaw": 180,
+          "rails": [
+            "front"
+          ],
+          "supports": false
+        },
+        {
+          "id": "west-south-end-rail",
+          "asset": "gallery",
+          "material": "concrete",
+          "position": [
+            -7.3,
+            6.25,
+            41.7
+          ],
+          "size": [
+            5,
+            0.6,
+            0.6
+          ],
+          "yaw": 0,
+          "rails": [
+            "front"
+          ],
+          "supports": false
+        },
+        {
+          "id": "east-north-end-rail",
+          "asset": "gallery",
+          "material": "concrete",
+          "position": [
+            7.3,
+            6.25,
+            -41.7
+          ],
+          "size": [
+            5,
+            0.6,
+            0.6
+          ],
+          "yaw": 180,
+          "rails": [
+            "front"
+          ],
+          "supports": false
+        },
+        {
+          "id": "east-south-end-rail",
+          "asset": "gallery",
+          "material": "concrete",
+          "position": [
+            7.3,
+            6.25,
+            41.7
+          ],
+          "size": [
+            5,
+            0.6,
+            0.6
+          ],
+          "yaw": 0,
+          "rails": [
+            "front"
+          ],
+          "supports": false
+        },
+        {
+          "id": "west-tactile-yellow",
+          "asset": "walkable-slab",
+          "material": "tactile-yellow",
+          "position": [
+            -4.95,
+            6.26,
+            0
+          ],
+          "size": [
+            0.55,
+            0.04,
+            83.6
+          ]
+        },
+        {
+          "id": "east-tactile-yellow",
+          "asset": "walkable-slab",
+          "material": "tactile-yellow",
+          "position": [
+            4.95,
+            6.26,
+            0
+          ],
+          "size": [
+            0.55,
+            0.04,
+            83.6
+          ]
+        },
+        {
+          "id": "plaza-entry-apron",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            -12.9,
+            0.14,
+            -14
+          ],
+          "size": [
+            4.4,
+            0.5,
+            12.4
+          ]
+        },
+        {
+          "id": "plaza-stair-lower",
+          "asset": "stair-flight",
+          "material": "concrete",
+          "position": [
+            -12,
+            0.14,
+            -22.2
+          ],
+          "size": [
+            2.6,
+            3.01,
+            6.4
+          ],
+          "yaw": 180
+        },
+        {
+          "id": "plaza-stair-lower-stringer",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -13.36,
+            1.48,
+            -22.2
+          ],
+          "size": [
+            0.16,
+            0.28,
+            7.08
+          ],
+          "yaw": 180,
+          "pitch": -25.2
+        },
+        {
+          "id": "plaza-stair-mid-landing",
+          "asset": "gallery",
+          "material": "concrete",
+          "position": [
+            -11.9,
+            3.15,
+            -26.8
+          ],
+          "size": [
+            2.8,
+            0.35,
+            2.8
+          ],
+          "yaw": -90,
+          "rails": [
+            "front"
+          ],
+          "supports": true
+        },
+        {
+          "id": "plaza-stair-mid-inner-rail",
+          "asset": "solid-wall",
+          "material": "aluminum",
+          "position": [
+            -10.53,
+            3.15,
+            -26.8
+          ],
+          "size": [
+            0.07,
+            1.04,
+            2.8
+          ]
+        },
+        {
+          "id": "plaza-stair-upper",
+          "asset": "stair-flight",
+          "material": "concrete",
+          "position": [
+            -12,
+            3.15,
+            -31.4
+          ],
+          "size": [
+            2.6,
+            3.1,
+            6.4
+          ],
+          "yaw": 180
+        },
+        {
+          "id": "plaza-stair-upper-stringer",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -13.36,
+            4.54,
+            -31.4
+          ],
+          "size": [
+            0.16,
+            0.28,
+            7.12
+          ],
+          "yaw": 180,
+          "pitch": -25.84
+        },
+        {
+          "id": "plaza-stair-top-bridge",
+          "asset": "gallery",
+          "material": "concrete",
+          "position": [
+            -11.9,
+            6.25,
+            -36
+          ],
+          "size": [
+            2.8,
+            0.35,
+            3
+          ],
+          "yaw": -90,
+          "rails": [
+            "front",
+            "start"
+          ],
+          "supports": true
+        },
+        {
+          "id": "elevator-core-north",
+          "asset": "solid-wall",
+          "material": "geisel-concrete",
+          "position": [
+            -11.8,
+            -0.4,
+            -11.2
+          ],
+          "size": [
+            2.6,
+            9.1,
+            0.32
+          ]
+        },
+        {
+          "id": "elevator-glass-south",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -11.8,
+            -0.4,
+            -8.8
+          ],
+          "size": [
+            2.5,
+            9.1,
+            0.14
+          ]
+        },
+        {
+          "id": "elevator-glass-west-transom",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -13.05,
+            2.55,
+            -10
+          ],
+          "size": [
+            0.14,
+            6.15,
+            2.28
+          ]
+        },
+        {
+          "id": "elevator-glass-east-shaft",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -10.55,
+            -0.4,
+            -10
+          ],
+          "size": [
+            0.14,
+            6.65,
+            2.28
+          ]
+        },
+        {
+          "id": "elevator-glass-east-transom",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -10.55,
+            8.45,
+            -10
+          ],
+          "size": [
+            0.14,
+            0.55,
+            2.28
+          ]
+        },
+        {
+          "id": "elevator-frame-post-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -13.05,
+            -0.4,
+            -11.2
+          ],
+          "size": [
+            0.22,
+            9.2,
+            0.22
+          ]
+        },
+        {
+          "id": "elevator-frame-post-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -13.05,
+            -0.4,
+            -8.8
+          ],
+          "size": [
+            0.22,
+            9.2,
+            0.22
+          ]
+        },
+        {
+          "id": "elevator-frame-post-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -10.55,
+            -0.4,
+            -11.2
+          ],
+          "size": [
+            0.22,
+            9.2,
+            0.22
+          ]
+        },
+        {
+          "id": "elevator-frame-post-4",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -10.55,
+            -0.4,
+            -8.8
+          ],
+          "size": [
+            0.22,
+            9.2,
+            0.22
+          ]
+        },
+        {
+          "id": "elevator-roof-cap",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -11.8,
+            8.75,
+            -10
+          ],
+          "size": [
+            3.1,
+            0.36,
+            2.95
+          ]
+        },
+        {
+          "id": "elevator-blue-fascia",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -11.8,
+            8.83,
+            -10
+          ],
+          "size": [
+            3.18,
+            0.22,
+            3.03
+          ]
+        },
+        {
+          "id": "elevator-ground-slab",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            -11.8,
+            0.16,
+            -10
+          ],
+          "size": [
+            2.6,
+            0.4,
+            2.4
+          ]
+        },
+        {
+          "id": "elevator-upper-bridge",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            -11.75,
+            6.25,
+            -10
+          ],
+          "size": [
+            2.7,
+            0.35,
+            2.5
+          ]
+        },
+        {
+          "id": "plaza-fare-kiosk-base",
+          "asset": "solid-wall",
+          "material": "trolley-blue",
+          "position": [
+            -11.15,
+            0.14,
+            -14.3
+          ],
+          "size": [
+            0.55,
+            1.9,
+            1.6
+          ]
+        },
+        {
+          "id": "plaza-fare-kiosk-cap",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            -11.15,
+            2.04,
+            -14.3
+          ],
+          "size": [
+            0.65,
+            0.16,
+            1.7
+          ]
+        },
+        {
+          "id": "plaza-stair-portal-beam",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -12,
+            3.05,
+            -19
+          ],
+          "size": [
+            3,
+            0.34,
+            0.24
+          ]
+        },
+        {
+          "id": "plaza-bollard-1",
+          "asset": "round-column",
+          "material": "steel-dark",
+          "position": [
+            -14.7,
+            0.14,
+            -13.6
+          ],
+          "size": [
+            0.22,
+            0.95,
+            0.22
+          ]
+        },
+        {
+          "id": "plaza-bollard-2",
+          "asset": "round-column",
+          "material": "steel-dark",
+          "position": [
+            -14.7,
+            0.14,
+            -18.2
+          ],
+          "size": [
+            0.22,
+            0.95,
+            0.22
+          ]
+        },
+        {
+          "id": "west-canopy-wing-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.75,
+            -24
+          ],
+          "size": [
+            5.4,
+            0.16,
+            18
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-fascia-1",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -5.15,
+            10.16,
+            -24
+          ],
+          "size": [
+            0.18,
+            0.34,
+            18.08
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-skylight-1",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -7.4,
+            9.98,
+            -24
+          ],
+          "size": [
+            1.5,
+            0.08,
+            17.2
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-mast-1-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -9.85,
+            6.25,
+            -31.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "west-canopy-rib-1-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.54,
+            -31.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-mast-1-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -9.85,
+            6.25,
+            -24
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "west-canopy-rib-1-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.54,
+            -24
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-mast-1-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -9.85,
+            6.25,
+            -16.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "west-canopy-rib-1-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.54,
+            -16.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-windscreen-1",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -9.7,
+            6.32,
+            -24
+          ],
+          "size": [
+            0.1,
+            2.55,
+            14.4
+          ]
+        },
+        {
+          "id": "west-windscreen-transom-1",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            -9.7,
+            8.87,
+            -24
+          ],
+          "size": [
+            0.16,
+            0.12,
+            14.5
+          ]
+        },
+        {
+          "id": "west-bench-1-1",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            -9.12,
+            6.25,
+            -27.8
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "west-bench-1-2",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            -9.12,
+            6.25,
+            -20.2
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "west-canopy-wing-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.75,
+            0
+          ],
+          "size": [
+            5.4,
+            0.16,
+            18
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-fascia-2",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -5.15,
+            10.16,
+            0
+          ],
+          "size": [
+            0.18,
+            0.34,
+            18.08
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-skylight-2",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -7.4,
+            9.98,
+            0
+          ],
+          "size": [
+            1.5,
+            0.08,
+            17.2
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-mast-2-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -9.85,
+            6.25,
+            -7.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "west-canopy-rib-2-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.54,
+            -7.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-mast-2-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -9.85,
+            6.25,
+            0
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "west-canopy-rib-2-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.54,
+            0
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-mast-2-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -9.85,
+            6.25,
+            7.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "west-canopy-rib-2-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.54,
+            7.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-windscreen-2",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -9.7,
+            6.32,
+            0
+          ],
+          "size": [
+            0.1,
+            2.55,
+            14.4
+          ]
+        },
+        {
+          "id": "west-windscreen-transom-2",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            -9.7,
+            8.87,
+            0
+          ],
+          "size": [
+            0.16,
+            0.12,
+            14.5
+          ]
+        },
+        {
+          "id": "west-bench-2-1",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            -9.12,
+            6.25,
+            -3.8
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "west-bench-2-2",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            -9.12,
+            6.25,
+            3.8
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "west-canopy-wing-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.75,
+            24
+          ],
+          "size": [
+            5.4,
+            0.16,
+            18
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-fascia-3",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -5.15,
+            10.16,
+            24
+          ],
+          "size": [
+            0.18,
+            0.34,
+            18.08
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-skylight-3",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -7.4,
+            9.98,
+            24
+          ],
+          "size": [
+            1.5,
+            0.08,
+            17.2
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-mast-3-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -9.85,
+            6.25,
+            16.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "west-canopy-rib-3-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.54,
+            16.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-mast-3-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -9.85,
+            6.25,
+            24
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "west-canopy-rib-3-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.54,
+            24
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-canopy-mast-3-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -9.85,
+            6.25,
+            31.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "west-canopy-rib-3-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -7.8,
+            9.54,
+            31.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": 11
+        },
+        {
+          "id": "west-windscreen-3",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -9.7,
+            6.32,
+            24
+          ],
+          "size": [
+            0.1,
+            2.55,
+            14.4
+          ]
+        },
+        {
+          "id": "west-windscreen-transom-3",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            -9.7,
+            8.87,
+            24
+          ],
+          "size": [
+            0.16,
+            0.12,
+            14.5
+          ]
+        },
+        {
+          "id": "west-bench-3-1",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            -9.12,
+            6.25,
+            20.2
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "west-bench-3-2",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            -9.12,
+            6.25,
+            27.8
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "west-totem-body-1",
+          "asset": "solid-wall",
+          "material": "trolley-blue",
+          "position": [
+            -7.5,
+            6.25,
+            -12.5
+          ],
+          "size": [
+            0.34,
+            3.1,
+            0.92
+          ]
+        },
+        {
+          "id": "west-totem-cap-1",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            -7.5,
+            9.35,
+            -12.5
+          ],
+          "size": [
+            0.4,
+            0.22,
+            0.98
+          ]
+        },
+        {
+          "id": "west-totem-body-2",
+          "asset": "solid-wall",
+          "material": "trolley-blue",
+          "position": [
+            -7.5,
+            6.25,
+            12.5
+          ],
+          "size": [
+            0.34,
+            3.1,
+            0.92
+          ]
+        },
+        {
+          "id": "west-totem-cap-2",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            -7.5,
+            9.35,
+            12.5
+          ],
+          "size": [
+            0.4,
+            0.22,
+            0.98
+          ]
+        },
+        {
+          "id": "east-canopy-wing-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.75,
+            -24
+          ],
+          "size": [
+            5.4,
+            0.16,
+            18
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-fascia-1",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            5.15,
+            10.16,
+            -24
+          ],
+          "size": [
+            0.18,
+            0.34,
+            18.08
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-skylight-1",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            7.4,
+            9.98,
+            -24
+          ],
+          "size": [
+            1.5,
+            0.08,
+            17.2
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-mast-1-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            9.85,
+            6.25,
+            -31.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "east-canopy-rib-1-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.54,
+            -31.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-mast-1-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            9.85,
+            6.25,
+            -24
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "east-canopy-rib-1-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.54,
+            -24
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-mast-1-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            9.85,
+            6.25,
+            -16.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "east-canopy-rib-1-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.54,
+            -16.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-windscreen-1",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            9.7,
+            6.32,
+            -24
+          ],
+          "size": [
+            0.1,
+            2.55,
+            14.4
+          ]
+        },
+        {
+          "id": "east-windscreen-transom-1",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            9.7,
+            8.87,
+            -24
+          ],
+          "size": [
+            0.16,
+            0.12,
+            14.5
+          ]
+        },
+        {
+          "id": "east-bench-1-1",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            9.12,
+            6.25,
+            -27.8
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "east-bench-1-2",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            9.12,
+            6.25,
+            -20.2
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "east-canopy-wing-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.75,
+            0
+          ],
+          "size": [
+            5.4,
+            0.16,
+            18
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-fascia-2",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            5.15,
+            10.16,
+            0
+          ],
+          "size": [
+            0.18,
+            0.34,
+            18.08
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-skylight-2",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            7.4,
+            9.98,
+            0
+          ],
+          "size": [
+            1.5,
+            0.08,
+            17.2
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-mast-2-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            9.85,
+            6.25,
+            -7.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "east-canopy-rib-2-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.54,
+            -7.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-mast-2-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            9.85,
+            6.25,
+            0
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "east-canopy-rib-2-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.54,
+            0
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-mast-2-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            9.85,
+            6.25,
+            7.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "east-canopy-rib-2-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.54,
+            7.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-windscreen-2",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            9.7,
+            6.32,
+            0
+          ],
+          "size": [
+            0.1,
+            2.55,
+            14.4
+          ]
+        },
+        {
+          "id": "east-windscreen-transom-2",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            9.7,
+            8.87,
+            0
+          ],
+          "size": [
+            0.16,
+            0.12,
+            14.5
+          ]
+        },
+        {
+          "id": "east-bench-2-1",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            9.12,
+            6.25,
+            -3.8
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "east-bench-2-2",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            9.12,
+            6.25,
+            3.8
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "east-canopy-wing-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.75,
+            24
+          ],
+          "size": [
+            5.4,
+            0.16,
+            18
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-fascia-3",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            5.15,
+            10.16,
+            24
+          ],
+          "size": [
+            0.18,
+            0.34,
+            18.08
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-skylight-3",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            7.4,
+            9.98,
+            24
+          ],
+          "size": [
+            1.5,
+            0.08,
+            17.2
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-mast-3-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            9.85,
+            6.25,
+            16.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "east-canopy-rib-3-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.54,
+            16.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-mast-3-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            9.85,
+            6.25,
+            24
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "east-canopy-rib-3-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.54,
+            24
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-canopy-mast-3-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            9.85,
+            6.25,
+            31.5
+          ],
+          "size": [
+            0.24,
+            3.18,
+            0.26
+          ]
+        },
+        {
+          "id": "east-canopy-rib-3-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            7.8,
+            9.54,
+            31.5
+          ],
+          "size": [
+            5.45,
+            0.24,
+            0.22
+          ],
+          "roll": -11
+        },
+        {
+          "id": "east-windscreen-3",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            9.7,
+            6.32,
+            24
+          ],
+          "size": [
+            0.1,
+            2.55,
+            14.4
+          ]
+        },
+        {
+          "id": "east-windscreen-transom-3",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            9.7,
+            8.87,
+            24
+          ],
+          "size": [
+            0.16,
+            0.12,
+            14.5
+          ]
+        },
+        {
+          "id": "east-bench-3-1",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            9.12,
+            6.25,
+            20.2
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "east-bench-3-2",
+          "asset": "solid-wall",
+          "material": "timber",
+          "position": [
+            9.12,
+            6.25,
+            27.8
+          ],
+          "size": [
+            0.56,
+            0.48,
+            3.2
+          ]
+        },
+        {
+          "id": "east-totem-body-1",
+          "asset": "solid-wall",
+          "material": "trolley-blue",
+          "position": [
+            7.5,
+            6.25,
+            -12.5
+          ],
+          "size": [
+            0.34,
+            3.1,
+            0.92
+          ]
+        },
+        {
+          "id": "east-totem-cap-1",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            7.5,
+            9.35,
+            -12.5
+          ],
+          "size": [
+            0.4,
+            0.22,
+            0.98
+          ]
+        },
+        {
+          "id": "east-totem-body-2",
+          "asset": "solid-wall",
+          "material": "trolley-blue",
+          "position": [
+            7.5,
+            6.25,
+            12.5
+          ],
+          "size": [
+            0.34,
+            3.1,
+            0.92
+          ]
+        },
+        {
+          "id": "east-totem-cap-2",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            7.5,
+            9.35,
+            12.5
+          ],
+          "size": [
+            0.4,
+            0.22,
+            0.98
+          ]
+        },
+        {
+          "id": "catenary-mast-west-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -4.45,
+            5.65,
+            -36
+          ],
+          "size": [
+            0.24,
+            5.75,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-mast-east-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            4.45,
+            5.65,
+            -36
+          ],
+          "size": [
+            0.24,
+            5.75,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-crossarm-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            0,
+            11.2,
+            -36
+          ],
+          "size": [
+            9.2,
+            0.24,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-mast-west-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -4.45,
+            5.65,
+            -18
+          ],
+          "size": [
+            0.24,
+            5.75,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-mast-east-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            4.45,
+            5.65,
+            -18
+          ],
+          "size": [
+            0.24,
+            5.75,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-crossarm-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            0,
+            11.2,
+            -18
+          ],
+          "size": [
+            9.2,
+            0.24,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-mast-west-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -4.45,
+            5.65,
+            0
+          ],
+          "size": [
+            0.24,
+            5.75,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-mast-east-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            4.45,
+            5.65,
+            0
+          ],
+          "size": [
+            0.24,
+            5.75,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-crossarm-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            0,
+            11.2,
+            0
+          ],
+          "size": [
+            9.2,
+            0.24,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-mast-west-4",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -4.45,
+            5.65,
+            18
+          ],
+          "size": [
+            0.24,
+            5.75,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-mast-east-4",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            4.45,
+            5.65,
+            18
+          ],
+          "size": [
+            0.24,
+            5.75,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-crossarm-4",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            0,
+            11.2,
+            18
+          ],
+          "size": [
+            9.2,
+            0.24,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-mast-west-5",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -4.45,
+            5.65,
+            36
+          ],
+          "size": [
+            0.24,
+            5.75,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-mast-east-5",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            4.45,
+            5.65,
+            36
+          ],
+          "size": [
+            0.24,
+            5.75,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-crossarm-5",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            0,
+            11.2,
+            36
+          ],
+          "size": [
+            9.2,
+            0.24,
+            0.24
+          ]
+        },
+        {
+          "id": "catenary-contact-wire-1",
+          "asset": "steel-beam",
+          "material": "aluminum",
+          "position": [
+            -1.4,
+            10.65,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            86
+          ]
+        },
+        {
+          "id": "catenary-messenger-wire-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -1.4,
+            11.12,
+            0
+          ],
+          "size": [
+            0.05,
+            0.05,
+            86
+          ]
+        },
+        {
+          "id": "catenary-contact-wire-2",
+          "asset": "steel-beam",
+          "material": "aluminum",
+          "position": [
+            1.4,
+            10.65,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            86
+          ]
+        },
+        {
+          "id": "catenary-messenger-wire-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            1.4,
+            11.12,
+            0
+          ],
+          "size": [
+            0.05,
+            0.05,
+            86
+          ]
+        }
+      ]
+    }
+  },
+  "york_hall": {
+    "recipe": {
+      "version": 1,
+      "shell": "recipe",
+      "yOrigin": "ground",
+      "parts": [
+        {
+          "id": "plinth-west-spine",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            -23.5,
+            1.25,
+            1.3
+          ],
+          "size": [
+            12.4,
+            2.85,
+            93.4
+          ]
+        },
+        {
+          "id": "plinth-north-wing",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            3.9,
+            1.25,
+            -32.4
+          ],
+          "size": [
+            42.4,
+            5.8,
+            26
+          ]
+        },
+        {
+          "id": "plinth-center-wing",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            -1.8,
+            1.25,
+            1.5
+          ],
+          "size": [
+            31,
+            5.8,
+            20.6
+          ]
+        },
+        {
+          "id": "plinth-south-wing",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            4.05,
+            1.25,
+            35.4
+          ],
+          "size": [
+            42.7,
+            5.8,
+            25.2
+          ]
+        },
+        {
+          "id": "plinth-ne-vestibule",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            19.45,
+            1.25,
+            -45.45
+          ],
+          "size": [
+            22.1,
+            5.8,
+            5.5
+          ]
+        },
+        {
+          "id": "terrace-north-court",
+          "asset": "walkable-slab",
+          "material": "dark-concrete",
+          "position": [
+            -1.8,
+            0.65,
+            -14.1
+          ],
+          "size": [
+            31,
+            5.2,
+            10.6
+          ]
+        },
+        {
+          "id": "terrace-south-court",
+          "asset": "walkable-slab",
+          "material": "dark-concrete",
+          "position": [
+            -1.8,
+            0.65,
+            17.3
+          ],
+          "size": [
+            31,
+            5.2,
+            11
+          ]
+        },
+        {
+          "id": "terrace-south-plaza",
+          "asset": "walkable-slab",
+          "material": "concrete",
+          "position": [
+            -2,
+            0.65,
+            49.6
+          ],
+          "size": [
+            54.8,
+            5.2,
+            3.2
+          ]
+        },
+        {
+          "id": "west-portal-threshold-ramp",
+          "asset": "walkable-ramp",
+          "material": "concrete",
+          "position": [
+            -29.95,
+            0.95,
+            12
+          ],
+          "size": [
+            7,
+            0.3,
+            0.5
+          ],
+          "yaw": 90
+        },
+        {
+          "id": "west-north-steps",
+          "asset": "stair-flight",
+          "material": "concrete",
+          "position": [
+            -30.15,
+            0.8,
+            -25
+          ],
+          "size": [
+            8,
+            0.45,
+            0.9
+          ],
+          "yaw": 90
+        },
+        {
+          "id": "west-south-ada-ramp",
+          "asset": "walkable-ramp",
+          "material": "concrete",
+          "position": [
+            -30.25,
+            0.85,
+            24
+          ],
+          "size": [
+            1.1,
+            0.4,
+            6
+          ],
+          "yaw": 180
+        },
+        {
+          "id": "south-arcade-main-stairs",
+          "asset": "stair-flight",
+          "material": "concrete",
+          "position": [
+            -14,
+            0.65,
+            48.8
+          ],
+          "size": [
+            14,
+            0.6,
+            1.6
+          ],
+          "yaw": 180
+        },
+        {
+          "id": "south-arcade-ada-ramp",
+          "asset": "walkable-ramp",
+          "material": "concrete",
+          "position": [
+            2,
+            0.65,
+            48.8
+          ],
+          "size": [
+            1.6,
+            0.6,
+            6
+          ],
+          "yaw": 90
+        },
+        {
+          "id": "north-court-stairs",
+          "asset": "stair-flight",
+          "material": "concrete",
+          "position": [
+            -16.5,
+            0.65,
+            -14.1
+          ],
+          "size": [
+            5.4,
+            0.6,
+            1.6
+          ],
+          "yaw": -90
+        },
+        {
+          "id": "south-court-stairs",
+          "asset": "stair-flight",
+          "material": "concrete",
+          "position": [
+            -16.5,
+            0.65,
+            17.3
+          ],
+          "size": [
+            5.4,
+            0.6,
+            1.6
+          ],
+          "yaw": -90
+        },
+        {
+          "id": "col-west-1",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            -44.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-2",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            -37.7
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-3",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            -31.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-4",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            -24.7
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-5",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            -18.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-6",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            -11.7
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-7",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            -5.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-8",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            1.3
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-9",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            7.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-10",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            15.6
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-11",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            21.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-12",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            28
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-13",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            34.3
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-14",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            40.6
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-west-15",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -28.9,
+            1.25,
+            46.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-south-1",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -22.5,
+            1.25,
+            46.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-south-2",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -16.2,
+            1.25,
+            46.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-south-3",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -9.9,
+            1.25,
+            46.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-south-4",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -3.6,
+            1.25,
+            46.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-south-5",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            2.7,
+            1.25,
+            46.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-south-6",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            9,
+            1.25,
+            46.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-south-7",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            15.3,
+            1.25,
+            46.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-south-8",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            21,
+            1.25,
+            46.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-south-9",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            24.4,
+            1.25,
+            46.8
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-north-1",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -22.5,
+            1.25,
+            -44.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-north-2",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -16.2,
+            1.25,
+            -44.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-north-3",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -9.9,
+            1.25,
+            -44.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-north-4",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            -3.6,
+            1.25,
+            -44.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-north-5",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            2.7,
+            1.25,
+            -44.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-north-6",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            9,
+            1.25,
+            -44.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-north-7",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            15.3,
+            1.25,
+            -44.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "col-north-8",
+          "asset": "round-column",
+          "material": "concrete",
+          "position": [
+            21.5,
+            1.25,
+            -44.2
+          ],
+          "size": [
+            0.56,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "id": "ground-west-core-solid",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            -20.5,
+            1.25,
+            1.1
+          ],
+          "size": [
+            6.4,
+            3.6,
+            84.8
+          ]
+        },
+        {
+          "id": "ground-west-lobby-glass",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -24.15,
+            1.25,
+            1.1
+          ],
+          "size": [
+            0.9,
+            3.55,
+            83.2
+          ]
+        },
+        {
+          "id": "ground-west-pier-1",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -24.3,
+            1.25,
+            -36
+          ],
+          "size": [
+            1.1,
+            3.6,
+            2.4
+          ]
+        },
+        {
+          "id": "ground-west-pier-2",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -24.3,
+            1.25,
+            -15
+          ],
+          "size": [
+            1.1,
+            3.6,
+            2.4
+          ]
+        },
+        {
+          "id": "ground-west-pier-3",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -24.3,
+            1.25,
+            4.5
+          ],
+          "size": [
+            1.1,
+            3.6,
+            2.4
+          ]
+        },
+        {
+          "id": "ground-west-pier-4",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -24.3,
+            1.25,
+            22
+          ],
+          "size": [
+            1.1,
+            3.6,
+            2.4
+          ]
+        },
+        {
+          "id": "ground-west-pier-5",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -24.3,
+            1.25,
+            39.5
+          ],
+          "size": [
+            1.1,
+            3.6,
+            2.4
+          ]
+        },
+        {
+          "id": "ground-foyer-blue-band",
+          "asset": "solid-wall",
+          "material": "navy",
+          "position": [
+            -24.55,
+            4.25,
+            11.7
+          ],
+          "size": [
+            0.45,
+            0.55,
+            12
+          ]
+        },
+        {
+          "id": "ground-foyer-canopy-trim",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -25,
+            4.1,
+            11.7
+          ],
+          "size": [
+            1.1,
+            0.16,
+            12.4
+          ]
+        },
+        {
+          "id": "ground-west-mullion-top",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -24.62,
+            4.66,
+            1.1
+          ],
+          "size": [
+            0.14,
+            0.14,
+            83.6
+          ]
+        },
+        {
+          "id": "ground-west-mullion-mid",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -24.62,
+            3.1,
+            1.1
+          ],
+          "size": [
+            0.12,
+            0.1,
+            83.6
+          ]
+        },
+        {
+          "id": "ground-west-blue-spandrel",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -24.64,
+            1.26,
+            1.1
+          ],
+          "size": [
+            0.12,
+            0.34,
+            83.6
+          ]
+        },
+        {
+          "id": "ground-north-wing-core",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            3.2,
+            1.25,
+            -31
+          ],
+          "size": [
+            41,
+            3.6,
+            21.6
+          ]
+        },
+        {
+          "id": "ground-north-wing-glass",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            3.2,
+            1.25,
+            -31
+          ],
+          "size": [
+            41.6,
+            3.55,
+            22.2
+          ]
+        },
+        {
+          "id": "ground-center-wing-core",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            -2.2,
+            1.25,
+            1.5
+          ],
+          "size": [
+            30.2,
+            3.6,
+            19.2
+          ]
+        },
+        {
+          "id": "ground-center-wing-glass",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            -2.2,
+            1.25,
+            1.5
+          ],
+          "size": [
+            30.8,
+            3.55,
+            19.8
+          ]
+        },
+        {
+          "id": "ground-center-blue-accent",
+          "asset": "trim-strip",
+          "material": "navy",
+          "position": [
+            13.25,
+            4.15,
+            1.5
+          ],
+          "size": [
+            0.22,
+            0.65,
+            19.8
+          ]
+        },
+        {
+          "id": "ground-south-wing-core",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            3.4,
+            1.25,
+            33.8
+          ],
+          "size": [
+            41.4,
+            3.6,
+            20.4
+          ]
+        },
+        {
+          "id": "ground-south-wing-glass",
+          "asset": "glass-panel",
+          "material": "curtain-glass",
+          "position": [
+            3.4,
+            1.25,
+            33.8
+          ],
+          "size": [
+            42,
+            3.55,
+            21
+          ]
+        },
+        {
+          "id": "ground-south-mullion-top",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            3.4,
+            4.66,
+            44.32
+          ],
+          "size": [
+            42,
+            0.14,
+            0.14
+          ]
+        },
+        {
+          "id": "ground-south-blue-spandrel",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            3.4,
+            1.26,
+            44.32
+          ],
+          "size": [
+            42,
+            0.34,
+            0.12
+          ]
+        },
+        {
+          "id": "upper-west-spine-core",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            -23.75,
+            4.95,
+            1.3
+          ],
+          "size": [
+            11.3,
+            11.6,
+            91.8
+          ]
+        },
+        {
+          "id": "upper-west-spine-glass",
+          "asset": "glass-panel",
+          "material": "bronze-glass",
+          "position": [
+            -23.75,
+            5.25,
+            1.3
+          ],
+          "size": [
+            12.22,
+            10.65,
+            92.72
+          ]
+        },
+        {
+          "id": "upper-west-spine-f2-soffit",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -23.75,
+            4.85,
+            1.3
+          ],
+          "size": [
+            12.9,
+            0.85,
+            93.4
+          ]
+        },
+        {
+          "id": "upper-west-spine-f3-spandrel",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -23.75,
+            8.1,
+            1.3
+          ],
+          "size": [
+            12.9,
+            1.35,
+            93.4
+          ]
+        },
+        {
+          "id": "upper-west-spine-f4-spandrel",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -23.75,
+            11.85,
+            1.3
+          ],
+          "size": [
+            12.9,
+            1.35,
+            93.4
+          ]
+        },
+        {
+          "id": "upper-west-spine-roof-parapet",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -23.75,
+            15.6,
+            1.3
+          ],
+          "size": [
+            12.9,
+            1.25,
+            93.4
+          ]
+        },
+        {
+          "id": "upper-west-spine-coping",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            -23.75,
+            16.85,
+            1.3
+          ],
+          "size": [
+            13.06,
+            0.14,
+            93.56
+          ]
+        },
+        {
+          "id": "upper-north-wing-core",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            3.9,
+            4.95,
+            -32.4
+          ],
+          "size": [
+            40.8,
+            11.6,
+            24.4
+          ]
+        },
+        {
+          "id": "upper-north-wing-glass",
+          "asset": "glass-panel",
+          "material": "bronze-glass",
+          "position": [
+            3.9,
+            5.25,
+            -32.4
+          ],
+          "size": [
+            41.72,
+            10.65,
+            25.32
+          ]
+        },
+        {
+          "id": "upper-north-wing-f2-soffit",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            3.9,
+            4.85,
+            -32.4
+          ],
+          "size": [
+            42.4,
+            0.85,
+            26
+          ]
+        },
+        {
+          "id": "upper-north-wing-f3-spandrel",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            3.9,
+            8.1,
+            -32.4
+          ],
+          "size": [
+            42.4,
+            1.35,
+            26
+          ]
+        },
+        {
+          "id": "upper-north-wing-f4-spandrel",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            3.9,
+            11.85,
+            -32.4
+          ],
+          "size": [
+            42.4,
+            1.35,
+            26
+          ]
+        },
+        {
+          "id": "upper-north-wing-roof-parapet",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            3.9,
+            15.6,
+            -32.4
+          ],
+          "size": [
+            42.4,
+            1.25,
+            26
+          ]
+        },
+        {
+          "id": "upper-north-wing-coping",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            3.9,
+            16.85,
+            -32.4
+          ],
+          "size": [
+            42.56,
+            0.14,
+            26.16
+          ]
+        },
+        {
+          "id": "upper-center-wing-core",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            -1.8,
+            4.95,
+            1.5
+          ],
+          "size": [
+            29.4,
+            11.6,
+            19
+          ]
+        },
+        {
+          "id": "upper-center-wing-glass",
+          "asset": "glass-panel",
+          "material": "bronze-glass",
+          "position": [
+            -1.8,
+            5.25,
+            1.5
+          ],
+          "size": [
+            30.32,
+            10.65,
+            19.92
+          ]
+        },
+        {
+          "id": "upper-center-wing-f2-soffit",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -1.8,
+            4.85,
+            1.5
+          ],
+          "size": [
+            31,
+            0.85,
+            20.6
+          ]
+        },
+        {
+          "id": "upper-center-wing-f3-spandrel",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -1.8,
+            8.1,
+            1.5
+          ],
+          "size": [
+            31,
+            1.35,
+            20.6
+          ]
+        },
+        {
+          "id": "upper-center-wing-f4-spandrel",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -1.8,
+            11.85,
+            1.5
+          ],
+          "size": [
+            31,
+            1.35,
+            20.6
+          ]
+        },
+        {
+          "id": "upper-center-wing-roof-parapet",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -1.8,
+            15.6,
+            1.5
+          ],
+          "size": [
+            31,
+            1.25,
+            20.6
+          ]
+        },
+        {
+          "id": "upper-center-wing-coping",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            -1.8,
+            16.85,
+            1.5
+          ],
+          "size": [
+            31.16,
+            0.14,
+            20.76
+          ]
+        },
+        {
+          "id": "upper-south-wing-core",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            4.05,
+            4.95,
+            35.4
+          ],
+          "size": [
+            41.1,
+            11.6,
+            23.6
+          ]
+        },
+        {
+          "id": "upper-south-wing-glass",
+          "asset": "glass-panel",
+          "material": "bronze-glass",
+          "position": [
+            4.05,
+            5.25,
+            35.4
+          ],
+          "size": [
+            42.02,
+            10.65,
+            24.52
+          ]
+        },
+        {
+          "id": "upper-south-wing-f2-soffit",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            4.05,
+            4.85,
+            35.4
+          ],
+          "size": [
+            42.7,
+            0.85,
+            25.2
+          ]
+        },
+        {
+          "id": "upper-south-wing-f3-spandrel",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            4.05,
+            8.1,
+            35.4
+          ],
+          "size": [
+            42.7,
+            1.35,
+            25.2
+          ]
+        },
+        {
+          "id": "upper-south-wing-f4-spandrel",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            4.05,
+            11.85,
+            35.4
+          ],
+          "size": [
+            42.7,
+            1.35,
+            25.2
+          ]
+        },
+        {
+          "id": "upper-south-wing-roof-parapet",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            4.05,
+            15.6,
+            35.4
+          ],
+          "size": [
+            42.7,
+            1.25,
+            25.2
+          ]
+        },
+        {
+          "id": "upper-south-wing-coping",
+          "asset": "trim-strip",
+          "material": "aluminum",
+          "position": [
+            4.05,
+            16.85,
+            35.4
+          ],
+          "size": [
+            42.86,
+            0.14,
+            25.36
+          ]
+        },
+        {
+          "id": "west-upper-transom-1",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -29.9,
+            6.88,
+            1.3
+          ],
+          "size": [
+            0.12,
+            0.1,
+            92.6
+          ]
+        },
+        {
+          "id": "west-upper-transom-2",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -29.9,
+            10.62,
+            1.3
+          ],
+          "size": [
+            0.12,
+            0.1,
+            92.6
+          ]
+        },
+        {
+          "id": "west-upper-transom-3",
+          "asset": "steel-beam",
+          "material": "steel-dark",
+          "position": [
+            -29.9,
+            14.38,
+            1.3
+          ],
+          "size": [
+            0.12,
+            0.1,
+            92.6
+          ]
+        },
+        {
+          "id": "ne-stair-tower",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            19.45,
+            -3.5,
+            -45.45
+          ],
+          "size": [
+            22.1,
+            20.95,
+            5.5
+          ]
+        },
+        {
+          "id": "ne-stair-tower-coping",
+          "asset": "trim-strip",
+          "material": "steel-dark",
+          "position": [
+            19.45,
+            17.45,
+            -45.45
+          ],
+          "size": [
+            22.25,
+            0.18,
+            5.65
+          ]
+        },
+        {
+          "id": "fin-west-1",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            -43
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-2",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            -37.8
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-3",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            -32.6
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-4",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            -27.4
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-5",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            -22.2
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-6",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            -17
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-7",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            -11.8
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-8",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            -6.6
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-9",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            -1.4
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-10",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            3.8
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-11",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            9
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-12",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            14.2
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-13",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            19.4
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-14",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            24.6
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-15",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            29.8
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-16",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            35
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-17",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            40.2
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-west-18",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -30.52,
+            4.86,
+            45.4
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-ne-east-1",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            25.42,
+            4.86,
+            -42.5
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-ne-east-2",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            25.42,
+            4.86,
+            -37
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-ne-east-3",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            25.42,
+            4.86,
+            -31.5
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-ne-east-4",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            25.42,
+            4.86,
+            -26
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-ne-east-5",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            25.42,
+            4.86,
+            -21
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-ce-east-1",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            14.02,
+            4.86,
+            -6.5
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-ce-east-2",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            14.02,
+            4.86,
+            -1.2
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-ce-east-3",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            14.02,
+            4.86,
+            4.1
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-ce-east-4",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            14.02,
+            4.86,
+            9.4
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-se-east-1",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            25.72,
+            4.86,
+            25
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-se-east-2",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            25.72,
+            4.86,
+            30.2
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-se-east-3",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            25.72,
+            4.86,
+            35.4
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-se-east-4",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            25.72,
+            4.86,
+            40.6
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-se-east-5",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            25.72,
+            4.86,
+            45.8
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-court-east-1",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -16.98,
+            4.86,
+            -16.8
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-court-east-2",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -16.98,
+            4.86,
+            -11.4
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-court-east-3",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -16.98,
+            4.86,
+            14.5
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-court-east-4",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -16.98,
+            4.86,
+            20
+          ],
+          "size": [
+            1.16,
+            11.98,
+            0.28
+          ]
+        },
+        {
+          "id": "fin-south-1",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -25,
+            4.86,
+            48.32
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-south-2",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -17.5,
+            4.86,
+            48.32
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-south-3",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -10,
+            4.86,
+            48.32
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-south-4",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -2.5,
+            4.86,
+            48.32
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-south-5",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            5,
+            4.86,
+            48.32
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-south-6",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            12.5,
+            4.86,
+            48.32
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-south-7",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            20,
+            4.86,
+            48.32
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-north-1",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -25,
+            4.86,
+            -45.72
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-north-2",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -18.5,
+            4.86,
+            -45.72
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-north-3",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -12,
+            4.86,
+            -45.72
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-north-4",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -5.5,
+            4.86,
+            -45.72
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "fin-north-5",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            1,
+            4.86,
+            -45.72
+          ],
+          "size": [
+            0.28,
+            11.98,
+            1.16
+          ]
+        },
+        {
+          "id": "roof-pad-west",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            -23.75,
+            16.86,
+            1.3
+          ],
+          "size": [
+            10.6,
+            0.12,
+            91
+          ]
+        },
+        {
+          "id": "roof-pad-north",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            3.9,
+            16.86,
+            -32.4
+          ],
+          "size": [
+            40.2,
+            0.12,
+            23.6
+          ]
+        },
+        {
+          "id": "roof-pad-center",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            -1.8,
+            16.86,
+            1.5
+          ],
+          "size": [
+            28.8,
+            0.12,
+            18.4
+          ]
+        },
+        {
+          "id": "roof-pad-south",
+          "asset": "solid-wall",
+          "material": "dark-concrete",
+          "position": [
+            4.05,
+            16.86,
+            35.4
+          ],
+          "size": [
+            40.5,
+            0.12,
+            22.8
+          ]
+        },
+        {
+          "id": "penthouse-west-core",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            -23.75,
+            16.98,
+            -12
+          ],
+          "size": [
+            5.8,
+            2.5,
+            16
+          ]
+        },
+        {
+          "id": "penthouse-west-louver",
+          "asset": "trim-strip",
+          "material": "steel-dark",
+          "position": [
+            -23.75,
+            17.55,
+            -12
+          ],
+          "size": [
+            6,
+            1.45,
+            16.2
+          ]
+        },
+        {
+          "id": "penthouse-north-core",
+          "asset": "solid-wall",
+          "material": "concrete",
+          "position": [
+            6,
+            16.98,
+            -32.4
+          ],
+          "size": [
+            14,
+            2.4,
+            7.6
+          ]
+        },
+        {
+          "id": "penthouse-north-louver",
+          "asset": "trim-strip",
+          "material": "steel-dark",
+          "position": [
+            6,
+            17.5,
+            -32.4
+          ],
+          "size": [
+            14.2,
+            1.4,
+            7.8
+          ]
+        },
+        {
+          "id": "pv-curb-se-1",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            5.5,
+            16.98,
+            28
+          ],
+          "size": [
+            25.7,
+            0.48,
+            0.42
+          ]
+        },
+        {
+          "id": "pv-panel-se-1",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            5.5,
+            17.46,
+            28
+          ],
+          "size": [
+            26,
+            0.1,
+            2.5
+          ],
+          "pitch": 16
+        },
+        {
+          "id": "pv-curb-se-2",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            5.5,
+            16.98,
+            34.5
+          ],
+          "size": [
+            25.7,
+            0.48,
+            0.42
+          ]
+        },
+        {
+          "id": "pv-panel-se-2",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            5.5,
+            17.46,
+            34.5
+          ],
+          "size": [
+            26,
+            0.1,
+            2.5
+          ],
+          "pitch": 16
+        },
+        {
+          "id": "pv-curb-se-3",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            5.5,
+            16.98,
+            41
+          ],
+          "size": [
+            25.7,
+            0.48,
+            0.42
+          ]
+        },
+        {
+          "id": "pv-panel-se-3",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            5.5,
+            17.46,
+            41
+          ],
+          "size": [
+            26,
+            0.1,
+            2.5
+          ],
+          "pitch": 16
+        },
+        {
+          "id": "pv-curb-ce-1",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            -1.5,
+            16.98,
+            -2
+          ],
+          "size": [
+            19.7,
+            0.48,
+            0.42
+          ]
+        },
+        {
+          "id": "pv-panel-ce-1",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -1.5,
+            17.46,
+            -2
+          ],
+          "size": [
+            20,
+            0.1,
+            2.4
+          ],
+          "pitch": 16
+        },
+        {
+          "id": "pv-curb-ce-2",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            -1.5,
+            16.98,
+            4.5
+          ],
+          "size": [
+            19.7,
+            0.48,
+            0.42
+          ]
+        },
+        {
+          "id": "pv-panel-ce-2",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -1.5,
+            17.46,
+            4.5
+          ],
+          "size": [
+            20,
+            0.1,
+            2.4
+          ],
+          "pitch": 16
+        },
+        {
+          "id": "pv-curb-ws-1",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            -23.75,
+            16.98,
+            16
+          ],
+          "size": [
+            7.1,
+            0.48,
+            0.42
+          ]
+        },
+        {
+          "id": "pv-panel-ws-1",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -23.75,
+            17.46,
+            16
+          ],
+          "size": [
+            7.4,
+            0.1,
+            2.4
+          ],
+          "pitch": 16
+        },
+        {
+          "id": "pv-curb-ws-2",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            -23.75,
+            16.98,
+            24.5
+          ],
+          "size": [
+            7.1,
+            0.48,
+            0.42
+          ]
+        },
+        {
+          "id": "pv-panel-ws-2",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -23.75,
+            17.46,
+            24.5
+          ],
+          "size": [
+            7.4,
+            0.1,
+            2.4
+          ],
+          "pitch": 16
+        },
+        {
+          "id": "pv-curb-ws-3",
+          "asset": "solid-wall",
+          "material": "steel-dark",
+          "position": [
+            -23.75,
+            16.98,
+            33
+          ],
+          "size": [
+            7.1,
+            0.48,
+            0.42
+          ]
+        },
+        {
+          "id": "pv-panel-ws-3",
+          "asset": "trim-strip",
+          "material": "trolley-blue",
+          "position": [
+            -23.75,
+            17.46,
+            33
+          ],
+          "size": [
+            7.4,
+            0.1,
+            2.4
+          ],
+          "pitch": 16
+        }
+      ]
+    }
+  },
+  "geisel": {
+    "recipe": {
+      "version": 1,
+      "shell": "recipe",
+      "yOrigin": "ground",
+      "parts": [
+        {
+          "id": "lower-pedestal-core",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-soffit",
+          "position": [
+            0,
+            -3.8,
+            -4
+          ],
+          "size": [
+            44,
+            8.7,
+            38
+          ],
+          "estimated": false
+        },
+        {
+          "id": "lower-podium-flank-w",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-soffit",
+          "position": [
+            -17.5,
+            -3.8,
+            20
+          ],
+          "size": [
+            15,
+            7.45,
+            14
+          ],
+          "estimated": false
+        },
+        {
+          "id": "lower-podium-flank-e",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-soffit",
+          "position": [
+            17.5,
+            -3.8,
+            20
+          ],
+          "size": [
+            15,
+            7.45,
+            14
+          ],
+          "estimated": false
+        },
+        {
+          "id": "forum-deck-ew",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [
+            0,
+            5.4,
+            0
+          ],
+          "size": [
+            54,
+            0.8,
+            22.57
+          ],
+          "estimated": false
+        },
+        {
+          "id": "forum-deck-ns",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [
+            0,
+            5.4,
+            0
+          ],
+          "size": [
+            22.57,
+            0.8,
+            54
+          ],
+          "estimated": false
+        },
+        {
+          "id": "forum-deck-step",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [
+            0,
+            5.4,
+            0
+          ],
+          "size": [
+            38.88,
+            0.8,
+            38.88
+          ],
+          "estimated": false
+        },
+        {
+          "id": "light-court-west-north-sill",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-53.525, -4.4, -27.907],
+          "size": [29, 1.2, 0.65],
+          "yaw": -90,
+          "estimated": true
+        },
+        {
+          "id": "light-court-west-north-glass",
+          "asset": "glass-panel",
+          "material": "geisel-court-glass",
+          "position": [-53.525, -3.2, -27.907],
+          "size": [29, 9.3, 0.35],
+          "yaw": -90,
+          "estimated": true
+        },
+        {
+          "id": "light-court-west-north-parapet",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-53.525, 6.1, -27.907],
+          "size": [29, 1.45, 0.7],
+          "yaw": -90,
+          "estimated": true
+        },
+        {
+          "id": "light-court-west-return-sill",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-51.525, -4.4, -10.406],
+          "size": [7.211, 1.2, 0.65],
+          "yaw": -56.31,
+          "estimated": true
+        },
+        {
+          "id": "light-court-west-return-glass",
+          "asset": "glass-panel",
+          "material": "geisel-court-glass",
+          "position": [-51.525, -3.2, -10.406],
+          "size": [7.211, 9.3, 0.35],
+          "yaw": -56.31,
+          "estimated": true
+        },
+        {
+          "id": "light-court-west-return-parapet",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-51.525, 6.1, -10.406],
+          "size": [7.211, 1.45, 0.7],
+          "yaw": -56.31,
+          "estimated": true
+        },
+        {
+          "id": "light-court-west-south-sill",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-47.525, -4.4, 18.593],
+          "size": [20.1, 1.2, 0.65],
+          "yaw": -95.711,
+          "estimated": true
+        },
+        {
+          "id": "light-court-west-south-glass",
+          "asset": "glass-panel",
+          "material": "geisel-court-glass",
+          "position": [-47.525, -3.2, 18.593],
+          "size": [20.1, 9.3, 0.35],
+          "yaw": -95.711,
+          "estimated": true
+        },
+        {
+          "id": "light-court-west-south-parapet",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-47.525, 6.1, 18.593],
+          "size": [20.1, 1.45, 0.7],
+          "yaw": -95.711,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-west-return-sill",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-44.525, -4.4, 34.593],
+          "size": [14.422, 1.2, 0.65],
+          "yaw": -56.31,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-west-return-glass",
+          "asset": "glass-panel",
+          "material": "geisel-court-glass",
+          "position": [-44.525, -3.2, 34.593],
+          "size": [14.422, 9.25, 0.35],
+          "yaw": -56.31,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-west-return-parapet",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-44.525, 6.05, 34.593],
+          "size": [14.422, 1.45, 0.7],
+          "yaw": -56.31,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-west-sill",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-32.025, -4.4, 41.093],
+          "size": [17.029, 1.2, 0.65],
+          "yaw": -3.366,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-west-glass",
+          "asset": "glass-panel",
+          "material": "geisel-court-glass",
+          "position": [-32.025, -3.2, 41.093],
+          "size": [17.029, 9.25, 0.35],
+          "yaw": -3.366,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-west-parapet",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-32.025, 6.05, 41.093],
+          "size": [17.029, 1.45, 0.7],
+          "yaw": -3.366,
+          "estimated": true
+        },
+        {
+          "id": "light-court-east-north-sill",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [51.475, -4.4, -7.406000000000001],
+          "size": [28, 1.2, 0.65],
+          "yaw": -90,
+          "estimated": true
+        },
+        {
+          "id": "light-court-east-north-glass",
+          "asset": "glass-panel",
+          "material": "geisel-court-glass",
+          "position": [51.475, -3.2, -7.406000000000001],
+          "size": [28, 9.4, 0.35],
+          "yaw": -90,
+          "estimated": true
+        },
+        {
+          "id": "light-court-east-north-parapet",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [51.475, 6.2, -7.406000000000001],
+          "size": [28, 1.45, 0.7],
+          "yaw": -90,
+          "estimated": true
+        },
+        {
+          "id": "light-court-east-south-sill",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [50.975, -4.4, 24.093],
+          "size": [13.038, 1.2, 0.65],
+          "yaw": -94.399,
+          "estimated": true
+        },
+        {
+          "id": "light-court-east-south-glass",
+          "asset": "glass-panel",
+          "material": "geisel-court-glass",
+          "position": [50.975, -3.2, 24.093],
+          "size": [13.038, 9.4, 0.35],
+          "yaw": -94.399,
+          "estimated": true
+        },
+        {
+          "id": "light-court-east-south-parapet",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [50.975, 6.2, 24.093],
+          "size": [13.038, 1.45, 0.7],
+          "yaw": -94.399,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-east-return-sill",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [45.975, -4.4, 36.093],
+          "size": [14.213, 1.2, 0.65],
+          "yaw": -129.289,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-east-return-glass",
+          "asset": "glass-panel",
+          "material": "geisel-court-glass",
+          "position": [45.975, -3.2, 36.093],
+          "size": [14.213, 9.4, 0.35],
+          "yaw": -129.289,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-east-return-parapet",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [45.975, 6.2, 36.093],
+          "size": [14.213, 1.45, 0.7],
+          "yaw": -129.289,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-east-sill",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [32.075, -4.4, 41.955],
+          "size": [18.814, 1.2, 0.65],
+          "yaw": -177.797,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-east-glass",
+          "asset": "glass-panel",
+          "material": "geisel-court-glass",
+          "position": [32.075, -3.2, 41.955],
+          "size": [18.814, 9.4, 0.35],
+          "yaw": -177.797,
+          "estimated": true
+        },
+        {
+          "id": "light-court-south-east-parapet",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [32.075, 6.2, 41.955],
+          "size": [18.814, 1.45, 0.7],
+          "yaw": -177.797,
+          "estimated": true
+        },
+        {
+          "id": "snake-path-bridge-deck",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [45.975, 6.65, 12.594],
+          "size": [15, 0.85, 5.8],
+          "estimated": true
+        },
+        {
+          "id": "west-forum-court-edge",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [-32.525, 5.4, -3.407],
+          "size": [16, 0.75, 61],
+          "estimated": true
+        },
+        {
+          "id": "west-forum-court-retainer",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [-40.225, -3.6, -3.407],
+          "size": [0.6, 8.5, 61],
+          "estimated": true
+        },
+        {
+          "id": "east-forum-court-edge",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [26.475, 5.4, 1.593],
+          "size": [21, 0.75, 53],
+          "estimated": true
+        },
+        {
+          "id": "east-forum-court-retainer",
+          "asset": "solid-wall",
+          "material": "vggt-geisel-concrete",
+          "position": [36.675, -3.6, 1.593],
+          "size": [0.6, 8.5, 53],
+          "estimated": true
+        },
+        {
+          "id": "east-terrace-landing",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [23.475, 5.4, 12.594],
+          "size": [10.5, 0.72, 5.8],
+          "estimated": true
+        },
+        {
+          "id": "west-terrace-bridge",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [-49.025, 6.55, 0.594],
+          "size": [16, 0.8, 5.4],
+          "estimated": true
+        },
+        {
+          "id": "east-forum-link-stairs",
+          "asset": "stair-flight",
+          "material": "vggt-geisel-plaza",
+          "position": [33.975, 5.4, 12.594],
+          "size": [5.8, 1.25, 3.1],
+          "yaw": 90,
+          "estimated": true
+        },
+        {
+          "id": "east-forum-link-upper-landing",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [37.025, 6.65, 12.594],
+          "size": [3.1, 0.72, 5.8],
+          "estimated": true
+        },
+        {
+          "id": "west-forum-link-stairs",
+          "asset": "stair-flight",
+          "material": "vggt-geisel-plaza",
+          "position": [-36.025, 5.4, 0.594],
+          "size": [5.4, 1.15, 3.1],
+          "yaw": -90,
+          "estimated": true
+        },
+        {
+          "id": "west-forum-link-upper-landing",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [-39.725, 6.55, 0.594],
+          "size": [4.5, 0.72, 5.4],
+          "estimated": true
+        },
+        {
+          "id": "south-west-forum-link-stairs",
+          "asset": "stair-flight",
+          "material": "vggt-geisel-plaza",
+          "position": [-21.225, 5.4, 34.794],
+          "size": [4.8, 1.18, 2.7],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-west-court-crossing",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [-21.225, 6.55, 38.243],
+          "size": [4.8, 0.64, 4.4],
+          "estimated": true
+        },
+        {
+          "id": "south-west-garden-landing",
+          "asset": "octagon-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [-21.225, 6.58, 40.393],
+          "size": [7.7, 0.56, 5.2],
+          "estimated": true
+        },
+        {
+          "id": "south-east-forum-link-stairs",
+          "asset": "stair-flight",
+          "material": "vggt-geisel-plaza",
+          "position": [23.975, 5.4, 34.794],
+          "size": [4.8, 1.18, 2.7],
+          "yaw": 0,
+          "estimated": true
+        },
+        {
+          "id": "south-east-court-crossing",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [23.975, 6.55, 37.694],
+          "size": [4.8, 0.64, 3.3],
+          "estimated": true
+        },
+        {
+          "id": "south-east-garden-landing",
+          "asset": "octagon-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [23.975, 6.58, 39.294],
+          "size": [7.7, 0.56, 5.2],
+          "estimated": true
+        },
+        {
+          "id": "forum-west-apron",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [-20.025, 5.4, 26.5165],
+          "size": [11.5, 0.7, 14.153],
+          "estimated": true
+        },
+        {
+          "id": "forum-west-apron-north-return",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [-22.6075, 5.4, 18.5165],
+          "size": [6.335, 0.7, 1.847],
+          "estimated": true
+        },
+        {
+          "id": "forum-east-apron",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [19.975, 5.4, 26.5165],
+          "size": [11.5, 0.7, 14.153],
+          "estimated": true
+        },
+        {
+          "id": "forum-east-apron-north-return",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [22.5825, 5.4, 18.5165],
+          "size": [6.285, 0.7, 1.847],
+          "estimated": true
+        },
+        {
+          "id": "south-east-forum-crossing-landing",
+          "asset": "walkable-slab",
+          "material": "vggt-geisel-plaza",
+          "position": [23.975, 5.4, 31.893],
+          "size": [5, 0.73, 3.6],
+          "estimated": true
+        }
+      ]
+    }
+  },
+  "sun_god_lawn_grounds": {
+    "recipe": {
+      "version": 1,
+      "shell": "recipe",
+      "yOrigin": "world",
+      "parts": [
+        {
+          "id": "service-bollard",
+          "asset": "round-column",
+          "position": [
+            -25,
+            12.93,
+            34
+          ],
+          "size": [
+            0.13,
+            0.86,
+            0.13
+          ],
+          "material": "steel-dark",
+          "estimated": true
+        },
+        {
+          "id": "bench-north-west",
+          "asset": "solid-wall",
+          "position": [
+            -32,
+            14.4,
+            -33.6
+          ],
+          "size": [
+            2.4,
+            0.45,
+            0.55
+          ],
+          "yaw": 0,
+          "material": "concrete",
+          "estimated": true
+        },
+        {
+          "id": "bench-north-east",
+          "asset": "solid-wall",
+          "position": [
+            28,
+            14.4,
+            -33.6
+          ],
+          "size": [
+            2.4,
+            0.45,
+            0.55
+          ],
+          "yaw": 0,
+          "material": "concrete",
+          "estimated": true
+        },
+        {
+          "id": "light-standard-north-a",
+          "asset": "round-column",
+          "position": [
+            -18,
+            14.4,
+            -34
+          ],
+          "size": [
+            0.16,
+            6.4,
+            0.16
+          ],
+          "material": "steel-dark",
+          "estimated": true
+        },
+        {
+          "id": "light-standard-north-b",
+          "asset": "round-column",
+          "position": [
+            12,
+            14.4,
+            -34
+          ],
+          "size": [
+            0.16,
+            6.4,
+            0.16
+          ],
+          "material": "steel-dark",
+          "estimated": true
+        },
+        {
+          "id": "light-standard-west-a",
+          "asset": "round-column",
+          "position": [
+            -47,
+            14,
+            -6
+          ],
+          "size": [
+            0.16,
+            6.4,
+            0.16
+          ],
+          "material": "steel-dark",
+          "estimated": true
+        },
+        {
+          "id": "bollard-west-a",
+          "asset": "round-column",
+          "position": [
+            -52.5,
+            14.15,
+            -18
+          ],
+          "size": [
+            0.13,
+            0.86,
+            0.13
+          ],
+          "material": "steel-dark",
+          "estimated": true
+        },
+        {
+          "id": "bollard-west-b",
+          "asset": "round-column",
+          "position": [
+            -52.5,
+            14.05,
+            -10
+          ],
+          "size": [
+            0.13,
+            0.86,
+            0.13
+          ],
+          "material": "steel-dark",
+          "estimated": true
+        },
+        {
+          "id": "bollard-west-c",
+          "asset": "round-column",
+          "position": [
+            -52.5,
+            13.95,
+            -2
+          ],
+          "size": [
+            0.13,
+            0.86,
+            0.13
+          ],
+          "material": "steel-dark",
+          "estimated": true
+        }
+      ]
+    },
+    "site": {
+      "id": "sun_god_lawn_grounds",
+      "name": "Sun God Lawn Grounds",
+      "shortName": "Sun God Lawn Grounds",
+      "district": "muir",
+      "coord": {
+        "lat": 32.87865323715059,
+        "lon": -117.24011041934104
+      },
+      "width": 120,
+      "depth": 84,
+      "height": 0.4,
+      "stories": 1,
+      "rotationDeg": 0,
+      "style": "stucco_modern",
+      "primaryColor": 14075822,
+      "accentColor": 6512215,
+      "doorPortals": [],
+      "description": "Building assembled from a reviewed exterior recipe."
+    }
+  }
+}

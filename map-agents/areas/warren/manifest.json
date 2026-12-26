@@ -1,0 +1,390 @@
+{
+  "districtId": "warren",
+  "name": "Earl Warren College",
+  "centerWorld": {
+    "x": 322.5,
+    "z": 17.7
+  },
+  "radiusMeters": 270,
+  "aerialReference": "map-agents/areas/warren/aerial_ref.png",
+  "aerialWorldSpanMeters": 675.0,
+  "reviewUrls": {
+    "aerial": "http://localhost:5173/?areaReview=warren&view=aerial",
+    "oblique": "http://localhost:5173/?areaReview=warren&view=oblique"
+  },
+  "buildingCount": 42,
+  "lidarHeightCount": 35,
+  "treeCount": 510,
+  "topTreeSpecies": [
+    [
+      "Sugar Gum",
+      211
+    ],
+    [
+      "California Sycamore",
+      118
+    ],
+    [
+      "Brisbane Box",
+      92
+    ],
+    [
+      "Chinese Elm",
+      48
+    ],
+    [
+      "Torrey Pine",
+      20
+    ],
+    [
+      "Valley Oak",
+      8
+    ],
+    [
+      "Jacaranda",
+      5
+    ],
+    [
+      "Mexican Fan Palm",
+      3
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "jacobs_hall",
+      "name": "Jacobs Hall (EBU1)",
+      "heightMeters": 26,
+      "stories": 7,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "cse_ebu3b",
+      "name": "Computer Science & Engineering (EBU3B)",
+      "heightMeters": 18,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "atkinson_hall",
+      "name": "Atkinson Hall (Qualcomm Institute)",
+      "heightMeters": 24,
+      "stories": 6,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "warren_hall",
+      "name": "Warren Lecture Hall",
+      "heightMeters": 14,
+      "stories": 3,
+      "style": "stucco_modern",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "sme_building",
+      "name": "Structural & Materials Engineering",
+      "heightMeters": 20,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "canyonview_aquatics",
+      "name": "Canyonview Aquatic & Climbing Center",
+      "heightMeters": 10,
+      "stories": 2,
+      "style": "athletic_metal",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_environmental_management_facility_31841960",
+      "name": "Environmental Management Facility",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_engineering_ii_8818427",
+      "name": "Engineering II",
+      "heightMeters": 21.3,
+      "stories": 5,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_franklin_antonio_hall_918376054",
+      "name": "Franklin Antonio Hall",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_science_and_engineering_research_fac_31818367",
+      "name": "Science and Engineering Research Facility",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_powell_focht_bioengineering_hall_31816451",
+      "name": "Powell-Focht Bioengineering Hall",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_design_innovation_building_768694090",
+      "name": "Design & Innovation Building",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_center_for_magnetic_recording_resear_31817156",
+      "name": "Center for Magnetic Recording Research",
+      "heightMeters": 12.8,
+      "stories": 3,
+      "style": "athletic_metal",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_brennan_hall_31816254",
+      "name": "Brennan Hall",
+      "heightMeters": 18.3,
+      "stories": 6,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_black_hall_31818990",
+      "name": "Black Hall",
+      "heightMeters": 18.3,
+      "stories": 6,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_goldberg_hall_31839247",
+      "name": "Goldberg Hall",
+      "heightMeters": 18.3,
+      "stories": 6,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_literature_31842826",
+      "name": "Literature",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_high_bay_physics_31817888",
+      "name": "High Bay Physics",
+      "heightMeters": 17.1,
+      "stories": 4,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_canyon_vista_administration_building_31818563",
+      "name": "Canyon Vista Administration building",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_douglas_hall_31818467",
+      "name": "Douglas Hall",
+      "heightMeters": 18.3,
+      "stories": 6,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_harlan_hall_31819997",
+      "name": "Harlan Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_frankfurter_hall_31819503",
+      "name": "Frankfurter Hall",
+      "heightMeters": 12.2,
+      "stories": 4,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_stewart_hall_31817117",
+      "name": "Stewart Hall",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_brown_hall_31817687",
+      "name": "Brown Hall",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_warren_student_activity_center_31808533",
+      "name": "Warren Student Activity Center",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bates_hall_31817939",
+      "name": "Bates Hall",
+      "heightMeters": 15.2,
+      "stories": 5,
+      "style": "residential_tower",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_charles_lee_powell_structural_system_31810880",
+      "name": "Charles Lee Powell Structural Systems Laboratory",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_visual_arts_facility_building_1_31817636",
+      "name": "Visual Arts Facility - Building 1",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_visual_arts_facility_building_5_31842117",
+      "name": "Visual Arts Facility - Building 5",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_transit_operations_trailer_31839670",
+      "name": "Transit Operations Trailer",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_warren_administrative_module_634351290",
+      "name": "Warren Administrative Module",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bfs_main_building_1163124120",
+      "name": "BFS Main Building",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_visual_arts_facility_building_6_31839441",
+      "name": "Visual Arts Facility - Building 6",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_canyonview_recreation_athletics_admi_31842102",
+      "name": "Canyonview Recreation & Athletics Administration",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "athletic_metal",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_canyon_vista_restaurant_439620065",
+      "name": "Canyon Vista Restaurant",
+      "heightMeters": 8.5,
+      "stories": 2,
+      "style": "stucco_modern",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_canyonview_filter_facility_559377093",
+      "name": "Canyonview Filter Facility",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "athletic_metal",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bfs_laboratory_and_growing_rooms_1163124119",
+      "name": "BFS Laboratory and Growing Rooms",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_greenhouse_4_444171229",
+      "name": "Greenhouse 4",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_31817292",
+      "name": "OSM Building (yes)",
+      "heightMeters": 18.3,
+      "stories": 6,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_818618823",
+      "name": "OSM Building (yes)",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    },
+    {
+      "id": "osm_bldg_443089775",
+      "name": "OSM Building (yes)",
+      "heightMeters": 7.6,
+      "stories": 2,
+      "style": "glass_tech",
+      "heightSource": "estimated"
+    },
+    {
+      "id": "osm_bldg_1126576593",
+      "name": "OSM Building (yes)",
+      "heightMeters": 4.3,
+      "stories": 1,
+      "style": "glass_tech",
+      "heightSource": "ucsd_lidar"
+    }
+  ]
+}
