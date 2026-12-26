@@ -933,10 +933,10 @@ export class CampusHud {
   private hint = '';
 
   /** Names the building the player is in, or null outdoors. */
-  setIndoors(name: string | null): void {
+  setIndoors(name: string | null, note = ''): void {
     if (name === this.indoors) return;
     this.indoors = name;
-    if (name) this.showDistrictBanner(name, 'UC San Diego v USC'); else this.lastDistrictId = null;
+    if (name) this.showDistrictBanner(name, note); else this.lastDistrictId = null;
   }
   private indoors: string | null = null;
 
@@ -1424,7 +1424,8 @@ export class CampusHud {
       }
     }
 
-    const portalId = state.nearbyPortal?.spec.id ?? null;
+    // The way out has the id of the door outside, but another prompt.
+    const portalId = state.nearbyPortal ? `${state.nearbyPortal.spec.id} ${state.nearbyPortal.spec.action ?? ''}` : null;
     if (portalId !== this.lastPortalId) {
       this.lastPortalId = portalId;
       if (state.nearbyPortal) {

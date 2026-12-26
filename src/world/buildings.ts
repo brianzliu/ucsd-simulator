@@ -2,12 +2,13 @@ import { makeSurfaceProcedural, SURFACE_TEXTURE_MEAN } from '../engine/procedura
 import { buildNorthCampusLandscape } from './northCampusLandscape';
 import { isNorthCampusCorridor } from './northCampusSpines';
 import { SIXTH_SOCIAL_SCIENCES_ALIAS } from './buildingMeshes/northCampusSurvey';
+import { siteBehind } from '../interiors/sites';
 import * as THREE from 'three';
 import { GEISEL_APPROACH_RECIPE, GEISEL_EAST_BRIDGE, GEISEL_EAST_BRIDGE_Y, GEISEL_WEST_BRIDGE } from './geiselSite';
 import { buildCourtGlass, buildSouthEntrance } from './geiselEntrance';
 import { buildGeiselForumDetails } from './geiselForumDetails';
 import { buildGeiselTower } from './geiselTower';
-import type {
+import type { DoorPortalSpec,
   ArchitecturalStyle,
   BuildingSpec,
   ColliderBox,
@@ -1151,7 +1152,8 @@ function buildStandardBuilding(
 export function placeDoorPortals(buildings: BuildingSpec[]): DoorPortalWorld[] {
   return buildings.flatMap((building) => {
     const center = geoToWorld(building.coord, 0), rotY = THREE.MathUtils.degToRad(building.rotationDeg);
-    return building.doorPortals.map((spec) => {
+    return building.doorPortals.map((plan) => {
+      const site = siteBehind(plan.id), spec: DoorPortalSpec = site ? { ...plan, interiorSceneId: site.id, status: 'ready' } : plan;
       const offset = new THREE.Vector3(...spec.localOffset).applyAxisAngle(UP_AXIS, rotY);
       const x = center.x + offset.x, z = center.z + offset.z;
       const ground = building.landmarkKind === 'scripps_pier' ? PIER_DECK_Y : sampleElevation(x, z);

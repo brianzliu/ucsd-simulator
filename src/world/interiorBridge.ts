@@ -1,5 +1,6 @@
 import type * as THREE from 'three';
 import type { StudentController } from '../game/player';
+import type { Outlook } from '../interiors/outlook';
 import type { TimeOfDayLighting } from '../types/engine';
 import type { ColliderBox, DoorPortalWorld, WorldCoord } from '../types/world';
 
@@ -13,11 +14,15 @@ export interface InteriorCellHandle {
   interiorSceneId: string;
   /** Name shown while inside. */
   title: string;
+  /** Smaller line under the name. */
+  note?: string;
   group: THREE.Group;
   colliders: ColliderBox[];
   exitPortals: DoorPortalWorld[];
   spawnCoord: WorldCoord;
   spawnYawRad: number;
+  /** Pictures of the campus for the windows, taken before the campus is put away. */
+  outlooks?: readonly Outlook[];
   /** Handles [F] at a marker inside, such as a chair. False means the marker is the way out. */
   interact?: (portal: DoorPortalWorld, player: StudentController) => boolean;
   /** A key worth pressing right now, shown with the other prompts. */

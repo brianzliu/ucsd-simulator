@@ -33,7 +33,10 @@ import { isTouch } from './ui/touch';
 import { TouchControls } from './ui/touchControls';
 import { StoryUi } from './ui/story/storyUi';
 import { hasOwnName } from './world/buildingNames';
+import { ROOMS } from './interiors/catalog';
 import { InteriorStage } from './interiors/interiorStage';
+import { SITES } from './interiors/sites';
+import { WindowViews } from './interiors/windowViews';
 import { ArenaSound } from './game/arenaSound';
 import { enterBuildingPortal, registerInteriorCell, type InteriorCellHandle } from './world/interiorBridge';
 import { BUILDINGS, DISTRICTS } from './world/campusData';
@@ -334,10 +337,28 @@ async function bootstrap(): Promise<void> {
     hud.showToast(muted ? 'Sound off' : 'Sound on');
   });
 
+  const windowViews = new WindowViews(SITES, renderer.webglRenderer);
+  scene.add(windowViews.group);
   // Rooms that can be walked into take the place of the campus while the player is inside.
   const stage = new InteriorStage({
-    scene, player, camera: cameraController, host: appEl, outdoors: [world.group, traffic.getGroup(), skyDome.mesh],
-    onChange: (_, door) => { director.shelter = door; },
+    scene, player, camera: cameraController, host: appEl, outdoors: [world.group, traffic.getGroup(), skyDome.mesh, windowViews.group],
+    onChange: (cell, door) => { director.shelter = door; if (cell) windowViews.rest(); },
+    doors: world.portals,
+    photograph: (outlook) => {
+      const body = player.getMesh();
+      body.visible = false;
+      skyDome.mesh.position.copy(outlook.at);
+      outlook.capture(renderer.webglRenderer, scene);
+      body.visible = true;
+    },
+  });
+  for (const site of SITES) registerInteriorCell({
+    interiorSceneId: site.id, displayName: site.title, status: 'ready',
+    load: async (portal) => {
+      const cell = (await ROOMS[site.id]()).open({ from: portal.spec.id, say: (title, text) => hud.showToast(title, text) });
+      release(cell.group);
+      return cell;
+    },
   });
   const arenaSound = new ArenaSound(() => audio.desk());
   registerInteriorCell({
@@ -648,7 +669,7 @@ async function bootstrap(): Promise<void> {
     );
 
     hud.setHint(held ? null : stage.hint);
-    hud.setIndoors(stage.place);
+    hud.setIndoors(stage.place, stage.note);
     if (stage.place) state.currentDistrictLabel = stage.place;
     hud.setPointerLocked(cameraController.isPointerLocked());
     if (!splashActive) hud.update(
@@ -688,7 +709,10 @@ async function bootstrap(): Promise<void> {
       lightingRig.fog.near *= startCamera.clear;
       lightingRig.fog.far *= startCamera.clear;
     }
-    if (!stage.inside) haze.update(camera, lightingRig.fog.far);
+    if (!stage.inside) {
+      haze.update(camera, lightingRig.fog.far);
+      windowViews.update(dt, camera, lighting);
+    }
     skyDome.update(lighting, camera.position);
     renderer.setTimeOfDayLighting(lighting);
     renderer.render(dt);

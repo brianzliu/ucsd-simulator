@@ -316,6 +316,8 @@ export class StudentController {
     this.placeBody();
   }
 
+  get sitting(): boolean { return this.seated !== null; }
+
   /** Sits the player down until they move or jump, or stands them up again. */
   takeSeat(seat: SeatedAt | null): void {
     const { position } = this.state;

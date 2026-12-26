@@ -5,6 +5,7 @@ import type { StudentController } from '../game/player';
 import type { TimeOfDayLighting } from '../types/engine';
 import type { ColliderBox, DoorPortalWorld, WorldCoord } from '../types/world';
 import type { InteriorCellHandle } from '../world/interiorBridge';
+import type { Outlook } from './outlook';
 
 interface StageOptions {
   scene: THREE.Scene;
@@ -13,6 +14,10 @@ interface StageOptions {
   /** Everything that is only seen outdoors. */
   outdoors: readonly THREE.Object3D[];
   host: HTMLElement;
+  /** Doors on the campus map. A way out with the id of one of them leads there. */
+  doors: readonly DoorPortalWorld[];
+  /** Photographs the campus for the windows of a room. */
+  photograph(outlook: Outlook): void;
   /** Told where the player would be if they were still outside, or null once they are. */
   onChange(cell: InteriorCellHandle | null, door: WorldCoord | null): void;
 }
@@ -36,6 +41,8 @@ export class InteriorStage {
   get inside(): boolean { return this.cell !== null; }
   /** Name of the place, for the map. */
   get place(): string | null { return this.cell ? this.name : null; }
+  /** A line under the name, such as the floor or what is on. */
+  get note(): string { return this.cell?.note ?? ''; }
   get hint(): { key: string; text: string } | null { return this.cell?.hint?.() ?? null; }
   get colliders(): ColliderBox[] | null { return this.cell?.colliders ?? null; }
   get portals(): DoorPortalWorld[] | null { return this.cell?.exitPortals ?? null; }
@@ -46,8 +53,9 @@ export class InteriorStage {
     this.busy = true;
     await this.cover(true);
     try {
-      const cell = await coming, { player, scene, outdoors } = this.options, { x, y, z } = portal.worldPos, yaw = portal.worldYawRad;
-      this.door = { at: { x: x + Math.sin(yaw) * 2.6, y, z: z + Math.cos(yaw) * 2.6 }, yaw };
+      const cell = await coming, { player, scene, outdoors } = this.options;
+      this.door = this.outside(portal);
+      for (const outlook of cell.outlooks ?? []) this.options.photograph(outlook);
       player.setLocomotionMode('foot', true);
       for (const object of outdoors) object.visible = false;
       this.background = scene.background;
@@ -61,6 +69,11 @@ export class InteriorStage {
       this.busy = false;
       await this.cover(false);
     }
+  }
+
+  /** Where somebody stands who has just come out. */
+  private outside({ worldPos: { x, y, z }, worldYawRad: yaw }: DoorPortalWorld): { at: WorldCoord; yaw: number } {
+    return { at: { x: x + Math.sin(yaw) * 2.6, y, z: z + Math.cos(yaw) * 2.6 }, yaw };
   }
 
   /** Shows a room to the start screen, without the player, or the campus again. The caller keeps the room. */
@@ -79,13 +92,21 @@ export class InteriorStage {
   /** Handles [F] while inside. Returns false when the player is outdoors. */
   interact(portal: DoorPortalWorld): boolean {
     if (!this.cell) return false;
-    const { player, camera } = this.options, before = player.getState().position, { x, z } = before;
-    if (!this.cell.interact?.(portal, player)) void this.leaveSlowly();
+    const { player, camera } = this.options, { x, y, z } = player.getState().position;
+    if (!this.cell.interact?.(portal, player)) {
+      const other = this.options.doors.find(({ spec }) => spec.id === portal.spec.id);
+      if (other) this.door = this.outside(other);
+      void this.leaveSlowly();
+    }
     // Somebody who sat down looks where the seat looks.
-    else if (Math.hypot(player.getState().position.x - x, player.getState().position.z - z) > 0.01) {
+    else if (player.sitting && Math.hypot(player.getState().position.x - x, player.getState().position.z - z) > 0.01) {
       this.seat ??= { x: 0, z: 0, distance: camera.getDistance() };
       this.seat.x = player.getState().position.x; this.seat.z = player.getState().position.z;
       camera.setOrbitView(player.getState().yaw + Math.PI, 0.4, 2.6);
+      camera.snapToTarget(player.getState().position);
+    } else if (Math.hypot(player.getState().position.x - x, player.getState().position.z - z) > 0.01 || Math.abs(player.getState().position.y - y) > 0.01) {
+      // Taken to another floor.
+      camera.setOrbitView(player.getState().yaw + Math.PI, 0.16);
       camera.snapToTarget(player.getState().position);
     }
     return true;
