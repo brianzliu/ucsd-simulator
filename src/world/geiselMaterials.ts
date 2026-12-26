@@ -159,7 +159,8 @@ export function geiselGlass(): THREE.MeshBasicMaterial {
           inside *= 1.0 - 0.45 * smoothstep(0.0, 2.6, vGlass.z - at.y);
         }
         if (court) inside *= 0.42;
-        inside *= vec3(0.86, 0.97, 0.94);
+        // By day the coating lets next to nothing out: the glass is a mirror.
+        inside *= vec3(0.86, 0.97, 0.94) * mix(0.1, 1.0, evening);
 
         float facing = clamp(dot(-view, n), 0.0, 1.0);
         float mirror = mix(court ? 0.20 : 0.50, 1.0, pow(1.0 - facing, 5.0));
