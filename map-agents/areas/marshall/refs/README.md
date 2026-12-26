@@ -59,8 +59,8 @@ Status key: SURVEYED = campus survey footprints + USGS LIDAR heights + 1 m DEM. 
 | --- | --- | --- |
 | Justice, Human Rights, Liberation, Knowledge, Movement, Grassroots (Marshall Upper Apartments J, H, L, K, M, G) | SURVEYED (facility 668, 667, 670, 669, 671, 346; 6.1 m, 2 levels) | PHOTO-FITTED (Commons Marshall Apartments) |
 | Peterson Hall | SURVEYED (facility 423; LIDAR 4.27 m) | PHOTO-FITTED (Commons Peterson Hall) |
-| Cognitive Science Building | SURVEYED (facility 186; 12.8 m) | PHOTO-FITTED (Commons Cognitive Science) |
-| Communication Building | SURVEYED (facility 391; 8.53 m, 2 levels) | PARTLY PHOTO-FITTED (cream stucco, dark glazing, projecting roof slab); ribbon windows UNVERIFIED |
+| Cognitive Science Building (`src/world/districts/marshall/cognitiveScience.ts`) | SURVEYED (facility 186 outline, lidar roof levels, department floor plans) | PHOTO-FITTED front, entrance and awnings; lab wing doors, windows and guards, classroom fronts, court layout and tree species UNVERIFIED |
+| Communication Building (`src/world/districts/marshall/communication.ts`) | SURVEYED (facility 391 outline, lidar roof levels) | PHOTO-FITTED south corner, entrance and patio; windows on the other sides UNVERIFIED |
 | OceanView Terrace | SURVEYED (facility 344; 12.8 m, 3 levels) | PHOTO-FITTED (Archinect/UCSD Today: glazed dining level, stucco piers, deep roof slab) |
 | Social Sciences Research Building | SURVEYED (facility 151; 12.8 m, 3 levels) | UNVERIFIED (generic cream stucco ribbon windows) |
 

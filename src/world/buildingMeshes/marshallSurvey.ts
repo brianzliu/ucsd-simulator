@@ -1,5 +1,6 @@
 import type { BuildingSpec, DoorPortalSpec, GeoCoord } from '../../types/world';
 import { geoToWorld } from '../projection';
+import { MARSHALL_DOORS } from '../districts/marshall/grid';
 import { sampleElevation } from '../terrain';
 import geometry from './marshallGeometry.json';
 
@@ -101,7 +102,10 @@ export function updateMarshallBuilding(spec: BuildingSpec): BuildingSpec {
   const xs = allPoints.map(([x]) => x);
   const zs = allPoints.map(([, z]) => z);
   const entry = spec.doorPortals[0];
-  const doorPortals: DoorPortalSpec[] = projectedEntrances(spec, survey).map(({ label, x, z, nx, nz }, i) => ({
+  const door = MARSHALL_DOORS[spec.id];
+  const doorPortals: DoorPortalSpec[] = door ? [{
+    ...entry, label: door.label, localOffset: [door.point[0] - origin.x, 0, door.point[1] - origin.z], facingYawRad: door.yaw,
+  }] : projectedEntrances(spec, survey).map(({ label, x, z, nx, nz }, i) => ({
     ...entry,
     id: spec.doorPortals[i]?.id ?? `${spec.id}_secondary`,
     label,
