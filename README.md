@@ -11,6 +11,7 @@ A full-size UC San Diego you can walk around in your browser.
 - **The whole campus at 1:1 scale**, from the health sciences campus to Scripps Pier and Black's Beach. Ground and building heights come from public laser surveys.
 - **Ways to get around:** on foot, skateboard, scooter or jetpack, or by riding the Blue Line trolley and the Triton Transit buses.
 - **Campus life:** passers-by to talk to, games on the fields, surfers on real waves, and a basketball game inside LionTree Arena.
+- **Interiors:** walk into Geisel Library, Price Center, the bookstore, lecture halls, labs, dining halls and the Fallen Star cottage. Their windows show the rooms from outside.
 - **Day and night**, with a sun and moon that rise and set over the Pacific.
 - ***Low Tide*,** a story about a trail of old cassettes across campus. It is an early version. [Read about it](docs/story.md) (contains spoilers).
 

@@ -13,7 +13,7 @@ The goal: **a campus that someone who studied here would recognise at every corn
 
 ## Next
 
-- **More interiors.** Only LionTree Arena can be entered, through 3 of the 48 doors. Good candidates are Geisel Library, Price Center and a lecture hall.
+- **More interiors.** Eleven interiors are open. Many of their layouts are invented where no plan or photograph was found, so corrections from people who know the rooms help. Good candidates for new ones are RIMAC, Galbraith Hall and the Price Center theater.
 - **Finish the story.** Take *Low Tide* out of alpha: playtest every quest and ending, then fix the pacing.
 - **Lighter and faster.** Shorter loading and steadier frame rates on phones and older laptops, without lowering the resolution.
 - **Credit on the building itself.** Show who detailed a building when you select it on the campus map.

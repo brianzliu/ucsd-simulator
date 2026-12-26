@@ -14,6 +14,8 @@ export const glass = (color = 0xc4dbe4, opacity = 0.16): THREE.MeshStandardMater
 export const lamp = (color = 0xfff1d8, strength = 3): THREE.MeshStandardMaterial => plain(0xffffff, 0.5, { emissive: color, emissiveIntensity: strength });
 
 export function canvas(width: number, height: number, draw: (ink: CanvasRenderingContext2D, w: number, h: number) => void, repeat = false): THREE.CanvasTexture {
+  // The map check builds the campus in Node, where nothing can be painted.
+  if (typeof document === 'undefined') return new THREE.CanvasTexture({ width: 1, height: 1 } as HTMLCanvasElement);
   const page = document.createElement('canvas');
   page.width = width; page.height = height;
   draw(page.getContext('2d')!, width, height);

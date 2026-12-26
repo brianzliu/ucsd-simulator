@@ -55,10 +55,14 @@ const FRAGMENT = /* glsl */ `
     if (uLive < 1.0) {
     #ifdef TRACED
     // Walk along the line of sight until it goes through the walls or the furniture, then close in on the place.
+    // The pane itself lies on the edge of the room, so what it hits before it is well inside does not count.
     float t = 0.2, before = 0.0;
+    bool inside = false;
     for (int i = 0; i < STEPS; i++) {
       vec3 at = start + ray * t;
-      if (length(at) > farAt(at)) {
+      bool beyond = length(at) > farAt(at);
+      inside = inside || !beyond || t > 4.0;
+      if (beyond && inside) {
         for (int k = 0; k < 7; k++) {
           float middle = (before + t) * 0.5;
           vec3 m = start + ray * middle;

@@ -99,6 +99,11 @@ All campus geometry, physics, traffic routes, radar blips, and portal markers op
 | `src/world/campusLife/` | Matches and pastimes on the real fields. `athlete.ts` (a player, a ball, a flat field), `game.ts` (`Scene`: people exist only near the player), `soccer.ts`, `diamond.ts`, `rally.ts`, `hoops.ts`, `match.ts` (clock and rules of a college basketball game), `pastimes.ts` (frisbee, yoga, stalls, tours), `kits.ts` (team uniforms) and `grounds.ts` (`claimGround` keeps passers-by off a pitch). Places are listed in `index.ts`. |
 | `src/interiors/interiorStage.ts` | `InteriorStage` swaps the campus for a room and back: colliders, doors, light, haze and the saved position. |
 | `src/interiors/liontree/` | LionTree Arena with UC San Diego v USC, loaded at its door. `hall.ts` is the room, `graphics.ts` the painted court and banners, `show.ts` the animated video board, `spirit.ts` the cheer squad, benches and confetti, `stands.ts` the crowd, and `index.ts` ties them to the game. Sound is `src/game/arenaSound.ts`. |
+| `src/interiors/{site,sites,catalog,room,finishes,furniture}.ts` | What campus rooms share: `sites.ts` lists doors and windows as plain data, `catalog.ts` loads a room, `room.ts` (`Room`) builds one. Each room is a folder beside them. See [docs/interiors.md](docs/interiors.md). |
+| `src/interiors/windowViews.ts` + `liveRoom.ts` | Rooms seen through the glass from outside: the real room drawn by a second camera close by, a baked picture from `public/interiors/` farther off and on Light graphics. Bake again after changing a room. |
+| `src/interiors/outlook.ts` | The campus seen from inside a room, photographed as the player walks in. |
+| `scripts/interior_lab.mjs` + `src/dev/interior-lab.html` | One room without the campus: pictures, plans, a check for holes and blocked doors, and the window pictures (`bake`). |
+| `scripts/interior_visit.mjs` | In and out by each named door in the real game. |
 | `src/world/interiorBridge.ts` | `InteriorCellHandler`, `InteriorCellHandle`, `InteriorSceneRegistry`, `interiorSceneRegistry`, `registerInteriorCell()`, `enterBuildingPortal()` — exterior-to-interior transition contract. |
 | `src/game/physics.ts` | `ColliderSpatialHash` (25m grid), `sampleWalkableElevation`, `resolvePlayerPhysics` (capsule vs terrain + rotated OBB walls/walkable roofs/ramps + step-up + ocean water clamping), `raycastCameraObstruction`. |
 | `src/game/people/` | Everyone's body. `assets.ts` (`preloadPeople()`, needed before any `Person`), `body.ts` (skeleton held in one small texture per person, two-bone IK), `gait.ts` (distance-driven steps, planted feet, pelvis height, pace on stairs), `foothold.ts` (where a foot can stand on treads, kerbs and slopes), `poses.ts` (attitude table), `person.ts` (`Person`: pose, gaze, blinks, speech, sitting), `wardrobe.ts` (`Look` to dressed template), `material.ts` (shared shader), `riding.ts`, `surfing.ts`, `props.ts` and `jetpack.ts`. See [docs/people.md](docs/people.md). |
@@ -194,7 +199,7 @@ Mesh resolution is automatic (§2 `terrain.ts`): you do not list detail zones. H
 
 ## 4. Building Interiors
 
-Exterior doorways are already modeled, beaconed, and interactive without coupling exterior rendering to interior rooms.
+Eleven interiors can be entered: LionTree Arena and the ten rooms in `src/interiors/sites.ts`. Follow [docs/interiors.md](docs/interiors.md) for a new room. It is laid out inside the real walls and drawn 100 m higher, which is what lets the windows show it.
 
 ### How Exterior Portals Work Today
 1. `BuildingSpec.doorPortals` (`src/types/world.ts`) defines each doorway:
@@ -215,7 +220,7 @@ Exterior doorways are already modeled, beaconed, and interactive without couplin
 4. `src/main.ts` delegates `[F]` to `enterBuildingPortal(portal)` in `src/world/interiorBridge.ts`, and `InteriorStage` enters the room when there is one.
 
 ### Adding an Interior
-LionTree Arena (`src/interiors/liontree/`) is the working example. `InteriorStage` (`src/interiors/interiorStage.ts`) does the swapping, so a new room needs three things:
+Rooms listed in `src/interiors/sites.ts` need no code outside their folder, `sites.ts` and `catalog.ts`. The steps below are for a room that does not use `Room`, like LionTree Arena (`src/interiors/liontree/`). `InteriorStage` (`src/interiors/interiorStage.ts`) does the swapping, so a new room needs three things:
 1. A module that returns an `InteriorCellHandle` (`src/world/interiorBridge.ts`): a `title`, the `group`, `colliders`, `exitPortals`, the spawn point, and `dispose()`. Everything is in world coordinates. The arena stands 100 m above its building, where nothing outdoors shows. Optional parts are `interact` for markers that are not the way out, such as seats, `hint` for a key worth pressing, `lighting` and `update`.
 2. `registerInteriorCell({ interiorSceneId, load })` in `src/main.ts`, next to the arena. Use a dynamic `import()` in `load`, so the room costs nothing until someone goes in.
 3. `status: 'ready'` and the `interiorSceneId` on the `DoorPortalSpec` in `src/world/campusData.ts`.
