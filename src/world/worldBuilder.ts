@@ -9,6 +9,7 @@ import { SCRIPPS_DRIVES } from './districts/sio/landscape';
 import { tagColliders, tagSource } from './provenance';
 import { buildCampusBuildings, buildCampusPaths, placeDoorPortals } from './buildings';
 import { buildStuartArtwork } from './landmarks';
+import { COGNITIVE_SCIENCE_TREES } from './districts/marshall/cognitiveScience';
 import { THEATRE_TREES } from './districts/theatre/planting';
 import { CENTER_HALL_TREES } from './districts/central/courtyard';
 import { buildCampusLife } from './campusLife';
@@ -193,7 +194,7 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
 
   await onStage('plants');
   // 8. Surveyed trees and understory
-  const foliageResult = buildCampusFoliage(GROVES, PATHS, buildingsResult.portals, [...marshallLandscape.trees, ...CENTER_HALL_TREES, ...THEATRE_TREES], colliders, groundCover);
+  const foliageResult = buildCampusFoliage(GROVES, PATHS, buildingsResult.portals, [...marshallLandscape.trees, ...CENTER_HALL_TREES, ...THEATRE_TREES, ...COGNITIVE_SCIENCE_TREES], colliders, groundCover);
   group.add(foliageResult.group);
   colliders.push(...foliageResult.colliders);
 
