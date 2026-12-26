@@ -5,6 +5,7 @@ import type { StudentController } from '../game/player';
 import type { TimeOfDayLighting } from '../types/engine';
 import type { ColliderBox, DoorPortalWorld, WorldCoord } from '../types/world';
 import type { InteriorCellHandle } from '../world/interiorBridge';
+import { sampleWalkingGround } from '../world/walkingGround';
 import type { Outlook } from './outlook';
 
 interface StageOptions {
@@ -134,7 +135,9 @@ export class InteriorStage {
     for (const object of outdoors) object.visible = true;
     onChange(null, null);
     // The view comes from one side, clear of the marker at the door.
-    this.stand(door.at, door.yaw, true, 0.9);
+    // On a roof or a bridge they stay at the height of the door and settle there.
+    const { x, y, z } = door.at, raised = y > sampleWalkingGround(x, z) + 1.5;
+    this.stand(raised ? { x, y: y + 0.12, z } : door.at, door.yaw, !raised, 0.9);
   }
 
   private stand(at: WorldCoord, yaw: number, ground: boolean, aside = 0): void {

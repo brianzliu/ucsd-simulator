@@ -22,6 +22,7 @@ import { makeLibraryWalkConcrete, type UcsdTextureSet } from '../engine/textures
 import { buildGuideway } from './guideway';
 import { geoToWorld } from './projection';
 import { sampleBaseElevation, sampleElevation } from './terrain';
+import { ROOF_Y } from '../interiors/fallen_star/house';
 import { buildJacobsWithFallenStar, buildLandmarkBuilding } from './landmarks';
 import { buildPriceWestCourtyard } from './priceCenterWest';
 import { buildRecipeParts, recipeForBuilding } from './buildingPipeline/runtime';
@@ -1157,7 +1158,8 @@ export function placeDoorPortals(buildings: BuildingSpec[]): DoorPortalWorld[] {
       const offset = new THREE.Vector3(...spec.localOffset).applyAxisAngle(UP_AXIS, rotY);
       const x = center.x + offset.x, z = center.z + offset.z;
       const ground = building.landmarkKind === 'scripps_pier' ? PIER_DECK_Y : sampleElevation(x, z);
-      const y = (spec.id === 'geisel_east_entrance' ? Math.max(ground, GEISEL_EAST_BRIDGE_Y) : ground) + spec.localOffset[1];
+      const onRoof = spec.id === 'jacobs_hall_roof_lift' || spec.id === 'jacobs_hall_fallen_star';
+      const y = (onRoof ? ROOF_Y : spec.id === 'geisel_east_entrance' ? Math.max(ground, GEISEL_EAST_BRIDGE_Y) : ground) + spec.localOffset[1];
       return { spec, buildingName: building.name, worldPos: { x, y, z }, worldYawRad: rotY + spec.facingYawRad };
     });
   });

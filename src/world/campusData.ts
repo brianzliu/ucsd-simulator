@@ -370,6 +370,8 @@ const BASE_BUILDINGS: BuildingSpec[] = [
       portal('jacobs_hall', 'south_mall', 'Jacobs Hall - Warren Mall Entrance', [3.4, 0, 0.55], 0),
       portal('jacobs_hall', 'south_lobby', 'Jacobs Hall South Glazed Lobby', [-46.3, 0, 4.6], 0),
       portal('jacobs_hall', 'west_plaza', 'Jacobs Hall West Entrance', [-76.4, 0, -16.7], -Math.PI / 2),
+      { ...portal('jacobs_hall', 'roof_lift', 'Lift to the Jacobs Hall lobby', [-27, 0, -1.9], 0), action: 'Take the lift to the lobby' },
+      { ...portal('jacobs_hall', 'fallen_star', 'Fallen Star', [-32.29, 0, 6.12], 166 * Math.PI / 180), action: 'Go into Fallen Star' },
     ],
     description: 'Jacobs School of Engineering flagship building crowned by Do Ho Suh\'s Fallen Star.',
   },

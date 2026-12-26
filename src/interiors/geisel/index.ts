@@ -1,5 +1,42 @@
+import type { Mesh, Material } from 'three';
 import type { OpenRoom } from '../catalog';
-import { Room } from '../room';
+import { SEAT, SOFA } from '../furniture';
+import { Room, type At } from '../room';
+import { populate } from './company';
+import { buildMain, DOOR_FRAME } from './main';
+import { Library } from './props';
+import { CENTRE, CORE, EIGHT, ENTRY, FORUM_Y, on, SIDES, SIX, UPPER_CORE } from './shell';
+import { Signs } from './signs';
 import { SITE } from './site';
+import { Stacks } from './stacks';
+import { buildTower } from './tower';
 
-export const open: OpenRoom = ({ from }) => new Room(SITE, { x: 0, y: 0, z: 0, yaw: 0 }).open(from);
+export const open: OpenRoom = ({ from }) => {
+  const room = new Room(SITE, { x: CENTRE.x, y: 0, z: CENTRE.z, yaw: 0 }), signs = new Signs(room), f = new Library(room), still = new Library(room, false), stacks = new Stacks(room, still, signs);
+  buildMain(room, f, stacks, signs);
+  buildTower(room, still, stacks, signs);
+  populate(room, f, still);
+  for (const one of [f, still, stacks, signs]) one.finish();
+  things(room);
+  room.door('geisel_south_forum', [(ENTRY.x0 + ENTRY.x1) / 2, 0, ENTRY.z - 1.3], Math.PI);
+  room.door('geisel_east_entrance', [5.9, FORUM_Y, 0], -Math.PI / 2);
+  const cell = room.open(from, { sunColor: 0xfff3e2, ambientSkyColor: 0xf4f1ea, ambientGroundColor: 0xd6ccbc, ambientIntensity: 1.72, sunIntensity: 1.35 });
+  cell.group.traverse((o) => { if (((o as Mesh).material as Material | undefined)?.name === DOOR_FRAME) o.userData.unbaked = true; });
+  return cell;
+};
+
+/** Lifts, and places to sit. */
+function things(room: Room): void {
+  const main = (x: number): At => [x, 0, CORE + 1.1], tower = (y: number, z: number): At => [-UPPER_CORE - 1.1, y, z], out = -Math.PI / 2;
+  const shift = ([x, y, z]: At, dx: number, dz: number): At => [x + dx, y, z + dz];
+  room.lift('Lift to floor 6', main(-6.9), shift(tower(SIX.y, 4.4), -0.7, 0), out); room.lift('Lift to floor 8', main(-4.4), shift(tower(EIGHT.y, 4.4), -0.7, 0), out);
+  room.lift('Lift to the main floor', tower(SIX.y, 4.4), shift(main(-6.9), 0, 0.7), 0); room.lift('Lift to floor 8', tower(SIX.y, 6.9), shift(tower(EIGHT.y, 6.9), -0.7, 0), out);
+  room.lift('Lift to the main floor', tower(EIGHT.y, 4.4), shift(main(-4.4), 0, 0.7), 0); room.lift('Lift to floor 6', tower(EIGHT.y, 6.9), shift(tower(SIX.y, 6.9), -0.7, 0), out);
+
+  const window = (side: number, y: number, at: number, along: number, back: number, height: number, action: string): void => { const [x, z] = on(side, at, along); room.seat(x, y, z, SIDES[side], on(side, at - back, along), height, action); };
+  window(3, SIX.y, 28.95, 1.5, 1.2, 0.4, 'Sit and look out west'); window(3, SIX.y, 28.95, 7.9, 1.2, 0.4, 'Sit and look out west');
+  window(0, SIX.y, 28.95, -1.5, 1.2, 0.4, 'Sit and look down Library Walk'); window(1, SIX.y, 29.85, 1.372, 1.1, SEAT, 'Take this desk'); window(2, SIX.y, 29.85, -4.116, 1.1, SEAT, 'Take this desk');
+  window(3, EIGHT.y, 15.65, 1.1, 1.2, 0.4, 'Sit and look out west'); window(0, EIGHT.y, 15.65, -1.1, 1.2, 0.4, 'Sit and look down Library Walk'); window(1, EIGHT.y, 16.2, -4.116, 1.1, SEAT, 'Take this desk');
+  room.seat(-8.6, 0, 11.25, 0, [-8.6, 10.4], SOFA); room.seat(-18.3, 0, 12.6, -Math.PI / 2, [-17.3, 12.6], 0.4, 'Sit by the court');
+  room.seat(-22.95, 0, 3.72, Math.PI, [-22.95, 4.6], SEAT, 'Sit down to read'); room.seat(22.4 + Math.sin(0.3) * 0.72, 0, 15.1 + Math.cos(0.3) * 0.72, 0.3 + Math.PI, [23.3, 16.4], SEAT, 'Take a table');
+}
