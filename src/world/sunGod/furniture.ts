@@ -88,7 +88,7 @@ export function buildSunGodFurniture(group: THREE.Group, colliders: ColliderBox[
 
   // Slatted benches under the trees and beside the walks.
   put('bench', furniture.bench().body, [at(-271.9, 235, Math.PI / 2), at(-271.9, 240.4, Math.PI / 2), at(-218.5, 294.6, Math.PI), at(-139.5, 305.6, 0), at(-56, 339.2, Math.PI), at(-28, 339, Math.PI)], [0.88, 0.46, 0.28, true]);
-  const racks = [at(-153.4, 337.6, 0.9), at(-155.2, 339.9, 0.9), at(-160.6, 310.6, Math.PI / 2)];
+  const racks = [at(-153.4, 337.6, 0.9), at(-155.2, 339.9, 0.9)];
   put('bike_rack', furniture.bikeRack().body, racks, [1.3, 0.85, 0.35]);
   const bikes = racks.flatMap((rack, r) => [0, 1, 3].filter((i) => (i + r) % 4 !== 1).map((i) => {
     const u = (i - 1.5) * furniture.RACK_PITCH + 0.12;

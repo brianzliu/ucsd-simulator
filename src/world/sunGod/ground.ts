@@ -115,7 +115,7 @@ const walk = (id: string): XZ[] => site.walks.find((w) => w.id === id)!.points.m
 const circle = (x: number, z: number, r: number): XZ[] => Array.from({ length: 33 }, (_, i) => [x + r * Math.cos(i * Math.PI / 16), z + r * Math.sin(i * Math.PI / 16)] as const);
 
 function markings(): Strips {
-  const paint = new Strips(), on = FINISHES.bike.lift + 0.012, road = FINISHES.asphalt.lift + 0.014, slab = PAVING_LIFT + 0.016;
+  const paint = new Strips(), on = FINISHES.bike.lift + 0.012, road = FINISHES.asphalt.lift + 0.014;
   // Bike paths: a broken centre line, solid towards the roundabouts, and two small painted roundabouts.
   for (const id of ['sungod_bike_main', 'sungod_bike_west', 'sungod_bike_north']) {
     const line = walk(id).filter(([x, z]) => Math.hypot(x + 265.8, z - 220) > 8 && Math.hypot(x + 105, z - 303) > 5.5 && !(x < -88 && x > -101 && z > 309));
@@ -133,23 +133,12 @@ function markings(): Strips {
     paint.paint([[ax, az], [bx, bz], [cx, cz], [ax, az]], 0.1, on, WHITE);
     for (const t of [0.25, 0.5, 0.75]) paint.paint([[ax + (bx - ax) * t, az + (bz - az) * t], [ax + (cx - ax) * t, az + (cz - az) * t]], 0.08, on, WHITE);
   }
-  // Lyman Avenue: long dashes where the carts park, and the stop line at the raised crossing.
+  // Lyman Avenue: long dashes where the carts park.
   paint.paint([[-71, 303.5], [-53.6, 282.2]], 0.45, road, WHITE, [3, 3]);
-  paint.paint([[-103.6, 326.4], [-100.6, 332.6]], 0.3, road, WHITE);
-  // Joints across the concrete walks.
-  const walked = site.walks.map(({ id, wheels, points }) => ({ id, wheels, course: along(points as unknown as XZ[], 1.5) }));
-  for (const { id, width, points, wheels } of site.walks) {
-    if (wheels || id === 'sungod_garden_walk') continue;
-    let next = 2;
-    for (const p of along(points as unknown as XZ[], 0.5)) {
-      if (p.at < next) continue;
-      next = p.at + 3;
-      // Where walks meet, the slabs are laid to no single line.
-      if (walked.some((other) => other.id !== id && other.course.some(({ x, z }) => Math.hypot(x - p.x, z - p.z) < 4))) continue;
-      const reach = width / 2 - 0.12;
-      paint.paint([[p.x + p.dz * reach, p.z - p.dx * reach], [p.x - p.dz * reach, p.z + p.dx * reach]], 0.022, slab, 0x8d897f);
-    }
-  }
+  // The flush concrete gutter where the avenue ends, and the two crossings with wide bars.
+  paint.paint([[-102.5, 327.2], [-101.4, 330.8], [-100.2, 334.8]], 0.4, road, 0xcbc6bb);
+  for (let i = 0; i < 7; i++) paint.paint([[-102.4 - 1.35 * i, 332.2 + 0.64 * i], [-101.2 - 1.35 * i, 335.6 + 0.64 * i]], 0.55, road, WHITE);
+  for (let i = 0; i < 5; i++) paint.paint([[-162.4, 310.4 + 1.15 * i], [-159.4, 309.8 + 1.15 * i]], 0.55, road, WHITE);
   return paint;
 }
 
