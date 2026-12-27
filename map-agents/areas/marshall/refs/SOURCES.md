@@ -20,3 +20,23 @@ Photographs are listed in [README.md](README.md). No new photographs were downlo
 | Campus facility outlines 186 and 391 | Walls | Plans |
 | Esri World Imagery | Roofs and grounds | Checking roof plant, patio and court by eye. Nothing was copied from it |
 | [CEQAnet 2024051086](https://ceqanet.lci.ca.gov/2024051086) | Court renovation | Turf and benches |
+
+
+# Sources for Solis Hall, the residence halls and the Extension offices (December 2026)
+
+The nine buildings mapped as Narrative to Voice are the former Marshall Residence Halls N to V, now part of Pangea. The lettered buildings A to P are the UC San Diego Extension complex at 9600 North Torrey Pines Road.
+
+| Source | What it shows | Used for |
+| --- | --- | --- |
+| [`Solis_Hall,_UCSD.jpg`](https://commons.wikimedia.org/wiki/File:Solis_Hall,_UCSD.jpg) (Commons, 2011, CC BY 3.0) | Solis Hall from the north-west | Doors, high windows, fascia, name, lobby, bicycles, flyer pillar and concrete box |
+| [Residence hall floor plan](https://hdhughousing.ucsd.edu/_images/layouts-Marshall-Res-Hall.gif), [Pangea room photos](https://hdhughousing.ucsd.edu/_files/room-photos-pangea.pdf), [Pangea overview](https://hdhughousing.ucsd.edu/_files/neighborhood-overview-pangea.pdf) | One suite and its rooms | Patios, and which walls have windows |
+| Visitor photos of the Extension complex on its Foursquare page | Walks, pergolas, two office types | Ribbed siding, fascia, window frames, pergola timber, railings |
+| USGS 3DEP lidar points, `CA_SanDiegoQL2_2014` | Roofs | Roof and parapet levels, storeys, the footbridge deck |
+| OpenStreetMap building outlines (© OpenStreetMap contributors, ODbL) | Walls | Plans |
+| Esri World Imagery | Roofs and grounds | Checking roof plant, terraces, garden walls, lawns, sails, tables and pergolas by eye. Nothing was copied from it |
+
+Estimated:
+
+- Solis Hall: the doors and windows of the lower floor on the south and east sides, the glazing round the lobby corner, and the step sizes of the south stairs. OpenStreetMap and the aerial show the stairs, and the lidar gives both ends.
+- Residence halls: no photograph of their walls was found. Window sizes, stucco colour, railings, the position of every entrance, the canopies with the names, and the windows of the glazed stair halls are estimated. The upper corridors are not modelled. The footbridge railing and piers are estimated.
+- Extension: which bays are glazed, the letters beside the doors, the ramps and landings, and the furniture under the umbrellas. The door positions of B, D, G, M, N, O and P are estimated. Those of E, H, J and K follow their porches in the aerial.

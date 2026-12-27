@@ -51,52 +51,6 @@ const edgeNear = (s: CentralSite, ring: readonly PlanPoint[], x: number, z: numb
     return away(e) < away(best) ? e : best;
   });
 
-/** Solis Hall: single-storey rough-plaster lecture hall under a tall blank parapet, doors to the west walk. */
-export const solisHall: FacadeBuilder = (context) => {
-  const s = CentralSite.on(context), c = s.c;
-  const plaster = surface(0xc9b896), siding = boardMarked(context.materials, 0xb5a88c, { board: 0.3, line: 0.3, tone: 0.05, stain: 0.05 }), grey = context.materials.plain(0x5c5f5e, 0.6, 0.2);
-  const floor = 15.42, top = floor + 4.8;
-  const hall: PlanPoint[] = [[-207.5, 13.2], [-199.3, 13.2], [-195.3, 9.4], [-187, 17.2], [-187, 37.6], [-191.2, 38], [-194.3, 41.1], [-197.3, 41.1], [-198.2, 40.3], [-207.5, 40.6]];
-  const lobby: PlanPoint[] = [[-195.3, 9.4], [-191.9, 6], [-188.5, 6], [-187.4, 7.2], [-172.5, 7.9], [-171.2, 9.2], [-171.2, 12.2], [-164.9, 12.1], [-164.9, 24.3], [-166.3, 27.2], [-173.5, 27.3], [-173.5, 33.7], [-175, 35.2], [-187, 37.6], [-187, 17.2]];
-  const lobbyFoot = s.footOf(lobby), ring = ringOf(hall);
-  s.mass(plaster, ring, s.footOf(hall), top);
-  s.mass(c.roof, insetRing(ring, 0.4), top, top + 0.03);
-  for (const e of s.edges(ring)) s.on(c.precast, e, 0, e.length, top - 0.06, top + 0.05, -0.4, 0.45);
-  s.solidRing(ring, s.footOf(hall), top);
-  const low = ringOf(lobby), lowTop = floor + 3.9;
-  s.mass(plaster, low, lobbyFoot, lowTop);
-  s.mass(c.roof, insetRing(low, 0.35), lowTop, lowTop + 0.03);
-  s.solidRing(low, lobbyFoot, lowTop);
-
-  // West front: four flush doors under a clerestory strip, then the deep plaster fascia with the name.
-  const west = s.face('w', -207.5, 13.2, 40.6);
-  s.on(c.darkGlass, west, 1, 26.6, floor + 2.18, floor + 2.72, 0, 0.03);
-  for (const [u] of [...bays(25.6, 2.13), [25.6]]) s.on(plaster, west, u + 0.94, u + 1.06, floor + 2.15, floor + 2.75, 0, 0.08);
-  s.on(plaster, west, 0, west.length, floor + 2.75, top, 0, 0.16);
-  for (const u of [1.9, 14, 15.6, 24.4]) {
-    s.on(grey, west, u - 0.55, u + 0.55, floor, floor + 2.15, 0, 0.06);
-    s.on(c.steel, west, u + 0.35, u + 0.42, floor + 0.95, floor + 1.15, 0.06, 0.06);
-  }
-  s.sign('Solis Hall', west, 15.7, floor + 3.5, 0.42, '#5d584c', 0.19);
-  s.drape(c.concrete, [-210.5, -207.5, 13, 40.6]);
-
-  // Main lobby in the angled north-west corner: boarded fascia over dark glazing.
-  for (const e of [s.edge([-191.9, 6], [-195.3, 9.4]), s.edge([-187.4, 7.2], [-191.9, 6])]) {
-    s.on(siding, e, 0, e.length, floor + 2.5, lowTop + 0.1, 0, 0.3);
-    s.glazing(e, 0.1, e.length - 0.1, floor + 0.05, floor + 2.5, { frame: c.dark, glass: c.darkGlass, bay: 1.2, rows: 2 });
-  }
-  // Downhill sides expose the raked floor of the halls; openings there are inferred.
-  for (const [x, z, y] of [[-164.9, 18, 11.8], [-180, 36.5, 12.6]] as const) {
-    const e = edgeNear(s, low, x, z);
-    s.on(grey, e, e.length / 2 - 1, e.length / 2 + 1, y, y + 2.3, 0, 0.06);
-    s.on(c.precast, e, 0, e.length, floor - 0.1, floor + 0.05, 0, 0.05);
-  }
-  s.unit([-203, -198, 20, 24], top, 1.4);
-  s.unit([-183, -178, 15, 18.5], lowTop, 1.6);
-  s.box(plaster, [-184, -178, 24, 29.5], lowTop, lowTop + 2.2);
-  return { colliders: s.finish() };
-};
-
 /** Former Student Health Services: tan two-storey clinic. Roof features from the orthophoto; windows inferred. */
 export const studentHealth: FacadeBuilder = (context) => {
   const s = CentralSite.on(context), c = s.c, wall = surface(0xc2b295), band = surface(0xa5977d);

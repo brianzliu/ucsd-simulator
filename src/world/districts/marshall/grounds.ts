@@ -4,6 +4,9 @@ import type { DistrictLandscape } from '../index';
 import { groundAsl, Site } from '../sio/kit';
 import { COGNITIVE_SCIENCE, COMMUNICATION } from './grid';
 import { asl, laceStucco, Plan } from './plan';
+import { extensionGrounds } from './extension';
+import { hallGrounds } from './hallGrounds';
+import { solisGrounds } from './solisGrounds';
 
 const FLOOR = 14.5;
 
@@ -15,6 +18,9 @@ export function marshallGrounds(materials: DistrictMaterials): DistrictLandscape
   site.drape(concrete, cog.ring([[9, 31.8], [42, 31.8], [42, 35.6], [9, 35.6]]), 0.1);
   site.drape(concrete, cog.ring([[38.6, 3], [42.4, 3], [42.4, 31.8], [38.6, 31.8]]), 0.1);
   patio(site);
+  solisGrounds(site);
+  hallGrounds(site);
+  extensionGrounds(site, materials);
   const { colliders = [] } = site.finish();
   return { group: site.batch.finish(), colliders };
 }

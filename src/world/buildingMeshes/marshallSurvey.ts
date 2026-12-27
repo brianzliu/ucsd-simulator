@@ -96,8 +96,14 @@ function projectedEntrances(spec: BuildingSpec, survey: Survey) {
 
 export function updateMarshallBuilding(spec: BuildingSpec): BuildingSpec {
   const survey = getSurvey(spec.id);
-  if (!survey) return spec;
   const origin = geoToWorld(spec.coord);
+  if (!survey) {
+    const door = MARSHALL_DOORS[spec.id];
+    if (!door) return spec;
+    const turn = spec.rotationDeg * Math.PI / 180, dx = door.point[0] - origin.x, dz = door.point[1] - origin.z;
+    const localOffset: [number, number, number] = [dx * Math.cos(turn) - dz * Math.sin(turn), 0, dx * Math.sin(turn) + dz * Math.cos(turn)];
+    return { ...spec, doorPortals: spec.doorPortals.map((portal, i) => i ? portal : { ...portal, label: door.label, localOffset, facingYawRad: door.yaw - turn }) };
+  }
   const allPoints = survey.ground.flatMap((ring) => worldRing(ring));
   const xs = allPoints.map(([x]) => x);
   const zs = allPoints.map(([, z]) => z);
