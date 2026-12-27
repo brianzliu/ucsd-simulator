@@ -22,9 +22,9 @@ export interface Quality {
 }
 
 export const QUALITY: Record<QualityLevel, Quality> = {
-  light: { label: 'Light', viewMeters: 560, pixelRatio: 1, shadowsPerSecond: 15, grass: 0.3, leafyMeters: 35, peopleMeters: 140, crowd: 90, closeMeters: 24 },
-  balanced: { label: 'Balanced', viewMeters: 760, pixelRatio: 1.5, shadowsPerSecond: 24, grass: 0.6, leafyMeters: 60, peopleMeters: 220, crowd: 240, closeMeters: 34 },
-  full: { label: 'Full', viewMeters: 950, pixelRatio: 1.5, shadowsPerSecond: 32, grass: 1, leafyMeters: 90, peopleMeters: 420, crowd: 320, closeMeters: 50 },
+  light: { label: 'Light', viewMeters: 680, pixelRatio: 1, shadowsPerSecond: 15, grass: 0.3, leafyMeters: 35, peopleMeters: 140, crowd: 90, closeMeters: 24 },
+  balanced: { label: 'Balanced', viewMeters: 1000, pixelRatio: 1.5, shadowsPerSecond: 24, grass: 0.6, leafyMeters: 60, peopleMeters: 220, crowd: 240, closeMeters: 34 },
+  full: { label: 'Full', viewMeters: 1250, pixelRatio: 1.5, shadowsPerSecond: 32, grass: 1, leafyMeters: 90, peopleMeters: 420, crowd: 320, closeMeters: 50 },
 };
 export const QUALITY_LEVELS = Object.keys(QUALITY) as QualityLevel[];
 

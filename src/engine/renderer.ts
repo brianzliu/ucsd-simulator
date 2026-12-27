@@ -23,7 +23,7 @@ const DEFAULT_SETTINGS: GraphicsSettings = {
 };
 
 /** The nearest a slow machine brings the haze, as a share of the chosen view distance. */
-const NEAREST_VIEW = 0.55;
+const NEAREST_VIEW = 0.45;
 /** Seconds of smooth play before the view opens up again. Doubles each time that turns out to be too much. */
 const REOPEN_SECONDS = 6;
 const MAX_GAME_PIXELS = 1920 * 1080;
