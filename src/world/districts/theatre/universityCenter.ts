@@ -131,7 +131,7 @@ export const university965: FacadeBuilder = (context) => {
   s.onEdge(k.frame, south, south.length / 2 - 2.1, south.length / 2 + 2.1, g - 0.3, g + 2.6, 0, 0.05);
   for (const side of [-1.62, 1.62]) s.onEdge(k.glass, south, south.length / 2 + side - 0.4, south.length / 2 + side + 0.4, g + 0.2, g + 2.5, 0.05, 0.04);
   doors(s, k.frame, k.glass, south, south.length / 2, g + 0.02, 2, 2.4, 0.05);
-  s.path(s.pattern('block', 0xa9775c), [[gx, gz - 0.7], [gx + 0.45, gz + 2.7]], 2.4, 0.06);
+  s.path(s.pattern('block', 0xa9775c), [[gx, gz - 0.7], [gx + 0.5, gz + 3.5]], 2.4, 0.06);
   const [tx, , tz] = point(south, south.length - 0.75, 0, 0.06);
   s.text('965', tx, g + 2.1, tz, south.yaw, 0.45, '#46494b');
   planter(s, k.paving, soil, green, 286.4, 439.6, 3.4, 1.2, turn);

@@ -247,3 +247,15 @@ export function paintedBoard(s: Site, post: Mat, x: number, z: number, yaw: numb
   for (const e of edgesOf([a, b])) mural(s, e, 0.02, e.length - 0.02, y + 0.62, y + 0.58 + h, slot, 0.035, slot % 2 ? [0.5, 1] : [0, 0.5]);
   s.collide(x, z, y, y + 1.8, width, 0.16, yaw);
 }
+
+/** Small courtyard tree: a forked trunk under a crown of leaf clumps. */
+export function courtTree(s: Site, bark: Mat, leaves: readonly Mat[], x: number, z: number, height: number, spread: number, y = groundAsl(x, z)) {
+  const fork: Vec3 = [x, y + height * 0.36, z];
+  s.beam(bark, [x, y - 0.2, z], fork, 0.2, 0.2, 'cylinder');
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + x; s.beam(bark, fork, [x + Math.cos(a) * spread * 0.55, y + height * 0.72, z + Math.sin(a) * spread * 0.55], 0.09, 0.09, 'cylinder'); }
+  for (let i = 0; i < 70; i++) {
+    const t = (i + 0.5) / 70, a = i * 2.4 + z, lift = 1 - 2 * t, r = spread * Math.sqrt(1 - lift * lift * 0.92), size = spread * (0.21 + 0.07 * Math.sin(i * 7.3 + x));
+    s.solid(leaves[i % leaves.length], LEAF.clone().scale(size * 2, size * 1.25, size * 1.8).rotateY(a).translate(x + Math.cos(a) * r * 0.8, y + height * 0.76 + lift * height * 0.24, z + Math.sin(a) * r * 0.8));
+  }
+  s.collide(x, z, y - 0.2, y + height * 0.36, 0.22, 0.22);
+}
