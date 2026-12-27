@@ -36,6 +36,7 @@ export function buildScrippsLandscape(materials: DistrictMaterials): DistrictLan
   // Car parks and service yards.
   const lots: PlanPoint[][] = [
     [[-1496, 1558], [-1463, 1558], [-1463, 1588], [-1494, 1585]], rect(-1513.5, 1738.6, -1482.5, 1751.8), rect(-1295, 1236, -1262, 1262),
+    [[-1514.4, 1636], [-1506, 1638], [-1507, 1658], [-1514.6, 1661]],
   ];
   for (const lot of lots) site.drape(asphalt, orientRing(lot), 0.07);
   const stalls = (x0: number, z0: number, count: number, dx: number, dz: number, ex: number, ez: number) => {

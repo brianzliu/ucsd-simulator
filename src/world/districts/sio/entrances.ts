@@ -12,7 +12,16 @@ const ENTRANCES: Record<string, readonly [x: number, z: number, yaw: number]> = 
   osm_birch_aquarium_39315120: [-1207.4, 1702, Math.PI / 2],
   osm_martin_johnson_house_t_29_379700394: [-1424.2, 1336.9, 0.6],
   osm_noaa_southwest_fisheries_science_cen_379700390: [-1271.2, 1206.4, 0],
-  osm_center_for_coastal_studies_31816951: [-1517.5, 1644, 1.306],
+  osm_center_for_coastal_studies_31816951: [-1528.7, 1653.1, -0.265],
+  osm_new_scripps_building_administration_31819805: [-1534.4, 1767.25, Math.PI / 2],
+  osm_scripps_director_s_office_379795794: [-1548.6, 1810.5, Math.PI / 2],
+  osm_scholander_hall_31818686: [-1520.8, 1684.1, -1.9],
+  osm_msdc_building_a_31843111: [-1505.8, 1620, 1.253],
+  osm_msdc_building_b_379782026: [-1480.2, 1605.7, 1.253],
+  osm_msdc_building_c_379782022: [-1470.7, 1611.6, -1.327],
+  osm_msdc_building_d_31843267: [-1478.6, 1619.6, 2.47],
+  osm_kaplan_lab_experimental_aquarium_31843519: [-1496.4, 1723.1, Math.PI],
+  osm_ritter_hall_31817642: [-1490.9, 1770.4, 0],
 };
 
 export function placeScrippsEntrance(spec: BuildingSpec): BuildingSpec {

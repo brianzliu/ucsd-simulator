@@ -1,16 +1,19 @@
 import type { DistrictModule } from './index';
 import { buildAquariumService, buildBirch, buildEducation, buildEducationLow, buildSharkShores } from './sio/birch';
-import {
-  buildAdministration, buildCoastalStudies, buildDirector, buildEckart, buildKaplan, buildMsdcA, buildMsdcB, buildMsdcC, buildMsdcD,
-  buildRitter, buildScholander, buildSumner, buildSverdrup, buildTank,
-} from './sio/campusCore';
+import { buildAdministration, buildDirector } from './sio/administration';
+import { buildEckart, buildSverdrup, buildTank } from './sio/campusCore';
+import { buildCoastalStudies } from './sio/coastalStudies';
 import { buildMartinJohnson, buildOldDirector, buildT31 } from './sio/cottages';
 import { buildForum, buildForumHall } from './sio/forum';
 import { buildHubbs } from './sio/hubbs';
 import { buildLab1000, buildLab2000, buildLab3000, buildLab4000, buildMunk } from './sio/igpp';
 import { buildScrippsLandscape } from './sio/landscape';
 import { buildOldScripps } from './sio/oldScripps';
+import { buildMsdcA, buildMsdcB, buildMsdcC, buildMsdcD } from './sio/msdc';
 import { buildPier } from './sio/pier';
+import { buildKaplan, buildRitter } from './sio/ritter';
+import { buildScholander } from './sio/scholander';
+import { buildSumner } from './sio/sumner';
 import {
   buildDrillingC, buildDrillingEast, buildDrillingWest, buildHubbsConference, buildHydraulics, buildIsaacs, buildKeck1, buildKeck2, buildKeck3,
   buildMarineConservation, buildMesom, buildNierenberg, buildNoaa, buildOdp, buildSpiess,
