@@ -118,6 +118,12 @@ export function updateMarshallBuilding(spec: BuildingSpec): BuildingSpec {
     localOffset: [x - origin.x + nx * 1.08, 0, z - origin.z + nz * 1.08],
     facingYawRad: Math.atan2(nx, nz),
   }));
+  // Doors above the ground, such as at a footbridge, are not in the survey. The surveyed building is not turned, so they are.
+  const turn = spec.rotationDeg * Math.PI / 180;
+  for (const portal of spec.doorPortals) {
+    const [x, y, z] = portal.localOffset;
+    if (y > 2) doorPortals.push({ ...portal, localOffset: [x * Math.cos(turn) + z * Math.sin(turn), y, z * Math.cos(turn) - x * Math.sin(turn)], facingYawRad: portal.facingYawRad + turn });
+  }
   const [footprint, ...additionalFootprints] = survey.ground.map(coordRing);
   const tallest = survey.volumes.reduce((max, volume) => volume.height > max.height ? volume : max);
   return {

@@ -346,7 +346,7 @@ export function buildTrolleyStation(spec: BuildingSpec, baseY: number): {
     const zc = layout.stair * (HALF + 15.4), sheet = new THREE.PlaneGeometry(25, 10.6, 50, 20).rotateX(-Math.PI / 2).translate(0, 0, zc), p = sheet.getAttribute('position');
     for (let i = 0; i < p.count; i++) p.setY(i, groundAt(p.getX(i), p.getZ(i)) + 0.055);
     sheet.computeVertexNormals();
-    const paving = new THREE.Mesh(sheet, makeSurfaceProcedural(new THREE.MeshStandardMaterial({ color: 0xc4bfb3, roughness: 0.88 }), 'slabs'));
+    const paving = new THREE.Mesh(sheet, makeSurfaceProcedural(new THREE.MeshStandardMaterial({ color: 0xc4bfb3, roughness: 0.88 }), 'hard'));
     paving.name = 'trolley_entrance_paving';
     paving.receiveShadow = true;
     group.add(paving);

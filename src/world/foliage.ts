@@ -383,7 +383,7 @@ export function buildCampusFoliage(
       const commonSpecies = globalCount.indexOf(Math.max(...globalCount));
       const growRng = mulberry32(8157);
       const blockedAt = (x: number, z: number): boolean =>
-        insideBuilding(x, z, 1.6) ||
+        insideBuilding(x, z, 1.6) || clearance.toBuilding(x, z) < 0.8 ||
         northernPaths.some(({ a, b, halfWidth }) => {
           const dx = b.x - a.x;
           const dz = b.z - a.z;
