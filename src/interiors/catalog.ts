@@ -19,6 +19,7 @@ export const ROOMS: Record<string, () => Promise<{ open: OpenRoom }>> = {
   geisel: () => import('./geisel'),
   center_hall: () => import('./center_hall'),
   cse: () => import('./cse'),
+  data_science: () => import('./data_science'),
   jacobs: () => import('./jacobs'),
   fallen_star: () => import('./fallen_star'),
   sixth_dining: () => import('./sixth_dining'),
