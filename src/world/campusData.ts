@@ -20,6 +20,7 @@ import { withPepperCanyonDoors } from './districts/pepperCanyon/doors';
 import { withMuirDoors } from './districts/muir/doors';
 import { withWestMesaDoors } from './districts/westMesa/doors';
 import { placeScrippsEntrance } from './districts/sio/entrances';
+import { withWarrenHousingDoors } from './districts/warren/housing/doors';
 import { OSM_BUILDINGS } from './osmBuildings';
 import { updateWarrenResearchBuilding } from './warrenResearch';
 import { updateMarshallBuilding } from './buildingMeshes/marshallSurvey';
@@ -1087,7 +1088,8 @@ export const BUILDINGS: BuildingSpec[] = BASE_BUILDINGS
   .map(withHealthSurvey)
   .map(withNorthSurvey)
   .map(withTheatreSurvey)
-  .map(withWestMesaDoors);
+  .map(withWestMesaDoors)
+  .map(withWarrenHousingDoors);
 
 const SIXTH_UNMODELLED_UPPER_STAIRS = new Set([
   'osm_steps_987878128', 'osm_steps_987878130', 'osm_steps_1164023397',

@@ -6,11 +6,14 @@ import { designInnovation } from './warren/designInnovation';
 import { engineeringTwo } from './warren/engineeringTwo';
 import { canyonview } from './warren/canyonview';
 import { franklinAntonio } from './warren/franklinAntonio';
+import { apartments } from './warren/housing/apartments';
+import { halls } from './warren/housing/halls';
+import { activityCenter } from './warren/housing/activityCenter';
+import { canyonVista } from './warren/housing/canyonVista';
 import { lectureHall } from './warren/lectureHall';
 import { buildLandscape } from './warren/landscape';
 import { powellFocht } from './warren/powellFocht';
 import { powellLab } from './warren/powellLab';
-import { residences } from './warren/residences';
 import { serf } from './warren/serf';
 import { sme } from './warren/sme';
 
@@ -28,8 +31,11 @@ export const warren: DistrictModule = {
     osm_charles_lee_powell_structural_system_31810880: powellLab,
     osm_science_and_engineering_research_fac_31818367: serf,
     canyonview_aquatics: canyonview,
-    ...residences,
     ...annexes,
+    ...apartments,
+    ...halls,
+    ...canyonVista,
+    ...activityCenter,
   },
   buildLandscape,
 };

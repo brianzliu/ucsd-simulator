@@ -29,9 +29,6 @@ const annex = ({ wall, roof, windows, tall }: Annex): FacadeBuilder => (c) => {
 };
 
 export const annexes: Record<string, FacadeBuilder> = {
-  osm_warren_student_activity_center_31808533: annex({ wall: 0xf1e6d2, roof: 0xd9d4c8, windows: true }),
-  osm_canyon_vista_administration_building_31818563: annex({ wall: 0xf1e6d2, roof: 0xd9d4c8, windows: true }),
-  osm_canyon_vista_restaurant_439620065: annex({ wall: 0xf1e6d2, roof: 0xd9d4c8, windows: true }),
   osm_warren_administrative_module_634351290: annex({ wall: 0xe9e2d2, roof: 0x7d8896, windows: true }),
   osm_canyonview_recreation_athletics_admi_31842102: annex({ wall: 0xf3e7cb, roof: 0xf4f3ee, windows: true }),
   osm_canyonview_filter_facility_559377093: annex({ wall: 0xf3e7cb, roof: 0xd2cdbd, windows: false }),
