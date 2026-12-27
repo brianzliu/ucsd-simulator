@@ -297,8 +297,8 @@ const BASE_BUILDINGS: BuildingSpec[] = [
     osmId: 'way/31816858',
     footprint: [{ lat: 32.87817, lon: -117.236894 }, { lat: 32.878145, lon: -117.236887 }, { lat: 32.878167, lon: -117.236723 }, { lat: 32.87803, lon: -117.236698 }, { lat: 32.878017, lon: -117.236764 }, { lat: 32.877957, lon: -117.236753 }, { lat: 32.877907, lon: -117.237124 }, { lat: 32.877879, lon: -117.237163 }, { lat: 32.877497, lon: -117.23716 }, { lat: 32.877498, lon: -117.237192 }, { lat: 32.877452, lon: -117.237193 }, { lat: 32.877452, lon: -117.237164 }, { lat: 32.877466, lon: -117.237143 }, { lat: 32.877421, lon: -117.2371 }, { lat: 32.877401, lon: -117.237128 }, { lat: 32.877384, lon: -117.237126 }, { lat: 32.877383, lon: -117.23705 }, { lat: 32.877269, lon: -117.237049 }, { lat: 32.877268, lon: -117.237168 }, { lat: 32.877255, lon: -117.237168 }, { lat: 32.877264, lon: -117.237239 }, { lat: 32.877276, lon: -117.237268 }, { lat: 32.877256, lon: -117.237293 }, { lat: 32.877277, lon: -117.237321 }, { lat: 32.877301, lon: -117.237344 }, { lat: 32.877308, lon: -117.237341 }, { lat: 32.877336, lon: -117.237359 }, { lat: 32.877355, lon: -117.237333 }, { lat: 32.877385, lon: -117.237344 }, { lat: 32.877462, lon: -117.237342 }, { lat: 32.877463, lon: -117.237326 }, { lat: 32.877515, lon: -117.237324 }, { lat: 32.877516, lon: -117.237439 }, { lat: 32.877927, lon: -117.237443 }, { lat: 32.87793, lon: -117.237344 }, { lat: 32.877971, lon: -117.237332 }, { lat: 32.878002, lon: -117.237316 }, { lat: 32.878028, lon: -117.237289 }, { lat: 32.878043, lon: -117.237266 }, { lat: 32.878058, lon: -117.237216 }, { lat: 32.878124, lon: -117.237232 }],
     doorPortals: [
-      portal('center_hall', 'north_arcade', 'Center Hall Lecture Arcade', [-1.73, 0, -44.72], 3.1416),
-      portal('center_hall', 'south_plaza', 'Center Hall South Entrance', [-5.22, 0, 59.47], 0),
+      portal('center_hall', 'north_arcade', 'Center Hall Lecture Arcade', [-3.27, 0, -40.67], 3.2934),
+      portal('center_hall', 'south_plaza', 'Center Hall South Entrance', [-6.62, 0, 56.72], -0.2616),
     ],
     description: 'Large lecture hall complex anchoring the southern end of Library Walk.',
   },
