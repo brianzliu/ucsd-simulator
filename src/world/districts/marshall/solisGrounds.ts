@@ -27,7 +27,7 @@ export function solisGrounds(site: Site): void {
   site.box(concrete, px, pz, low + 0.92, low + 1.04, 1.02, 1.12, 0, true);
 
   // Concrete runs along the whole west wall and round the south-west corner.
-  site.drape(concrete, [[-213.5, 27.5], [-208.05, 27.5], [-208.05, 39.95], [-198.8, 39.95], [-197.9, 40.7], [-192.6, 40.7], [-192.6, 42.3], [-198.1, 42.3], [-199.2, 41.6], [-213, 41.6]], 0.075, 1.5);
+  site.drape(concrete, [[-213.5, 27.5], [-208.05, 27.5], [-208.05, 39.95], [-198.8, 39.95], [-197.9, 40.7], [-194.9, 40.7], [-191.9, 38], [-189.2, 37.55], [-189.1, 38.95], [-192.55, 39.75], [-192.55, 42.3], [-198.1, 42.3], [-199.2, 41.6], [-213, 41.6]], 0.075, 1.5);
 
   // Handrail beside the walk that falls past the lobby.
   const at = (x: number, z: number) => [x, groundAsl(x, z) + 0.05, z] as const;

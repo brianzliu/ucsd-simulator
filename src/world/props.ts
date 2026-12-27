@@ -148,7 +148,8 @@ export function buildCampusProps(
   });
   put('shuttle_sign', furniture.stopSign(), claimAll(shelters.map(({ x, z }) => [x, z] as const), 0.3, 6), [0.06, 2.7, 0.06]);
 
-  const racks = claimAll(survey.bikeRacks as Mapped, 1.45, 14);
+  // The racks of Solis Hall stand along its west wall, in districts/marshall/solisGrounds.ts.
+  const racks = claimAll((survey.bikeRacks as Mapped).filter(([, , place]) => place !== 'Solis Hall'), 1.45, 14);
   put('bike_rack', furniture.bikeRack(), racks, [1.3, 0.85, 0.35]);
   const bikes: Spot[] = [];
   for (const rack of racks) {

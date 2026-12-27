@@ -1101,7 +1101,8 @@ const MARSHALL_SITE_PATHS: PathSpec[] = marshallWalks.map(({ id, width, points, 
   ...(onPaving ? { onPaving } : {}), ...(stairs ? { stairs, stepCount: steps } : {}),
 }));
 /** First sketches of that site in the snapshot, since redrawn as built. */
-const MARSHALL_REMAPPED = new Set(['osm_pedestrian_1511793948', 'osm_pedestrian_1511793952', 'osm_footway_1511793949',
+// The stairs south of Solis Hall are part of the building.
+const MARSHALL_REMAPPED = new Set(['osm_steps_614396150', 'osm_pedestrian_1511793948', 'osm_pedestrian_1511793952', 'osm_footway_1511793949',
   'osm_footway_1511793951', 'osm_steps_1511793947', 'osm_footway_566764797']);
 const MARSHALL_REPLACED_STAIR_IDS = new Set(
   (marshallStairData.flights as Array<{ osmPath?: string }>).flatMap((flight) => (flight.osmPath ? [flight.osmPath] : [])),

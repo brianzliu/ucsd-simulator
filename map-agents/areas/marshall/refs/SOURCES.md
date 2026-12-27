@@ -37,6 +37,6 @@ The nine buildings mapped as Narrative to Voice are the former Marshall Residenc
 
 Estimated:
 
-- Solis Hall: the doors and windows of the lower floor on the south and east sides, the glazing round the lobby corner, and the step sizes of the south stairs. The aerial shows the stairs and the lidar gives both ends.
+- Solis Hall: the doors and windows of the lower floor on the south and east sides, the glazing round the lobby corner, and the step sizes of the south stairs. OpenStreetMap and the aerial show the stairs, and the lidar gives both ends.
 - Residence halls: no photograph of their walls was found. Window sizes, stucco colour, railings, the position of every entrance, the canopies with the names, and the windows of the glazed stair halls are estimated. The upper corridors are not modelled. The footbridge railing and piers are estimated.
 - Extension: which bays are glazed, the letters beside the doors, the ramps and landings, and the furniture under the umbrellas. The door positions of B, D, G, M, N, O and P are estimated. Those of E, H, J and K follow their porches in the aerial.
