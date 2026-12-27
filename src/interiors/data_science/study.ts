@@ -29,10 +29,10 @@ export function seminar(room: Room, kit: Kit, boards: Boards): void {
   room.people('116', people); kit.plant(W + 0.5, BACK - 0.7, 1.5, 0); f.bins(7.0, N + 0.32, 0);
 }
 
-export function gardenRoom(room: Room, kit: Kit, garden: THREE.Material): void {
+export function gardenRoom(room: Room, kit: Kit, court: THREE.Material): void {
   const { f } = kit, high = CEILING, [e, s] = WALL.porch, x0 = WAY[0] + 0.2, x1 = X(e) - THICK, z0 = Z(WALL.garden), z1 = Z(s) - THICK;
   room.box(kit.floor, WAY[0] - 0.1, X(e), -0.3, 0, z0, Z(s), 'walk'); room.box(kit.ceiling, WAY[0] - 0.1, X(e), high, high + 0.02, z0 - 0.3, Z(s));
-  kit.outer('e', e, WALL.garden - THICK, s, 0, high, [{ ...GLASS.porchEast, outlook: garden, panes: 6 }]); kit.outer('s', s, WALL.south - THICK, e, 0, high, [{ ...GLASS.porchSouth, outlook: garden, panes: 2 }]);
+  kit.outer('e', e, WALL.garden - THICK, s, 0, high, [{ ...GLASS.porchEast, outlook: court, panes: 6 }]); kit.outer('s', s, WALL.south - THICK, e, 0, high, [{ ...GLASS.porchSouth, outlook: court, panes: 2 }]);
   for (let i = 0; i < 9; i++) { const z = z0 + 0.7 + i * 1.05; room.box(kit.wood, x0, x1, high - 0.26, high, z - 0.04, z + 0.04); if (i % 2) room.box(kit.lamp, x0 + 0.9, x1 - 0.6, high - 0.05, high - 0.02, z + 0.46, z + 0.54); }
   // Glass to the tutors, with an open way through.
   kit.screen([WAY[0] + 0.1, z0], [WAY[0] + 0.1, z1 + 0.1], 0, high, [[1.6, 3.4]]); kit.hang(plate('155', 'Tutors'), WAY[0] + 0.17, 1.55, z0 + 1.2, Math.PI / 2, 0.24, 0.24, false);
@@ -44,10 +44,10 @@ export function gardenRoom(room: Room, kit: Kit, garden: THREE.Material): void {
   room.seat(x0 + 0.72, 0, 40.63, Math.PI / 2, [x0 + 1.6, 40.6], 0.42, 'Rest among the plants');
 }
 
-export function tutors(room: Room, kit: Kit, garden: THREE.Material, boards: Boards): void {
+export function tutors(room: Room, kit: Kit, court: THREE.Material, boards: Boards): void {
   const { f } = kit, high = CEILING, x0 = 1.4, x1 = WAY[0], z0 = 32.4, z1 = 46.6, near = WALL.porch[1], people: Sitter[] = [];
   room.box(kit.rug, x0 - 0.2, x1 - 0.1, -0.3, 0, z0 - 0.2, z1 + 0.2, 'walk'); room.box(kit.tiles, x0 - 0.2, X(WALL.south), high, high + 0.02, z0 - 0.2, z1 + 0.2);
-  kit.outer('e', WALL.south, near - THICK, z1 + 0.2 + WALL.north, 0, high, [{ ...GLASS.tutors, a: Math.max(GLASS.tutors.a, near + 0.2), outlook: garden, panes: 3 }]);
+  kit.outer('e', WALL.south, near - THICK, z1 + 0.2 + WALL.north, 0, high, [{ ...GLASS.tutors, a: Math.max(GLASS.tutors.a, near + 0.2), outlook: court, panes: 3 }]);
   room.box(kit.white, x0 - 0.2, x0, 0, high, z0, z1, true); room.box(kit.white, x0 - 0.2, x1 + 0.1, 0, high, z0 - 0.5, z0, true); room.box(kit.teal, x0 - 0.2, x1 + 0.1, 0, high, z1, z1 + 0.2, true);
   written(room, kit, boards.tree, x0 + 0.03, 1.65, 36.6, Math.PI / 2, 5.4); written(room, kit, boards.bayes, x0 + 0.03, 1.65, 43, Math.PI / 2, 5.4);
   kit.hang(boards.pages, 5.6, 1.72, z1 - 0.04, Math.PI, 3.0, 1.76);

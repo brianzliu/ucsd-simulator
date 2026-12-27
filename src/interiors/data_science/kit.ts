@@ -12,7 +12,7 @@ import { THICK, X, Y, Z, type Glass } from './site';
 export const CEILING = 3.05, TOP = 6.8;
 export const NAVY = 0x23405e, TEAL = 0x5c9c9b, GOLD = 0xb98f3a, OAK = 0xb39670, CHALK = 0xe6e3da, COAL = 0x2b2f34;
 
-/** Ground and sealed concrete with saw cuts every 2.4 m. */
+/** Ground and sealed concrete, poured in one piece: no joints. */
 const polished = (color: number): THREE.MeshStandardMaterial => metric(plain(0xffffff, 0.42, { map: canvas(1024, 1024, (ink, w, h) => {
   const random = seededRandom('polished');
   ink.fillStyle = shade(color, 1); ink.fillRect(0, 0, w, h);
@@ -25,8 +25,7 @@ const polished = (color: number): THREE.MeshStandardMaterial => metric(plain(0xf
     }
   }
   for (let i = 0; i < 5000; i++) { ink.fillStyle = shade(color, 0.82 + random() * 0.32); ink.globalAlpha = 0.5; ink.fillRect(random() * w, random() * h, 1 + random() * 3, 1 + random() * 3); }
-  ink.globalAlpha = 1; ink.fillStyle = shade(color, 0.66); ink.fillRect(0, 0, w, 3); ink.fillRect(0, 0, 3, h);
-}, true) }), 2.4);
+}, true) }), 3.1);
 
 /** Rows of frosted dots that thin out upwards, on clear glass. */
 const dotted = (): THREE.MeshStandardMaterial => metric(plain(0xffffff, 0.2, { transparent: true, depthWrite: false, side: THREE.DoubleSide, map: canvas(512, 512, (ink, w, h) => {

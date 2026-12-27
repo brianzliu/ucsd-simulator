@@ -14,11 +14,11 @@ export const HALL = { x0: WAY[1] + 0.2, x1: X(WALL.wingEast) - THICK, z0: SOUTH 
 /** Way in from the corridor, where the corridor ends, and where the corridor's own wall stands. */
 const DOOR = [14.4, 16.6] as const, END = X(WALL.wingStep[0]) - THICK;
 
-export function ways(room: Room, kit: Kit, garden: THREE.Material): void {
+export function ways(room: Room, kit: Kit, yard: THREE.Material): void {
   const { f } = kit, high = CEILING, low = GLASS.wing, start = X(WALL.east) - THICK, z0 = WING + THICK, wall = HALL.z0;
   // East along the north side.
   room.box(kit.floor, X(WALL.east), END + 0.3, -0.3, 0, WING, wall + 0.1, 'walk'); room.box(kit.ceiling, start, END + 0.3, high, high + 0.02, WING, wall + 0.1);
-  kit.outer('n', WALL.wingNorth, WALL.east - THICK, WALL.wingStep[0], 0, high, [{ ...low, outlook: garden, panes: 8 }]);
+  kit.outer('n', WALL.wingNorth, WALL.east - THICK, WALL.wingStep[0], 0, high, [{ ...low, outlook: yard, panes: 8 }]);
   room.box(kit.white, END, END + 0.3, 0, high, z0, wall + 0.1, true); kit.shut(END - 0.03, 0, (z0 + wall) / 2, -Math.PI / 2);
   kit.spots([start + 1.2, (z0 + wall) / 2], [END - 1.2, (z0 + wall) / 2], high, 8);
   for (const x of [19.5, 24.5]) { f.make('bench', (k) => k.box(1.9, 0.07, 0.4, 0, 0.42, 0, OAK).box(0.06, 0.39, 0.34, -0.75, 0.2, 0, COAL).box(0.06, 0.39, 0.34, 0.75, 0.2, 0, COAL), x, 0, z0 + 0.32); room.solid(x - 0.95, x + 0.95, 0, 0.46, z0 + 0.1, z0 + 0.52, { tag: 'furniture' }); }

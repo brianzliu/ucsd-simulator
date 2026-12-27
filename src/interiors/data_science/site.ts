@@ -40,6 +40,7 @@ const south = (line: number, { a, b, y0, y1 }: Glass): Pane => ({ from: [a, line
 const east = (line: number, { a, b, y0, y1 }: Glass): Pane => ({ from: [line - IN, b], to: [line - IN, a], y0, y1 });
 const part = (glass: Glass, i: number, of: number): Glass => ({ ...glass, a: glass.a + (glass.b - glass.a) * i / of, b: glass.a + (glass.b - glass.a) * (i + 1) / of });
 /** Leaves of the doors, whose glass is set 7 cm before the wall. */
+const gardenLeaf = (i: number): Pane => { const w = (GARDEN_DOOR[1] - GARDEN_DOOR[0]) / 2, x = GARDEN_DOOR[0] + i * w; return { from: [x + 0.13, WALL.garden + 0.095], to: [x + w - 0.13, WALL.garden + 0.095], y0: PLACE.y + 0.1, y1: -2.68 }; };
 const leaf = (i: number): Pane => { const w = (GLASS.door.b - GLASS.door.a) / 2, z = GLASS.door.a + i * w; return { from: [WALL.west - 0.095, z + 0.13], to: [WALL.west - 0.095, z + w - 0.13], y0: PLACE.y + 0.1, y1: -2.68 }; };
 
 const head = PLACE.y + 1.7, over = PLACE.y + UPPER + 1.7, split = -0.1;
@@ -53,7 +54,7 @@ export const SITE: InteriorSite = {
     view('gallery', [353.4, over, 50], [west({ ...GLASS.entrance, y0: split }), west(GLASS.above)], { clear: 0.75, deep: 7, reach: 90 }),
     view('seminar', [353.2, head, 40], [west(GLASS.west)]), view('seminar_north', [354.6, head, 34.6], [north(WALL.north, GLASS.north)]),
     ...[0, 1].map((i) => view(`commons_${i + 1}`, [363.8, head, 40.5 + i * 6.6], [east(WALL.east, part(GLASS.east, i, 2))])),
-    ...[0, 1].map((i) => view(`hall_${i + 1}`, [370.7 + i * 8.2, head, 62], [south(WALL.garden, part(GLASS.garden, i, 2))], { clear: 0.75 })),
+    ...[0, 1].map((i) => view(`hall_${i + 1}`, [370.7 + i * 8.2, head, 62], [south(WALL.garden, part(GLASS.garden, i, 2)), gardenLeaf(i)], { clear: 0.75 })),
     view('corridor', [373, head, 53.2], [north(WALL.wingNorth, GLASS.wing)], { deep: 2.5 }),
     view('garden_room', [364, head, 69.5], [east(WALL.porch[0], GLASS.porchEast)], { deep: 4 }),
     view('loft_west', [353.2, over, 40], [west(GLASS.westUp)]), view('loft_north', [354.6, over, 34.6], [north(WALL.north, GLASS.northUp)]),

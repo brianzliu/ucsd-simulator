@@ -7,6 +7,8 @@ import type { Room } from '../room';
 import type { Kit } from './kit';
 import { bell, SANS } from './screens';
 
+/** The key works 4.5 m up and down, so the exhibits are placed a metre under the floor to keep them out of reach of the gallery. */
+const BELOW = -1;
 const ROWS = 12, BINS = ROWS + 1, PITCH = 0.1, BALL = 0.046, COUNT = 180, FLOOR = 0.62, FIRST = 1.52, STEP = 0.062, SPOUT = 2.42;
 
 /** Stands against a wall at (x, z) and faces `yaw`. */
@@ -57,7 +59,7 @@ export function galton(room: Room, kit: Kit, x: number, z: number, yaw: number):
   deal(); show(1e6);
   let run = -1;
   const [ux, uz] = at(0, 1.2);
-  room.spot('Drop the balls', ux, 0, uz, () => { deal(); run = 0; });
+  room.spot('Drop the balls', ux, BELOW, uz, () => { deal(); run = 0; });
   room.moving.push((dt) => { if (run >= 0 && !show(run += Math.min(dt, 0.05))) run = -1; });
 }
 
@@ -84,7 +86,7 @@ export function clusters(room: Room, kit: Kit, x: number, y: number, z: number, 
   function move(): void { middles.forEach((m, i) => { const mine = points.filter(({ group }) => group === i); if (mine.length) { m.x = mine.reduce((sum, p) => sum + p.x, 0) / mine.length; m.y = mine.reduce((sum, p) => sum + p.y, 0) / mine.length; } }); }
   markRedrawn(map);
   kit.hang(plain(0x000000, 0.4, { emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.85 }), x, y, z, yaw, w, w * 9 / 16);
-  room.spot('Sort new points into groups', x + Math.sin(yaw) * 1.4, 0, z + Math.cos(yaw) * 1.4, () => { fresh(); running = true; wait = 1.1; draw(false); map.needsUpdate = true; });
+  room.spot('Sort new points into groups', x + Math.sin(yaw) * 1.4, BELOW, z + Math.cos(yaw) * 1.4, () => { fresh(); running = true; wait = 1.1; draw(false); map.needsUpdate = true; });
   room.moving.push((dt) => {
     if (!running || (wait -= dt) > 0) return;
     wait = 0.75;

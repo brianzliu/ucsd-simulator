@@ -15,11 +15,11 @@ export const STAIR = { x0: EDGE - 21 * 0.29, z0: BACK + 0.2, z1: BACK + 2.3 } as
 /** Way from the commons to the garden room, between the lift tower and the seminar hall. */
 export const WAY = [X(WALL.tower[0]), 13.1] as const;
 
-export function shell(room: Room, kit: Kit, outside: THREE.Material, above: THREE.Material, east: THREE.Material): void {
+export function shell(room: Room, kit: Kit, outside: THREE.Material, east: THREE.Material): void {
   const { white } = kit, half = [BACK, UPPER - 0.31] as const;
   const g = GLASS, west = WALL.west, corner = WALL.north + half[0] - 0.1, tower = WALL.tower[1];
   // West front: the seminar room, the loft over it, and the tall glass of the hall.
-  kit.outer('w', west, WALL.north, corner, 0, half[1], [{ ...g.west, outlook: outside, panes: 5 }]); kit.outer('w', west, WALL.north, corner, half[1], TOP, [{ ...g.westUp, outlook: above, panes: 5 }]);
+  kit.outer('w', west, WALL.north, corner, 0, half[1], [{ ...g.west, outlook: outside, panes: 5 }]); kit.outer('w', west, WALL.north, corner, half[1], TOP, [{ ...g.westUp, outlook: outside, panes: 5 }]);
   kit.outer('w', west, corner, tower, 0, TOP, [{ ...g.entrance, outlook: outside, panes: 4, rows: [-2.3, -0.1] }, { a: g.above.a, b: g.above.b, y0: PLACE.y, y1: g.above.y1, outlook: outside, panes: 3, rows: [-2.3] }]);
   // Name board across the glass above the doors, as in the photograph of the entrance.
   room.box(kit.coal, 0.02, 0.14, 2.36, Y(g.above.y0) - 0.02, Z(g.above.a), Z(g.above.b));
@@ -28,7 +28,7 @@ export function shell(room: Room, kit: Kit, outside: THREE.Material, above: THRE
   for (const side of [-1, 1]) { const z = doorZ + side * 0.52; room.box(kit.steel, 0.12, 0.18, 0, 0.26, z - 0.5, z + 0.5); room.box(kit.steel, 0.2, 0.25, 1.0, 1.05, z - 0.42, z + 0.42); }
   room.box(kit.coal, 0.35, 2.6, 0, 0.012, doorZ - 1.3, doorZ + 1.3);
   // North and east.
-  kit.outer('n', WALL.north, west, WALL.notch[0], 0, half[1], [{ ...g.north, outlook: outside, panes: 4 }]); kit.outer('n', WALL.north, west, WALL.notch[0], half[1], TOP, [{ ...g.northUp, outlook: above, panes: 4 }]);
+  kit.outer('n', WALL.north, west, WALL.notch[0], 0, half[1], [{ ...g.north, outlook: outside, panes: 4 }]); kit.outer('n', WALL.north, west, WALL.notch[0], half[1], TOP, [{ ...g.northUp, outlook: outside, panes: 4 }]);
   kit.outer('e', WALL.notch[0], WALL.north, WALL.notch[1] + THICK, 0, TOP); kit.outer('n', WALL.notch[1], WALL.notch[0] - THICK, WALL.east, 0, TOP);
   kit.outer('e', WALL.east, WALL.notch[1], WALL.wingNorth, 0, half[1], [{ ...g.east, outlook: east, panes: 9 }]); kit.outer('e', WALL.east, WALL.notch[1], WALL.wingNorth, half[1], TOP, [{ ...g.eastUp, outlook: east, panes: 9 }]);
   room.box(white, E, E + THICK, half[1], TOP, WING, SOUTH + THICK, true);
