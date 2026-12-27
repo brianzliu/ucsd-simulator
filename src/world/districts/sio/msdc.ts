@@ -141,5 +141,6 @@ export const buildMsdcD: FacadeBuilder = (context) => {
   front.text('8655 Marine Science', 's', 0, 11.2, 12.8, 0.2, '#4b4d4d');
   // Compressors on their slab beside building C.
   const [cx, cz] = g.at(20, 24.6), y = groundAsl(cx, cz); f.handler([18.4, 21.6], [23.8, 25.4], y - 0.4, 1.6, 2); g.block([18.4, 21.6], [23.8, 25.4], [y - 0.4, y + 1.2]);
+  site.path(site.pattern('paving', 0xc2b8a6), [[-1500.9, 1661.6], [-1501.6, 1663.6], [-1505.4, 1666.2]], 1.6, 0.1);
   return site.finish();
 };

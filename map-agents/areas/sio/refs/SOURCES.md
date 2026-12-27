@@ -234,6 +234,34 @@ Interiors, sunsets, people or unrelated subjects returned by the same searches:
 - https://live.staticflickr.com/65535/55708023982_1916bc3e53_b.jpg
 - https://live.staticflickr.com/4466/36994682350_bbfda84d8a_b.jpg
 
+## Exteriors rebuilt from photographs, December 2026
+
+Photographs were looked at, not copied into the repository. Aerial positions were read on a metre grid.
+
+- Esri World Imagery export service: all roofs, plant, courts and terraces, except Marine Conservation.
+- USGS NAIP Plus (`https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer`): plan of Marine Conservation after its renewal, because Esri still shows the old building.
+- Center for Coastal Studies: https://www.pcl.com/us/en/our-work/ucsd-center-for-coastal-studies
+- Marine Conservation Facility: https://www.safdierabines.com/portfolio/marine-conservation-facility/
+- Scholander Hall: https://www.flickr.com/photos/scrippsocean/7889144498/
+- Isaacs Hall: https://www.flickr.com/photos/scrippsocean/7889093458/
+- Nierenberg Hall: https://www.flickr.com/photos/scrippsocean/7950572294/
+- Spiess Hall: https://www.flickr.com/photos/scrippsocean/7889143856/ and https://www.flickr.com/photos/96715028@N07/ (9018683763, 9001560531, 9002690304)
+- Sverdrup Hall: https://www.flickr.com/photos/scrippsocean/7889143682/
+- Ritter, Sumner and Sverdrup in the 1960s: Calisphere ark:/20775/ bb5257172p, bb39943625, bb98988565, bb4062626w
+- Shore campus from the air and the pier: https://www.oceanlight.com (36666, 26539, 30626) and Wikimedia Commons `Scripps_Institution_of_Oceanography,_2011.JPG`
+
+Estimates in this work:
+
+- Director's Office and Kaplan walls, the north and south windows of Scholander, and the rear of New Scripps.
+- MSDC buildings: roofs, doors and outlines from the aerial and one distant view, window sizes estimated.
+- Isaacs: the north, east and yard windows repeat the road front. The yard doors are estimated.
+- Spiess: courtyard and hill sides, floor levels (fitted to the bridge clearance), and the inside of the terrace.
+- Marine Conservation: levels, to about 0.5 m, and which gallery panels are doors. It stands on the NAIP plan, about 8 m from the mapped outline, which also covers the drive.
+- Keck: no photograph was found. Walls continue the redwood and steel of Spiess Hall. Roofs and rooflights follow the aerial.
+- Deep Sea Drilling West, East and C and the ODP core building: roofs, ducts and the court follow the aerial, all walls are estimated.
+- Hubbs conference centre: walls and the sea deck are estimated after Hubbs Hall.
+- Hydraulics: the roller doors on the yard side are estimated.
+
 ## Inferred
 
-No usable photograph was found for these, so they continue the pattern of the evidenced side or of the neighbouring building of the same period: Marine Conservation, Isaacs, Deep Sea Drilling, ODP, the Hubbs conference centre, aquarium service sheds and education annexes, the Experimental Aquarium buildings, most of Eckart, and most rear elevations. The five Coast Apartments blocks in the area keep the generic shell.
+No usable photograph was found for these, so they continue the pattern of the evidenced side or of the neighbouring building of the same period: Deep Sea Drilling, ODP, the Hubbs conference centre, aquarium service sheds and education annexes, the Experimental Aquarium buildings, most of Eckart, and most rear elevations. The five Coast Apartments blocks in the area keep the generic shell.
