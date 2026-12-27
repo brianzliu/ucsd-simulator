@@ -4,6 +4,7 @@ import type { DistrictLandscape } from '../index';
 import { groundAsl, Site } from '../sio/kit';
 import { COGNITIVE_SCIENCE, COMMUNICATION } from './grid';
 import { asl, laceStucco, Plan } from './plan';
+import { extensionGrounds } from './extension';
 import { hallGrounds } from './hallGrounds';
 import { solisGrounds } from './solisGrounds';
 
@@ -19,6 +20,7 @@ export function marshallGrounds(materials: DistrictMaterials): DistrictLandscape
   patio(site);
   solisGrounds(site);
   hallGrounds(site);
+  extensionGrounds(site, materials);
   const { colliders = [] } = site.finish();
   return { group: site.batch.finish(), colliders };
 }

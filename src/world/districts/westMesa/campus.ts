@@ -20,15 +20,12 @@ const STYLES: Record<string, Style> = {
 };
 /** Entrances, on the wall nearest each marker. */
 const DOORS: Record<string, readonly [x: number, z: number]> = {
-  osm_b_31838907: [-548.9, -108.8],
-  osm_k_31808523: [-511, -133.5], osm_d_31840760: [-530.3, -107.5], osm_c_1581730804: [-511.6, -72.7], osm_h_1112153938: [-529.4, -175.6], osm_j_31809850: [-536, -134], osm_a_1112668821: [-539.8, -35.3], osm_e_31808133: [-515.3, -104.4],
-  osm_o_west_1581730799: [-477.2, -100.6], osm_n_31844528: [-553.1, -143.7], osm_g_31839469: [-550.9, -136.5], osm_f_31841108: [-532.7, -64.3], osm_o_east_1581730800: [-464.3, -122], osm_m_31841321: [-512.4, -164.4], osm_p_628631363: [-462.6, -100.5],
+  osm_c_1581730804: [-511.6, -72.7], osm_a_1112668821: [-539.8, -35.3], osm_f_31841108: [-532.7, -64.3],
   osm_bfs_main_building_1163124120: [708.9, -467.4], osm_bfs_laboratory_and_growing_rooms_1163124119: [734.2, -467.5], osm_west_health_institute_31810565: [-378.7, -1131.5], osm_audrey_geisel_university_house_399551289: [-1044.1, 169.6],
 };
 
 function building(skin: Skin, item: Fitted) {
   const masses = massesOf(item), ground = item.g / 10, base = STYLES[item.k], style = { ...base }, doors: Doorway[] = [], id = item.id || '';
-  if (id.startsWith('osm_o_')) Object.assign(style, { roof: 0xaeb4b8, wall: 0xc9c2b4 });
   if (id.startsWith('osm_west_health')) Object.assign(style, { storey: 4, wall: 0xe6e1d5 });
   const mark = DOORS[id];
   if (mark) doors.push({ ...onWall(masses, ...mark), w: 1.7, h: 2.25, color: 0x6d7f86 });

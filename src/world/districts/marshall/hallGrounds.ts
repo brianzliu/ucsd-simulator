@@ -33,7 +33,7 @@ export function hallGrounds(site: Site): void {
   // Approaches to the entrances in the gaps between the halls.
   for (const [points, width] of [
     [[[-545.9, -253], [-545.9, -246.8]], 1.8], [[[-483.4, -257.3], [-482.3, -251.6]], 2], [[[-464, -257.6], [-462, -252.2]], 2], [[[-466, -258.2], [-463.6, -258.2]], 1.8],
-    [[[-544.8, -213.5], [-544.8, -219.6]], 1.9], [[[-522.9, -205.2], [-522.9, -214]], 2], [[[-504.4, -198.8], [-500.6, -198.8]], 2.4],
+    [[[-545.6, -214.4], [-544.4, -214.6], [-543.5, -215.6], [-543.5, -219.6]], 1.6], [[[-522.9, -205.2], [-522.9, -214]], 2], [[[-504.4, -198.8], [-500.6, -198.8]], 2.4],
   ] as [PlanPoint[], number][]) site.path(concrete, points, width, 0.075);
 
   // Footbridge from the second floor of Peace to Oceanview Terrace. The deck climbs a little.

@@ -22,9 +22,9 @@ export const COGNITIVE_SCIENCE: PlanPoint = [-160, 75], COMMUNICATION: PlanPoint
 export const gridPoint = (origin: PlanPoint, u: number, v: number): PlanPoint =>
   [origin[0] + u * GRID_COS + v * GRID_SIN, origin[1] - u * GRID_SIN + v * GRID_COS];
 
-const E = Math.PI / 2, S = 0, W = -Math.PI / 2;
+const N = Math.PI, E = Math.PI / 2, S = 0, W = -Math.PI / 2;
 
-/** Real entrances, for buildings whose survey outline gives no door. Those of the residence halls are estimated. */
+/** Real entrances, for buildings whose survey outline gives no door. Those of the residence halls and the Extension offices are estimated. */
 export const MARSHALL_DOORS: Record<string, { label: string; point: PlanPoint; yaw: number }> = {
   cog_sci_building: { label: 'Cognitive Science Lobby', point: gridPoint(COGNITIVE_SCIENCE, -9.6, 24.1), yaw: FACING.sw },
   osm_communications_31839391: { label: 'Communication Entrance', point: gridPoint(COMMUNICATION, -15.2, 18.7), yaw: FACING.se },
@@ -37,4 +37,16 @@ export const MARSHALL_DOORS: Record<string, { label: string; point: PlanPoint; y
   osm_truth_1577965882: { label: 'Truth Entrance', point: [-545.9, -214.4], yaw: E },
   osm_unity_1577965883: { label: 'Unity Entrance', point: [-523.6, -208.4], yaw: E },
   osm_voice_1577965884: { label: 'Voice Entrance', point: [-503.7, -198.8], yaw: E },
+  osm_b_31838907: { label: 'B Entrance', point: [-549.5, -107.7], yaw: N },
+  osm_d_31840760: { label: 'D Entrance', point: [-528, -108.6], yaw: S },
+  osm_e_31808133: { label: 'E Entrance', point: [-512.2, -105.2], yaw: N },
+  osm_h_1112153938: { label: 'H Entrance', point: [-532.8, -159.4], yaw: S },
+  osm_j_31809850: { label: 'J Entrance', point: [-536.4, -135], yaw: S },
+  osm_k_31808523: { label: 'K Entrance', point: [-509.3, -134.7], yaw: S },
+  osm_g_31839469: { label: 'G Entrance', point: [-545.9, -127.5], yaw: E },
+  osm_n_31844528: { label: 'N Entrance', point: [-545.9, -152], yaw: E },
+  osm_m_31841321: { label: 'M Entrance', point: [-504, -163.9], yaw: S },
+  osm_o_west_1581730799: { label: 'O West Entrance', point: [-471.2, -107.5], yaw: E },
+  osm_o_east_1581730800: { label: 'O East Entrance', point: [-459.5, -110.7], yaw: S },
+  osm_p_628631363: { label: 'P Entrance', point: [-462.6, -100], yaw: S },
 };
