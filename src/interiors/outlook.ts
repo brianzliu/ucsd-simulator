@@ -67,6 +67,10 @@ export class Outlook {
           float away = length(sight), spread = length(fwidth(sight / away));
           vec3 ray = sight / away, start = vAt - uAt;
           if (uReady > 0.5) {
+            #ifdef LIVE
+            // What is left to the photograph is far off, so where it stands is known well enough without following the line.
+            float t = farAt(ray);
+            #else
             float off = max(length(cross(start, ray)), 0.001), t = 0.0, before = 0.0, last = farAt(start);
             // The pane lies in the wall, so the way may begin behind something.
             bool behind = length(start) > last, wall = behind;
@@ -96,6 +100,7 @@ export class Outlook {
               last = far;
               if (t >= ${FAR}.0) break;
             }
+            #endif
             vec3 p = start + ray * t;
             float level = log2(max(1.0, spread * (away + t) / max(length(p), 0.3) * ${(FACE / 1.5708).toFixed(1)}));
             c = textureLod(uSeen, p, level).rgb;
