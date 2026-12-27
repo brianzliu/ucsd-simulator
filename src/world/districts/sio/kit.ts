@@ -98,6 +98,8 @@ const PATTERNS = {
   paving: { along: 1.8, up: 1.8, joint: 0.022, dark: 0.22, vary: 0.05 },
   seam: { along: 0.45, up: 0, joint: 0.05, dark: 0.22, vary: 0.03 },
   shingle: { along: 0.17, up: 0.19, joint: 0.014, dark: 0.3, vary: 0.24, bond: true },
+  ashlar: { along: 0.8, up: 0.4, joint: 0.014, dark: 0.16, vary: 0.13, bond: true },
+  smallTile: { along: 0.4, up: 0.4, joint: 0.014, dark: 0.14, vary: 0.02 },
   tile: { along: 0.26, up: 0.36, joint: 0.06, dark: 0.34, vary: 0.18 },
 } satisfies Record<string, Pattern>;
 export type PatternKind = keyof typeof PATTERNS;
@@ -494,22 +496,22 @@ export class Site {
   }
 
   /** Straight stair from the foot to the top, closed underneath, with a matching ramp collider. */
-  stairs(material: THREE.Material, foot: Vec3, top: Vec3, width: number, riser = 0.16, bury = 0.6) {
+  stairs(material: THREE.Material, foot: Vec3, top: Vec3, width: number, riser = 0.16, bury = 0.6, open = false) {
     const dx = top[0] - foot[0], dz = top[2] - foot[2], run = Math.hypot(dx, dz), rise = top[1] - foot[1];
     const steps = Math.max(1, Math.round(rise / riser)), yaw = Math.atan2(-dz, dx);
     for (let i = 0; i < steps; i++) {
       const t = (i + 0.5) / steps;
       this.box(material, foot[0] + dx * t, foot[2] + dz * t, foot[1] - bury, foot[1] + rise * (i + 1) / steps, run / steps + 0.03, width, yaw);
     }
-    this.ramp(foot, top, width);
+    this.ramp(foot, top, width, open);
   }
 
-  /** Walkable sloped collider. */
-  ramp(foot: Vec3, top: Vec3, width: number) {
+  /** Walkable sloped collider. `open` keeps it thin, so that people can pass beneath a flight. */
+  ramp(foot: Vec3, top: Vec3, width: number, open = false) {
     const dx = top[0] - foot[0], dz = top[2] - foot[2], run = Math.hypot(dx, dz), rise = top[1] - foot[1];
-    const parts = Math.max(1, Math.ceil(Math.abs(rise) / 0.8));
+    const parts = Math.max(1, Math.ceil(Math.abs(rise) / (open ? 0.3 : 0.8)));
     for (let i = 0; i < parts; i++) {
-      const t = (i + 0.5) / parts, halfH = Math.max(0.35, Math.abs(rise) / parts * 0.55 + 0.25);
+      const t = (i + 0.5) / parts, halfH = open ? 0.15 : Math.max(0.35, Math.abs(rise) / parts * 0.55 + 0.25);
       this.colliders.push({
         id: `sio_${this.id}_ramp_${this.serial++}`, cx: foot[0] + dx * t, cy: foot[1] + rise * t - halfH + OCEAN_Y, cz: foot[2] + dz * t,
         halfW: width / 2, halfH, halfD: run / parts / 2 + 0.1,

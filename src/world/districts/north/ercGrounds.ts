@@ -1,5 +1,9 @@
+import * as THREE from 'three';
+import { bicycle } from '../../streetFurniture';
 import { orientRing, type DistrictMaterials, type PlanPoint } from '../facadeKit';
+import { UP } from '../pepperCanyon/shared';
 import { groundAsl, Site, type Vec3 } from '../sio/kit';
+import { LANDINGS } from './ercLook';
 import { box4, planter, random, sampleLine, shrub, up, type Ring } from './kit';
 
 /** Slim plastered bench on two blocks. */
@@ -13,7 +17,10 @@ function bench(s: Site, m: Parameters<Site['box']>[0], x: number, z: number, len
 function bamboo(s: Site, culm: Parameters<Site['box']>[0], leaf: Parameters<Site['box']>[0], line: Ring, width: number, count: number, seed: number) {
   const r = random(seed), blades: Vec3[][] = [];
   for (let i = 0; i < count; i++) {
-    const [px, pz] = sampleLine(line, r()), x = px + (r() - 0.5) * width, z = pz + (r() - 0.5) * 1.2, g = groundAsl(x, z), h = 4.6 + r() * 3.4;
+    const [px, pz] = sampleLine(line, r()), x = px + (r() - 0.5) * width, z = pz + (r() - 0.5) * 1.2;
+    // Nothing grows through the landings or into the walk.
+    if (x > -472.4 || LANDINGS.some(([a, b]) => z > a - 0.7 && z < b + 0.7)) continue;
+    const g = groundAsl(x, z), h = 4.6 + r() * 3.4;
     const lx = (r() - 0.5) * 1.3, lz = (r() - 0.5) * 1.3;
     s.beam(culm, [x, g - 0.1, z], [x + lx, g + h, z + lz], 0.05, 0.05);
     for (let k = 0; k < 15; k++) {
@@ -27,7 +34,7 @@ function bamboo(s: Site, culm: Parameters<Site['box']>[0], leaf: Parameters<Site
 
 export function ercGrounds(m: DistrictMaterials) {
   const s = Site.ground('erc_grounds', m);
-  const plaster = s.tone(0xd9cbb0), steel = m.plain(0xa9b0b4, 0.45, 0.45), paving = s.pattern('paving', 0xcabfa9), band = m.plain(0x8f90a0, 0.85);
+  const plaster = s.tone(0xe0d1b5), steel = m.plain(0xa9b0b4, 0.45, 0.45), paving = s.pattern('paving', 0xcabfa9), band = m.plain(0xa0a1ad, 0.85);
   const lawn = s.ground('lawn', 0x4c7a30), mulch = s.ground('mulch', 0x6d543d), leaf = m.plain(0x6d8a35, 1), green = m.plain(0x56713c, 1), culm = m.plain(0x9aa04a, 0.8);
 
   // The green, between the residence halls' walk and the Earth halls.
@@ -45,6 +52,41 @@ export function ercGrounds(m: DistrictMaterials) {
   // Bamboo courts east of the Earth halls.
   bamboo(s, culm, leaf, [[-474.6, -517], [-476, -505], [-477, -490], [-476.4, -472]], 3, 120, 11);
   bamboo(s, culm, leaf, [[-476.6, -447], [-476, -430], [-474.6, -409]], 3, 95, 23);
+
+  // Landings over the sunken court, with bicycles parked along both rails.
+  const bikes: THREE.Matrix4[] = [], pick = random(41), walk = -471.4;
+  const face = (z: number) => z < -489 ? -477.4 : z < -470 ? -479 : z < -434 ? -478.6 : z < -420 ? -479.6 : -476;
+  for (const [a, b] of LANDINGS) {
+    const x = face((a + b) / 2) - 0.6, foot = groundAsl(walk + 0.4, (a + b) / 2), steps = up(7.5) - foot > 0.3, edge = steps ? walk - 1.6 : walk, ring = box4(x, a, edge, b);
+    // The walk falls away to the south, so the last landing is reached by a few steps.
+    if (steps) s.stairs(paving, [walk, foot, (a + b) / 2], [edge, up(7.5), (a + b) / 2], b - a - 0.1);
+    s.prism(plaster, ring, up(6.85), up(7.44)); s.prism(paving, ring, up(7.42), up(7.5)); s.deck(ring, up(6.9), up(7.5));
+    s.box(band, (x + edge) / 2 + 0.3, (a + b) / 2, up(6.95), up(7.2), edge - x - 1, b - a + 0.06);
+    s.box(plaster, x + 2.2, (a + b) / 2, up(4), up(6.9), 0.5, b - a - 1.4, 0, true);
+    for (const z of [a + 0.08, b - 0.08]) {
+      s.rail([[x + 0.7, up(7.5), z], [edge, up(7.5), z], ...(steps ? [[walk, foot, z] as Vec3] : [])], steel, { infill: 'pickets' });
+      for (let i = 0; i < 4; i++) { if (pick() < 0.2) continue; const side = z === a + 0.08 ? 1 : -1; bikes.push(new THREE.Matrix4().compose(new THREE.Vector3(x + 1.5 + i * 0.95, 7.5, z + side * 0.42), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 2 + (pick() - 0.5) * 0.16, 0.07 * side)), new THREE.Vector3(1, 1, 1))); }
+    }
+  }
+  // The walk is guarded wherever no landing leaves it.
+  for (const [from, to] of [[-517.5, -464.4], [-450.8, -400.5]] as const) {
+    let z: number = from;
+    for (const [a, b] of [...LANDINGS.filter(([a]) => a > from && a < to), [to, to] as const]) { const p = (q: number): Vec3 => [walk, Math.max(groundAsl(walk, q), groundAsl(walk + 0.6, q)), q]; if (a - z > 0.6) s.rail([p(z), p((z + a) / 2), p(a)], steel, { infill: 'pickets' }); z = b; }
+  }
+  // Gravel with concrete pads and rushes along the bar halls.
+  const gravel = s.ground('earth', 0x7d8688), rush = m.plain(0x6f8a4a, 1);
+  for (const [z0, z1] of [[-516, -476.5], [-439.6, -400.2]] as const) {
+    s.drape(gravel, box4(-469.3, z0, -467.9, z1), 0.13, 1.2);
+    for (let z = z0 + 1.4; z < z1 - 1; z += 3.5) { s.drape(paving, box4(-469.3, z, -467.9, z + 1.5), 0.165, 1); for (let k = 0; k < 2; k++) { const g = groundAsl(-468.6, z + 2.2 + k * 0.6); shrub(s, rush, -468.7 + k * 0.3, g + 0.05, z + 2.2 + k * 0.6, 0.16, 0.75, z * 7 + k, 12); } }
+  }
+  // Bicycles against the promenade rails and by the Ridge Walk gateway.
+  for (const [x, z, n, yaw] of [[-416.4, -466, 4, 0], [-415.6, -443.6, 4, 0], [-409, -366.4, 4, Math.PI / 2], [-329.8, -549, 3, 0], [-329.8, -519, 3, 0]] as const) for (let i = 0; i < n; i++) {
+    const px = x + (yaw ? i * 0.7 : 0), pz = z + (yaw ? 0 : i * 0.7);
+    bikes.push(new THREE.Matrix4().compose(new THREE.Vector3(px, groundAsl(px, pz) - UP, pz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (yaw ? 0 : Math.PI / 2) + 0.12 * (i % 3 - 1), 0.06)), new THREE.Vector3(1, 1, 1)));
+  }
+  const bike = new THREE.InstancedMesh(bicycle().body, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, metalness: 0.3 }), bikes.length), paints = [0x20262c, 0x8c2a24, 0x2c4d78, 0xc9cbc8, 0x3f6b45, 0x1c1d1f];
+  bikes.forEach((at, i) => { bike.setMatrixAt(i, at); bike.setColorAt(i, new THREE.Color(paints[(i * 5 + 1) % 6])); });
+  bike.name = 'erc_bicycles'; s.batch.add(bike);
 
   // Promenade: beds along the street bars, seat walls along the sunny side.
   for (const [x, z0, z1] of [[-417, -500, -484], [-417, -434, -414], [-414, -396, -376]] as const) {
