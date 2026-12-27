@@ -8,28 +8,13 @@ import { CENTRE, EIGHT, FIVE, FOUR, glazing, on, outline, PIERS, SEVEN, SIDES, S
 import type { Signs } from './signs';
 import type { Stacks } from './stacks';
 
-/** Distance at which the scenery is taken to stand: up here most of it is a few hundred metres off. */
-const FAR = 220;
-/** One picture of the campus from each side of floor 6, used for the other floors as well. */
-function outlooks(room: Room): (floor: Floor, side: number) => THREE.ShaderMaterial {
-  const taken = SIDES.map((_, side) => { const [x, z] = on(side, SIX.plan[0][0] + 2.4, 0), y = SIX.y + 1.9; return { at: new THREE.Vector3(...Object.values(room.world(x, y, z)) as [number, number, number]), base: room.outlook(CENTRE.x + x, y, CENTRE.z + z) }; });
-  return (floor, side) => {
-    const { at, base } = taken[side];
-    return new THREE.ShaderMaterial({
-      name: 'outlook', side: THREE.DoubleSide,
-      uniforms: { uSeen: base.uniforms.uSeen, uReady: base.uniforms.uReady, uAt: { value: at.clone().setY(at.y + floor.y - SIX.y) } },
-      vertexShader: 'varying vec3 vAt; void main() { vec4 at = modelMatrix * vec4(position, 1.0); vAt = at.xyz; gl_Position = projectionMatrix * viewMatrix * at; }',
-      fragmentShader: /* glsl */ `uniform samplerCube uSeen; uniform float uReady; uniform vec3 uAt; varying vec3 vAt;
-        void main() {
-          vec3 ray = normalize(vAt - cameraPosition), q = vAt - uAt;
-          float b = dot(q, ray), t = -b + sqrt(max(b * b - dot(q, q) + ${(FAR * FAR).toFixed(1)}, 0.0));
-          vec3 sky = mix(vec3(0.75, 0.86, 0.98), vec3(0.32, 0.52, 0.86), smoothstep(0.0, 0.7, ray.y));
-          vec3 c = uReady > 0.5 ? textureCube(uSeen, q + ray * t).rgb : mix(vec3(0.20, 0.23, 0.15), sky, smoothstep(-0.03, 0.03, ray.y));
-          gl_FragColor = vec4(min(c, vec3(6.0)) * vec3(0.93, 0.98, 0.96), 1.0);
-          #include <colorspace_fragment>
-        }`,
-    });
-  };
+/** One picture of the campus from each side of floor 6, used for the other floors as well. The glass is slightly green. */
+function outlooks(room: Room): THREE.ShaderMaterial[] {
+  return SIDES.map((_, side) => {
+    const [x, z] = on(side, SIX.plan[0][0] + 2.4, 0), look = room.outlook(CENTRE.x + x, SIX.y + 1.9, CENTRE.z + z);
+    look.uniforms.uTint.value.setRGB(0.93, 0.98, 0.96);
+    return look;
+  });
 }
 
 export function buildTower(room: Room, f: Library, stacks: Stacks, signs: Signs): void {
@@ -41,7 +26,7 @@ export function buildTower(room: Room, f: Library, stacks: Stacks, signs: Signs)
 
 /** Dark glass right behind the view. Only the pictures for the windows show it: without it they have no far side to end at. */
 const NIGHT = new THREE.MeshBasicMaterial({ color: 0x0c1120, side: THREE.DoubleSide });
-function shell(room: Room, floor: Floor, look: (floor: Floor, side: number) => THREE.ShaderMaterial, { cast, dark, light, ceiling, floor: covering }: Record<string, THREE.Material>): void {
+function shell(room: Room, floor: Floor, look: readonly THREE.ShaderMaterial[], { cast, dark, light, ceiling, floor: covering }: Record<string, THREE.Material>): void {
   const { y, high, plan } = floor, ring = outline(floor), walls = glazing(floor), top = y + high;
   room.sheet(covering, ring, y);
   // Laid tiles in the middle, and the bare slab over the windows.
@@ -70,7 +55,7 @@ function shell(room: Room, floor: Floor, look: (floor: Floor, side: number) => T
   panes.forEach((at, side) => {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
-    const mesh = new THREE.Mesh(geometry, look(floor, side)), back = new THREE.Mesh(geometry, NIGHT), [dx, dz] = on(side, 0.05, 0);
+    const mesh = new THREE.Mesh(geometry, look[side]), back = new THREE.Mesh(geometry, NIGHT), [dx, dz] = on(side, 0.05, 0);
     back.position.set(dx, 0, dz); mesh.add(back); room.group.add(mesh);
   });
   room.box(cast, -UPPER_CORE, UPPER_CORE, y, top, -UPPER_CORE, UPPER_CORE, true);

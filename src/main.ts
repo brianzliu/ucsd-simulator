@@ -36,6 +36,8 @@ import { hasOwnName } from './world/buildingNames';
 import { ROOMS } from './interiors/catalog';
 import { InteriorStage } from './interiors/interiorStage';
 import { SITES } from './interiors/sites';
+import { LIFT } from './interiors/site';
+import { LiveOutside } from './interiors/liveOutside';
 import { WindowViews } from './interiors/windowViews';
 import { ArenaSound } from './game/arenaSound';
 import { enterBuildingPortal, registerInteriorCell, type InteriorCellHandle } from './world/interiorBridge';
@@ -340,15 +342,21 @@ async function bootstrap(): Promise<void> {
   const windowViews = new WindowViews(SITES, renderer.webglRenderer);
   scene.add(windowViews.group);
   // Rooms that can be walked into take the place of the campus while the player is inside.
+  const outdoors = [world.group, traffic.getGroup(), skyDome.mesh, windowViews.group];
+  const haze = new HazeCulling(world.group);
+  const liveOutside = new LiveOutside(outdoors, haze, lightingRig);
   const stage = new InteriorStage({
-    scene, player, camera: cameraController, host: appEl, outdoors: [world.group, traffic.getGroup(), skyDome.mesh, windowViews.group],
-    onChange: (cell, door) => { director.shelter = door; if (cell) windowViews.rest(handheld); },
+    scene, player, camera: cameraController, host: appEl, outdoors,
+    onChange: (cell, door) => { director.shelter = door; if (cell) { windowViews.rest(handheld); liveOutside.open(); } else liveOutside.close(); },
     doors: world.portals,
-    photograph: (outlook) => {
+    photograph: (cell) => {
+      if (!handheld && drawn.level !== 'light') liveOutside.prepare(cell);
       const body = player.getMesh();
       body.visible = false;
-      skyDome.mesh.position.copy(outlook.at);
-      outlook.capture(renderer.webglRenderer, scene);
+      for (const outlook of cell.outlooks ?? []) {
+        skyDome.mesh.position.copy(outlook.at);
+        outlook.capture(renderer.webglRenderer, scene);
+      }
       body.visible = true;
     },
   });
@@ -605,7 +613,6 @@ async function bootstrap(): Promise<void> {
 
   // 12. Main Fixed-Clamped Simulation Loop
   renderer.enableAdaptiveQuality();
-  const haze = new HazeCulling(world.group);
   if (interactive && handheld) releaseCanvases(renderer.webglRenderer, scene, Object.values(textures));
   if (interactive) await loading.stage('view');
   const gameFov = camera.fov;
@@ -648,7 +655,11 @@ async function bootstrap(): Promise<void> {
       if (!rider.riding) cameraController.update(dt, state.position, stage.colliders ?? world.colliders);
       director.applyPhoneCamera();
     }
-    if (stage.inside && !splashActive) traffic.rest(state.position);
+    if (stage.inside && !splashActive) {
+      // People pass outside the windows, but nothing out there is heard or met from in here.
+      if (liveOutside.showing) traffic.update(dt, { ...state.position, y: state.position.y - LIFT });
+      traffic.rest(state.position);
+    }
     else traffic.update(dt, splashActive ? startCamera.focus : state.position);
     if (!splashActive) rider.update(dt, held);
     touchControls.update(held, rider.riding || director.engine.isCameraUp());
@@ -713,7 +724,7 @@ async function bootstrap(): Promise<void> {
     if (!stage.inside) {
       haze.update(camera, lightingRig.fog.far);
       windowViews.update(dt, camera, lighting);
-    }
+    } else liveOutside.draw(renderer.webglRenderer, camera, skyDome.mesh);
     skyDome.update(lighting, camera.position);
     renderer.setTimeOfDayLighting(lighting);
     renderer.render(dt);
