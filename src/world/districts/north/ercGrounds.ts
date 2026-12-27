@@ -76,8 +76,8 @@ export function ercGrounds(m: DistrictMaterials) {
   // Gravel with concrete pads and rushes along the bar halls.
   const gravel = s.ground('earth', 0x7d8688), rush = m.plain(0x6f8a4a, 1);
   for (const [z0, z1] of [[-516, -476.5], [-439.6, -400.2]] as const) {
-    s.drape(gravel, box4(-469.3, z0, -467.9, z1), 0.085, 1.2);
-    for (let z = z0 + 1.4; z < z1 - 1; z += 3.5) { s.drape(paving, box4(-469.3, z, -467.9, z + 1.5), 0.12, 1); for (let k = 0; k < 2; k++) { const g = groundAsl(-468.6, z + 2.2 + k * 0.6); shrub(s, rush, -468.7 + k * 0.3, g + 0.05, z + 2.2 + k * 0.6, 0.16, 0.75, z * 7 + k, 12); } }
+    s.drape(gravel, box4(-469.3, z0, -467.9, z1), 0.13, 1.2);
+    for (let z = z0 + 1.4; z < z1 - 1; z += 3.5) { s.drape(paving, box4(-469.3, z, -467.9, z + 1.5), 0.165, 1); for (let k = 0; k < 2; k++) { const g = groundAsl(-468.6, z + 2.2 + k * 0.6); shrub(s, rush, -468.7 + k * 0.3, g + 0.05, z + 2.2 + k * 0.6, 0.16, 0.75, z * 7 + k, 12); } }
   }
   // Bicycles against the promenade rails and by the Ridge Walk gateway.
   for (const [x, z, n, yaw] of [[-416.4, -466, 4, 0], [-415.6, -443.6, 4, 0], [-409, -366.4, 4, Math.PI / 2], [-329.8, -549, 3, 0], [-329.8, -519, 3, 0]] as const) for (let i = 0; i < n; i++) {

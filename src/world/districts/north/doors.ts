@@ -59,7 +59,7 @@ const SURVEY: Record<string, Survey> = {
   osm_torrey_pines_center_south_18938148: { height: 12, stories: 3, door: [-492.4, -993.2, 0.71] },
   osm_torry_pines_center_north_31839388: { name: 'Torrey Pines Center North', height: 13, stories: 4 },
   osm_spanos_athletic_performance_center_31842998: { name: 'Spanos Training Facility', height: 4.4, stories: 1, door: [-250.9, -950, E] },
-  osm_spanos_athletic_performance_center_640363497: { height: 7, stories: 1, door: [-270.5, -1003.5, S] },
+  osm_spanos_athletic_performance_center_640363497: { height: 7, stories: 1, door: [-258.4, -1003.9, S] },
   osm_bldg_31844744: { name: 'Salk Institute North Laboratory', height: 13.2, stories: 4 },
   osm_bldg_31839360: { name: 'Salk Institute South Laboratory', height: 13.2, stories: 4 },
   osm_bldg_31842306: { name: 'Salk Institute North East Building', height: 10, stories: 2 },

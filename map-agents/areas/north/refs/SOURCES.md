@@ -18,12 +18,16 @@ Photographs were viewed for modelling only and stay in the git-ignored `map-agen
 | Commons: about 30 Salk Institute photographs | Court, towers, water channel, lower terrace | Tower shape, teak panels, channel, fountain, steps |
 | https://www.archdaily.com/189545, https://fentressarchitects.com/?p=478, Hensel Phelps project page | Sanford Consortium | Projecting boxes, glazed south end, terrace |
 | https://www.cwdriver.com/?p=1797 | Torrey Pines Center North, two exteriors | Window bays, wall colour |
+| https://tilt-up.org/tilt-uptoday/?p=15211 (two exteriors, architect Architects HGW) | Spanos performance building from the south-east and north-east | Falling timber roof, stepped concrete panels, gold hoods, corner entrance, name wall |
+| https://blink.ucsd.edu/sponsor/hr/directions.html | Torrey Pines Center South, text only | Gold street number at the top of the south front |
 | https://today.ucsd.edu, https://ucsdtritons.com | Spanos training and performance buildings | Fascia, block base, gold sunscreens, signs |
 
 ## Inferred
 
 - Institute of the Americas, Gildred and Copley walls and arcades: no usable exterior photograph was available. Outline, height and tiled roofs come from lidar and aerials.
 - Torrey Pines Center South walls follow the north building.
+- Which way the Spanos photographs face was worked out from the slope of the ground and the aerial. Its heights (7.5 m falling to 4.9 m) are read from the photographs, because the building is newer than the lidar. Its west wall and the glazing toward the patio are guessed, and the patio level is set to the floor.
+- Torrey Pines Center South: the wing fronts in the courts, plants, and the pergola's height and posts.
 - Rady north side, SDSC Central, Social Sciences west face, Spanos side walls, and Pangea lower decks.
 - The Sanford terrace's east steps give the entrance a walkable approach; their position is not surveyed.
 - Robinson complex: flights and landing doors of the open stair, garden walls by the link, the pavilion's east side, the auditorium's lobby windows, roof frame and planted terraces, and the place of the name stone.
