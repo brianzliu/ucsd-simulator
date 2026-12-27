@@ -101,10 +101,7 @@ const SHEDS: Record<string, Shed> = {
   osm_bldg_725275251: { ring: [[1114.4, 410.7], [1120.6, 405.9], [1127.5, 416], [1121.6, 420.2]], top: -3, wall: 'precast', roof: 'roofWhite' },
 };
 
-// Temporary School of Medicine huts and the housing office.
-for (const [id, top] of [['guava_964484490', -1.4], ['holly_964484491', -1.9], ['laurel_964484494', -2.6], ['jacaranda_964484492', -2.6], ['magnolia_964484493', -2.6], ['kalmia_964484495', -2], ['residential_services_building_234850953', -3.2]] as const) {
-  SHEDS[`osm_${id}`] = { top, wall: 'precast', rows: [[top - 2.4, top - 1.1]], roof: 'roofWhite' };
-}
+SHEDS.osm_residential_services_building_234850953 = { top: -3.2, wall: 'precast', rows: [[-5.6, -4.3]], roof: 'roofWhite' };
 
 const shed: FacadeBuilder = (context) => {
   const b = new Build(context), p = b.p, { ring = footprint(context), top, wall, rows = [], door, plant, roof = 'gravel' } = SHEDS[context.spec.id];

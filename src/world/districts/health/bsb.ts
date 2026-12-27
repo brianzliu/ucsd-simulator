@@ -3,6 +3,8 @@ import { box, Build, type Ring } from './kit';
 
 const FLOORS = [-1.8, 2.3, 6.35, 10.4, 14.45];
 const ROOF = 18.5;
+/** Terrace in front of the arcade, above the service road. */
+const TERRACE = -1.8;
 
 /** Exposed-aggregate precast laboratories: arched slot windows, tall fins and a sculpted screen block. */
 export const biomedicalSciences: FacadeBuilder = (context) => {
@@ -21,6 +23,13 @@ export const biomedicalSciences: FacadeBuilder = (context) => {
     if (!side) continue;
     for (const y of FLOORS.slice(1)) b.on(p.concretePale, e, 0, e.length, y - 0.32, y + 0.18, 0.45, 0.14);
     b.uprights(p.aggregate, e, foot, ROOF + 2.2, 15.4, 0.55, 1.25, 0.3);
+    // Blunt arches open under the laboratories on the east side.
+    if (e.normal[0] > 0) for (let i = 0; i < 16; i++) {
+      const u = e.length - 9 - i * 4.1;
+      if (u < 4) break;
+      const z = b.at(e, u)[1], y = z > 556 ? TERRACE : b.ground(...b.at(e, u, 1.6));
+      if (y > -2.6) b.wall(p.dark, e, () => y, (v) => y + 1.75 + 0.55 * (1 - ((v - u) / 1.45) ** 2), 0.45, 0.04, 8, u - 1.45, u + 1.45);
+    }
   }
   b.prism(p.roof, p.aggregate, north, b.foot(north), 22.2);
   b.blockRing(north, b.foot(north), 22);
@@ -30,12 +39,26 @@ export const biomedicalSciences: FacadeBuilder = (context) => {
 
   const low = b.body(p.concrete, podium, 3.2, { roof: p.gravel });
   for (const e of b.edges(podium)) {
-    b.clad(p.concretePale, e, 2.7, 3.5, 0, e.length, 0.35);
+    // The parapet is open where the stair arrives.
+    const gap = e.normal[0] > 0 && e.length > 50 ? [Math.abs(626.6 - e.a[1]), Math.abs(624.5 - e.a[1])].sort((q, r) => q - r) : [e.length, e.length];
+    b.clad(p.concretePale, e, 2.7, 3.2, 0, e.length, 0.35);
+    b.clad(p.concretePale, e, 3.2, 3.5, 0, gap[0], 0.35);
+    if (gap[1] < e.length) b.clad(p.concretePale, e, 3.2, 3.5, gap[1], e.length, 0.35);
     if (e.length < 12 || e.normal[1] < -0.5) continue;
-    b.openings(p.concrete, e, low, 2.7, { rows: [], bay: 3, pier: 1 });
-    const at = e.normal[0] > 0 ? 0.2 : -5.2;
-    for (let u = 3; u < e.length - 3; u += 4.4) b.on(p.glassDark, e, u, u + 1.5, at, at + 1.5, 0.27, 0.06);
+    // Exposed-aggregate panels between smooth strips, each second strip split by a tall slot with two fins.
+    b.clad(p.aggregate, e, low, 2.7);
+    const n = Math.max(2, Math.round(e.length / 2.05)), head = 1.9, sill = Math.max(-1.1, b.ground(...b.at(e, e.length / 2, 2)) + 0.7);
+    for (let i = 0; i <= n; i++) {
+      const u = Math.min(e.length - 0.1, Math.max(0.1, e.length * i / n));
+      b.on(p.concretePale, e, u - 0.1, u + 0.1, low, 2.7, 0.3, 0.02);
+      if (i % 2 === 0 || i === n || i === 0) continue;
+      const [, z] = b.at(e, u);
+      if (e.normal[0] > 0 && z > 620 && z < 637) continue;
+      b.on(p.glassDark, e, u - 0.12, u + 0.12, sill, head, 0.3, 0.06);
+      for (const side of [-1, 1]) b.on(p.concretePale, e, u + side * 0.2 - 0.08, u + side * 0.2 + 0.08, sill, head, 0.3, 0.42);
+    }
   }
+  eastSide(b);
   // Loading dock doors on the service yard.
   const yard = b.face(podium, 122, 653);
   for (let i = 0; i < 4; i++) b.on(p.rib, yard, 4 + i * 5, 7.4 + i * 5, -6.4, -3, 0.3, 0.08);
@@ -55,21 +78,72 @@ export const biomedicalSciences: FacadeBuilder = (context) => {
   return b.done();
 };
 
-/** Interlocking precast blocks standing proud of a dark recess. */
+/** End block: a full screen on the west, jointed concrete with one strip of screen on the south, plain panels on the east. */
 function screen(b: Build, e: FacadeEdge, foot: number) {
-  const p = b.p, y0 = e.normal[1] < 0 ? 19 : 4.4, y1 = 21.4;
-  b.clad(p.aggregate, e, foot, y0, 0, e.length, 0.35);
+  const p = b.p, [nx, nz] = e.normal, y1 = 21.4;
   b.clad(p.aggregate, e, y1, 22.7, 0, e.length, 0.45);
-  for (const u of [0, e.length - 0.6]) b.clad(p.aggregate, e, y0, 23.3, u, u + 0.6, 0.7);
-  if (e.normal[1] < 0) return;
-  const n = Math.round((e.length - 1.2) / 1.25), w = (e.length - 1.2) / n, m = Math.round((y1 - y0) / 0.95), h = (y1 - y0) / m;
-  for (let j = 0; j <= m; j++) b.on(p.concretePale, e, 0.6, e.length - 0.6, y0 + j * h - 0.1, y0 + j * h + 0.1, 0, 0.26);
-  for (let j = 0; j < m; j++) for (let i = 0; i <= n; i++) {
-    const u = 0.6 + i * w + (j % 2 ? w / 2 : 0);
-    if (u > e.length - 0.7) continue;
-    b.on(p.concretePale, e, Math.max(0.6, u - w * 0.26), Math.min(e.length - 0.6, u + w * 0.26), y0 + j * h, y0 + (j + 1) * h, 0, 0.42);
-    b.on(p.aggregate, e, Math.max(0.6, u - w * 0.4), Math.min(e.length - 0.6, u + w * 0.4), y0 + j * h, y0 + (j + 0.42) * h, 0, 0.34);
+  for (const u of [0, e.length - 0.6]) b.clad(p.aggregate, e, foot, 23.9, u, u + 0.6, 0.75);
+  if (nz < -0.5) return b.clad(p.aggregate, e, foot, y1, 0, e.length, 0.35);
+  if (nx < -0.5) { b.clad(p.aggregate, e, foot, 4.4, 0, e.length, 0.35); return lattice(b, e, 0.6, e.length - 0.6, 4.4, y1); }
+  if (nx > 0.5) {
+    b.clad(p.concrete, e, foot, y1, 0, e.length, 0.3);
+    for (const y of [2.3, 6.35, 10.4, 14.45, 18.5]) b.on(p.concretePale, e, 0.6, e.length - 0.6, y - 0.1, y + 1.05, 0.3, 0.1);
+    for (const y of [11.45, 15.5]) b.on(p.sand, e, 6.4, e.length - 0.7, y, y + 2.9, 0.3, 0.03);
+    return b.on(p.glassDark, e, 6.4, 7.3, 6.3 + 1.2, 8.5, 0.3, 0.03);
   }
+  const [u0, u1] = [11.6, 19.4];
+  for (const [a, c] of [[0, u0], [u1, e.length]] as const) {
+    b.clad(p.aggregate, e, foot, y1, a, c, 0.35);
+    for (let u = a + 3.9; u < c - 1; u += 3.9) b.on(p.concreteDark, e, u - 0.02, u + 0.02, 3.4, 22.6, 0.35, 0.03);
+  }
+  for (let y = 5.4; y < y1; y += 4.05) for (const [a, c] of [[0.6, u0], [u1, e.length - 0.6]] as const) b.on(p.concreteDark, e, a, c, y - 0.02, y + 0.02, 0.35, 0.03);
+  b.clad(p.aggregate, e, foot, 4.4, u0, u1, 0.35);
+  lattice(b, e, u0, u1, 4.4, y1);
+  b.sign('UCSD', e, 3.4, 20.7, 1.35, '#2e2f30', 0.48, '600 96px Arial, sans-serif');
+  b.sign('School of Medicine', e, 6.2, 19.25, 1.35, '#2e2f30', 0.38, '600 96px Arial, sans-serif');
+}
+
+/** Interlocking precast blocks standing proud of a dark recess. */
+function lattice(b: Build, e: FacadeEdge, u0: number, u1: number, y0: number, y1: number) {
+  const p = b.p, n = Math.round((u1 - u0) / 1.25), w = (u1 - u0) / n, m = Math.round((y1 - y0) / 0.95), h = (y1 - y0) / m;
+  for (let j = 0; j <= m; j++) b.on(p.concretePale, e, u0, u1, y0 + j * h - 0.1, y0 + j * h + 0.1, 0, 0.26);
+  for (let j = 0; j < m; j++) for (let i = 0; i <= n; i++) {
+    const u = u0 + i * w + (j % 2 ? w / 2 : 0);
+    if (u > u1 - 0.1) continue;
+    b.on(p.concretePale, e, Math.max(u0, u - w * 0.26), Math.min(u1, u + w * 0.26), y0 + j * h, y0 + (j + 1) * h, 0, 0.42);
+    b.on(p.aggregate, e, Math.max(u0, u - w * 0.4), Math.min(u1, u + w * 0.4), y0 + j * h, y0 + (j + 0.42) * h, 0, 0.34);
+  }
+}
+
+/** East entrance in the angle of the podium, the arcade below the laboratories, and the stair to the podium roof. */
+function eastSide(b: Build) {
+  const p = b.p, g = TERRACE;
+  b.mass(p.concretePale, 162.53, 574.2, b.ground(164, 575) - 1, g, 3.86, 37.4, 0, true);
+  for (const [a, c] of [[[164.4, 592.6], [164.4, 555.7]], [[164.4, 555.7], [160.9, 555.7]], [[164.4, 592.6], [170, 592.6]]] as const) {
+    b.bar(p.concretePale, [a[0], g + 0.5, a[1]], [c[0], g + 0.5, c[1]], 0.18, 1);
+    b.fence([a[0], g, a[1]], [c[0], g, c[1]]);
+  }
+  b.box(p.concrete, 167.2, 592.6, -8, g, 5.8, 0.3);
+  const porch = box(159.8, 162.6, 594.6, 603.6);
+  b.body(p.glassDark, porch, 2.1, { roof: p.gravel });
+  const e = b.face(porch, 162.6, 599);
+  b.on(p.aggregate, e, 0, e.length, g + 2.95, 2.3, 0, 0.3);
+  for (const u of [0.25, e.length - 0.25]) b.on(p.aggregate, e, u - 0.25, u + 0.25, g - 1, g + 2.95, 0, 0.3);
+  b.uprights(p.frame, e, g, g + 2.95, 1.3, 0.07, 0.1);
+  b.doors(e, e.length / 2, g, 3.6, 2.3, 0.1);
+  b.sign('Biomedical Sciences', e, e.length / 2, g + 3.5, 0.75, '#3a3a38', 0.32, '600 92px Georgia, serif');
+
+  // Stair up the podium wall to the roof walk and the door of the end block.
+  const roof = 3.2, low = b.ground(164.8, 636.4);
+  b.stair(p.concretePale, [164.75, low, 635.6], [164.75, roof, 626.6], 1.7);
+  b.mass(p.concretePale, 164.75, 625.5, low - 0.6, roof, 1.7, 2.2, 0, true);
+  b.collide(161.6, 614.8, 2.4, roof, 4, 23, 0, true);
+  b.guard(p.rail, [165.5, low, 635.6], [165.5, roof, 626.6], { step: 0.2 });
+  b.guard(p.rail, [165.5, roof, 626.6], [165.5, roof, 624.5], { step: 0.2 });
+  b.guard(p.rail, [165.5, roof, 624.5], [164, roof, 624.5], { step: 0.2 });
+  b.guard(p.rail, [159.6, roof, 626.4], [163.4, roof, 626.4], { step: 0.2 });
+  b.guard(p.rail, [159.6, roof, 603.9], [159.6, roof, 626.4], { step: 0.2 });
+  b.guard(p.rail, [163.4, roof, 603.9], [163.4, roof, 624.5], { step: 0.2 });
 }
 
 /** Low research annex south of the podium, stepped with the hill. Its elevations are not photographed. */
