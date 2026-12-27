@@ -16,7 +16,7 @@ const SURVEY: Record<string, Survey> = {
   osm_biomedical_sciences_building_31842565: { height: 24, stories: 5, door: [122.8, 597.8, W] },
   osm_wongavery_library_42854054: { height: 10.2, stories: 2, door: [39.6, 642, W] },
   osm_cellular_and_molecular_medicine_east_31818522: { height: 13.6, stories: 3, door: [4, 503, E] },
-  osm_medical_teaching_31840070: { height: 17, stories: 4, door: [189.6, 616.7, W] },
+  osm_medical_teaching_31840070: { height: 17, stories: 4, door: [206.1, 634.3, S] },
   osm_medical_education_and_telemedicine_b_130101300: { height: 13.2, stories: 3, door: [242, 660.7, W] },
   osm_skaggs_school_of_pharmacy_and_pharma_103615499: { height: 19.2, stories: 4, door: [184.3, 733.3, 1.39] },
   osm_biomedical_research_facility_ii_brf__103615500: { height: 26.8, stories: 5, door: [228.3, 735.3, W] },

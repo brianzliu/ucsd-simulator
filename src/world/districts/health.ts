@@ -13,7 +13,8 @@ import { medicalEducation } from './health/met';
 import { campusPointParking, sheds, garages } from './health/services';
 import { skaggs } from './health/skaggs';
 import { cottages } from './health/cottages';
-import { medicalTeaching, researchServices } from './health/som';
+import { medicalTeaching } from './health/mtf';
+import { researchServices } from './health/som';
 import { stein } from './health/stein';
 import { spinalNorth, spinalSouth, vaCanopy, vaMedicalCenter } from './health/va';
 
