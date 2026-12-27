@@ -546,6 +546,8 @@ export function createTerrainMesh(
   for (const geometry of geometries) {
     const mesh = new THREE.Mesh(geometry, terrainMat);
     mesh.receiveShadow = true;
+    // Last, so that its costly shader runs only where nothing stands in front.
+    mesh.renderOrder = 1;
     ground.add(mesh);
   }
   ground.children[0].userData.extraDisposableTextures = extraDisposableTextures;

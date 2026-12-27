@@ -14,6 +14,8 @@ const SKY_VERTEX_SHADER = /* glsl */ `
   void main() {
     vWorldDir = position;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    // Behind everything else.
+    gl_Position.z = gl_Position.w;
   }
 `;
 
@@ -100,7 +102,8 @@ export function createSkyDome(): SkyDomeHandle {
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = 'SkyDome';
   mesh.frustumCulled = false;
-  mesh.renderOrder = -10;
+  // After whatever is solid, to fill only what is left.
+  mesh.renderOrder = 10;
 
   return {
     mesh,
