@@ -580,7 +580,7 @@ export function buildCampusFoliage(
 
     // Accent California Fan Palms outside the surveyed central-courtyard area.
     const accentPalmCoords: Array<[number, number]> = [
-      [-205, 255], [-248, 255], [-305, 702], [-358, 702],
+      [-305, 702], [-358, 702],
     ];
     for (const [px, pz] of accentPalmCoords) {
       const py = sampleElevation(px, pz);

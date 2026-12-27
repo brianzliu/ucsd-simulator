@@ -30,6 +30,7 @@ import { buildRimacGrounds } from './rimacGrounds';
 import { buildSeventhLandscape } from './seventhLandscape';
 import { buildMarshallLandscape } from './marshallLandscape';
 import { sinkTerrainUnderSite } from './marshallSite';
+import { buildSunGodSite, plantSunGodBeds, SUN_GOD_TREES } from './sunGod';
 import { buildTritonCenterLandscape } from './tritonCenterLandscape';
 import { DISTRICT_MODULES } from './districts';
 import { DistrictMaterials } from './districts/facadeKit';
@@ -166,6 +167,13 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   groundCover.cover(marshallLandscape.ground);
   await finish(marshallLandscape.group, [tracedCover]);
 
+  // Sun God Lawn, Mandeville's garden and the grove, between Ridge Walk and Library Walk.
+  const sunGodSite = buildSunGodSite();
+  group.add(tagSource(sunGodSite.group, 'module:sunGod'));
+  colliders.push(...tagColliders(sunGodSite.colliders, 'module:sunGod'));
+  groundCover.cover(sunGodSite.ground);
+  await finish(sunGodSite.group, [tracedCover]);
+
   // 6. Triton Center plaza, terrace steps, planting, furniture and trees
   const tritonLandscape = buildTritonCenterLandscape(textures);
   group.add(tritonLandscape.group);
@@ -195,7 +203,7 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
 
   await onStage('plants');
   // 8. Surveyed trees and understory
-  const foliageResult = buildCampusFoliage(GROVES, PATHS, buildingsResult.portals, [...marshallLandscape.trees, ...CENTER_HALL_TREES, ...THEATRE_TREES, ...COGNITIVE_SCIENCE_TREES, ...LECTURE_HALL_TREES], colliders, groundCover);
+  const foliageResult = buildCampusFoliage(GROVES, PATHS, buildingsResult.portals, [...marshallLandscape.trees, ...CENTER_HALL_TREES, ...THEATRE_TREES, ...COGNITIVE_SCIENCE_TREES, ...LECTURE_HALL_TREES, ...SUN_GOD_TREES], colliders, groundCover);
   group.add(foliageResult.group);
   colliders.push(...foliageResult.colliders);
 
@@ -222,6 +230,7 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   await rest();
   for (const part of [foliageResult.group, propsResult.group, doorMats.group, life.group]) takeShrubs(part);
   for (const [kind, plants] of Object.entries(marshallLandscape.bedPlants)) authoredPlants[kind as AuthoredKind].push(...plants);
+  for (const [kind, plants] of Object.entries(plantSunGodBeds(colliders))) authoredPlants[kind as AuthoredKind].push(...plants);
   // Traced plazas, lawns and beds bring their own planting, so the surveyed beds stop at their edge.
   foliageResult.plantUnderstory(propsResult.colliders, authoredPlants, [pathCover, tracedCover]);
   await rest();
