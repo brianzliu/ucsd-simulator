@@ -3,7 +3,7 @@ import type { DistrictMaterials } from '../facadeKit';
 import type * as THREE from 'three';
 import { sampleElevation } from '../../terrain';
 import data from './campus.json';
-import { onWall, raise, Skin, slab, type Doorway, type Mass, type Style } from './mass';
+import { onWall, raise, Skin, type Doorway, type Mass, type Style } from './mass';
 import { massesOf, type Fitted } from './homes';
 import { estancia, ESTANCIA_IDS } from './estancia';
 import { serviceYard, YARD_IDS } from './serviceYard';
@@ -54,47 +54,6 @@ function hallTrim(skin: Skin, masses: readonly Mass[], ground: number) {
   }
 }
 
-/** Heights of the magnetic recording centre: x0, z0, x1, z1, roof. */
-const CMRR: readonly (readonly [number, number, number, number, number])[] = [
-  [209.5, 43.5, 223.5, 58.5, 6.83], [206, 37.5, 223, 50.5, 4.55], [223, 34.6, 234, 48.9, 3.06], [234, 38.7, 237.4, 45, 1.47], [204.6, 30.1, 209.4, 41.7, 2.9], [209.4, 30.1, 216.8, 37.5, 1.48], [216.8, 32.6, 223, 37.5, 1.47],
-  [199.6, 35.3, 204.6, 45, 2.29], [195.2, 40.1, 201.2, 45.4, 2.3], [189.4, 41.7, 195.2, 45.4, 1.5], [203.5, 45.5, 209.5, 51.7, 4.59], [169.9, 67.6, 176.6, 80.1, 3.1], [222.6, 71.4, 227.4, 79.6, 2.87], [219.3, 81.5, 222.8, 87.7, 2.2], [216, 54.3, 219.9, 59.4, 9.4],
-  [176.4, 59.6, 184, 71.4, 2.76], [184, 58.4, 190.2, 71.4, 6.72], [176.8, 75.6, 184, 82.2, 2.76], [184, 75.6, 190.2, 82.2, 6.72],
-];
-
-/** Center for Memory and Recording Research: white stepped blocks with blue ribbon glass, linked by sloping fin walls. */
-function recordingCenter(skin: Skin) {
-  const ground = -1.5, parts = CMRR.map(([a, b, c, d, y]) => slab(a, b, c, d, y)), main = slab(190.2, 58.4, 222.6, 86, 10.87), pavilion = parts[11], all = [...parts, main];
-  const white: Style = { wall: 0xe9e2d3, trim: 0xf7f4ec, frame: 0x2f5f86, roof: 0x4a3f38, roofing: 'paint', storey: 4.1, windows: [{ w: 1.5, h: 1.35, sill: 1.2, panes: 1 }], ribbon: true, pitch: 4, parapet: 0.5 };
-  const plain = { ...white, windows: [] }, terrace = { ...white, roof: 0xb98f68, windows: [{ w: 1.5, h: 1.9, sill: 0.6, panes: 1 }] };
-  const doors: Doorway[] = [{ x: 222.6, z: 64.7, w: 2, h: 2.4, color: 0x2f5f86 }, { x: 173.3, z: 80.1, w: 2.2, h: 2.4, color: 0x2f5f86 }];
-  raise(skin, [main], white, ground, doors, 3, all);
-  raise(skin, parts.slice(0, 3), white, ground, [], 4, all);
-  raise(skin, [...parts.slice(3, 11), ...parts.slice(12, 15)], plain, ground, [], 5, all);
-  raise(skin, [pavilion], { ...white, storey: 5 }, ground, doors, 6, all);
-  raise(skin, parts.slice(15), terrace, ground, [], 7, all);
-  // Fin walls climb from the pavilion to the main block; the white south apron slopes up to the roof.
-  const slope = (x0: number, x1: number, z0: number, z1: number, y0: number, y1: number) => {
-    const foot = sampleElevation((x0 + x1) / 2, z1) - 0.8;
-    skin.face('stucco', 0xf0ebe0, [x0, y0, z1], [x1, y1, z1], [x1, y1, z0], [x0, y0, z0]);
-    skin.face('stucco', 0xe9e2d3, [x0, foot, z1], [x1, foot, z1], [x1, y1, z1], [x0, y0, z1]);
-    skin.face('stucco', 0xe9e2d3, [x1, foot, z0], [x0, foot, z0], [x0, y0, z0], [x1, y1, z0]);
-    skin.face('stucco', 0xe9e2d3, [x0, foot, z0], [x0, foot, z1], [x0, y0, z1], [x0, y0, z0]);
-    skin.collide((x0 + x1) / 2, (z0 + z1) / 2, foot, (y0 + y1) / 2, x1 - x0, z1 - z0);
-  };
-  slope(176.6, 190.3, 71.4, 75.6, 3.6, 9.7); slope(174.9, 192, 82.2, 85.6, 2.2, 7.6);
-  const x0 = 183.5, x1 = 213.9, foot = sampleElevation(200, 89.5) - 0.8, S = 0xf0ebe0;
-  skin.face('stucco', S, [x0, 2.8, 89.2], [x1, 2.8, 89.2], [x1, 10.9, 86], [x0, 10.9, 86]);
-  skin.face('stucco', S, [x0, foot, 89.2], [x1, foot, 89.2], [x1, 2.8, 89.2], [x0, 2.8, 89.2]);
-  skin.face('stucco', S, [x1, foot, 89.2], [x1, foot, 86], [x1, 10.9, 86], [x1, 2.8, 89.2]); skin.face('stucco', S, [x0, foot, 86], [x0, foot, 89.2], [x0, 2.8, 89.2], [x0, 10.9, 86]);
-  skin.collide((x0 + x1) / 2, 87.6, foot, 7, x1 - x0, 3.2);
-  // Blue glazing let into the apron, one band per storey.
-  for (const [a, b] of [[3.6, 5.1], [7.4, 8.9]]) { const at = (y: number) => 89.2 - (y - 2.8) / 8.1 * 3.2 + 0.05; for (let i = 0; i < 14; i++) skin.face('glass', 0, [x0 + 1.2 + i * 2, a, at(a)], [x0 + 3.05 + i * 2, a, at(a)], [x0 + 3.05 + i * 2, b, at(b)], [x0 + 1.2 + i * 2, b, at(b)]); }
-  for (let i = 0; i < 11; i++) skin.face('glass', 0, [x0 + 2 + i * 2.5, -0.3, 89.24], [x0 + 4.1 + i * 2.5, -0.3, 89.24], [x0 + 4.1 + i * 2.5, 1.5, 89.24], [x0 + 2 + i * 2.5, 1.5, 89.24]);
-  // Plant in its roof well.
-  skin.box('paint', 0x6f665d, 216.5, 71.7, 10.87, 11.3, 11, 10.5);
-  for (const [x, z, w, d, h] of [[214.6, 69, 2.6, 2.4, 1.6], [214.6, 73.5, 2.6, 4, 1.9], [218.6, 71.5, 3, 5, 1.4]] as const) skin.box('paint', 0xc9ccca, x, z, 11.3, 11.3 + h, w, d);
-}
-
 /** Stepped seating: rows climb away from the field. */
 function bleachers(skin: Skin, x: number, z: number, length: number, rows: number, facing: number) {
   const nx = Math.cos(facing), nz = Math.sin(facing), turn = facing + Math.PI / 2, base = Math.min(...[0, rows].map((i) => sampleElevation(x - nx * i * 0.8, z - nz * i * 0.8)));
@@ -127,7 +86,6 @@ export function campusBlocks(materials: DistrictMaterials): { group: THREE.Group
   const skin = new Skin(materials, 'west_campus');
   for (const item of CAMPUS) building(skin, item);
   veranda(skin);
-  recordingCenter(skin);
   bleachers(skin, -272, -732.6, 29, 14, 0.05);
   bleachers(skin, -249.6, -514, 21, 8, -0.72);
   serviceYard(skin);
@@ -135,4 +93,4 @@ export function campusBlocks(materials: DistrictMaterials): { group: THREE.Group
   return { group: skin.finish(), colliders: skin.colliders };
 }
 
-export const CAMPUS_IDS = [...CAMPUS.flatMap(({ id }) => id ? [id] : []), ...YARD_IDS, ...ESTANCIA_IDS, 'osm_center_for_magnetic_recording_resear_31817156', 'osm_bldg_867464123', 'osm_bldg_1124459354'];
+export const CAMPUS_IDS = [...CAMPUS.flatMap(({ id }) => id ? [id] : []), ...YARD_IDS, ...ESTANCIA_IDS, 'osm_bldg_867464123', 'osm_bldg_1124459354'];

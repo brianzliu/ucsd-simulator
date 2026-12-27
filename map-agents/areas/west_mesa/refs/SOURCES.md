@@ -23,5 +23,5 @@ The houses are private homes. The data has no names, house numbers or street add
 ## Inferred
 
 - Every wall of the houses, the shops, the laboratories by Genesee Avenue, the fire station and offices A to P. Only their plans, heights and roofs were measured.
-- Center for Memory and Recording Research and the Data Science Institute: massing and roofs are measured. Window rows follow the aerial, whose tilt shows only the south and east walls.
+- Center for Memory and Recording Research and the Data Science Institute: see [the Warren sources](../../warren/refs/SOURCES.md).
 - About 20 buildings newer than the lidar have assumed heights, including the fire station, the switch station, the tent beside Transit Operations and the grandstand by the track.

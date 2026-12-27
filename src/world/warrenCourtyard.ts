@@ -151,8 +151,8 @@ export function buildWarrenCourtyard(_textures: UcsdTextureSet): { group: THREE.
     ['east', [[243.6, -10], [243.6, -6.6], [240, -6.6], [240, -2.6], [236.6, -2.6], [236.6, 4.8], [240, 4.8], [240, 8.4],
       [243.6, 8.4], [243.6, 10], [279, 9.5], [281.6, 5], [278.6, 2], [281.6, -1], [278.6, -4], [281.6, -7], [278.4, -10.3]]],
     ['cmrr', rectPixels(222, 20, 238.2, 27.3)],
+    ['cmrr_west', rectPixels(205.5, 20.6, 216.4, 27.6)],
     ['powell', [[239.6, 20], [257.5, 20], [256, 25.5], [252, 28.2], [239.6, 27.2]]],
-    ['wlh_court', rectPixels(323.4, 30.8, 330, 49)],
     ['residential_green', [[443, -304], [450, -311], [470.5, -290.5], [485.5, -278.5], [470, -262], [455, -268], [446, -277], [443, -290]]],
   ];
   for (const [name, outline] of lawns) surface(`warren_mall_${name}_lawn`, outline, grass, 0.21, worldXz, 5, 4);
@@ -251,16 +251,11 @@ export function buildWarrenCourtyard(_textures: UcsdTextureSet): { group: THREE.
   pushRow(241.8, 35.5, 241.8, 69.5, 1.6, 0.56, 0.9, hedgeColors);
   // CMRR north terrace hedges (Photo 0 & Photo 1)
   pushRow(190.5, 40.5, 201.5, 40.5, 1.5, 0.52, 0.82, hedgeColors);
-  pushRow(205.5, 28.9, 217.0, 28.9, 1.5, 0.52, 0.82, hedgeColors);
-  pushRow(222.5, 33.4, 234.5, 33.4, 1.5, 0.52, 0.82, hedgeColors);
-  // WLH north edge & interior courtyard shrubs (Photos 4 & 5)
+  pushRow(205.5, 28.9, 216.0, 28.9, 1.5, 0.52, 0.82, hedgeColors);
+  pushRow(224.5, 33.4, 234.5, 33.4, 1.5, 0.52, 0.82, hedgeColors);
+  // WLH north edge; its court and the walk beside HDSI are planted in districts/warren/labGrounds.ts
   pushRow(293.5, 23.4, 297.5, 23.4, 1.8, 0.54, 0.88, hedgeColors);
   pushRow(317.5, 23.4, 339.0, 23.4, 1.8, 0.54, 0.88, hedgeColors);
-  pushRow(324.0, 32.0, 324.0, 48.0, 1.8, 0.65, 0.95, hedgeColors);
-  pushRow(329.4, 32.0, 329.4, 48.0, 1.8, 0.65, 0.95, hedgeColors);
-  // HDSI west & north foundation greenery (Photos 4 & 5)
-  pushRow(346.5, 35.5, 346.5, 55.5, 1.8, 0.62, 0.95, hedgeColors);
-  pushRow(346.5, 76.0, 346.5, 96.0, 1.8, 0.62, 0.95, hedgeColors);
 
   // Scattered drought-tolerant shrubs inside the SW triangular mulch bed (Photos 1 & 2)
   for (let i = 0; i < 24; i++) {

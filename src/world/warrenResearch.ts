@@ -16,8 +16,8 @@ const POWELL_SHED = 'osm_bldg_443089775';
 const WARREN_PUMP_HOUSE = 'osm_bldg_1126576593';
 
 const entries = {
-  [HDSI]: { x: 344.83, z: 69.1, normalX: -1, label: 'Halıcıoğlu Data Science Institute Entrance' },
-  [CMRR]: { x: 222.64, z: 64.7, normalX: 1, label: 'Center for Memory and Recording Research Entrance' },
+  [HDSI]: { x: 350.1, z: 53.15, yaw: -Math.PI / 2, label: 'Halıcıoğlu Data Science Institute Entrance' },
+  [CMRR]: { x: 219.4, z: 33.6, yaw: Math.PI, label: 'Center for Memory and Recording Research Entrance' },
 };
 
 export function isWarrenResearchBuilding(id: string): boolean {
@@ -46,11 +46,12 @@ const DOORS: Record<string, { x: number; z: number; yaw: number; label?: string 
   osm_franklin_antonio_hall_918376054: { x: 260.2, z: -234.3, yaw: 0 },
   [PFBH]: { x: 320.4, z: -62.3, yaw: Math.PI / 2 },
   canyonview_aquatics: { x: 561.5, z: 62.5, yaw: Math.PI / 2, label: 'Canyonview Front Desk' },
-  osm_science_and_engineering_research_fac_31818367: { x: 278.6, z: 166, yaw: Math.PI / 2 },
+  osm_science_and_engineering_research_fac_31818367: { x: 271.1, z: 178.75, yaw: 0.163 },
   sme_building: { x: 450.5, z: 157, yaw: 0.05, label: 'SME Court Entrance' },
   osm_design_innovation_building_768694090: { x: 481.6, z: 205.4, yaw: -1.28 },
   [ENG_II]: { x: 368.6, z: -0.6, yaw: -Math.PI / 2, label: 'Engineering II Portal' },
-  [WARREN_HALL]: { x: 303.2, z: 26.2, yaw: Math.PI },
+  osm_high_bay_physics_31817888: { x: 311.6, z: 177.2, yaw: 0, label: 'High Bay Physics Entrance' },
+  [WARREN_HALL]: { x: 296.1, z: 28.7, yaw: Math.PI },
   [POWELL_LAB]: { x: 251.3, z: 74.4, yaw: 0, label: 'Powell Lab High-Bay Door' },
 };
 
@@ -218,8 +219,8 @@ function describeWarrenBuilding(spec: BuildingSpec): BuildingSpec {
     doorPortals: spec.doorPortals.slice(0, 1).map((portal) => ({
       ...portal,
       label: entry.label,
-      localOffset: [entry.x - center.x + entry.normalX, 0, entry.z - center.z],
-      facingYawRad: entry.normalX * Math.PI / 2,
+      localOffset: [entry.x - center.x, 0, entry.z - center.z],
+      facingYawRad: entry.yaw,
     })),
     description: isHdsi
       ? 'The former Literature Building on Matthews Lane, renovated for the Halıcıoğlu Data Science Institute.'
@@ -764,7 +765,7 @@ export function addWarrenResearchFacade(
   if (!tier && entry) {
     const x = entry.x - group.position.x;
     const z = entry.z - group.position.z;
-    const n = entry.normalX;
+    const n = Math.sign(Math.sin(entry.yaw)) || 1;
     const base = sampleElevation(entry.x + n, entry.z) - group.position.y;
     const face = n * Math.PI / 2;
     const width = isHdsi ? 4.25 : 3.4;
