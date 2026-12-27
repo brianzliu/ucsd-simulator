@@ -7,8 +7,10 @@ export interface Visit {
   from?: string;
   /** Shows a notice. */
   say(title: string, text: string): void;
+  /** To be awaited between the parts of a room. It lets the game draw a frame when the room is being made in passing. */
+  pause(): Promise<void>;
 }
-export type OpenRoom = (visit: Visit) => InteriorCellHandle;
+export type OpenRoom = (visit: Visit) => Promise<InteriorCellHandle>;
 
 export const ROOMS: Record<string, () => Promise<{ open: OpenRoom }>> = {
   price_center: () => import('./price_center'),

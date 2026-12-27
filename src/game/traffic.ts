@@ -466,6 +466,9 @@ export class CampusTrafficManager {
     return walker?.state ?? local?.state ?? null;
   }
 
+  /** In place of `update` while the player is indoors. The streets stand still, and people in the room know where to look. */
+  rest({ x, y, z }: WorldCoord): void { Object.assign(visitor, { x, y, z }); }
+
   update(dt: number, playerPos?: WorldCoord): void {
     const clampedDt = Math.min(Math.max(dt, 0), 0.05);
     if (clampedDt === 0) return;

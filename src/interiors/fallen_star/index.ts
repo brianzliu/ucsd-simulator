@@ -20,17 +20,17 @@ import { SITE } from './site';
 const GX = Math.tan(FLOOR.z) / Math.cos(FLOOR.x), GZ = -Math.tan(FLOOR.x);
 export const floorAt = (x: number, z: number): number => x * GX + z * GZ;
 
-export const open: OpenRoom = ({ from }) => {
+export const open: OpenRoom = async ({ from, pause }) => {
   const place = { x: HOUSE.x, y: HOUSE.y + FLOOR.over, z: HOUSE.z, yaw: HOUSE.yaw }, room = new Room(SITE, place), paint = KIT(), paper = new Atlas(2048, 1536);
   const house = new Frame(room, -FLOOR.over, LEAN, paint), floor = new Frame(room, 0, FLOOR, paint), plumb = new Frame(room, 0, { x: 0, z: 0 }, paint);
   const shade = lamp(0xffd9a0, 0.9), bulb = lamp(0xffe6bd, 5), wool = plain(0xdfd6c2, 1);
 
-  buildWalls(room, house, floor);
+  await pause(); buildWalls(room, house, floor);
   // One sloping plane to walk on, square to its own fall.
   const steep = Math.hypot(GX, GZ);
   room.solidAt(0, -1, 0, Math.atan2(GX, GZ), 9.5, 1, 9.5, { walkableTop: true, rampSlopeZ: steep });
 
-  const { screen } = furnishCottage(room, { house, floor, plumb }, paper, { shade, bulb, wool, glass: glass(0xdfe9ea, 0.12) }, floorAt);
+  await pause(); const { screen } = furnishCottage(room, { house, floor, plumb }, paper, { shade, bulb, wool, glass: glass(0xdfe9ea, 0.12) }, floorAt);
   // An old film on the television: a small house drifts across the sky.
   const film = canvas(192, 144, () => {}), ink = (film.image as HTMLCanvasElement).getContext('2d')!;
   let last = -1;
@@ -42,7 +42,7 @@ export const open: OpenRoom = ({ from }) => {
     ink.fillStyle = 'rgba(10,14,18,0.16)'; for (let y = 0; y < 144; y += 3) ink.fillRect(0, y, 192, 1);
     film.needsUpdate = true;
   };
-  paintFilm(0); screen.material = plain(0x000000, 0.25, { emissive: 0xffffff, emissiveMap: film, emissiveIntensity: 0.9 });
+  await pause(); paintFilm(0); screen.material = plain(0x000000, 0.25, { emissive: 0xffffff, emissiveMap: film, emissiveIntensity: 0.9 });
   markRedrawn(film); room.moving.push((_, time) => paintFilm(time));
 
   // Three visitors, upright like the chandelier.
@@ -50,8 +50,8 @@ export const open: OpenRoom = ({ from }) => {
   room.scene(new Company('fallen_star_visitors', field, [
     { at: { u: 0.35, v: -0.35 }, heading: 1.9, kind: 'visitor', pose: 'think' }, { at: { u: -2.05, v: 0.45 }, heading: 1.75, kind: 'visitor', pose: 'sit', seat: 0.4, chat: true }, { at: { u: 0.2, v: 2.45 }, heading: -2.4, kind: 'visitor', pose: 'lean', chat: true },
   ], 60));
-  house.finish(); floor.finish(); plumb.finish();
+  await pause(); house.finish(); await pause(); floor.finish(); plumb.finish();
   // Far enough in for the camera to stay inside.
   room.door('jacobs_hall_fallen_star', [-0.95, floorAt(-0.95, -1.75), -1.75], 0.25);
-  return room.open(from, { sunDirection: [-0.35, 0.86, 0.36], sunColor: 0xffecd0, sunIntensity: 1.25, ambientSkyColor: 0xf6eddd, ambientGroundColor: 0xdccdb6, ambientIntensity: 1.5 });
+  await pause(); return room.open(from, { sunDirection: [-0.35, 0.86, 0.36], sunColor: 0xffecd0, sunIntensity: 1.25, ambientSkyColor: 0xf6eddd, ambientGroundColor: 0xdccdb6, ambientIntensity: 1.5 });
 };

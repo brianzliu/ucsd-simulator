@@ -342,7 +342,7 @@ async function bootstrap(): Promise<void> {
   // Rooms that can be walked into take the place of the campus while the player is inside.
   const stage = new InteriorStage({
     scene, player, camera: cameraController, host: appEl, outdoors: [world.group, traffic.getGroup(), skyDome.mesh, windowViews.group],
-    onChange: (cell, door) => { director.shelter = door; if (cell) windowViews.rest(); },
+    onChange: (cell, door) => { director.shelter = door; if (cell) windowViews.rest(handheld); },
     doors: world.portals,
     photograph: (outlook) => {
       const body = player.getMesh();
@@ -355,7 +355,7 @@ async function bootstrap(): Promise<void> {
   for (const site of SITES) registerInteriorCell({
     interiorSceneId: site.id, displayName: site.title, status: 'ready',
     load: async (portal) => {
-      const cell = (await ROOMS[site.id]()).open({ from: portal.spec.id, say: (title, text) => hud.showToast(title, text) });
+      const cell = await (await ROOMS[site.id]()).open({ from: portal.spec.id, pause: async () => {}, say: (title, text) => hud.showToast(title, text) });
       release(cell.group);
       return cell;
     },
@@ -639,7 +639,7 @@ async function bootstrap(): Promise<void> {
 
     if (!held && !rider.riding) {
       player.update(dt, cameraController.getYaw(), stage.colliders ?? world.colliders, stage.portals ?? world.portals);
-      world.doorMats.update(dt, player.getState().position, player.getState().nearbyPortal?.spec.id ?? null);
+      if (!stage.inside) world.doorMats.update(dt, player.getState().position, player.getState().nearbyPortal?.spec.id ?? null);
     } else player.idle(dt);
 
     const state = player.getState();
@@ -648,7 +648,8 @@ async function bootstrap(): Promise<void> {
       if (!rider.riding) cameraController.update(dt, state.position, stage.colliders ?? world.colliders);
       director.applyPhoneCamera();
     }
-    traffic.update(dt, splashActive ? startCamera.focus : state.position);
+    if (stage.inside && !splashActive) traffic.rest(state.position);
+    else traffic.update(dt, splashActive ? startCamera.focus : state.position);
     if (!splashActive) rider.update(dt, held);
     touchControls.update(held, rider.riding || director.engine.isCameraUp());
     if (!splashActive) {

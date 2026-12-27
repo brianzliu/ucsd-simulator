@@ -107,7 +107,7 @@ async function run(command: Command): Promise<unknown> {
       const found = SITES.find(({ id }) => id === command.site);
       if (!found) throw new Error(`No site ${command.site} in src/interiors/sites.ts.`);
       site = found;
-      cell = (await ROOMS[site.id]()).open({ from: command.door ?? site.doors[0], say: () => {} });
+      cell = await (await ROOMS[site.id]()).open({ from: command.door ?? site.doors[0], say: () => {}, pause: async () => {} });
       room = cell.group.children[0];
       scene.add(cell.group);
       const { x, y, z } = cell.spawnCoord;

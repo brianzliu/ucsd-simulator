@@ -19,7 +19,7 @@ const NOTICES = [
   ['Research study|Sleep and memory|Paid', 'Undie run|Finals week', 'Garden day|Bring gloves', 'Used books|Chem 6, Bio 1', 'Ride share|Bay Area, Sunday'],
 ] as const;
 
-export const open: OpenRoom = ({ from }) => {
+export const open: OpenRoom = async ({ from, pause }) => {
   const room = new Room(SITE, { x: 19.9, y: 3.25, z: 358.7, yaw: 0 }), kit = new Kit(room), { f } = kit, scrap: { dispose(): void }[] = [];
   const west = new Frame(room, 0, 45.6, Math.PI / 2), north = new Frame(room, 19.6, -23.4, 0.1605);
   const westView = room.outlook(20.7, 4.95, 381.5), [nx, nz] = north.at(13.3, 0.6), northView = room.outlook(19.9 + nx, 4.95, 358.7 + nz), southView = room.outlook(39.2, 5, 432.4);
@@ -28,10 +28,10 @@ export const open: OpenRoom = ({ from }) => {
   const door = (z: number): Hole => ({ a: 45.6 - z - 0.95, b: 45.6 - z + 0.95, y0: 0, y1: 2.35 }), bend: Hole = { a: 0.5, b: 4.2, y0: 0, y1: 2.9 };
   lobby(room, kit, west, 45.6, 9, 1, [...AISLES.map(door), bend], westView);
   for (const z of AISLES) { kit.openDoors(west, 45.6 - z, IN, IN + 0.2, 1.9, -1); kit.plate(west, '101', 'Lecture hall', 45.6 - z + 2.25, IN - 0.07, Math.PI, 1.65); }
-  buildHall(room, kit, scrap);
+  await pause(); buildHall(room, kit, scrap);
   kit.doors(west, 14.6, IN - 0.05, -1); kit.plate(west, '105', 'Classroom', 15.9, IN - 0.07, Math.PI, 1.65);
 
-  const cork = noticeBoards(NOTICES), notice = (frame: Frame, row: number, u: number, w = 3.2): void => {
+  await pause(); const cork = noticeBoards(NOTICES), notice = (frame: Frame, row: number, u: number, w = 3.2): void => {
     const [x, z] = frame.at(u, IN - 0.075), mesh = new THREE.Mesh(noticeShape(row, NOTICES.length, w, 1.2), cork); mesh.position.set(x, 1.95, z); mesh.rotation.y = frame.yaw + Math.PI; room.group.add(mesh);
     frame.box(kit.oak, u - w / 2 - 0.05, u + w / 2 + 0.05, 1.3, 2.6, IN - 0.07, IN);
   };
@@ -40,7 +40,7 @@ export const open: OpenRoom = ({ from }) => {
   // Low seats at the windows, where people wait for the next class.
   for (const u of [22.8, 12.67, 32.93]) kit.bench(1.9, 45.6 - u, Math.PI / 2, 2.4);
   fountain(kit, west, 11.9, IN - 0.05, Math.PI); f.bins(IN - 0.36, 45.6 - 38.9, -Math.PI / 2); f.plant(2.1, 1.1, 1.8); f.plant(5, 45.6 - 5.2, 1.7); kit.extinguisher(west, 33.4, IN - 0.14);
-  room.people('waiting', [
+  await pause(); room.people('waiting', [
     { at: { u: IN - 0.46, v: 45.6 - 30.6 }, heading: -Math.PI / 2, kind: 'studying', seat: 0.45, pose: 'laptop' }, { at: { u: IN - 0.46, v: 45.6 - 29.6 }, heading: -Math.PI / 2, kind: 'studying', seat: 0.45, pose: 'sitPhone' },
     { at: { u: 1.94, v: 45.6 - 22.3 }, heading: Math.PI / 2, kind: 'studying', seat: 0.45, pose: 'sit' }, { at: { u: 3.2, v: 27.4 }, heading: 0.6, kind: 'queuing', pose: 'crossed', chat: true }, { at: { u: 3.9, v: 28.3 }, heading: -2.4, kind: 'queuing', chat: true },
   ]);
@@ -54,17 +54,18 @@ export const open: OpenRoom = ({ from }) => {
   room.box(kit.skirting, IN + 0.2, 13.2, 0, 0.12, 41.4, 41.43); room.box(kit.block, IN + 0.2, 8.9, 0.12, 1.15, 45.26, 45.3);
   for (const x of [7.4, 11]) room.box(kit.lamp, x - 0.9, x + 0.9, HIGH - 0.05, HIGH - 0.03, 43.2, 43.45);
   const back = new Frame(room, 0, 41.4, 0); kit.doors(back, 9.2, 0, 1); kit.plate(back, '113', 'Classroom', 10.5, 0.02, 0);
-  southLobby(room, kit, southView);
+  await pause(); southLobby(room, kit, southView);
   const east = new Frame(room, 22.8, 51.6, -Math.PI / 2); kit.doors(east, 5.2, 0, 1); kit.plate(east, '115', 'Lecture hall', 6.5, 0.02, 0); kit.doors(east, 17.4, 0, 1); kit.plate(east, '119', 'Classroom', 18.7, 0.02, 0);
 
   // North wing.
+  await pause();
   const stair: Hole = { a: 1.1, b: 4.1, y0: 0, y1: 2.9 }, class109: Hole = { a: 8.5, b: 9.8, y0: 0, y1: 2.3 }, pane: Hole = { a: 11.1, b: 15.5, y0: 1.0, y1: 2.6 };
   lobby(room, kit, north, 31.9, 6, 0, [stair, class109, pane], northView);
   north.box(kit.clear, pane.a, pane.b, pane.y0, pane.y1, IN + 0.09, IN + 0.11, true); for (let i = 0; i <= 4; i++) { const u = pane.a + (pane.b - pane.a) * i / 4; north.box(kit.maroon, u - 0.04, u + 0.04, pane.y0, pane.y1, IN + 0.02, IN + 0.18); }
   north.box(kit.maroon, pane.a, pane.b, 0.94, 1.0, IN - 0.03, IN + 0.23); north.box(kit.maroon, pane.a, pane.b, 2.6, 2.66, IN - 0.03, IN + 0.23); north.box(kit.block, pane.a, pane.b, 0, 0.94, IN - 0.04, IN);
   kit.openDoors(north, 9.15, IN, IN + 0.2, 1.3, 1); kit.plate(north, '109', 'Classroom', 7.95, IN - 0.07, Math.PI, 1.65);
   f.sign('Lecture hall 101, lower level', ...lift(north.at(2.6, IN - 0.03), 3.3), north.yaw + Math.PI, 0.3, '#5e2a2f');
-  lowerCorridor(room, kit, north); classroom(room, kit, north);
+  await pause(); lowerCorridor(room, kit, north); await pause(); classroom(room, kit, north);
   kit.doors(north, 27.6, IN - 0.05, -1); kit.plate(north, '119A', 'Projection', 28.9, IN - 0.07, Math.PI, 1.65);
   for (const u of [23.5]) kit.bench(...north.at(u, IN - 0.42), north.yaw + Math.PI, 2.4);
   for (const u of [7.98, 18.6, 29.2]) kit.bench(...north.at(u, 1.9), north.yaw, 2.4);
@@ -76,6 +77,6 @@ export const open: OpenRoom = ({ from }) => {
   room.door('center_hall_north_arcade', lift(north.at(2.7, 2.6), 0), north.yaw);
   const [dx, dz] = [ROUND.x + Math.cos(ROUND.door) * (ROUND.r - 1.3), ROUND.z + Math.sin(ROUND.door) * (ROUND.r - 1.3)];
   room.door('center_hall_south_plaza', [dx, 0, dz], Math.atan2(-Math.cos(ROUND.door), -Math.sin(ROUND.door)));
-  return room.open(from, { sunIntensity: 1.35, ambientSkyColor: 0xf8f3ea, ambientGroundColor: 0xcfc2b0, ambientIntensity: 1.75 }, () => scrap.forEach((one) => one.dispose()));
+  await pause(); return room.open(from, { sunIntensity: 1.35, ambientSkyColor: 0xf8f3ea, ambientGroundColor: 0xcfc2b0, ambientIntensity: 1.75 }, () => scrap.forEach((one) => one.dispose()));
 };
 const lift = ([x, z]: [number, number], y: number): [number, number, number] => [x, y, z];

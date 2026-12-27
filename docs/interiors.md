@@ -27,7 +27,11 @@ From inside, `room.outlook(x, y, z)` gives a material for the window panes. The 
 - Use no `THREE.Light`. Changing the number of lights makes every shader compile again. The light comes from `open(from, { ... })`; fittings are emissive (`lamp`). Ceilings and walls cast no shadows, because the main light comes from above.
 - Repaint a canvas during the game only after `markRedrawn` (`src/engine/canvasRelease.ts`).
 
-Aim for under 150 draws and 600,000 triangles, and close every edge: the ground is 100 m below.
+Close every edge: the ground is 100 m below. Keep walls and furniture under 150 draws and 300,000 triangles. People count on top of that and lose detail with distance (`Room.open`), so a full room can draw about a million.
+
+`open` is asynchronous. Put `await pause()` between the parts of a room, so that no part takes longer than about 30 ms. Rooms are built while people walk past, and `LiveRoom` spreads the work over the frames.
+
+While the player is inside, the campus is taken out of the scene (`InteriorStage`) and the streets stand still (`CampusTrafficManager.rest`).
 
 ## Tools
 

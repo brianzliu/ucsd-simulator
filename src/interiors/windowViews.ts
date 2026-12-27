@@ -12,13 +12,15 @@ import { handheld } from '../engine/device';
 import { drawn } from '../engine/quality';
 import type { TimeOfDayLighting } from '../types/engine';
 import { ROOMS } from './catalog';
-import { LiveRoom } from './liveRoom';
+import { breaths, LiveRoom } from './liveRoom';
 import { standpoint, type InteriorSite, type RoomView } from './site';
 import { FACE, FRONT, unpackFar, VIEW_FAR, VIEW_GLSL, viewFile } from './viewCode';
 
 const REACH = 80;
 /** The real room is made when the glass is this near, and goes again beyond so many times that. */
 const LIVE = 30, LIVE_END = 1.5;
+/** Milliseconds of each frame that may go into making a room while the player walks past. */
+const BREATH = 5;
 /** Pictures held at once. One takes 8 MB of graphics memory, and one from inside 32 MB on a computer. */
 const HELD = handheld ? 5 : 12;
 const COLOUR_FACE = handheld ? 512 : FACE;
@@ -274,14 +276,19 @@ export class WindowViews {
     if (drawn.level === 'light' || this.building || !nearest || this.broken.has(nearest.site)) return;
     this.building = true;
     const { site } = nearest;
-    void ROOMS[site]().then(({ open }) => { if (this.building) this.live = new LiveRoom(site, open({ say: () => {} }), this.renderer); })
-      .catch((error) => { console.warn(`The room ${site} could not be shown.`, error); this.broken.add(site); }).finally(() => { this.building = false; });
+    const turn = ++this.turn, wanted = (): boolean => turn === this.turn;
+    void ROOMS[site]().then(({ open }) => open({ say: () => {}, pause: breaths(BREATH) })).then((cell) => {
+      if (wanted()) this.live = new LiveRoom(site, cell, this.renderer); else cell.dispose();
+    }).catch((error) => { console.warn(`The room ${site} could not be shown.`, error); this.broken.add(site); }).finally(() => { if (wanted()) this.building = false; });
   }
   private readonly broken = new Set<string>();
+  /** Counts the rooms begun, so that one given up halfway is thrown away when it is done. */
+  private turn = 0;
 
-  /** Puts the real room away, for when the player walks into one. */
-  rest(): void {
-    this.building = false;
+  /** Puts the real room away, for when the player walks into one, and the pictures too if memory is short. */
+  rest(pictures = false): void {
+    this.building = false; this.turn++;
+    if (pictures) for (const [name, picture] of this.pictures) if (picture) { picture.light.dispose(); picture.far?.dispose(); this.pictures.delete(name); }
     if (!this.live) return;
     for (const { mesh: { material: { uniforms } } } of this.shown) { uniforms.uLive.value = 0; uniforms.uRoom.value = null; }
     this.live.dispose(); this.live = null;

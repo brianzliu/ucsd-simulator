@@ -11,16 +11,16 @@ import { SITE } from './site';
 import { Stacks } from './stacks';
 import { buildTower } from './tower';
 
-export const open: OpenRoom = ({ from }) => {
+export const open: OpenRoom = async ({ from, pause }) => {
   const room = new Room(SITE, { x: CENTRE.x, y: 0, z: CENTRE.z, yaw: 0 }), signs = new Signs(room), f = new Library(room), still = new Library(room, false), stacks = new Stacks(room, still, signs);
-  buildMain(room, f, stacks, signs);
-  buildTower(room, still, stacks, signs);
-  populate(room, f, still);
-  for (const one of [f, still, stacks, signs]) one.finish();
-  things(room);
+  await pause(); await buildMain(room, f, stacks, signs, pause);
+  await pause(); buildTower(room, still, stacks, signs);
+  await pause(); populate(room, f, still);
+  await pause(); for (const one of [f, still, stacks, signs]) { one.finish(); await pause(); }
+  await pause(); things(room);
   room.door('geisel_south_forum', [(ENTRY.x0 + ENTRY.x1) / 2, 0, ENTRY.z - 1.3], Math.PI);
   room.door('geisel_east_entrance', [5.9, FORUM_Y, 0], -Math.PI / 2);
-  const cell = room.open(from, { sunColor: 0xfff3e2, ambientSkyColor: 0xf4f1ea, ambientGroundColor: 0xd6ccbc, ambientIntensity: 1.72, sunIntensity: 1.35 });
+  await pause(); const cell = room.open(from, { sunColor: 0xfff3e2, ambientSkyColor: 0xf4f1ea, ambientGroundColor: 0xd6ccbc, ambientIntensity: 1.72, sunIntensity: 1.35 });
   cell.group.traverse((o) => { if (((o as Mesh).material as Material | undefined)?.name === DOOR_FRAME) o.userData.unbaked = true; });
   // Storeys are 4 m apart, too close for the game to tell their lifts and chairs apart, so it gets those of one storey at a time.
   const all = cell.exitPortals, tower = room.world(0, FOUR.y - 1, 0).y;

@@ -15,7 +15,7 @@ const [X0, X1, Z1] = [0.35, LENGTH - 0.35, 25.6], FLOOR = -0.02, LOW = 2.78, HIG
  * One storey under the terrace: low along the plaza windows, then a tall shop floor with its pipes on show. Clothes to the west, tills to
  * the east, course books and computers at the back.
  */
-export const open: OpenRoom = ({ from }) => {
+export const open: OpenRoom = async ({ from, pause }) => {
   const room = new Room(SITE, { ...PLACE, y: FLOOR }), f = new Furniture(room), stock = new Stock(room, f), people: Sitter[] = [];
   const m = { ...shopPaint(), floor: polished(0xa19a8d), oak: boards(0x937c60), walnut: veneer(0x5c4638, 1.2), brick: tiles(0x7c5648, 0.24, 0x8f8175, true, 0.9), cast: concrete(0xa29c90), steel: metal(0xb5b8b8), duct: plain(0xa79c84, 0.6, { metalness: 0.15 }), lamp: lamp(0xfff0d8, 2.4), slot: lamp(0xfff3e0, 1.5) };
   const view = room.outlook(62, 1.5, 173.2), wall = (material: THREE.Material, a: readonly [number, number], b: readonly [number, number], y0 = 0, y1 = HIGH): void => room.wall(material, a, b, y0, y1);
@@ -44,7 +44,7 @@ export const open: OpenRoom = ({ from }) => {
   room.sheet(m.pale, [[0, STEP], [LENGTH, STEP], [LENGTH, Z1], [0, Z1]], HIGH, true);
   for (let x = 1.8; x < X1; x += 2.1) room.round(m.lamp, x, LOW - 0.025, 1.6, 0.17, 0.025, false, false);
   for (let x = 1.8; x < X1; x += 3.15) room.box(m.slot, x - 0.9, x + 0.9, LOW - 0.02, LOW, 3.55, 3.63);
-  services(room, m); lights(room, m);
+  await pause(); services(room, m); lights(room, m);
   for (const x of [8.8, 17.4, 26]) for (const z of [5.4, 14.3]) { room.round(m.cast, x, 0, z, 0.62, HIGH, true, false); room.round(m.dark, x, 0, z, 0.66, 0.1, false, false); room.ground(x, 0, z, 0.9, 0.9); }
   for (const [z0, z1, x] of [[0.4, Z1, X0 + 0.12], [0.4, Z1, X1 - 0.12]] as const) room.box(m.dark, x - 0.02, x + 0.02, 0, 0.1, z0, z1);
 
@@ -58,14 +58,14 @@ export const open: OpenRoom = ({ from }) => {
   }
 
   // ---- Clothes ----
-  stock.table(22.2, 7.4, 0, 2.4, [NAVY, GOLD, CREAM, NAVY]); stock.dummy(20.6, 0, 7.6, Math.PI - 0.3, NAVY); stock.dummy(23.8, 0, 7.6, Math.PI + 0.3, GOLD, 0x3e4a58); room.solid(20.35, 20.85, 0, 1.7, 7.35, 7.85); room.solid(23.55, 24.05, 0, 1.7, 7.35, 7.85);
+  await pause(); stock.table(22.2, 7.4, 0, 2.4, [NAVY, GOLD, CREAM, NAVY]); stock.dummy(20.6, 0, 7.6, Math.PI - 0.3, NAVY); stock.dummy(23.8, 0, 7.6, Math.PI + 0.3, GOLD, 0x3e4a58); room.solid(20.35, 20.85, 0, 1.7, 7.35, 7.85); room.solid(23.55, 24.05, 0, 1.7, 7.35, 7.85);
   for (const [x, z, set] of [[5, 7.2, [NAVY, GREY, BLUE]], [12.4, 7.2, [CREAM, NAVY, GOLD]], [5, 11.6, [GREY, BLACK, NAVY]], [12.4, 11.6, [NAVY, BLUE, CREAM]]] as const) stock.table(x, z, 0, 2.4, set);
   for (const [x, z, yaw, set] of [[8.7, 8.2, Math.PI / 2, [NAVY, NAVY, GREY]], [8.7, 11.2, Math.PI / 2, [GOLD, CREAM, NAVY]], [16, 7.8, Math.PI / 2, [GREY, NAVY, BLACK]], [16, 11, Math.PI / 2, [NAVY, BLUE, GOLD]], [18.4, 9.4, Math.PI / 2, [CREAM, GREY, NAVY]]] as const) stock.rail(x, z, yaw, 2.1, set);
-  capWall(room, stock, m); clothesWall(room, f, stock, m);
+  await pause(); capWall(room, stock, m); clothesWall(room, f, stock, m);
   f.sign('caps', X0 + 0.13, 3.5, 7.2, Math.PI / 2, 0.62, '#2b3d58', null, 0, 800); f.sign('sweatshirts', X0 + 0.13, 3.5, 11.6, Math.PI / 2, 0.62, '#2b3d58', null, 0, 800);
   f.sign('triton gear', 11, 3.36, STEP + 0.13, 0, 0.62, '#d9c58e'); f.sign('Welcome', 22.2, 3.36, STEP + 0.13, 0, 0.62, '#d9c58e');
 
-  tills(room, f, stock, m, people); books(room, f, m, people); computers(room, f, m, people);
+  await pause(); tills(room, f, stock, m, people); await pause(); books(room, f, m, people); await pause(); computers(room, f, m, people);
 
   people.push(
     { at: { u: 5.4, v: 8.35 }, heading: Math.PI, kind: 'student', pose: 'think' }, { at: { u: 11.7, v: 8.35 }, heading: Math.PI, kind: 'visitor', pose: 'talk', chat: true, look: { mature: true } }, { at: { u: 12.8, v: 8.4 }, heading: Math.PI - 0.5, kind: 'student', pose: 'stand', chat: true },
@@ -75,8 +75,8 @@ export const open: OpenRoom = ({ from }) => {
   room.people('shop', people);
   room.walkers('aisle', [[22.2, 3.6], [19.6, 4.4], [19.6, 13.6], [19.4, 23]], 2);
   room.door('price_center_west_bookstore', [22.2, 0, 1.7], 0);
-  const cell = room.open(from, { sunIntensity: 1.2, ambientIntensity: 1.6, ambientSkyColor: 0xfaf3e8, ambientGroundColor: 0xcfc3b0 });
-  pack(room.group, f.paint);
+  await pause(); const cell = room.open(from, { sunIntensity: 1.2, ambientIntensity: 1.6, ambientSkyColor: 0xfaf3e8, ambientGroundColor: 0xcfc3b0 });
+  await pause(); pack(room.group, f.paint);
   return cell;
 };
 type Paint = ReturnType<typeof shopPaint> & Record<'floor' | 'oak' | 'walnut' | 'brick' | 'cast' | 'steel' | 'duct' | 'lamp' | 'slot', THREE.Material>;

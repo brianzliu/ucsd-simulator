@@ -29,7 +29,7 @@ export function cut([x0, x1, z0, z1]: Area, holes: readonly Area[]): Area[] {
   return rest;
 }
 
-export function buildMain(room: Room, f: Library, stacks: Stacks, signs: Signs): void {
+export async function buildMain(room: Room, f: Library, stacks: Stacks, signs: Signs, pause: () => Promise<void>): Promise<void> {
   const cast = courses(0xada99f), stone = terrazzo(0xbdb6a8, 1.372), west = carpet(0x4d5a62, 0x7f7a62), east = carpet(0x41595f, 0x5f8280), deck = boards(0x9c7650, 0.16);
   const white = plain(0xe4e2dc, 0.9), oak = veneer(0xa57f52, 1.2), dark = plain(0x24282c, 0.55), light = lamp(0xfff0d6, 2.6), sky = lamp(0xd9e9f7, 2.2), clear = glass(0xc9dde2, 0.07), steel = metal(0xb9bec1), soil = plain(0x3b2d22, 1), slat = plain(0x8c6a43, 0.7);
   const { x0, x1, z0, z1 } = HALL, courts = [COURT, WELL_WEST, WELL_EAST], holes = [...courts, HEART];
@@ -54,6 +54,7 @@ export function buildMain(room: Room, f: Library, stacks: Stacks, signs: Signs):
   for (const z of [-11.4, 19]) room.bar(steel, [x0, 4.2, z], [z > 0 ? -15 : x1, 4.2, z], 0.36, false, false);
 
   // ---- Outer walls ----
+  await pause();
   room.box(white, x0 - 0.3, x0, 0, SLAB, z0, z1, true); room.box(white, x1, x1 + 0.3, 0, SLAB, z0, z1, true); room.box(cast, x0 - 0.3, x1 + 0.3, 0, SLAB, z0 - 0.3, z0, true);
   for (const [a, b] of [[x0, WELL_WEST[0]], [WELL_WEST[1], ENTRY.x0], [ENTRY.x1, WELL_EAST[0]], [WELL_EAST[1], x1]]) { room.box(cast, a, b, 0, SLAB, z1, z1 + 0.3, true); room.box(dark, a, b, 0, 0.1, z1 - 0.015, z1); }
   room.box(dark, x0, x0 + 0.015, 0, 0.1, z0, z1); room.box(dark, x1 - 0.015, x1, 0, 0.1, z0, z1); room.box(dark, x0, x1, 0, 0.1, z0, z0 + 0.015);
@@ -66,12 +67,12 @@ export function buildMain(room: Room, f: Library, stacks: Stacks, signs: Signs):
     room.thing(leg, cast, x, 0, z, yaw, 1, false); room.solidAt(x, 0, z, yaw, 3.1, SLAB, 1.15); room.ground(x, 0, z, 3.3, 1.4, yaw);
   }
 
-  core(room, f, signs, { cast, dark, light, oak, steel, stone, white, clear });
-  hub(room, f, signs, { dark, light, oak, slat, white });
-  cafe(room, f, signs, { dark, light, oak, slat, white, clear });
-  eastCommons(room, f, signs, { clear, dark, light, white, oak });
-  westCommons(room, f, stacks, signs, { oak });
-  gallery(room, f, signs, { white, oak, clear, dark, light });
+  await pause(); core(room, f, signs, { cast, dark, light, oak, steel, stone, white, clear });
+  await pause(); hub(room, f, signs, { dark, light, oak, slat, white });
+  await pause(); cafe(room, f, signs, { dark, light, oak, slat, white, clear });
+  await pause(); eastCommons(room, f, signs, { clear, dark, light, white, oak });
+  await pause(); westCommons(room, f, stacks, signs, { oak });
+  await pause(); gallery(room, f, signs, { white, oak, clear, dark, light });
 }
 
 type Kit = Record<string, THREE.Material>;

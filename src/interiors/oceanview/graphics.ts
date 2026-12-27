@@ -19,7 +19,7 @@ export const chart = (w = 2048, h = 1000): THREE.MeshStandardMaterial => plain(0
   const shore = (y: number): number => w * 0.74 + Math.sin(y * 0.0052) * 90 + Math.sin(y * 0.017) * 22 + (y > h * 0.62 ? -(y - h * 0.62) * 0.55 : 0);
   // Two arms of the canyon come in from the west.
   const deep = (x: number, y: number): number => { const off = shore(y) - x, one = y - h * 0.36 - Math.sin(x * 0.004) * 60, two = y - h * 0.6 + (x - w * 0.5) * 0.24; return off * 0.36 + 150 * Math.exp(-one * one / 3600) * Math.min(1, off / 240) + 120 * Math.exp(-two * two / 2600) * Math.min(1, off / 300); };
-  const cell = 6;
+  const cell = 10, grid = 16;
   for (let y = 0; y < h; y += cell) for (let x = 0; x < w; x += cell) {
     const d = deep(x, y);
     if (d < 0) { ink.fillStyle = '#cdb98f'; ink.fillRect(x, y, cell, cell); continue; }
@@ -28,10 +28,10 @@ export const chart = (w = 2048, h = 1000): THREE.MeshStandardMaterial => plain(0
   ink.strokeStyle = 'rgba(38,66,78,0.6)';
   for (let level = 0; level < 640; level += 40) {
     ink.lineWidth = level % 200 ? 1.6 : 3.4; ink.beginPath();
-    for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) {
-      const a = deep(x, y) - level, b = deep(x + 8, y) - level, c = deep(x, y + 8) - level, p: number[][] = [];
-      if (a * b < 0) p.push([x + 8 * a / (a - b), y]); if (a * c < 0) p.push([x, y + 8 * a / (a - c)]);
-      const d = deep(x + 8, y + 8) - level; if (b * d < 0) p.push([x + 8, y + 8 * b / (b - d)]); if (c * d < 0) p.push([x + 8 * c / (c - d), y + 8]);
+    for (let y = 0; y < h; y += grid) for (let x = 0; x < w; x += grid) {
+      const a = deep(x, y) - level, b = deep(x + grid, y) - level, c = deep(x, y + grid) - level, p: number[][] = [];
+      if (a * b < 0) p.push([x + grid * a / (a - b), y]); if (a * c < 0) p.push([x, y + grid * a / (a - c)]);
+      const d = deep(x + grid, y + grid) - level; if (b * d < 0) p.push([x + grid, y + grid * b / (b - d)]); if (c * d < 0) p.push([x + grid * c / (c - d), y + grid]);
       if (p.length > 1) { ink.moveTo(p[0][0], p[0][1]); ink.lineTo(p[1][0], p[1][1]); }
     }
     ink.stroke();

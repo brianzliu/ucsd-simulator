@@ -210,8 +210,12 @@ export class Room {
       },
       lighting: () => steady,
       update: (dt, time) => {
-        const { x, z } = this.eye.at, away = (px: number, pz: number): number => Math.hypot(px - x, pz - z);
-        for (const scene of this.scenes) scene.update(dt, away);
+        const { x, y, z } = this.eye.at;
+        for (const scene of this.scenes) {
+          // A room is small and full, so people lose detail sooner than outdoors, and sooner still on another storey.
+          const up = Math.max(0, Math.abs(y - scene.field.ground(scene.field.x, scene.field.z) - 1.6) - 1.5) * 3;
+          scene.update(dt, (px, pz) => Math.hypot(px - x, pz - z, up) * 1.6);
+        }
         near.copy(this.eye.at); this.group.worldToLocal(near);
         for (const move of this.moving) move(dt, time, near);
       },

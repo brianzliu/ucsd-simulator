@@ -12,7 +12,7 @@ interface StageOptions {
   scene: THREE.Scene;
   player: StudentController;
   camera: FollowCameraController;
-  /** Everything that is only seen outdoors. */
+  /** Everything that is only seen outdoors. It leaves the scene while the player is inside, so that nothing of it is drawn or even looked at. */
   outdoors: readonly THREE.Object3D[];
   host: HTMLElement;
   /** Doors on the campus map. A way out with the id of one of them leads there. */
@@ -58,7 +58,7 @@ export class InteriorStage {
       this.door = this.outside(portal);
       for (const outlook of cell.outlooks ?? []) this.options.photograph(outlook);
       player.setLocomotionMode('foot', true);
-      for (const object of outdoors) object.visible = false;
+      scene.remove(...outdoors);
       this.background = scene.background;
       scene.background = this.wall;
       scene.add(cell.group);
@@ -83,7 +83,7 @@ export class InteriorStage {
     if (this.cell === cell) return;
     if (this.cell) { scene.remove(this.cell.group); scene.background = this.background; }
     this.cell = cell;
-    for (const object of outdoors) object.visible = !cell;
+    if (cell) scene.remove(...outdoors); else scene.add(...outdoors);
     if (!cell) return;
     this.background = scene.background;
     scene.background = this.wall;
@@ -132,7 +132,7 @@ export class InteriorStage {
     scene.remove(cell.group);
     cell.dispose();
     scene.background = this.background;
-    for (const object of outdoors) object.visible = true;
+    scene.add(...outdoors);
     onChange(null, null);
     // The view comes from one side, clear of the marker at the door.
     // On a roof or a bridge they stay at the height of the door and settle there.
