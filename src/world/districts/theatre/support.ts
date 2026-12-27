@@ -1,5 +1,5 @@
 import type { FacadeContext, FacadeResult, PlanPoint } from '../facadeKit';
-import { box, Build, footprint, type Ring } from '../health/kit';
+import { box, Build, footprint, rect, type Ring } from '../health/kit';
 import { blockwork } from '../revelle/palette';
 import { block, canopy, rail, tones } from './kit';
 
