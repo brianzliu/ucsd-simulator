@@ -39,6 +39,30 @@ function marked(material: THREE.MeshStandardMaterial, glsl: string, name: string
   return made;
 }
 
+/** At night some stretches of a floor are lit and others dark, instead of the whole sheet of glass. */
+function roomByRoom(material: THREE.MeshStandardMaterial): void {
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRoomAt;')
+      .replace('#include <project_vertex>', /* glsl */ `#include <project_vertex>
+  vec4 roomAt = vec4(transformed, 1.0);
+  #ifdef USE_INSTANCING
+    roomAt = instanceMatrix * roomAt;
+  #endif
+  vRoomAt = (modelMatrix * roomAt).xyz;`);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', /* glsl */ `#include <common>
+  varying vec3 vRoomAt;
+  float roomLit(vec2 cell) { vec2 p = fract(cell * vec2(0.1031, 0.1137)); p += dot(p, p.yx + 33.33); return step(0.56, fract((p.x + p.y) * p.x * 57.0)); }`)
+      .replace('#include <emissivemap_fragment>', /* glsl */ `#include <emissivemap_fragment>
+  {
+    // Rooms about 5 m wide, on both sides of a corner alike, with a soft change at the walls between them.
+    vec2 at = vec2(dot(vRoomAt.xz, vec2(0.62, 0.79)) / 5.0, vRoomAt.y / 4.2), cell = floor(at);
+    float turn = smoothstep(0.88, 1.0, fract(at.x));
+    totalEmissiveRadiance *= 0.07 + 0.5 * mix(roomLit(cell), roomLit(cell + vec2(1.0, 0.0)), turn);
+  }`);
+  };
+  material.customProgramCacheKey = () => 'health-rooms';
+}
+
 const cache = new WeakMap<DistrictMaterials, ReturnType<typeof make>>();
 
 /** Colours read from the reference photographs, shared by every health sciences building. */
@@ -51,6 +75,7 @@ function make(m: DistrictMaterials) {
     const material = m.glass(color, night);
     material.envMapIntensity = 0.6;
     material.metalness = 0.25;
+    roomByRoom(material);
     return material;
   };
   return {
