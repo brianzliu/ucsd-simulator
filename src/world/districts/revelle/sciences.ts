@@ -85,37 +85,6 @@ export const pacificHall: FacadeBuilder = (context) => {
   return { colliders: s.finish() };
 };
 
-/** Natural Sciences Building. Massing from lidar and aerial; no usable photograph, so the skin is a plain concrete frame. */
-export const naturalSciences: FacadeBuilder = (context) => {
-  const s = Site.of(context), p = palette(context.materials);
-  const north: Rect = [-500, -433.6, 635.8, 662.6], south: Rect = [-498, -471.6, 662.6, 698];
-  const floors = [11.9, 16.5, 21.1, 25.7, 30.3, 34.9];
-  for (const r of [north, south]) {
-    s.box(p.glass, [r[0] + 0.45, r[1] - 0.45, r[2] + 0.45, r[3] - 0.45], 9, 34.8);
-    s.box(p.concrete, r, 9, 12.2);
-    s.box(p.concrete, r, 34.6, 35.1);
-    s.box(p.roof, [r[0] + 3, r[1] - 3, r[2] + 3, r[3] - 3], 35.1, 38.2);
-    for (const side of ['n', 's', 'e', 'w'] as const) {
-      const e = s.faces(r)[side];
-      if ((r === south && side === 'n')) continue;
-      s.punched(e, floors, { wall: p.concrete, pitch: 6.6, width: 5.5, sill: 1.05, head: 0.75, depth: 0.45, mullion: p.frame, lights: 4 });
-      s.on(p.concrete, e, 0, e.length, 35, 39.3, -0.35, 0.35); // plant screen parapet
-      for (const [u] of bays(e.length, 6.6)) s.on(p.precast, e, u, u + 0.5, 11, 39.3, 0, 0.14);
-    }
-  }
-  s.box(p.aluminium, [-489.5, -481, 640, 697], 38, 42);
-  s.box(p.aluminium, [-466, -441, 646, 656], 38, 42);
-  s.box(p.concrete, [-489.8, -485, 630.8, 640.2], 9, 43.4);
-  s.on(p.darkGlass, s.face('n', 630.8, -489.8, -485), 1.4, 3.4, 13, 41, 0, 0.06);
-  // Entrance in the inner corner, matching the existing door.
-  s.box(p.white, [-471.6, -464, 662.6, 667], 15.3, 15.7);
-  s.on(p.darkGlass, s.face('s', 662.6, -471.6, -464), 1, 6.6, 12.2, 15.2, 0, 0.08);
-  s.solid(north, 8, 39);
-  s.solid(south, 8, 39);
-  s.solid([-489.8, -485, 630.8, 636], 8, 43);
-  return { colliders: s.finish() };
-};
-
 /** Tata Hall (CO Architects, 2018): fin-and-glass long walls, glass box ends and the lime lecture hall. */
 export const tataHall: FacadeBuilder = (context) => {
   const s = Site.of(context), p = palette(context.materials), m = context.materials;

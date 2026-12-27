@@ -1,11 +1,13 @@
 import type { DistrictModule } from './index';
 import { bonnerHall, hexBreezeway, mayerHall } from './revelle/bonnerMayer';
 import { revelleCommons, sixtyFourDegrees, sixtyFourNorth } from './revelle/commons';
+import { fleet } from './revelle/fleet';
 import { galbraithHall } from './revelle/galbraith';
-import { argoHall, blakeHall, fleet, housingOffices, keelingNorth, keelingSouth, keelingWest } from './revelle/housing';
+import { argoHall, blakeHall, housingOffices, keelingNorth, keelingSouth, keelingWest } from './revelle/housing';
 import { revelleLandscape } from './revelle/landscape';
+import { naturalSciences } from './revelle/naturalSciences';
 import { oslerCanopies, southParking } from './revelle/parking';
-import { naturalSciences, pacificHall, tataHall } from './revelle/sciences';
+import { pacificHall, tataHall } from './revelle/sciences';
 import { ureyHall } from './revelle/urey';
 
 export const revelle: DistrictModule = {

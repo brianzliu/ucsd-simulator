@@ -33,12 +33,19 @@ Photos were downloaded for comparison only and are kept out of git in `map-agent
 | https://stuartcollection.ucsd.edu/artist/fleischner.html | La Jolla Project | Stone groups |
 | https://stuartcollection.ucsd.edu/artist/bradford.html | What Hath God Wrought | Pole and lamp |
 
+| https://arccadigest.org/uc-san-diego-designbuild/ (photograph by David Hewitt and Anne Garrison) and the architect's project text (Bohlin Cywinski Jackson, on Architizer) | Natural Sciences Building from the west | Terracotta base and pavilion, glass bay, blade towers with tilted roof plates, sunshades |
+| https://revelle.ucsd.edu/res-life/communities/index.html (the Fleet, Blake court) and the floor plan in reslife-presentation-18.pdf, page 10 | Fleet halls and stair, room layout; Blake galleries and court | Shed roofs, block fins, open stairs, number of bays; Blake court, rails and lime panels |
+
 ## Inferred, no photograph
 
-- Natural Sciences Building: massing from lidar and aerial, plain concrete bays.
 - Gilman Parking: decks and planted tiers from lidar, screens from the architect's written description.
 - Revelle Commons south and west sides, Sixty Four North: the 64 Degrees language continued.
 - Rear and side elevations of Pacific, Tata, Argo, Blake, Keeling and Galbraith repeat the photographed sides.
 - Red window panels are photographed on some Fleet halls and repeated on all six.
 - 64 Degrees mural is an abstraction of the photographed wave, not a copy.
 - La Jolla Project stones under tree cover are left out.
+- Natural Sciences Building: north and east sides, courtyard entrance canopy, fans in the roof wells.
+- Fleet halls: open stair details, the ground door of the service core, and which hall has which panel colour (red, orange or maroon).
+- Galbraith Hall: roof plant from the aerial, doors to the terrace, planted steps in the sunken areas. The plan was moved 2.6 m east and 1.3 m south to match the lidar roof edges.
+- Argo and Blake: ways into the courts, the Argo court, Blake's name sign and roof vents.
+- Mayer: contents of the louvred roof wells. The west balconies were moved 4 m to the lidar roof edge.

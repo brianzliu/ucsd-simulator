@@ -1,5 +1,6 @@
 import type { FacadeContext, FacadeResult, PlanPoint } from '../facadeKit';
 import { box, Build, footprint, offsetRing, rect, type Ring } from '../health/kit';
+import { blockwork } from '../revelle/palette';
 import { block, canopy, rail, tones } from './kit';
 
 /** Central Utilities: the 1960s boiler hall, its low plant decks, stacks and roof ducts. */
@@ -83,22 +84,48 @@ function shed(top: number, ring?: Ring) {
 export const switchingStation = shed(5.9);
 export const satellitePlant = shed(-5.2, [[71.8, 854], [98.8, 854], [98.8, 896], [83.4, 896], [83.4, 869.6], [71.8, 869.6]]);
 
-/** Rec Gym: a tall concrete-block hall with a lower wing of offices and lockers. */
+/**
+ * Rec Gym: a tall hall of pale block between concrete columns, with a lower wing of offices and lockers. Plan and heights
+ * are lidar and the aerial. No photograph of the outside was found, so the column bays follow the ones seen indoors.
+ */
 export function recGym(context: FacadeContext): FacadeResult {
-  const b = new Build(context), p = b.p;
-  const hall: Ring = [[-349.6, 474.4], [-319.6, 474.4], [-319.6, 508.4], [-346, 508.4], [-346, 502], [-349.6, 502]];
-  const wing: Ring = [[-373.4, 476.8], [-349.6, 476.8], [-349.6, 494.6], [-373.4, 494.6]];
-  block(b, p.concretePale, hall, 17.6, { roof: p.roof, coping: p.concreteDark });
+  const b = new Build(context), p = b.p, infill = blockwork(0xcbc3b3);
+  const hall: Ring = [[-350.2, 474.5], [-317.8, 474.5], [-317.8, 508.8], [-346.6, 508.8], [-346.6, 505], [-350.2, 505]];
+  const wing: Ring = [[-371.2, 476.7], [-350.2, 476.7], [-350.2, 494.5], [-371.2, 494.5]];
+  block(b, infill, hall, 17.6, { roof: p.concreteDark, coping: p.concreteDark });
   for (const e of b.edges(hall)) {
-    b.uprights(p.concrete, e, 9, 17.2, 5.6, 0.45, 0.3, 0.22);
-    if (e.length > 20) { b.on(p.glassDark, e, 1, e.length - 1, 15.2, 16.4, 0.24, 0.03); b.uprights(p.frame, e, 15.2, 16.4, 1.4, 0.06, 0.05, 0.26, 1, e.length - 1); }
+    const long = e.length > 20, foot = Math.min(b.ground(...b.at(e, 0, 1)), b.ground(...b.at(e, e.length, 1))) - 0.6;
+    b.on(p.concretePale, e, 0, e.length, 16.6, 17.55, 0.24, 0.2);
+    b.on(p.concreteDark, e, 0, e.length, foot, foot + 1.1, 0.24, 0.08);
+    b.uprights(p.concrete, e, foot, 17.2, 5.6, 0.5, 0.42, 0.22);
+    if (!long) continue;
+    // Clerestory under the beam, then a painted line of downpipes beside every other column.
+    b.on(p.glassDark, e, 0.8, e.length - 0.8, 15.2, 16.45, 0.24, 0.03);
+    b.on(p.concretePale, e, 0.8, e.length - 0.8, 15.05, 15.2, 0.24, 0.16);
+    b.uprights(p.frame, e, 15.2, 16.45, 1.4, 0.06, 0.05, 0.26, 0.8, e.length - 0.8);
+    b.uprights(p.aluminium, e, foot, 16.6, 11.2, 0.12, 0.12, 0.26, 6.2, e.length - 1);
   }
-  block(b, p.concretePale, wing, 13.7, { roof: p.roof, coping: p.concreteDark, rows: [[10.9, 12.5]], near: [[-373.4, 486], [-361, 494.6]], bay: 3, pier: 1.2 });
-  const north = b.face(wing, -361, 476.8), g = b.ground(-361, 475.4);
-  b.doors(north, 11, g, 3.4, 2.5, 0.26);
-  canopy(b, p.concreteDark, [[-368, 473.8], [-356.4, 473.8], [-356.4, 476.8], [-368, 476.8]], g + 3.1, 0.3, [[-367.4, 474.2], [-357, 474.2]], p.concretePale);
-  b.sign('RECREATION GYM', b.face(hall, -334, 474.4), 15, 13.6, 0.8, '#3c4043', 0.56);
-  rail(b, p.rail, b.run([-374.6, 495], [-374.6, 478]), b.ground(-374.6, 487));
+  block(b, infill, wing, 13.7, { roof: p.concreteDark, coping: p.concretePale, rows: [[10.9, 12.5]], near: [[-371.2, 486], [-361, 494.5]], bay: 3, pier: 1.2 });
+  for (const e of b.edges(wing)) b.on(p.concretePale, e, 0, e.length, 12.95, 13.65, 0.24, 0.1);
+  const north = b.face(wing, -361, 476.7), g = b.ground(-361, 475.4);
+  b.doors(north, 9.2, g, 3.4, 2.5, 0.26);
+  canopy(b, p.concreteDark, [[-367, 473.6], [-355.8, 473.6], [-355.8, 476.7], [-367, 476.7]], g + 3.1, 0.3, [[-366.4, 474.1], [-356.4, 474.1]], p.concretePale);
+  // Notice board and planter beside the entrance.
+  b.on(p.frame, north, 14.2, 16.6, g + 0.9, g + 2.2, 0.26, 0.1);
+  b.on(p.white, north, 14.3, 16.5, g + 1, g + 2.1, 0.36, 0.02);
+  b.sign('RECREATION GYM', b.face(hall, -334, 474.5), 16, 13.6, 0.8, '#3c4043', 0.72);
+  // Fire doors of the hall to the north and the east.
+  for (const [x, z, u] of [[-334, 474.5, 4], [-334, 474.5, 27.6], [-317.8, 490, 11.5], [-317.8, 490, 22.8]] as const) {
+    const e = b.face(hall, x, z), y = b.ground(...b.at(e, u, 1));
+    b.doors(e, u, y, 1.9, 2.3, 0.3);
+    b.on(p.concreteDark, e, u - 1.4, u + 1.4, y + 2.6, y + 2.78, 0.26, 1.1);
+  }
+  b.plant(p.unit, rect(-361, 487, 5, 3.4, 0), 13.3, 1.4);
+  for (const [x, z] of [[-343, 482], [-343, 499], [-326, 482], [-326, 499], [-334.5, 491]] as const) {
+    b.cylinder(p.aluminium, x, z, 17.2, 17.9, 0.5);
+    b.cylinder(p.aluminium, x, z, 17.9, 18.2, 0.85, 0.5);
+  }
+  rail(b, p.rail, b.run([-372.4, 495], [-372.4, 478]), b.ground(-372.4, 487));
   return b.done();
 }
 
