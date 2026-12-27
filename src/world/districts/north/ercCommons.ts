@@ -43,7 +43,7 @@ export const cafeVentanas: FacadeBuilder = (context) => {
   for (const [x, z] of [[-461.5, -546], [-458, -541]] as const) s.box(look.metal, x, z, up(18.6), up(19.9), 2.4, 3.6);
 
   // Terrace, its curved end wall and the amphitheatre steps.
-  const paving = s.pattern('paving', 0xcabfa9);
+  const paving = s.tone(0xcabfa9);
   const terrace: Ring = orientRing([...VENTANAS_FRONT, [-529.4, -566], [-529.2, -558], [-526.8, -552.6], ...[...STEP_TOP].reverse().slice(1), [-494.6, -538.6], [-489.4, -538], [-488.2, -542.6], [-494, -544.4]]);
   s.prism(paving, terrace, up(2.8), up(floor)); s.deck(terrace, up(3), up(floor));
   for (let i = 0; i < 7; i++) {
@@ -109,7 +109,7 @@ export const ercAdministrationWing: FacadeBuilder = (context) => {
 
 /** Middle Earth Lounge: a glazed half drum under a deck that carries the college's cross axis to the green. */
 export const middleEarth: FacadeBuilder = (context) => {
-  const s = Site.facade(context), look = ercLook(s), deck = 8.1, paving = s.pattern('paving', 0xcabfa9);
+  const s = Site.facade(context), look = ercLook(s), deck = 8.1, paving = s.tone(0xcabfa9);
   const arc: PlanPoint[] = Array.from({ length: 13 }, (_, i) => { const a = -1 + 2 * i / 12; return [-503.4 - 8.3 * Math.cos(a * Math.PI / 2) ** 0.8, -457.6 + 12.9 * a]; });
   const slab = orientRing([...arc, [-503.4, -451.2], [-481.4, -451.2], [-481.4, -464.2], [-503.4, -464.2]]);
   s.prism(look.wall, slab, up(deck - 0.85), up(deck - 0.02)); s.prism(paving, offsetRing(slab, -0.12), up(deck - 0.1), up(deck));
@@ -176,7 +176,7 @@ export const greatHall: FacadeBuilder = (context) => {
 export const laundryEast: FacadeBuilder = (context) => {
   const s = Site.facade(context), look = ercLook(s), roof = 15.2, z0 = -476.9, z1 = -441.5;
   const slab = box4(-398.6, z0, -386.4, z1);
-  s.prism(look.wall, slab, up(14.35), up(roof - 0.03)); s.prism(s.pattern('paving', 0xc4bbaa), offsetRing(slab, -0.1), up(15), up(roof));
+  s.prism(look.wall, slab, up(14.35), up(roof - 0.03)); s.prism(s.tone(0xc4bbaa), offsetRing(slab, -0.1), up(15), up(roof));
   s.deck(slab, up(14.4), up(roof));
   block(s, { ...look, parapet: 0 }, box4(-396.6, z0 + 0.1, -386.5, z1 - 0.1), [12.1], 14.6, (e) => faces(e) === 'w' ? 'GDG' : '', { bands: false, roof: false });
   entrance(s, look, box4(-396.6, z0 + 0.1, -386.5, z1 - 0.1), -396.6, -457.8);

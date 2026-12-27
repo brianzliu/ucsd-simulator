@@ -83,7 +83,7 @@ export const dataScience: FacadeBuilder = (context) => {
   volume(s, look, box4(344.85, 63.95, 349.3, 74.3), -0.9, 0.3, (e) => onLine(e, 'w', 344.85) ? spread(e, 65, 73.4, 3, 2.1, -3.6, -2.2, { frame, cols: 2 }) : [], { core: true, glass });
   const terrace = box4(361.2, 64.3, 366.05, 74.15);
   s.walls(terrace, up(-1), white, (e) => onLine(e, 'e', 366.05) ? [cut(e, 65.6, 73.4, -4.5, -2.3, { frame, cols: 6 })] : onLine(e, 's', 74.15) ? [cut(e, 362.8, 365.4, -4.5, -2.3, { frame, cols: 2, door: true })] : [], { glass });
-  s.flatRoof(terrace, up(-0.95), s.pattern('paving', 0xb3afa6), white, 0.95, coping);
+  s.flatRoof(terrace, up(-0.95), s.tone(0xb3afa6), white, 0.95, coping);
   const canvas = m.plain(0xe5e2d8, 0.9);
   s.column(grey, 363.8, 69.4, up(-0.95), up(1.5), 0.06); s.pitched(canvas, 363.8, 69.4, 2.7, 2.7, 0.4, up(1.35), 0.45, true, canvas, undefined, 0.04);
   s.column(grey, 363.8, 69.4, up(-0.25), up(-0.2), 1.1);

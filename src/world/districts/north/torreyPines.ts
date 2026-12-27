@@ -43,7 +43,7 @@ export const sanfordConsortium: FacadeBuilder = (context) => {
   for (const z of [-955, -950, -914, -909]) s.column(metal, -599, z, up(25.8), up(28.4), 1.3);
   // Terrace over the lower level, café and lecture theatre.
   const plinth: Ring = [[-620, -895.6], [-616.8, -902.6], [-560, -902.5], [-559.7, -891.6], [-596.2, -891], [-596.2, -884.5]];
-  s.prism(s.pattern('paving', 0xc3bbad), orientRing(plinth), up(6.3), up(6.8)); s.deck(orientRing(plinth), up(6.2), up(6.8));
+  s.prism(s.tone(0xc3bbad), orientRing(plinth), up(6.3), up(6.8)); s.deck(orientRing(plinth), up(6.2), up(6.8));
   block(s, { ...concrete, parapet: 0 }, plinth, [1.9], 6.4, (e) => faces(e) === 'w' || e.normal[1] > 0.3 ? 'G' : '', { depth: 0.6, roof: false });
   s.rail([[-616.8, up(6.8), -902.3], [-619.8, up(6.8), -895.7], [-596.4, up(6.8), -884.8]], metal, { height: 1.05, infill: 'glass' });
   s.rail([[-582, up(6.8), -902.3], [-560.2, up(6.8), -902.3], [-560.1, up(6.8), -900.8]], metal, { height: 1.05, infill: 'glass' });
@@ -100,7 +100,7 @@ export const torreyPinesSouth: FacadeBuilder = (context) => {
       s.onEdge(look.wall, inside, 0, e.length, up(base - 1), up(roof + 0.5), -0.4, 0.3);
       for (const y of storeys) { s.onEdge(look.frame, inside, 0.8, e.length - 0.8, up(y + 0.9), up(y + 3.2), -0.12, 0.06); const n = Math.round((e.length - 1.6) / 1.5); for (let i = 0; i < n; i++) s.onEdge(look.glass, inside, 0.86 + (e.length - 1.6) * i / n, 0.8 + (e.length - 1.6) * (i + 1) / n - 0.02, up(y + 0.96), up(y + 3.14), -0.07, 0.04); }
     }
-    s.prism(s.pattern('paving', 0xb39a86), ring, up(base - 0.4), up(base));
+    s.prism(s.tone(0xb39a86), ring, up(base - 0.4), up(base));
   }
   // The connecting wing steps out into the two western courts, and its roof carries two grilles.
   for (const [box, base] of [[box4(-528.4, -1021, -522.4, -1012.6), 6.5], [box4(-503.6, -1021.6, -499.8, -1013.4), 10.7]] as const) {
@@ -125,7 +125,7 @@ export const torreyPinesSouth: FacadeBuilder = (context) => {
   for (const z of [-1054.2, -1050.8, -1047.4, -1044, -1040.6]) s.beam(m.plain(0x7d5a48, 0.8), [-450, up(18.15), z], [rake(z), up(18.15), z], 0.25, 0.45);
   for (const t of [0.52, 0.985]) { const x = heel[0] + (tip[0] - heel[0]) * t, z = heel[1] + (tip[1] - heel[1]) * t; s.box(look.wall, x, z, groundAsl(x, z) - 0.6, up(17.8), 0.7, 0.7, 0.55, true); }
   // Red-paved terrace along the south-east wing, with rows of beds.
-  s.drape(s.pattern('paving', 0xa9766a), [[-486.8, -998.9], [-464.6, -999.4], [-461.6, -991.4], [-490, -990.4], [-493.6, -991.6]], 0.075, 1.5);
+  s.drape(s.tone(0xa9766a), [[-486.8, -998.9], [-464.6, -999.4], [-461.6, -991.4], [-490, -990.4], [-493.6, -991.6]], 0.075, 1.5);
   bed(box4(-484, -998.4, -466.6, -997.4), 0.45, 12, 101); for (const x of [-484, -478, -472]) bed(box4(x, -993.8, x + 2.6, -992), 0.45, 4, 120 + x);
   const front = edgeNear(outer, -475, -999.7), [nx, nz] = on(front, front.length * 0.5, 0.14); s.text('10280', nx, up(17.75), nz, front.yaw, 0.7, '#8a6420', '600 100px Helvetica, Arial, sans-serif');
   entrance(s, look, outer, -492.9, -993.6, 'Torrey Pines Center South');
@@ -219,7 +219,7 @@ export const spanosPerformance: FacadeBuilder = (context) => {
   s.faces(concrete, [a, b, ...a.map((p, i) => [p, a[(i + 1) % 4], b[(i + 1) % 4], b[i]])]); s.collide(x0, -1000.7, y - 0.5, y + 2.2, 0.36, 5.6);
   s.text('TRITONS', x0 + 0.19, y + 0.95, -1000.5, Math.PI / 2, 0.95, '#e2a233', '800 120px Helvetica, Arial, sans-serif');
   s.text('Alex G. Spanos Athletic Performance Center', x0 + 0.19, y + 1.72, -1000.4, Math.PI / 2, 0.17, '#55524c', '500 90px Helvetica, Arial, sans-serif');
-  const turf = m.plain(0x355f96, 1), pave = s.pattern('paving', 0xc4b7a2);
+  const turf = m.plain(0x355f96, 1), pave = s.tone(0xc4b7a2);
   s.drape(pave, box4(-275.6, -1004.2, -250.4, -990.6), 0.05, 1.5);
   s.drape(turf, box4(-273.2, -1002.6, -266, -991.2), 0.11, 1.5); s.drape(turf, box4(-263.6, -1002.6, -252.6, -991.2), 0.11, 1.5);
   s.drape(pave, [[-253.1, -1037], [-250.9, -1037], [-250.4, -1004.2], [-252.2, -1004.2]], 0.08, 1.5);

@@ -34,7 +34,7 @@ function bamboo(s: Site, culm: Parameters<Site['box']>[0], leaf: Parameters<Site
 
 export function ercGrounds(m: DistrictMaterials) {
   const s = Site.ground('erc_grounds', m);
-  const plaster = s.tone(0xe0d1b5), steel = m.plain(0xa9b0b4, 0.45, 0.45), paving = s.pattern('paving', 0xcabfa9), band = m.plain(0xa0a1ad, 0.85);
+  const plaster = s.tone(0xe0d1b5), steel = m.plain(0xa9b0b4, 0.45, 0.45), paving = s.tone(0xcabfa9), band = m.plain(0xa0a1ad, 0.85);
   const lawn = s.ground('lawn', 0x4c7a30), mulch = s.ground('mulch', 0x6d543d), leaf = m.plain(0x6d8a35, 1), green = m.plain(0x56713c, 1), culm = m.plain(0x9aa04a, 0.8);
 
   // The green, between the residence halls' walk and the Earth halls.

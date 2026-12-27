@@ -95,7 +95,6 @@ const PATTERNS = {
   boardForm: { along: 0, up: 0.21, joint: 0.014, dark: 0.16, vary: 0.08 },
   block: { along: 0.4, up: 0.2, joint: 0.014, dark: 0.22, vary: 0.09, bond: true },
   panels: { along: 1.5, up: 1.5, joint: 0.02, dark: 0.22, vary: 0.03 },
-  paving: { along: 1.8, up: 1.8, joint: 0.022, dark: 0.22, vary: 0.05 },
   seam: { along: 0.45, up: 0, joint: 0.05, dark: 0.22, vary: 0.03 },
   shingle: { along: 0.17, up: 0.19, joint: 0.014, dark: 0.3, vary: 0.24, bond: true },
   ashlar: { along: 0.8, up: 0.4, joint: 0.014, dark: 0.16, vary: 0.13, bond: true },

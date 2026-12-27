@@ -17,7 +17,7 @@ Geisel's tower is the exception. `like` lets floors 4, 5, 7 and 8 share the pict
 
 `panes` are flat rectangles 1 to 3 cm in front of the glass as drawn, from left to right as seen from outside. Leave out mullions thicker than about 10 cm. `clear` is how much of the room gets through by day. Mirrored glass, as at Geisel, needs about 0.05: by day it shows the sky, after dark the room.
 
-From inside, `room.outlook(x, y, z)` gives a material for the window panes. Put the point just outside the glass. Two or three for a room are plenty.
+From inside, `room.outlook(x, y, z)` gives a material for the window panes. Put the point just outside the glass, outdoors of every wall it serves: a wall with the point behind it gets no live view, and its panes go white below the horizon. Two or three for a room are plenty.
 
 - The campus is photographed from that point as the player walks in, with the distance to everything (`outlook.ts`). Each pane follows the line of sight into the photograph, so it shifts as the player moves. People and vehicles are left out, because they would stand still.
 - On a computer, above the Light setting, what is within about 60 m is drawn for real through the glass, with people passing (`liveOutside.ts`). That happens only while a window is in view, only over the glass, and for at most three walls of glass at once. The photograph shows the rest. An outlook used on more than three walls, such as a round bay, keeps the photograph alone, so give each straight front its own.

@@ -94,7 +94,7 @@ export const policyLibrary: FacadeBuilder = (context) => {
     for (const k of [-0.45, 0.45]) s.onEdge(look.glass, south, u + k - 0.4, u + k + 0.4, g + 0.05, g + 2.2, 0.06, 0.02);
     s.onEdge(look.steel, south, u - 0.92, u + 0.92, g + 2.24, g + 2.32, 0.05, 0.05);
     porthole(s, look, south, u + (south.dir[0] > 0 ? -4 : 4), 22.2, 0.8);
-    const [px, pz] = on(south, u, 1.2); s.drape(s.pattern('paving', 0xc9bfa9), box4(px - 1.5, pz - 1.2, px + 1.5, pz + 2.2), 0.07, 1.2);
+    const [px, pz] = on(south, u, 1.2); s.drape(s.tone(0xc9bfa9), box4(px - 1.5, pz - 1.2, px + 1.5, pz + 2.2), 0.07, 1.2);
   }
   // Three-corner block at the street end.
   const tri: Ring = [[-342.6, -340.5], [-327.9, -325.2], [-357, -325.3]];
@@ -205,7 +205,7 @@ export const policyOffices: FacadeBuilder = (context) => {
   for (const e of edgesOf(orientRing([[-303.1, -378.1], [-290.4, -378.2], [-290.4, -370.3], [-303.1, -366.5]]))) courses(s, look, e, [25.2, 25.75]);
   block(s, { ...look, parapet: 0.1 }, [[-307.3, -376.8], [-303.1, -377], [-303.1, -370.4], [-307.3, -370.3]], [21], 23.9, (e) => e.length > 3 ? 'g' : '', { depth: 0.3 });
   s.trellis(look.steel, look.steel, -299.8, -397, -293.3, -378.3, up(24.4), 'z', { posts: 4.6, pitch: 0.34 });
-  s.drape(s.pattern('paving', 0xc9bfa9), box4(-299.8, -397, -293.3, -378.3), 0.07, 1.6);
+  s.drape(s.tone(0xc9bfa9), box4(-299.8, -397, -293.3, -378.3), 0.07, 1.6);
 
   const crest = edgeNear(bar, -322, -393.5);
   for (const [t, w] of [[0.24, 5], [0.5, 3], [0.74, 4]]) { const [x, zz] = on(crest, crest.length * t, -4.4); s.box(look.metal, x, zz, up(30.7), up(31.6), w, 2, crest.yaw); }
@@ -255,7 +255,7 @@ export const robinsonAuditorium: FacadeBuilder = (context) => {
 
 /** Circular court in the middle of the complex, with its name on the seat wall. */
 export function policyCourt(m: DistrictMaterials) {
-  const s = Site.ground('policy_court', m), pale = s.pattern('paving', 0xcfc3aa), wall = s.tone(0xb9b3a6), dark = m.plain(0x9c8d79, 0.9), steel = m.plain(0xe4e4dd, 0.5, 0.1), tan = s.tone(0xcdb68d);
+  const s = Site.ground('policy_court', m), pale = s.tone(0xcfc3aa), wall = s.tone(0xb9b3a6), dark = m.plain(0x9c8d79, 0.9), steel = m.plain(0xe4e4dd, 0.5, 0.1), tan = s.tone(0xcdb68d);
   const cx = -332.6, cz = -355.4, circle = (r: number): PlanPoint[] => orientRing(Array.from({ length: 36 }, (_, i) => [cx + Math.cos(i * Math.PI / 18) * r, cz + Math.sin(i * Math.PI / 18) * r]));
   s.drape(pale, circle(7.8), 0.055, 1.2);
   s.drape(s.tone(0xcfc3aa), box4(-335.2, -368.2, -329.2, -361.8), 0.06, 0.8);
