@@ -52,6 +52,9 @@ function* besidePath(path: PathSpec, step: number, gap: number): Generator<[numb
   }
 }
 
+/** Middle of the walk to the main doors of Warren Lecture Hall, which have no portal of their own. */
+const LECTURE_HALL_WALK = { worldPos: { x: 300.7, z: 29 }, worldYawRad: Math.PI };
+
 /** Rows across a walk, about 1 m before each road it meets, with at least 1.6 m between bollards. */
 function roadMouths(path: PathSpec, clearance: OutdoorClearance, solids: SolidGrid): Spot[] {
   const spots: Spot[] = [];
@@ -210,7 +213,17 @@ export function buildCampusProps(
     seats.push([x, z]);
     return true;
   };
-  put('bench', furniture.bench(), claimAll(walks.flatMap((path) => [...besidePath(path, 46, 1.15)]).filter(([x, z]) => !solids.isDeck(x, z) && aloneAsSeat(x, z)), 0.95, 1.5), [0.88, 0.46, 0.28, true]);
+  // A walk that ends at a door can put its bench on the paving in front of it: such a bench moves out to the side.
+  const outOfApproach = ([x, z]: [number, number]): [number, number] => {
+    for (const { worldPos, worldYawRad: yaw } of [...doors, LECTURE_HALL_WALK]) {
+      const dx = x - worldPos.x, dz = z - worldPos.z, ahead = dx * Math.sin(yaw) + dz * Math.cos(yaw), aside = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+      if (ahead < 0 || ahead > 16 || Math.abs(aside) > 3.4) continue;
+      const shift = (aside < 0 ? -4 : 4) - aside;
+      return [x + Math.cos(yaw) * shift, z - Math.sin(yaw) * shift];
+    }
+    return [x, z];
+  };
+  put('bench', furniture.bench(), claimAll(walks.flatMap((path) => [...besidePath(path, 46, 1.15)]).map(outOfApproach).filter(([x, z]) => !solids.isDeck(x, z) && aloneAsSeat(x, z)), 0.95, 1.5), [0.88, 0.46, 0.28, true]);
   const roads = paths.filter((path) => HYDRANT_ROADS.has(path.id));
   put('hydrant', furniture.hydrant(), claimAll(roads.flatMap((path) => [...besidePath(path, 120, 1.2)]), 0.3, 3), [0.15, 0.7, 0.15]);
 
