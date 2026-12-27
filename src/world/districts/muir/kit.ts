@@ -16,7 +16,7 @@ export type Side = 'n' | 's' | 'e' | 'w';
 
 const FORMWORK_GLSL = /* glsl */ `
   if (abs(vPsNormal.y) < 0.5) {
-    vec2 q = psProject(vPsWorld, vPsNormal);
+    vec2 q = psProject(vPsWorld, abs(vPsNormal));
     float b = q.x / MUIR_BOARD; float width = fwidth(b); float f = fract(b);
     float seen = 1.0 - smoothstep(0.35, 1.1, width);
     float line = 1.0 - smoothstep(0.02, 0.08 + width, min(f, 1.0 - f));

@@ -13,6 +13,44 @@ export function surface(color: number, kind: 'hard' | 'lawn' | 'mulch' = 'hard')
   return material;
 }
 
+interface Coursing { w: number; h: number; joint: number; tone: number; line: number; bond?: boolean }
+
+const COURSING_GLSL = /* glsl */ `
+  if (abs(vPsNormal.y) < 0.5) {
+    vec2 size = vec2(COURSE_W, COURSE_H), q = psProject(vPsWorld, abs(vPsNormal)), c = q / size;
+    vec2 wide = fwidth(c);
+    c.x += COURSE_BOND * floor(c.y);
+    vec2 f = fract(c), d = min(f, 1.0 - f) * size;
+    float seen = 1.0 - smoothstep(0.2, 0.7, max(wide.x, wide.y));
+    float line = 1.0 - smoothstep(COURSE_JOINT, COURSE_JOINT * 1.6 + max(wide.x * size.x, wide.y * size.y), min(d.x, d.y));
+    diffuseColor.rgb *= 1.0 + seen * (COURSE_TONE * (psHash(floor(c)) - 0.5) - COURSE_LINE * line);
+  }`;
+
+const coursed = new Map<string, THREE.MeshStandardMaterial>();
+
+/** Block, brick or cladding panels, with their joints drawn in world space. Colours of one pattern share a shader. */
+export function coursing(color: number, { w, h, joint, tone, line, bond = false }: Coursing): THREE.MeshStandardMaterial {
+  const pattern = [w, h, joint, tone, line, bond].join('_'), key = `${color}_${pattern}`;
+  let material = coursed.get(key);
+  if (!material) {
+    const made = proceduralSurfaceMaterial('hard', { color, roughness: 0.92 }), base = made.onBeforeCompile, baseKey = made.customProgramCacheKey();
+    const glsl = Object.entries({ COURSE_W: w, COURSE_H: h, COURSE_JOINT: joint, COURSE_TONE: tone, COURSE_LINE: line, COURSE_BOND: bond ? 0.5 : 0 })
+      .reduce((code, [name, value]) => code.replaceAll(name, value.toFixed(4)), COURSING_GLSL);
+    made.onBeforeCompile = (shader, renderer) => {
+      base.call(made, shader, renderer);
+      shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `${glsl}\n#include <roughnessmap_fragment>`);
+    };
+    made.customProgramCacheKey = () => `${baseKey}|coursing-${pattern}`;
+    coursed.set(key, material = made);
+  }
+  return material;
+}
+
+/** Split-face concrete block in running bond, as on the Fleet halls. */
+export const blockwork = (color: number) => coursing(color, { w: 0.4, h: 0.2, joint: 0.006, tone: 0.2, line: 0.3, bond: true });
+/** Large cladding panels with open joints. */
+export const panelling = (color: number, w: number, h: number) => coursing(color, { w, h, joint: 0.012, tone: 0.05, line: 0.45 });
+
 /** Window glass. The shared sky map reads brown on shaded walls, and the full night glow
  * tints it brown by day, so both are held back here. */
 function windowGlass(m: DistrictMaterials, color: number) {
