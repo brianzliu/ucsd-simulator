@@ -1,5 +1,5 @@
 import type { FacadeContext, FacadeResult, PlanPoint } from '../facadeKit';
-import { box, Build, footprint, offsetRing, rect, type Ring } from '../health/kit';
+import { box, Build, footprint, type Ring } from '../health/kit';
 import { block, canopy, rail, tones } from './kit';
 
 /** Central Utilities: the 1960s boiler hall, its low plant decks, stacks and roof ducts. */
@@ -99,55 +99,5 @@ export function recGym(context: FacadeContext): FacadeResult {
   canopy(b, p.concreteDark, [[-368, 473.8], [-356.4, 473.8], [-356.4, 476.8], [-368, 476.8]], g + 3.1, 0.3, [[-367.4, 474.2], [-357, 474.2]], p.concretePale);
   b.sign('RECREATION GYM', b.face(hall, -334, 474.4), 15, 13.6, 0.8, '#3c4043', 0.56);
   rail(b, p.rail, b.run([-374.6, 495], [-374.6, 478]), b.ground(-374.6, 487));
-  return b.done();
-}
-
-/** Hipped roof block over a rectangle: a ridge along its longer side. */
-function hip(b: Build, x: number, z: number, w: number, d: number, yaw: number, eave: number, ridge: number, ends = true) {
-  const p = b.p, long = w > d, run = Math.min(w, d) / 2 - 0.05, inset = ends ? run : 0.1;
-  const top = long ? rect(x, z, w - inset * 2, 0.1, yaw) : rect(x, z, 0.1, d - inset * 2, yaw);
-  b.skirt(p.shingle, rect(x, z, w, d, yaw), top, eave, ridge);
-}
-
-/** 409 University Center: brown shingle hips and exposed timber corner frames. */
-export function university409(context: FacadeContext): FacadeResult {
-  const b = new Build(context), p = b.p, t = tones(b), yaw = 0.16;
-  const main: Ring = [[249.4, 219], [287, 212.8], [290.4, 234.6], [255.2, 240.4]], south: Ring = [[258.6, 241], [284.6, 236.8], [287, 252.6], [261.2, 256.8]];
-  const g = b.ground(268, 214);
-  for (const [ring, near] of [[main, undefined], [south, [[274, 254.7], [285.8, 244.7], [260, 249]]]] as ReadonlyArray<readonly [Ring, Ring | undefined]>) {
-    block(b, t.timberDark, ring, -0.5, { rows: [[g + 0.9, g + 3]], near, bay: 3.2, pier: 1, lites: 2, coping: t.timberDark, roof: p.shingle });
-  }
-  hip(b, 255.6, 227.6, 13.4, 26, yaw, -0.6, 2.5);
-  hip(b, 283.6, 223, 13.4, 26, yaw, -0.6, 2.5);
-  hip(b, 269.6, 224.6, 24, 11, yaw, 0.2, 2.3, false);
-  hip(b, 272.8, 247, 29, 16.6, yaw, -0.6, 2.8);
-  b.plant(p.unit, rect(270.8, 234.4, 11, 4.4, yaw), -0.6, 0.9);
-  for (const [x, z] of [[252, 222], [285, 217], [257, 237], [287.6, 231], [265, 246], [280, 243]] as const) b.box(p.shingle, x, z, 0.4, 2.2, 1.6, 1.6, yaw);
-  // Open timber porch frames at the corners.
-  for (const [x, z] of [[248.6, 217.6], [262.6, 214.4], [274.6, 212.4], [288, 210.8], [291.8, 235.4], [253.4, 242.6], [259.6, 257.8], [288.4, 253.4]] as const) {
-    const y = b.ground(x, z), size = 1.7;
-    for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) b.box(t.timberDark, x + sx * size / 2, z + sz * size / 2, y - 0.5, -0.4, 0.24, 0.24, yaw);
-    b.box(t.timberDark, x, z, -0.7, -0.4, size + 0.6, size + 0.6, yaw);
-    b.collide(x, z, y, -0.4, size, size, yaw);
-  }
-  const north = b.face(main, 268, 216);
-  b.doors(north, north.length * 0.5, g, 2.4, 2.5, 0.26);
-  b.sign('409 UNIVERSITY CENTER', north, north.length * 0.5, g + 3.35, 0.36, '#e8dcc6', 0.3);
-  return b.done();
-}
-
-/** 965 University Center: a flat white pavilion with two shingled pyramid lanterns. */
-export function university965(context: FacadeContext): FacadeResult {
-  const b = new Build(context), p = b.p, yaw = 0.12;
-  const ring: Ring = [[263, 427.6], [281, 424.8], [280.4, 417.4], [295.6, 414.8], [298, 435.6], [284.6, 437.4], [284, 435], [264, 437.6]];
-  const g = b.ground(272, 440);
-  block(b, p.plaster, ring, -3.1, { rows: [[g + 0.9, g + 2.5]], bay: 3, pier: 1.3, lites: 2, roof: p.roofWhite });
-  const eave = offsetRing(ring, 0.9);
-  b.prism(p.roofWhite, p.white, eave, -3.35, -3.05);
-  b.skirt(p.shingle, rect(288.6, 430.4, 8, 8, yaw), rect(288.6, 430.4, 0.3, 0.3, yaw), -3, -0.4);
-  b.skirt(p.shingle, rect(269.4, 433, 4.2, 4.2, yaw), rect(269.4, 433, 0.2, 0.2, yaw), -3, -1.3);
-  const south = b.face(ring, 291, 436.5);
-  b.doors(south, south.length / 2, b.ground(...b.at(south, south.length / 2, 1.4)), 2.4, 2.4, 0.26);
-  b.sign('965', south, 2, -4, 0.6, '#46494b', 0.3);
   return b.done();
 }

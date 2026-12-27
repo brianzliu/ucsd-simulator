@@ -8,7 +8,8 @@ import { cheCafe, ritaAtkinson } from './theatre/homes';
 import { theatreLandscape } from './theatre/landscape';
 import { potiker } from './theatre/potiker';
 import { extendedStudies } from './theatre/extended';
-import { centralUtilities, recGym, satellitePlant, storageTank, switchingStation, towersNorth, towersSouth, university409, university965 } from './theatre/support';
+import { centralUtilities, recGym, satellitePlant, storageTank, switchingStation, towersNorth, towersSouth } from './theatre/support';
+import { university409, university965 } from './theatre/universityCenter';
 import { weiss } from './theatre/weiss';
 
 /** Runs each builder, then folds its small meshes together. */
