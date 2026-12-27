@@ -1,6 +1,7 @@
 import type { FacadeContext, FacadeResult, PlanPoint } from '../facadeKit';
 import { Build, offsetRing } from '../health/kit';
 import { block, tones } from './kit';
+import { downlights } from './parts';
 
 const A: PlanPoint = [-292.5, 1071], B: PlanPoint = [-275, 1090], C: PlanPoint = [-289.5, 1108.5], D: PlanPoint = [-311, 1087];
 const FRONT: PlanPoint[] = [[-313, 1074], [-296, 1065], [-292.3, 1060]];
@@ -49,6 +50,16 @@ export function potiker(context: FacadeContext): FacadeResult {
     const level = (x: number, z: number) => strip.findIndex((q) => q[0] === x && q[1] === z) % 3 === 0 ? crest(s) : crest(r);
     b.sheet(t.fascia, strip, 0.42, level);
     b.sheet(t.sandSoffit, strip, 0.07, (x, z) => level(x, z) - 0.42);
+  }
+
+  downlights(b, t.downlight, [[-311, 1076], [-307.6, 1074.4], [-304, 1070.4], [-300.6, 1068], [-297, 1066.8], [-294.6, 1063.6], [-306.4, 1077.6], [-301.6, 1074.6], [-297.4, 1070.6]], (x, z) => crestAt(x, z) - 0.5, 0.18);
+  // Posters inside the café glass: plain colour shapes in place of show art.
+  const bay = b.run(glass[4], glass[3]), inks = [t.gold, t.crimson, t.navy, t.mainGreen, t.orange, t.signLime];
+  for (let k = 0; k < 4; k++) for (let row = 0; row < 2; row++) {
+    const u = 2.2 + k * 1.75, foot = y + 0.75 + row * 1.75, i = k * 2 + row;
+    b.on(row === k % 2 ? p.white : t.plasterPale, bay, u, u + 0.95, foot, foot + 1.4, 0.21, 0.02);
+    b.on(inks[i % 6], bay, u + 0.12, u + 0.5 + (i % 3) * 0.12, foot + 0.3, foot + 0.9 + (i % 2) * 0.3, 0.225, 0.02);
+    b.on(inks[(i + 3) % 6], bay, u + 0.12, u + 0.83, foot + 0.12, foot + 0.2, 0.225, 0.02);
   }
 
   // Box office: mustard stucco over grey block, ticket window under a shelf canopy.
