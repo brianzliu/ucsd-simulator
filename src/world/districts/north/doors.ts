@@ -38,7 +38,7 @@ const SURVEY: Record<string, Survey> = {
   osm_erc_laundry_south_31842197: { height: 3.7, stories: 1, door: [-512, -390.5, N] },
   osm_bldg_31841387: { name: 'School of Global Policy and Strategy', height: 11.5, stories: 3 },
   osm_bldg_31840140: { name: 'Robinson Building Complex', height: 6.5, stories: 2 },
-  osm_robinson_auditorium_31808835: { height: 5.3, stories: 1, door: [-301.7, -333.7, S] },
+  osm_robinson_auditorium_31808835: { height: 5.3, stories: 1, door: [-311.5, -337.5, -Math.PI / 4] },
   osm_institute_of_the_americas_31817981: { height: 9.8, stories: 3, door: [-327.8, -459, W] },
   osm_gildred_latin_american_studies_31817670: { height: 6.9, stories: 2, door: [-347, -475.9, S] },
   osm_copley_international_conference_cent_31819984: { height: 6.9, stories: 2, door: [-347, -442.4, N] },

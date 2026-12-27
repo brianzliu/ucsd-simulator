@@ -98,6 +98,8 @@ const PATTERNS = {
   paving: { along: 1.8, up: 1.8, joint: 0.022, dark: 0.22, vary: 0.05 },
   seam: { along: 0.45, up: 0, joint: 0.05, dark: 0.22, vary: 0.03 },
   shingle: { along: 0.17, up: 0.19, joint: 0.014, dark: 0.3, vary: 0.24, bond: true },
+  ashlar: { along: 0.8, up: 0.4, joint: 0.014, dark: 0.16, vary: 0.13, bond: true },
+  smallTile: { along: 0.4, up: 0.4, joint: 0.014, dark: 0.14, vary: 0.02 },
   tile: { along: 0.26, up: 0.36, joint: 0.06, dark: 0.34, vary: 0.18 },
 } satisfies Record<string, Pattern>;
 export type PatternKind = keyof typeof PATTERNS;

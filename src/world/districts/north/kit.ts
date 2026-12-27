@@ -37,7 +37,9 @@ export interface Cell {
   head?: number;
   cols?: number;
   rows?: number;
-  kind?: 'window' | 'balcony' | 'door' | 'open' | 'louvre';
+  kind?: 'window' | 'balcony' | 'door' | 'open' | 'louvre' | 'office';
+  /** Coloured panel under the sill, down to this height over the floor. */
+  apron?: number;
   /** Ribbon glazing: stretches or shrinks so the wall is filled end to end. */
   flex?: boolean;
   /** Slatted aluminium sunshade over the head. */
@@ -50,6 +52,7 @@ export interface WallLook {
   glass: THREE.Material;
   dark: THREE.Material;
   metal: THREE.Material;
+  louvre?: THREE.Material;
   roof: THREE.Material;
   cells: Record<string, Cell>;
   /** Drawn on each storey line: offsets from the floor, height, proud distance. */
@@ -115,6 +118,18 @@ export function fitCell(s: Site, look: WallLook, e: FacadeEdge, cell: Cell, u0: 
   if (kind === 'louvre') {
     s.onEdge(look.dark, e, u0, u1, y0, y1, -0.25, 0.05);
     for (let y = y0 + 0.08; y < y1; y += 0.17) s.onEdge(look.metal, e, u0, u1, y, y + 0.09, -0.2, 0.12);
+    return;
+  }
+  if (kind === 'office') {
+    // Ribbon of square lights, each between two louvred panels.
+    const n = Math.max(1, Math.round((u1 - u0) / 3.1)), w = (u1 - u0) / n;
+    s.onEdge(look.frame, e, u0, u1, y0, y1, -0.3, 0.06);
+    for (let i = 0; i < n; i++) {
+      const c = u0 + w * (i + 0.5), half = w * 0.27;
+      s.onEdge(look.glass, e, c - half, c + half, y0 + 0.05, y1 - 0.38, -0.24, 0.04);
+      s.onEdge(look.dark, e, c - half, c + half, y1 - 0.29, y1 - 0.09, -0.24, 0.02);
+      for (const side of [-1, 1]) s.onEdge(look.louvre ?? look.dark, e, c + side * (half + 0.3) - 0.23, c + side * (half + 0.3) + 0.23, y0 + 0.02, y1 - 0.34, -0.24, 0.07);
+    }
     return;
   }
   const back = -0.24, cols = cell.cols ?? 1, rows = cell.rows ?? 1, bar = 0.06;
