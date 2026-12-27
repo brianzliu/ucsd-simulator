@@ -1,12 +1,14 @@
 import type { FacadeContext } from './facadeKit';
 import type { DistrictModule } from './index';
-import { wagnerDance, forum, shank } from './theatre/forum';
+import { wagnerDance } from './theatre/dance';
+import { forum, shank } from './theatre/forum';
 import { azad, pavilion, podemos, pulse, sankofa, survivance } from './theatre/eighth';
 import { compact } from './theatre/compact';
 import { cheCafe, ritaAtkinson } from './theatre/homes';
 import { theatreLandscape } from './theatre/landscape';
 import { potiker } from './theatre/potiker';
-import { centralUtilities, extendedStudies, recGym, satellitePlant, storageTank, switchingStation, towersNorth, towersSouth, university409, university965 } from './theatre/support';
+import { extendedStudies } from './theatre/extended';
+import { centralUtilities, recGym, satellitePlant, storageTank, switchingStation, towersNorth, towersSouth, university409, university965 } from './theatre/support';
 import { weiss } from './theatre/weiss';
 
 /** Runs each builder, then folds its small meshes together. */

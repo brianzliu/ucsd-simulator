@@ -8,19 +8,20 @@ function apartments(b: Build, ring: Ring, y0: number, top: number, lime: Ring, b
   const p = b.p, floors = Math.round((top - y0 - 0.8) / 3.05), storey = (top - 0.8 - y0) / floors;
   const pick = (points: Ring) => new Set(points.map(([x, z]) => b.face(ring, x, z).index));
   const [green, glazed, skip] = [pick(lime), pick(bays), pick(hidden)];
-  b.body(p.glassBlue, ring, top - 0.5, { foot: y0 - 0.4, roof: p.roofWhite });
+  b.body(p.glassDark, ring, top - 0.5, { foot: y0 - 0.4, roof: p.roofWhite });
   for (const e of b.edges(ring)) {
     if (skip.has(e.index)) continue;
-    const wall = green.has(e.index) ? tones(b).limeWall : p.plaster;
+    const wall = green.has(e.index) ? tones(b).limeWall : tones(b).white;
     b.clad(wall, e, top - 0.8, top, 0, e.length, 0.24);
     if (glazed.has(e.index)) {
-      for (let f = 0; f <= floors; f++) b.clad(p.plaster, e, y0 + f * storey - 0.4, y0 + f * storey + 0.15, 0, e.length, 0.24);
+      for (let f = 0; f <= floors; f++) b.clad(tones(b).white, e, y0 + f * storey - 0.4, y0 + f * storey + 0.15, 0, e.length, 0.24);
       b.uprights(p.white, e, y0, top - 0.8, 1.4, 0.09, 0.18);
     } else for (let f = 0; f < floors; f++) {
       const y = y0 + f * storey, inset = Math.min(e.length * 0.2, 1.2 + (f % 2) * 1.1), sill = y + (f % 3 === 1 ? 0.15 : 0.85);
       if (e.length < 5 || green.has(e.index)) { b.clad(wall, e, y - (f ? 0 : 0.4), y + storey, 0, e.length, 0.24); continue; }
-      b.openings(wall, e, y - (f ? 0 : 0.4), y + storey, { rows: [[sill, y + 2.6]], bay: 5.1, pier: 2.3, end: inset, lites: 3, frame: p.white, depth: 0.24 });
-      b.clad(p.concretePale, e, y + storey - 0.04, y + storey, 0, e.length, 0.26);
+      b.openings(wall, e, y - (f ? 0 : 0.4), y + storey, { rows: [[sill, y + 2.6]], bay: 4.3, pier: 1.7, end: inset, lites: 2, frame: p.white, depth: 0.24 });
+      b.clad(p.rail, e, y + storey - 0.02, y + storey + 0.01, 0, e.length, 0.25);
+      if (f % 2 === 0) b.on(p.white, e, inset, e.length - inset, (sill + y + 2.6) / 2 - 0.03, (sill + y + 2.6) / 2 + 0.03, 0.02, 0.1);
     }
   }
 }
@@ -56,16 +57,22 @@ export function ritaAtkinson(context: FacadeContext): FacadeResult {
   const podium: Ring = [[213.8, 916.4], [230.8, 916.4], [230.8, 942], [213.8, 942]];
   block(b, p.concretePale, podium, -4.4, { rows: [[-9.6, -5.6]], near: [[230.8, 930], [213.8, 930]], bay: 3.4, pier: 0.7, lites: 2, end: 2.4, roof: t.lawnRoof });
   const front = b.face(podium, 222, 916.4);
-  b.sign('RITA ATKINSON', front, 9.4, -5.7, 0.95, '#6e6c68', 0.3, '600 90px Arial, sans-serif');
-  b.sign('RESIDENCES', front, 9.4, -6.8, 0.95, '#6e6c68', 0.3, '600 90px Arial, sans-serif');
+  b.sign('RITA ATKINSON', front, 9.4, -5.3, 0.8, '#6e6c68', 0.3, '600 90px Arial, sans-serif');
+  b.sign('RESIDENCES', front, 9.4, -6.2, 0.8, '#6e6c68', 0.3, '600 90px Arial, sans-serif');
   b.doors(front, 3, mall, 2.6, 2.6, 0.26);
   for (const e of [b.run([213.8, 942], [213.8, 916.4]), b.run([230.8, 916.4], [230.8, 942])]) rail(b, p.rail, e, -4.4, -0.2, 0, e.length);
+  rail(b, p.rail, front, -4.4, -0.2, 0, front.length);
   // Lime and glass entry pavilion in the courtyard.
   const lobby: Ring = [[230.6, 960], [234.2, 960], [234.2, 968], [230.6, 968]];
   block(b, t.limeWall, lobby, b.ground(236, 970) + 6.4, { rows: [[b.ground(236, 970) + 0.4, b.ground(236, 970) + 5.6]], bay: 2.2, pier: 0.35, lites: 2, glass: p.glassPale });
   for (const [x, z] of [[231.6, 973], [231.6, 979], [213.8, 960], [213.8, 968], [213.8, 976]] as const) b.cylinder(p.concretePale, x, z, b.ground(x, z) - 0.6, -7.5, 0.35);
   // Corner balcony slabs beside the prows.
   for (let i = 0; i < 6; i++) b.box(p.concretePale, 219.8, 926.6, -4 + i * 3, -3.8 + i * 3, 2.6, 1.8);
+  for (let i = 0; i < 6; i++) for (const up of [0.35, 0.7, 1.05]) { const y = -3.8 + i * 3 + up; b.box(p.rail, 219.8, 925.75, y, y + 0.05, 2.6, 0.05); b.box(p.rail, 218.55, 926.6, y, y + 0.05, 0.05, 1.75); }
+  // Bollard lights and planter walls on the way in.
+  for (let i = 0; i < 6; i++) { const [x, z] = [233.6 + i * 0.35, 920 + i * 6], y = b.ground(x, z); b.cylinder(p.concretePale, x, z, y - 0.2, y + 0.85, 0.13, 0.13, 10); b.cylinder(t.downlight, x, z, y + 0.85, y + 0.98, 0.13, 0.1, 10); b.collide(x, z, y, y + 0.95, 0.3, 0.3); }
+  // Extracts and hatches on the long roofs.
+  for (const [x, z, y] of [[217.6, 950, 12], [226, 964, 12], [217.8, 971, 12], [196, 991, 12], [206, 991, 12], [222, 992, 12], [261, 922, 6.4], [263, 934, 6.4], [264, 957, 6.4], [248, 957, 6.4], [238, 956, 6.4]] as const) b.box(p.unit, x, z, y, y + 1.1, 1.7, 1.3);
   return b.done();
 }
 

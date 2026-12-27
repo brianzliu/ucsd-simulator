@@ -2,47 +2,6 @@ import type { FacadeContext, FacadeResult, PlanPoint } from '../facadeKit';
 import { box, Build, footprint, offsetRing, rect, type Ring } from '../health/kit';
 import { block, canopy, rail, tones } from './kit';
 
-/** Extended Studies: stone-framed glass volumes stacked over a louvred parking podium. */
-export function extendedStudies(context: FacadeContext): FacadeResult {
-  const b = new Build(context), p = b.p;
-  const base: Ring = [[277.6, 1073.8], [336.4, 1076], [334.6, 1120.8], [276.6, 1119]], deck = -22.6;
-  b.body(p.charcoal, base, deck);
-  for (const e of b.edges(base)) {
-    const low = Math.min(b.ground(...e.a), b.ground(...e.b)) - 0.6;
-    b.courses(p.slate, e, low, deck, 0.42, 0.24, 0.16, 0.06);
-    b.uprights(p.slate, e, low, deck + 0.2, 4.2, 0.2, 0.3, 0.04);
-  }
-  const volumes = [
-    { ring: [[278.4, 1074.6], [335.2, 1076.8], [333.8, 1119.6], [278, 1117.8]] as Ring, y0: deck, top: -10.1, floors: 3 },
-    { ring: [[280.2, 1076.6], [335.8, 1078.8], [334, 1120.2], [279.2, 1118]] as Ring, y0: -10.1, top: -1.2, floors: 2 },
-  ];
-  for (const { ring, y0, top, floors } of volumes) {
-    b.body(p.glassGreen, ring, top - 0.5, { foot: y0, roof: p.roofWhite });
-    const north = b.face(ring, 306, 1076), east = b.face(ring, 335, 1098), storey = (top - y0) / floors;
-    for (const e of b.edges(ring)) {
-      b.clad(p.limestone, e, y0 - 0.1, y0 + 0.75, 0, e.length, 0.7);
-      b.clad(p.limestone, e, top - 0.8, top, 0, e.length, 0.7);
-      if (e.index === north.index) {
-        // Curtain wall between stone cheeks, with a dark recessed bay at the corner.
-        for (const [a, c] of [[0, 1], [e.length * 0.72, e.length * 0.72 + 0.8], [e.length - 1, e.length]] as const) b.clad(p.limestone, e, y0, top, a, c, 0.7);
-        b.uprights(p.frame, e, y0 + 0.75, top - 0.8, 1.6, 0.07, 0.16, 0, 1, e.length * 0.72);
-        for (let i = 1; i < floors; i++) b.on(p.glassPale, e, 1, e.length * 0.72, y0 + i * storey - 0.5, y0 + i * storey + 0.5, 0, 0.08);
-        b.on(p.charcoal, e, e.length * 0.72 + 0.8, e.length - 1, y0 + 0.75, top - 0.8, 0, 0.1);
-        b.uprights(p.dark, e, y0 + 0.75, top - 0.8, 0.8, 0.09, 0.3, 0.1, e.length * 0.72 + 0.8, e.length - 1);
-      } else {
-        const rows = Array.from({ length: floors }, (_, i): [number, number] => [y0 + i * storey + 0.75, y0 + (i + 1) * storey - 0.55]);
-        b.openings(p.limestone, e, y0 + 0.7, top - 0.75, { rows, bay: e.index === east.index ? 2.4 : 3, pier: e.index === east.index ? 1.35 : 1.7, end: 2, depth: 0.5, lites: 1 });
-      }
-    }
-  }
-  b.plant(p.panel, [[283.6, 1090.4], [320.6, 1091.6], [320.2, 1101.4], [283.2, 1100.2]], -1.7, 2.7);
-  const north = b.face(base, 306, 1075), g = b.ground(284, 1072);
-  b.doors(north, north.length - 6, g, 3.4, 2.6, 0.3);
-  b.sign('UC San Diego', north, 12, deck - 2.4, 1.7, '#f2f2ee', 0.34, '600 90px Georgia, serif');
-  b.sign('EXTENDED STUDIES', north, north.length - 6, g + 3.5, 0.5, '#f2f2ee', 0.34);
-  return b.done();
-}
-
 /** Central Utilities: the 1960s boiler hall, its low plant decks, stacks and roof ducts. */
 export function centralUtilities(context: FacadeContext): FacadeResult {
   const b = new Build(context), p = b.p;

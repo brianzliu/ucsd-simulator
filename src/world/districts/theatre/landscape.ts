@@ -9,9 +9,10 @@ import type { DistrictLandscape } from '../index';
 import { plantExpansion } from './homes';
 import { along, canopy, rail, tones } from './kit';
 import { compact } from './compact';
-import { AREAS, PLANTERS, theatreBeds, type Ground } from './planting';
+import { boxLamp } from './parts';
+import { AREAS, PLANTERS, SAPLINGS, theatreBeds, type Ground } from './planting';
 
-const LIFT: Record<Ground, number> = { tile: 0.12, aggregate: 0.12, concrete: 0.16, asphalt: 0.2, gravel: 0.16, lawn: 0.19, turf: 0.2, mulch: 0.1, bed: 0.22 };
+const LIFT: Record<Ground, number> = { tile: 0.12, aggregate: 0.12, concrete: 0.16, asphalt: 0.2, gravel: 0.16, lawn: 0.19, turf: 0.2, mulch: 0.1, bed: 0.22, litter: 0.1 };
 
 /** Ground sheet that follows the terrain. Every long edge is halved, so neighbouring triangles share points. */
 function sheet(ring: Ring, lift: number, step = 2): THREE.BufferGeometry {
@@ -39,11 +40,12 @@ export function theatreLandscape(_textures: unknown, materials: DistrictMaterial
   const bark = makeSurfaceProcedural(new THREE.MeshStandardMaterial({ color: 0x7d5d47, roughness: 1 }), 'mulch');
   const surface: Record<Ground, THREE.Material> = {
     tile: t.tilePale, concrete: t.blockPale, lawn, turf: t.turf, gravel: t.gravel, bed: bark, mulch: bark, aggregate: t.aggregate, asphalt: t.asphalt,
+    litter: makeSurfaceProcedural(new THREE.MeshStandardMaterial({ color: 0x94705a, roughness: 1 }), 'mulch'),
   };
   const sheets = new Map<THREE.Material, THREE.BufferGeometry[]>();
   for (const { kind, ring } of AREAS) {
     const material = surface[kind];
-    sheets.set(material, [...sheets.get(material) ?? [], sheet(ring, LIFT[kind], kind === 'tile' || kind === 'bed' ? 1.1 : 2)]);
+    sheets.set(material, [...sheets.get(material) ?? [], sheet(ring, LIFT[kind], kind === 'tile' || kind === 'bed' ? 1.1 : kind === 'litter' ? 3 : 2)]);
   }
   for (const { x, y, z, kind, spread } of theatreBeds()) if (kind === 'boulder') b.cylinder(t.boulder, x, z, y - 0.3, y + 0.55 * spread, 0.75 * spread, 0.35 * spread, 6);
   for (const [material, list] of sheets) batch.add(new THREE.Mesh(mergeGeometries(list), material));
@@ -51,6 +53,7 @@ export function theatreLandscape(_textures: unknown, materials: DistrictMaterial
   market(b);
   theatrePlaza(b);
   grove(b);
+  theatreFurniture(b);
   plantExpansion(b);
   b.done();
   const group = batch.finish();
@@ -155,7 +158,7 @@ function theatrePlaza(b: Build) {
   sign(b, -262, 966.4, Math.PI, ['THEATRE DISTRICT'], 'UC SAN DIEGO THEATRE & DANCE  |  LA JOLLA PLAYHOUSE', 4.6);
   // Curved seat walls around the lawn and the palm garden.
   const arc = (cx: number, cz: number, r: number, a0: number, a1: number, n: number): PlanPoint[] => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * r, cz + Math.sin(a) * r]; });
-  for (const line of [arc(-362, 1075, 11.4, 1.2, 2.9, 8), arc(-232.4, 1077, 7.4, -1.2, 1.4, 7)]) {
+  for (const line of [[[-370.4, 1091.5], [-369, 1088], [-366, 1085], [-361, 1082.4], [-355.5, 1081.2]] as PlanPoint[], arc(-232.4, 1077, 7.4, -1.2, 1.4, 7)]) {
     along(line, 2.2, (x, z, yaw, _i, length) => { const g = b.ground(x, z); b.mass(p.concretePale, x, z, g - 0.5, g + 0.5, length + 0.15, 0.45, yaw, true); });
   }
   for (const [x, z] of [[-235.4, 1075.4], [-232.4, 1078.8]] as const) { const g = b.ground(x, z); b.cylinder(t.boulder, x, z, g - 0.2, g + 0.6, 0.9, 0.75, 10); b.collide(x, z, g, g + 0.6, 1.4, 1.4); }
@@ -182,5 +185,55 @@ function grove(b: Build) {
     b.label('PARK', x + Math.sin(0.6 + side) * 0.06, g + 1.34, z + Math.cos(0.6 + side) * 0.06, 0.6 + side, 0.14, '#2c3335');
   }
   for (const [lx, lz] of [[-352, 1012.6], [-345, 1019.6], [-337.4, 1027], [-330, 1034], [-322, 1041.6]] as const) { const y = b.ground(lx, lz); b.cylinder(p.concretePale, lx, lz, y - 0.1, y + 0.22, 0.2, 0.2, 10); b.cylinder(p.dark, lx, lz, y + 0.22, y + 0.6, 0.19, 0.15, 10); }
-  for (const [lx, lz, yaw] of [[-346, 1038, 0.3], [-352, 1047, 1.1], [-331, 1056.6, -0.4]] as const) { const y = b.ground(lx, lz); b.mass(t.timberDark, lx, lz, y - 0.1, y + 0.45, 2.2, 0.45, yaw, true); }
+  for (const [lx, lz, yaw] of [[-347, 1034.6, 0.3], [-350.6, 1044.8, 1.1], [-331, 1054.8, -0.4]] as const) { const y = b.ground(lx, lz); b.mass(t.timberDark, lx, lz, y - 0.1, y + 0.45, 2.2, 0.45, yaw, true); }
+}
+
+/** Lamps, seats, wayfinding and the terrace furniture between the theatres. */
+function theatreFurniture(b: Build) {
+  const p = b.p, t = tones(b);
+  for (const [x, z, yaw, heads] of [
+    [-371.4, 1042.6, 2.8, 1], [-353.6, 1052.6, 0.5, 2], [-333, 1062, 0.4, 1], [-358.4, 1070, 1.6, 1], [-342.4, 1084.8, -0.5, 1], [-321.4, 1081.8, -2.6, 1], [-338.4, 1036, 0.4, 1],
+    [-252.2, 1050.6, 2.4, 2], [-271, 1046.2, 2.9, 1], [-241, 998.6, 0.7, 1], [-226.8, 1006.8, 1.6, 1], [-283.4, 1048.6, -2, 2], [-297.6, 1050.8, 0.8, 1],
+  ] as const) boxLamp(b, t.steelBlack, t.downlight, x, z, yaw, heads);
+  // Split granite blocks beside the dance building's walk.
+  for (const [x, z, yaw] of [[-228.4, 995.4, 0.7], [-226.2, 991.6, 0.2], [-231.6, 993.8, 1.2], [-227.6, 999.6, -0.3], [-229.8, 1005.6, 0.5], [-233, 1003, 1]] as const) { const g = b.ground(x, z); b.mass(t.boulder, x, z, g - 0.2, g + 0.46, 1.5, 0.65, yaw, true); }
+  // Stakes and ties of the young gums.
+  for (const [x, z] of SAPLINGS) {
+    const g = b.ground(x, z);
+    for (const s of [-0.38, 0.38]) b.cylinder(t.timber, x + s, z + s * 0.2, g - 0.2, g + 1.75, 0.035, 0.035, 6);
+    for (const y of [0.8, 1.45]) b.box(t.mainGreen, x, z, g + y, g + y + 0.03, 0.78, 0.03, -0.2);
+  }
+  // Benches by the plaza and along the walk.
+  for (const [x, z, yaw] of [[-343.4, 1052.2, 0.46], [-362.8, 1047.4, 0.4], [-317.4, 1058.8, 1.9], [-353.4, 1062, -1.5]] as const) {
+    const g = b.ground(x, z) + 0.1, c = Math.cos(yaw), s = Math.sin(yaw);
+    for (const k of [-0.21, -0.07, 0.07, 0.21]) b.box(t.timber, x + s * k, z + c * k, g + 0.41, g + 0.46, 2, 0.11, yaw);
+    for (const k of [-0.75, 0.75]) b.box(t.steelBlack, x + c * k, z - s * k, g - 0.2, g + 0.41, 0.07, 0.42, yaw);
+    b.collide(x, z, g - 0.1, g + 0.46, 2, 0.5, yaw, true);
+  }
+  wayfinding(b, -321.6, 1067.6, -2.5);
+  screen(b, -312.4, 1068.6, -2.6);
+  // Weiss patio: three seat steps, two umbrellas and litter bins.
+  const g = b.ground(-356.6, 1094);
+  for (let i = 0; i < 3; i++) b.mass(p.concretePale, -358.1 + i * 0.95, 1095 + i * 0.2, g - 0.6, g + 1.05 - i * 0.33, 0.95, 5.4, -0.2, true);
+  umbrella(b, -353.8, 1099.6, t.mainGreen); umbrella(b, -352.2, 1103, t.mainGreen);
+  for (const [x, z] of [[-350.3, 1096.4], [-349.9, 1097.3], [-303.8, 1050.4]] as const) { const y = b.ground(x, z); b.cylinder(t.whiteWarm, x, z, y, y + 0.95, 0.3, 0.32, 12); b.cylinder(p.dark, x, z, y + 0.95, y + 1, 0.2, 0.2, 10); b.collide(x, z, y, y + 1, 0.6, 0.6); }
+  // Café terrace behind the Jacobs Center.
+  for (const [x, z] of [[-255.4, 1101.6], [-252.4, 1105.8]] as const) umbrella(b, x, z, t.dance);
+}
+
+/** Lime guide post with arrows to the houses. */
+function wayfinding(b: Build, x: number, z: number, yaw: number) {
+  const t = tones(b), g = b.ground(x, z), s = Math.sin(yaw), c = Math.cos(yaw);
+  b.mass(t.maroon, x, z, g - 0.4, g + 2.5, 0.95, 0.24, yaw);
+  b.box(t.signLime, x, z, g + 2.1, g + 2.55, 0.99, 0.28, yaw);
+  for (const side of [1, -1]) ['WEISS THEATRE', 'WEISS FORUM', 'POTIKER THEATRE', 'SHANK THEATRE', 'DANCE BUILDING', 'BOX OFFICE'].forEach((text, i) =>
+    b.label(text, x + s * 0.13 * side, g + 1.86 - i * 0.2, z + c * 0.13 * side, yaw + (side < 0 ? Math.PI : 0), 0.1, '#e9e6d6', '600 88px Arial, sans-serif'));
+}
+
+/** Free-standing poster screen, showing plain colour shapes in place of show art. */
+function screen(b: Build, x: number, z: number, yaw: number) {
+  const t = tones(b), g = b.ground(x, z), s = Math.sin(yaw), c = Math.cos(yaw);
+  b.mass(t.steelBlack, x, z, g - 0.3, g + 2.3, 1.15, 0.3, yaw);
+  const put = (mat: THREE.Material, u: number, y0: number, y1: number, w: number, out: number) => { for (const side of [1, -1]) b.box(mat, x + c * u + s * out * side, z - s * u + c * out * side, g + y0, g + y1, w, 0.02, yaw); };
+  put(t.wovenShade, 0, 0.55, 2.15, 0.95, 0.155); put(t.crimson, -0.2, 0.7, 1.7, 0.3, 0.168); put(t.navy, 0.16, 0.7, 1.35, 0.34, 0.168); put(t.gold, 0.05, 1.8, 2, 0.6, 0.168);
 }

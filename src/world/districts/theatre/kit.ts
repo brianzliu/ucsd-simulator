@@ -1,50 +1,21 @@
-import * as THREE from 'three';
+import type * as THREE from 'three';
 import type { DistrictMaterials, FacadeEdge, PlanPoint } from '../facadeKit';
 import type { Build, Ring } from '../health/kit';
+import { groveMirror } from './mirror';
 
 const cache = new WeakMap<DistrictMaterials, ReturnType<typeof make>>();
 
-/** Sky, gums and mulch as seen in the Forum's mirrored wall: the shared street reflection has no trees. */
-function groveReflection() {
-  if (typeof document === 'undefined') return null; // map checks run in Node
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024; canvas.height = 512;
-  const g = canvas.getContext('2d')!, sky = g.createLinearGradient(0, 0, 0, 256);
-  sky.addColorStop(0, '#4f86c0'); sky.addColorStop(1, '#c9dcea');
-  g.fillStyle = sky; g.fillRect(0, 0, 1024, 256);
-  g.fillStyle = '#7a6247'; g.fillRect(0, 256, 1024, 256);
-  let s = 4021;
-  const next = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 5200; i++) {
-    // Dense understorey down to the horizon, thinning into separate crowns above it.
-    const x = next() * 1024, rise = Math.pow(next(), 1.7) * (58 + 34 * Math.sin(x * 0.043) + 22 * Math.sin(x * 0.121));
-    g.fillStyle = ['#3f4f30', '#58683f', '#6d7b4c', '#2f3b26', '#83895a'][Math.floor(next() * 5)];
-    g.beginPath(); g.ellipse(x, 260 - rise, 2 + next() * 5, 1.5 + next() * 3, next() * 3, 0, 7); g.fill();
-  }
-  for (let i = 0; i < 70; i++) {
-    const x = next() * 1024, w = 1.2 + next() * 4;
-    g.fillStyle = next() > 0.5 ? '#b9aa93' : '#8d7d68';
-    g.beginPath(); g.moveTo(x, 262 + w * 2); g.lineTo(x + w, 262 + w * 2); g.lineTo(x + w * 1.4 + 2, 185); g.lineTo(x + w * 0.9 + 2, 185); g.fill();
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.mapping = THREE.EquirectangularReflectionMapping;
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
-
 /** Colours read from the Theatre District, Eighth College and support building photographs. */
 function make(m: DistrictMaterials) {
-  /** Mirror panels: nearly pure reflection of the surroundings map. */
-  const mirror = m.glass(0xa9b5a4);
-  mirror.metalness = 1;
-  mirror.roughness = 0.04;
-  mirror.envMap = groveReflection();
-  mirror.envMapIntensity = 1.1;
   return {
-    limeWall: m.masonry(0xbccb62), lawnRoof: m.plain(0x7d9152, 1), mainGreen: m.plain(0x2f9a68, 0.5, 0.1), mirror, siding: m.plain(0xa58d8f, 0.75, 0.1), sidingDark: m.plain(0x7a686b, 0.85), sandSoffit: m.masonry(0xd9a878), fascia: m.plain(0x9a948b, 0.7),
+    mirror: groveMirror(),
+    precast: m.masonry(0xdccdc0), precastJoint: m.plain(0xf0ebe2, 0.8), redwood: m.plain(0xb58a62, 0.85), redwoodLine: m.plain(0x8a6547, 0.9), redwoodTrim: m.plain(0x8a6547, 0.85),
+    forum: m.masonry(0x9b949b), forumJoint: m.plain(0x6d676d, 0.9), bronzeFrame: m.plain(0x4a4541, 0.5, 0.35), balcony: m.plain(0x9a8a7a, 0.42, 0.5), steelBlack: m.plain(0x2c2927, 0.55, 0.35),
+    cube: m.masonry(0xb9bab7), danceJoint: m.plain(0x8d736e, 0.9), groove: m.plain(0x4c3d3b, 0.9), downlight: m.glass(0xf2ead6, 0xffe2ad), wovenShade: m.glass(0xcdb58c, 0xffcf8a),
+    limeWall: m.masonry(0xbccb62), lawnRoof: m.plain(0x7d9152, 1), mainGreen: m.plain(0x2f9a68, 0.5, 0.1), siding: m.plain(0xa58d8f, 0.75, 0.1), sidingDark: m.plain(0x7a686b, 0.85), sandSoffit: m.masonry(0xd9a878), fascia: m.plain(0x9a948b, 0.7),
     mustard: m.masonry(0xc9b469), block: m.masonry(0xc6c4c0), blockPale: m.masonry(0xf2ede2), post: m.plain(0xb08a35, 0.6), mauve: m.masonry(0xc9b0aa),
     plaster: m.masonry(0xc6c2bc), plasterPale: m.masonry(0xdad6ce), boards: m.plain(0xc98f60, 0.85),
-    dance: m.masonry(0xe2c6c0), zinc: m.plain(0x8d9698, 0.45, 0.45), rusted: m.plain(0xa89478, 0.4, 0.55), canopy: m.plain(0x2b2927, 0.6, 0.3),
+    dance: m.masonry(0xe3c2c2), zinc: m.plain(0x8d9698, 0.45, 0.45), rusted: m.plain(0xa89478, 0.4, 0.55), canopy: m.plain(0x2b2927, 0.6, 0.3),
     white: m.masonry(0xf9f8f4), whiteWarm: m.masonry(0xe2ddd2), joint: m.plain(0xb9b9b5, 0.8), bronze: m.masonry(0xb9b1a5), bronzeDark: m.plain(0x625d57, 0.6, 0.25),
     fin: m.plain(0xd2cbbf, 0.55, 0.2), gold: m.plain(0xd2a650, 0.65), amber: m.plain(0xcb8a50, 0.65), orange: m.plain(0xbf6c48, 0.65), crimson: m.plain(0xa85848, 0.65),
     darkRoof: m.masonry(0x5f656b), panel: m.plain(0x666d72, 0.6, 0.2), timber: m.plain(0xc89a5c, 0.7), timberDark: m.plain(0x8e6a45, 0.75),
