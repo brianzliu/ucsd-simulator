@@ -1,5 +1,5 @@
-import type { FacadeBuilder, PlanPoint } from '../facadeKit';
-import { box, Build, offsetRing, type Ring } from './kit';
+import type { FacadeBuilder } from '../facadeKit';
+import { box, Build, type Ring } from './kit';
 
 /** Medical Teaching Facility: a plain precast laboratory block linked to a low brick-clad teaching wing. */
 export const medicalTeaching: FacadeBuilder = (context) => {
@@ -76,29 +76,3 @@ export const researchServices: FacadeBuilder = (context) => {
   b.plant(p.unit, box(131, 142, 834, 884), 2.4, 3.2);
   return b.done();
 };
-
-/** Single-storey School of Medicine cottages: shingled skirt roofs rising to a flat plant well. */
-const COTTAGES: Record<string, { ring: Ring; eave: number; ridge: number; door: PlanPoint }> = {
-  osm_school_of_medicine_building_1_31844239: { ring: [[311.4, 658], [327.3, 657.6], [327.3, 663.5], [336.3, 663.5], [336.3, 685], [333.5, 693.3], [311.6, 693.3]], eave: -0.6, ridge: 2.8, door: [312.4, 675.6] },
-  osm_school_of_medicine_building_2_31816463: { ring: [[320.6, 627.8], [341.8, 627.5], [349.2, 634.2], [349.2, 642.5], [342.2, 649.4], [319.6, 649.6], [315, 641.4], [315, 632.2]], eave: -0.4, ridge: 2.9, door: [331, 648.6] },
-  osm_school_of_medicine_building_4_31818737: { ring: [[350.4, 659], [377.8, 660.2], [378, 676.5], [368.2, 676.5], [366, 689.6], [357.6, 690.2], [357.5, 703.5], [338.4, 703.7], [338.6, 689.8], [345.2, 685.8]], eave: -1, ridge: 2.4, door: [364, 660.5] },
-  osm_medical_genetics_31816878: { ring: box(356.8, 382.4, 628.5, 655), eave: -0.7, ridge: 2.7, door: [357.7, 641.7] },
-};
-
-const cottage: FacadeBuilder = (context) => {
-  const b = new Build(context), p = b.p, { ring, eave, ridge } = COTTAGES[context.spec.id];
-  const walls = offsetRing(ring, -0.9), foot = b.body(p.glassDark, walls, eave);
-  for (const e of b.edges(walls)) b.openings(p.sand, e, foot, eave, { rows: e.length > 5 ? [[eave - 2.2, eave - 0.75]] : [], bay: 3.4, pier: 1.5, end: 1.1, depth: 0.2 });
-  const eaves = offsetRing(ring, 0.2), mid = offsetRing(ring, -3.2), well = offsetRing(ring, -3.6);
-  b.skirt(p.shingle, eaves, mid, eave, ridge);
-  b.skirt(p.shingle, mid, well, ridge, ridge - 0.9);
-  b.prism(p.roofWhite, p.roofWhite, well, ridge - 1.1, ridge - 0.85);
-  for (const e of b.edges(eaves)) b.on(p.wood, e, 0, e.length, eave - 0.22, eave + 0.05, -0.1, 0.1);
-  const [x, z] = ring.reduce(([sx, sz], [px, pz]) => [sx + px / ring.length, sz + pz / ring.length], [0, 0]);
-  b.box(p.unit, x, z, ridge - 0.9, ridge + 0.5, 3.4, 2.4);
-  const door = b.face(walls, ...COTTAGES[context.spec.id].door), [dx, dz] = b.at(door, door.length / 2, 1);
-  b.doors(door, door.length / 2, b.ground(dx, dz), 1.9, 2.1, 0.22);
-  return b.done();
-};
-
-export const cottages = Object.fromEntries(Object.keys(COTTAGES).map((id) => [id, cottage]));
