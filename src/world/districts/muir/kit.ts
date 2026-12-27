@@ -57,7 +57,7 @@ export function boardMarked(
 
 /** Muir's glazing is dark bronze and sits deep in the wall, so it reflects less than a curtain wall. */
 function darkGlass(materials: DistrictMaterials) {
-  const glass = materials.glass(0x26333c, 0xa88a5c);
+  const glass = materials.glass(0x2a3a45, 0x9c9480);
   glass.envMapIntensity = 0.24; // the shared sky map reads brown on shaded walls
   glass.metalness = 0.1;
   return glass;

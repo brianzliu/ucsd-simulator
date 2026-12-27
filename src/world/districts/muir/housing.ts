@@ -230,20 +230,22 @@ export function tamarack(context: FacadeContext): FacadeResult {
     if (u0 < -459) stairs.box(p.glass, [u0 + 0.3, u1 - 0.3], [11.7, 14.2], [0, 0.05]);
   }
   stairs.box(p.smooth, [-459, -458.4], [10.6, 42.4], [0, 0.5]);
-  stairs.sign(['TAMARACK', 'APARTMENTS'], -453.45, 15.6, 0.34, 0.94);
+  stairs.sign(['TAMARACK', 'APARTMENTS'], -453.45, 16.4, 0.34, 0.94);
   // Lobby door under a slab on two broad posts, and the terrace in front with its low walls, tables and lounge chairs.
   const lobby = site.entrance('n', 308.8, -457, { width: 2.2, canopy: 0 });
   site.box(p.smooth, [-460.4, -453.2], [lobby + 2.95, lobby + 3.2], [303.6, 309]);
   site.box(p.frame, [-460.55, -453.05], [lobby + 3.2, lobby + 3.27], [303.45, 309]);
   for (const x of [-459.9, -454.2]) site.mass(p.smooth, [x - 0.45, x + 0.45], [lobby - 0.6, lobby + 2.95], [304, 304.8]);
   for (const z of [305.4, 307.4]) site.box(site.materials.glass(0xefe6d2, 0xffd08a), [-457.3, -456.7], [lobby + 2.9, lobby + 2.95], [z - 0.3, z + 0.3]);
+  site.box(site.materials.masonry(0xb7a493), [-461.2, -452.6], [lobby - 0.5, lobby + 0.05], [299.6, 308.8]);
+  site.block([-461.2, -452.6], [lobby - 0.5, lobby + 0.05], [299.6, 308.8], true);
   const y0 = sampleElevation(-463, 302), wood = site.materials.plain(0xb07a45, 0.8), lime = site.materials.plain(0x6f9a35, 0.85);
   const low = (x: Range, z: Range) => {
     site.mass(p.smooth, x, [y0 - 0.6, y0 + 0.5], z);
     site.box(site.materials.plain(0x4c3b2b, 1), [x[0] + 0.15, x[1] - 0.15], [y0 + 0.45, y0 + 0.53], [z[0] + 0.15, z[1] - 0.15]);
     hedge(site, x, z, y0 + 0.5);
   };
-  low([-467.4, -466.2], [300.4, 307.4]);
+  low([-466.5, -465.6], [300.4, 307.4]);
   low([-452.4, -448.4], [306.2, 307.4]);
   for (const [x, z] of [[-463.8, 301.6], [-463.4, 305.4]]) {
     site.box(wood, [x - 0.5, x + 0.5], [y0 + 0.7, y0 + 0.75], [z - 0.5, z + 0.5]);
