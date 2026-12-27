@@ -80,7 +80,13 @@ export function openStair(s: Site, tread: Mat, stringer: Mat, foot: Vec3, top: V
     const ox = -dz / run * side * (width / 2 + 0.04), oz = dx / run * side * (width / 2 + 0.04);
     s.beam(stringer, [foot[0] + ox, foot[1] - 0.05, foot[2] + oz], [top[0] + ox, top[1] - 0.05, top[2] + oz], 0.07, 0.3);
   }
-  s.ramp(foot, top, width);
+  // Thin pieces, so that one flight can pass under another.
+  const parts = Math.max(1, Math.ceil(rise / 0.3)), halfH = rise / parts / 2 + 0.08;
+  for (let i = 0; i < parts; i++) {
+    const t = (i + 0.5) / parts;
+    s.colliders.push({ id: `stair_${foot[0].toFixed(2)}_${foot[1].toFixed(2)}_${foot[2].toFixed(2)}_${i}`, cx: foot[0] + dx * t, cy: foot[1] + rise * t - halfH + OCEAN_Y, cz: foot[2] + dz * t,
+      halfW: width / 2, halfH, halfD: run / parts / 2 + 0.06, rotY: Math.atan2(dx, dz), walkableTop: true, rampSlopeZ: rise / run, tag: 'sio_stair' });
+  }
 }
 
 /** Half-cylinder wall light. */
