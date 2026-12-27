@@ -3,7 +3,7 @@ import { geoToWorld } from '../../projection';
 
 /** Entrances read from the photographs (or the modelled door), in world metres; beacons stand clear of the wall. */
 const DOORS: Record<string, readonly { x: number; z: number; yaw: number }[]> = {
-  solis_hall: [{ x: -209.3, z: 28, yaw: -Math.PI / 2 }],
+  solis_hall: [{ x: -209.3, z: 29.8, yaw: -Math.PI / 2 }],
   osm_student_services_center_31842124: [{ x: 163.3, z: 291.7, yaw: -Math.PI / 2 + 0.162 }],
   osm_ida_and_cecil_green_faculty_club_7201001: [{ x: -191.8, z: 246.6, yaw: 0 }],
   osm_career_services_center_31819178: [{ x: -24.8, z: 296.2, yaw: Math.PI }],

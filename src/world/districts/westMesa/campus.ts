@@ -3,16 +3,15 @@ import type { DistrictMaterials } from '../facadeKit';
 import type * as THREE from 'three';
 import { sampleElevation } from '../../terrain';
 import data from './campus.json';
-import { onWall, raise, Skin, slab, type Doorway, type Mass, type Style } from './mass';
+import { onWall, raise, Skin, slab, type Doorway, type Style } from './mass';
 import { massesOf, type Fitted } from './homes';
 import { estancia, ESTANCIA_IDS } from './estancia';
 import { serviceYard, YARD_IDS } from './serviceYard';
 
-/** Marshall halls (r), Marshall offices A to P (l), laboratories by Genesee Avenue (b), University House (u), sheds (c) and the fire station (f). */
+/** Marshall offices A, C and F (l), laboratories by Genesee Avenue (b), University House (u), sheds (c) and the fire station (f). */
 const CAMPUS = data as Fitted[];
 const glazed = { w: 1.6, h: 1.55, sill: 0.95, panes: 1 };
 const STYLES: Record<string, Style> = {
-  r: { wall: 0xece5d6, trim: 0xf6f3ea, frame: 0x3e6a93, roof: 0xb9b2a4, roofing: 'paint', storey: 3, windows: [{ w: 2.5, h: 1.45, sill: 0.95, panes: 3 }, { w: 2.5, h: 1.45, sill: 0.95, panes: 3 }, { w: 1.1, h: 1.45, sill: 0.95, panes: 1 }], pitch: 3.7, parapet: 0.55 },
   l: { wall: 0xd8cdb8, siding: 'boards', trim: 0x8b7c66, frame: 0xe9e5da, roof: 0xcfc8bb, roofing: 'paint', storey: 3.4, windows: [{ w: 1.7, h: 1.25, sill: 1, panes: 2 }, { w: 1.2, h: 1.25, sill: 1, panes: 1 }], pitch: 3.4, parapet: 0.12 },
   b: { wall: 0xdad5ca, trim: 0xf0eee8, frame: 0x596165, roof: 0xcbc7be, roofing: 'paint', storey: 4.6, windows: [{ ...glazed, h: 2, sill: 1 }], ribbon: true, pitch: 4, parapet: 0.8 },
   f: { wall: 0xb86a4c, trim: 0xe6e0d4, frame: 0x4a4d4f, roof: 0xd8d5cc, roofing: 'paint', storey: 6, windows: [{ w: 1.8, h: 1.6, sill: 1, panes: 2 }], pitch: 5, parapet: 0.6 },
@@ -21,8 +20,7 @@ const STYLES: Record<string, Style> = {
 };
 /** Entrances, on the wall nearest each marker. */
 const DOORS: Record<string, readonly [x: number, z: number]> = {
-  osm_b_31838907: [-548.9, -108.8], osm_unity_1577965883: [-540.6, -190.1], osm_peace_1577965876: [-498.7, -250], osm_revolutionary_1577965880: [-540.7, -243.8], osm_quest_1577965879: [-513, -279.8],
-  osm_opportunity_1577965877: [-475.2, -249.8], osm_voice_1577965884: [-512, -215], osm_truth_1577965882: [-558.5, -204.2], osm_narrative_1577965878: [-456.1, -274.3], osm_solidarity_1577965881: [-558.6, -252.1],
+  osm_b_31838907: [-548.9, -108.8],
   osm_k_31808523: [-511, -133.5], osm_d_31840760: [-530.3, -107.5], osm_c_1581730804: [-511.6, -72.7], osm_h_1112153938: [-529.4, -175.6], osm_j_31809850: [-536, -134], osm_a_1112668821: [-539.8, -35.3], osm_e_31808133: [-515.3, -104.4],
   osm_o_west_1581730799: [-477.2, -100.6], osm_n_31844528: [-553.1, -143.7], osm_g_31839469: [-550.9, -136.5], osm_f_31841108: [-532.7, -64.3], osm_o_east_1581730800: [-464.3, -122], osm_m_31841321: [-512.4, -164.4], osm_p_628631363: [-462.6, -100.5],
   osm_bfs_main_building_1163124120: [708.9, -467.4], osm_bfs_laboratory_and_growing_rooms_1163124119: [734.2, -467.5], osm_west_health_institute_31810565: [-378.7, -1131.5], osm_audrey_geisel_university_house_399551289: [-1044.1, 169.6],
@@ -33,24 +31,11 @@ function building(skin: Skin, item: Fitted) {
   if (id.startsWith('osm_o_')) Object.assign(style, { roof: 0xaeb4b8, wall: 0xc9c2b4 });
   if (id.startsWith('osm_west_health')) Object.assign(style, { storey: 4, wall: 0xe6e1d5 });
   const mark = DOORS[id];
-  if (mark) doors.push({ ...onWall(masses, ...mark), w: item.k === 'r' ? 2 : 1.7, h: 2.25, color: item.k === 'r' ? 0x3e6a93 : 0x6d7f86 });
+  if (mark) doors.push({ ...onWall(masses, ...mark), w: 1.7, h: 2.25, color: 0x6d7f86 });
   if (item.k === 'f') { const m = masses[0]; for (let i = -1; i < 2; i++) doors.push({ x: m.x + i * 6, z: m.z - m.d / 2, w: 4.4, h: 4.4, garage: true, color: 0xa8322b }); }
   raise(skin, masses, style, ground, doors, masses[0].x * 7 + masses[0].z);
-  if (item.k === 'r') hallTrim(skin, masses, ground);
-  if (item.k === 'b' || item.k === 'r') for (const m of masses.filter((m) => m.w * m.d > (item.k === 'b' ? 300 : 90) && !masses.some((o) => o.top > m.top + 0.5 && Math.hypot(o.x - m.x, o.z - m.z) < 6))) {
-    const s = item.k === 'b' ? 1 : 0.3;
-    skin.box('paint', 0xb3b5b2, m.x + m.w * 0.12, m.z, m.top, m.top + 0.8 + 1.4 * s, m.w * 0.16, m.d * 0.3, m.turn);
-  }
-}
-
-/** Slab lines between the storeys of the halls, and the balcony stacks on their south fronts. */
-function hallTrim(skin: Skin, masses: readonly Mass[], ground: number) {
-  const south = masses.reduce((a, b) => b.z + b.d / 2 > a.z + a.d / 2 ? b : a), z = south.z + south.d / 2, floors = Math.round((south.top - ground) / 3);
-  if (south.w < 5) return;
-  for (let f = 1; f < floors; f++) {
-    const y = ground + f * (south.top - ground) / floors;
-    skin.box('stucco', 0xece5d6, south.x, z + 0.65, y - 0.2, y + 1.02, Math.min(4.2, south.w * 0.5), 1.3);
-    skin.box('paint', 0x4a5560, south.x, z + 0.02, y + 1.02, y + 2.35, Math.min(3.8, south.w * 0.45), 0.05);
+  if (item.k === 'b') for (const m of masses.filter((m) => m.w * m.d > 300 && !masses.some((o) => o.top > m.top + 0.5 && Math.hypot(o.x - m.x, o.z - m.z) < 6))) {
+    skin.box('paint', 0xb3b5b2, m.x + m.w * 0.12, m.z, m.top, m.top + 2.2, m.w * 0.16, m.d * 0.3, m.turn);
   }
 }
 

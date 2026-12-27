@@ -1,7 +1,7 @@
 import { centerHall } from './central/centerHall';
 import { facultyClub } from './central/facultyClub';
 import { buildCentralLandscape } from './central/landscape';
-import { campHall, careerCenter, chancellorsComplex, eastOffices, northCottage, solisHall, studentHealth, thriftShop } from './central/lowRise';
+import { campHall, careerCenter, chancellorsComplex, eastOffices, northCottage, studentHealth, thriftShop } from './central/lowRise';
 import { internationalCenter, pub, studentCenter } from './central/studentCenter';
 import { studentServices } from './central/studentServices';
 import { priceCenterEast } from '../priceCenter/east';
@@ -13,7 +13,6 @@ export const central: DistrictModule = {
     center_hall: centerHall,
     price_center_east: priceCenterEast,
     osm_student_services_center_31842124: studentServices,
-    solis_hall: solisHall,
     osm_chancellor_s_complex_439620064: chancellorsComplex,
     osm_bldg_686375602: eastOffices,
     osm_bldg_31817284: campHall,

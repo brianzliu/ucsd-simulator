@@ -22,8 +22,19 @@ export const COGNITIVE_SCIENCE: PlanPoint = [-160, 75], COMMUNICATION: PlanPoint
 export const gridPoint = (origin: PlanPoint, u: number, v: number): PlanPoint =>
   [origin[0] + u * GRID_COS + v * GRID_SIN, origin[1] - u * GRID_SIN + v * GRID_COS];
 
-/** Real entrances, for buildings whose survey outline gives no door. */
+const E = Math.PI / 2, S = 0, W = -Math.PI / 2;
+
+/** Real entrances, for buildings whose survey outline gives no door. Those of the residence halls are estimated. */
 export const MARSHALL_DOORS: Record<string, { label: string; point: PlanPoint; yaw: number }> = {
   cog_sci_building: { label: 'Cognitive Science Lobby', point: gridPoint(COGNITIVE_SCIENCE, -9.6, 24.1), yaw: FACING.sw },
   osm_communications_31839391: { label: 'Communication Entrance', point: gridPoint(COMMUNICATION, -15.2, 18.7), yaw: FACING.se },
+  osm_solidarity_1577965881: { label: 'Solidarity Entrance', point: [-545.9, -252.5], yaw: S },
+  osm_revolutionary_1577965880: { label: 'Revolutionary Entrance', point: [-527.4, -251.2], yaw: S },
+  osm_quest_1577965879: { label: 'Quest Entrance', point: [-506.6, -262], yaw: E },
+  osm_peace_1577965876: { label: 'Peace Entrance', point: [-483.4, -256.8], yaw: S },
+  osm_opportunity_1577965877: { label: 'Opportunity Entrance', point: [-465.3, -258.2], yaw: E },
+  osm_narrative_1577965878: { label: 'Narrative Entrance', point: [-462.4, -255], yaw: W },
+  osm_truth_1577965882: { label: 'Truth Entrance', point: [-545.9, -214.4], yaw: E },
+  osm_unity_1577965883: { label: 'Unity Entrance', point: [-523.6, -208.4], yaw: E },
+  osm_voice_1577965884: { label: 'Voice Entrance', point: [-503.7, -198.8], yaw: E },
 };
