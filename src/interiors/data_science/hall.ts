@@ -42,7 +42,7 @@ export async function hall(room: Room, kit: Kit, garden: THREE.Material, pause: 
   f.sign('123  Seminar hall', DOOR[1] + 1.9, 2.66, wall - 0.06, Math.PI, 0.3, '#23405e'); kit.hang(plate('123', 'Seminar hall'), DOOR[1] + 0.3, 1.5, wall - 0.05, Math.PI, 0.24, 0.24, false);
   const [g0, g1] = GARDEN_DOOR; kit.outer('s', WALL.garden, WALL.east - 2, WALL.wingEast, 0, high, [{ ...GLASS.garden, b: g0 - 0.06, outlook: garden, panes: 5 }, { ...GLASS.garden, a: g1 + 0.06, outlook: garden, panes: 6 }, { a: g0, b: g1, y0: room.place.y, y1: GLASS.garden.y1, outlook: garden, panes: 2 }]);
   for (const s of [0.55, 1.45]) room.box(kit.steel, X(g0) + s - 0.4, X(g0) + s + 0.4, 1.0, 1.05, z1 - 0.02, z1 + 0.06);
-  kit.outer('e', WALL.wingEast, WALL.wingStep[1], WALL.garden, 0, high, [{ ...GLASS.wingEast, outlook: garden, panes: 3 }]);
+  kit.outer('e', WALL.wingEast, WALL.wingStep[1], WALL.garden, 0, high, [{ ...GLASS.wingEast, outlook: null, panes: 3 }]);
   await pause();
 
   // Oak cloud over the front, with a line of coloured light round it.

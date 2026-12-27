@@ -33,7 +33,8 @@ const dotted = (): THREE.MeshStandardMaterial => metric(plain(0xffffff, 0.2, { t
   for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) { ink.beginPath(); ink.arc((c + 0.5) * 32, (r + 0.5) * 32, 4 + 9 * Math.abs(Math.sin((r + 0.5) / 16 * Math.PI)), 0, 7); ink.fill(); }
 }, true) }), 0.8);
 
-export interface Opening extends Glass { outlook: THREE.Material; panes: number; rows?: readonly number[] }
+/** Without `outlook` a blind is let down in the window. */
+export interface Opening extends Glass { outlook: THREE.Material | null; panes: number; rows?: readonly number[] }
 
 export class Kit {
   readonly f: Furniture;
@@ -52,7 +53,8 @@ export class Kit {
     const [x, z] = frame.at((left + right) / 2, 0.12); room.solidAt(x, y0, z, turn, right - left, y1 - y0, 0.34);
     holes.forEach(({ a, b, y0: sill, y1: head }, i) => {
       const { outlook, panes, rows = [] } = openings[i];
-      frame.board(outlook, (a + b) / 2, (sill + head) / 2, 0.02, 0, b - a, head - sill);
+      if (outlook) frame.board(outlook, (a + b) / 2, (sill + head) / 2, 0.02, 0, b - a, head - sill);
+      else { frame.box(this.white, a, b, sill, head, 0.01, 0.02); for (let y = sill + 0.02; y < head - 0.03; y += 0.075) frame.box(this.ceiling, a + 0.03, b - 0.03, y, y + 0.055, 0.15, 0.165); }
       for (let k = 0; k <= panes; k++) { const at = a + 0.03 + (b - a - 0.06) * k / panes; frame.box(this.coal, at - 0.03, at + 0.03, sill, head, 0.03, 0.11); }
       for (const y of [sill, head - 0.06, ...rows.map((row) => Y(row) - 0.03)]) frame.box(this.coal, a, b, y, y + 0.06, 0.03, 0.12);
       if (sill > 0.4 && sill - y0 < 1.4) frame.box(this.wood, a - 0.04, b + 0.04, sill - 0.04, sill, 0.05, THICK + 0.08);
