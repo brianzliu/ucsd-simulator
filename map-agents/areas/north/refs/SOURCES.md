@@ -4,6 +4,10 @@ Photographs were viewed for modelling only and stay in the git-ignored `map-agen
 
 | Source | Shows | Used for |
 | --- | --- | --- |
+| https://kmdarchitects.com/uc-irps, https://gpsnews.ucsd.edu/tooled-to-the-excellence-of-the-school | Robinson complex on all sides | Limestone and mauve band, steel courses, portholes, glass prow, open stair, pavilion, court |
+| https://www.sdsc.edu/about/index.html, https://today.ucsd.edu/story/sdscs_east_building_receives_leed_gold_certification | SDSC entrance and east wing | Cantilever on three columns, lettering, sunshades |
+| Commons: Social Sciences Building, UCSD.JPG | Social Sciences from the south-east | Tiled floors, concrete base, roof frame, stair recesses |
+| Commons: Mesa Verde Hall, UCSD.JPG; N1055490146 30142096 2513.jpg; ERCpatio.JPG; https://archello.com/project/eleanor-roosevelt-college | Mesa Verde gateway, Earth Hall landings, patio | Bridge window and blank ends, landings with railings and bicycles, planters |
 | https://www.safdierabines.com/portfolio/eleanor-roosevelt-college, https://www.archdaily.com/110834, https://www.safdiearchitects.com/projects/eleanor-roosevelt-college | ERC halls, Café Ventanas, Great Hall, green | Bays, blue bands, balconies, curved glass fronts, eaves |
 | Commons: Eleanor Roosevelt College 1 and 2 (2014-06-16, 2015-05-14), panoramio "Torrey Pines" (14); https://hdhughousing.ucsd.edu neighborhood pages | Residence halls, courts, planting | Hall colours, courts, planters |
 | Commons: Rady School and Wells Fargo Hall photographs; https://www.arcadiainc.com/case-study/rady-school-of-management; https://rady.ucsd.edu | Wells Fargo and Otterson Halls | Brown panels, teal glass, outdoor stair, roof canopy, sign |
@@ -22,3 +26,6 @@ Photographs were viewed for modelling only and stay in the git-ignored `map-agen
 - Torrey Pines Center South walls follow the north building.
 - Rady north side, SDSC Central, Social Sciences west face, Spanos side walls, and Pangea lower decks.
 - The Sanford terrace's east steps give the entrance a walkable approach; their position is not surveyed.
+- Robinson complex: flights and landing doors of the open stair, garden walls by the link, the pavilion's east side, the auditorium's lobby windows, roof frame and planted terraces, and the place of the name stone.
+- SDSC forecourt planters, machine-hall details and dish sizes. Social Sciences garden side, round balconies and bay positions.
+- ERC: roof vents, wall lamps, parked bicycles, hall names over the Earth Hall landings, the exact place and width of those landings, and the planter layout and drinks machine at Mesa Verde. Its photograph shows a machine there, but not the model.

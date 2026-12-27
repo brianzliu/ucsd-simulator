@@ -133,7 +133,7 @@ export const middleEarth: FacadeBuilder = (context) => {
   // Link over the bamboo court to the Scholars Drive walk.
   s.prism(paving, box4(-481.4, -463.6, -468, -451.8), up(7.1), up(7.66)); s.deck(box4(-481.4, -463.6, -468, -451.8), up(6.9), up(7.66));
   s.box(paving, -480.9, -457.7, up(7.2), up(7.88), 1, 11.8, 0, true, true);
-  for (const z of [-463.5, -451.9]) s.rail([v(-481, 7.66, z), v(-468.2, 7.66, z)], look.metal, { infill: 'pickets' });
+  for (const z of [-463.5, -451.9]) s.rail([v(-481, 7.66, z), v(-472, 7.66, z)], look.metal, { infill: 'pickets' });
   for (const [x, z] of [[-508, -458], [-506.5, -463.4], [-506.5, -452], [-502.6, -461], [-502.6, -454.4]] as const) table(s, x, z, deck, look.metal, s.m.plain(0x3f78b5, 0.8));
   s.text('Middle Earth', -511.72, up(deck - 0.25), -457.6, -Math.PI / 2, 0.34, '#5d5f6b');
   return s.finish();

@@ -38,8 +38,6 @@ export interface Cell {
   cols?: number;
   rows?: number;
   kind?: 'window' | 'balcony' | 'door' | 'open' | 'louvre' | 'office';
-  /** Coloured panel under the sill, down to this height over the floor. */
-  apron?: number;
   /** Ribbon glazing: stretches or shrinks so the wall is filled end to end. */
   flex?: boolean;
   /** Slatted aluminium sunshade over the head. */
