@@ -31,37 +31,6 @@ export const buildNierenberg: FacadeBuilder = (context) => {
   return site.finish();
 };
 
-/** Shellback Way runs under Spiess Hall here (NAIP shows the road on both sides of the link): [west, east] in world x. */
-export const SPIESS_PASSAGE = [-1247.6, -1237.2] as const;
-
-/** The part of a ring west (-1) or east (1) of a north-south line. */
-const beside = (ring: readonly PlanPoint[], line: number, side: -1 | 1): PlanPoint[] => ring.flatMap((a, i) => {
-  const b = ring[(i + 1) % ring.length], inA = (a[0] - line) * side > 0, inB = (b[0] - line) * side > 0;
-  const cut: PlanPoint = [line, a[1] + (b[1] - a[1]) * (line - a[0]) / (b[0] - a[0] || 1)];
-  return [...inA ? [a] : [], ...inA !== inB ? [cut] : []];
-});
-
-/** Spiess Hall: buff walls below a grey upper band. Its upper floors bridge Shellback Way. */
-export const buildSpiess: FacadeBuilder = (context) => {
-  const { site, ring, door } = own(context), g = groundAsl(door.x, door.z);
-  const buff = site.tone(0xc6b391), grey = site.tone(0x8d9190), frame = site.m.plain(0x33383a, 0.5);
-  const [west, east] = SPIESS_PASSAGE, z0 = 1330.13, z1 = 1342.1;
-  // Underside of the link, 3.9 m over the crown of the road.
-  const link = groundAsl((west + east) / 2, z0) + 3.9;
-  const style = { wall: buff, windows: 'ribbon', frame, sill: 1, head: 2.7, pitch: 1.5, end: 0.9, shortest: 5, roof: site.tone(0xdcdad3) } as const;
-  block(site, { ...style, ring, floors: [g + 7.9], top: g + 11.8, y0: link, parapet: 0.8 });
-  const lower = [g + 0.1, g + 4].filter((floor) => floor + 2.7 < link - 0.1), doors = [{ ...door, width: 2.4, height: 2.5, canopy: grey }];
-  const wings = [beside(ring, west, -1), beside(ring, east, 1)];
-  wings.forEach((wing, i) => block(site, { ...style, ring: wing, floors: lower, top: link, parapet: 0, doors: (i === 0) === door.x < west ? doors : [] }));
-  site.box(site.tone(0xa9a08c), (west + east) / 2, (z0 + z1) / 2, link - 0.12, link + 0.02, east - west + 0.2, z1 - z0);
-  for (const x of [west + 2.6, east - 2.6]) site.box(site.m.plain(0xf3ead2, 0.5), x, (z0 + z1) / 2, link - 0.18, link - 0.11, 0.3, 1.5);
-  site.band(grey, ring, g + 10.7, g + 12.65, 0, 0.18);
-  const long = edgesOf(ring).reduce((best, edge) => edge.length > best.length ? edge : best);
-  site.text('Spiess Hall  8820', (long.a[0] + long.b[0]) / 2 + long.normal[0] * 0.24, g + 11.7, (long.a[1] + long.b[1]) / 2 + long.normal[1] * 0.24, long.yaw, 0.7, '#ece7db');
-  plant(site, g + 11.8, [[-1258, 1342, 8, 5, 2], [-1236, 1342, 6, 5, 1.6]]);
-  return site.finish();
-};
-
 /** MESOM: concrete frame below, two floors wrapped in bands of redwood slats with strip windows between. */
 export const buildMesom: FacadeBuilder = (context) => {
   const { site, ring, door } = own(context), { m } = site;
@@ -212,8 +181,6 @@ const plain = (options: { floors: number[]; top: number; redwood: boolean }): Fa
   });
   return site.finish();
 };
-export const buildMarineConservation = plain({ floors: [60.2, 64.2, 68.2], top: 72, redwood: false });
-export const buildIsaacs = plain({ floors: [51.2, 55, 58.8], top: 62.4, redwood: true });
 export const buildDrillingWest = plain({ floors: [49.2], top: 53.1, redwood: true });
 export const buildDrillingEast = plain({ floors: [50.7, 54.3], top: 57.8, redwood: true });
 export const buildDrillingC = plain({ floors: [50.3], top: 53.9, redwood: true });

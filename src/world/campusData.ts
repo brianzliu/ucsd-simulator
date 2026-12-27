@@ -1459,6 +1459,18 @@ const RAW_PATHS: PathSpec[] = [
     points: [[62.9, -10.1], [62.6, -4], [62, 3], [61.5, 9], [61.3, 14.2]]
       .map(([x, z]) => worldToGeo(x, z)),
   },
+  {
+    // Guides walkers over the asphalt yard between the shore buildings.
+    id: 'scripps_boardwalk',
+    name: 'Scripps Coastal Walk',
+    surface: 'asphalt_walk',
+    widthMeters: 4,
+    onPaving: true,
+    points: [
+      { lat: 32.86671, lon: -117.25347 },
+      { lat: 32.86618, lon: -117.25403 },
+    ],
+  },
 
   // ======================== BLUE LINE TROLLEY VIADUCT ========================
   {

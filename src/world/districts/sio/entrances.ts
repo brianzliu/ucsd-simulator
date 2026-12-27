@@ -21,6 +21,9 @@ const ENTRANCES: Record<string, readonly [x: number, z: number, yaw: number]> = 
   osm_msdc_building_c_379782022: [-1470.7, 1611.6, -1.327],
   osm_msdc_building_d_31843267: [-1478.6, 1619.6, 2.47],
   osm_kaplan_lab_experimental_aquarium_31843519: [-1496.4, 1723.1, Math.PI],
+  osm_spiess_hall_31817925: [-1267, 1332.4, Math.PI],
+  osm_marine_conservation_facility_31819901: [-1331.45, 1112.01, 0.752],
+  osm_isaacs_hall_31816526: [-1388.97, 1264.75, -Math.PI / 2],
   osm_ritter_hall_31817642: [-1490.9, 1770.4, 0],
 };
 

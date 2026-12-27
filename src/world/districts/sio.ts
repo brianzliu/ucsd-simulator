@@ -13,10 +13,13 @@ import { buildMsdcA, buildMsdcB, buildMsdcC, buildMsdcD } from './sio/msdc';
 import { buildPier } from './sio/pier';
 import { buildKaplan, buildRitter } from './sio/ritter';
 import { buildScholander } from './sio/scholander';
+import { buildIsaacs } from './sio/isaacs';
+import { buildMarineConservation } from './sio/marineConservation';
+import { buildSpiess } from './sio/spiess';
 import { buildSumner } from './sio/sumner';
 import {
-  buildDrillingC, buildDrillingEast, buildDrillingWest, buildHubbsConference, buildHydraulics, buildIsaacs, buildKeck1, buildKeck2, buildKeck3,
-  buildMarineConservation, buildMesom, buildNierenberg, buildNoaa, buildOdp, buildSpiess,
+  buildDrillingC, buildDrillingEast, buildDrillingWest, buildHubbsConference, buildHydraulics, buildKeck1, buildKeck2, buildKeck3,
+  buildMesom, buildNierenberg, buildNoaa, buildOdp,
 } from './sio/upperCampus';
 import { buildVaughan } from './sio/vaughan';
 
