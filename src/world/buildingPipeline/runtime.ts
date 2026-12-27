@@ -13,7 +13,7 @@ import { catalog, recipeRegistry, validateRecipe, type BuildingRecipe } from './
 const PROCEDURAL_RECIPE_SURFACES: Record<string, [ProceduralSurfaceKind, THREE.ColorRepresentation]> = {
   concrete: ['hard', SURFACE_TEXTURE_MEAN.sidewalkConcrete],
   'lawn-turf': ['lawn', SURFACE_TEXTURE_MEAN.campusGrass],
-  'vggt-geisel-plaza': ['slabs', 0xb9b2a6],
+  'vggt-geisel-plaza': ['hard', 0xb9b2a6],
 };
 
 export function recipeForBuilding(spec: BuildingSpec): BuildingRecipe | undefined {
