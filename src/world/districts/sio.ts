@@ -3,6 +3,7 @@ import { buildAquariumService, buildBirch, buildEducation, buildEducationLow, bu
 import { buildAdministration, buildDirector } from './sio/administration';
 import { buildEckart, buildSverdrup, buildTank } from './sio/campusCore';
 import { buildCoastalStudies } from './sio/coastalStudies';
+import { buildDrillingC, buildDrillingEast, buildDrillingWest, buildHubbsConference, buildOdp } from './sio/drilling';
 import { buildMartinJohnson, buildOldDirector, buildT31 } from './sio/cottages';
 import { buildForum, buildForumHall } from './sio/forum';
 import { buildHubbs } from './sio/hubbs';
@@ -18,8 +19,8 @@ import { buildMarineConservation } from './sio/marineConservation';
 import { buildSpiess } from './sio/spiess';
 import { buildSumner } from './sio/sumner';
 import {
-  buildDrillingC, buildDrillingEast, buildDrillingWest, buildHubbsConference, buildHydraulics, buildKeck1, buildKeck2, buildKeck3,
-  buildMesom, buildNierenberg, buildNoaa, buildOdp,
+  buildHydraulics, buildKeck1, buildKeck2, buildKeck3,
+  buildMesom, buildNierenberg, buildNoaa,
 } from './sio/upperCampus';
 import { buildVaughan } from './sio/vaughan';
 

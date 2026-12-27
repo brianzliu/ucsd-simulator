@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { FacadeBuilder, PlanPoint } from '../facadeKit';
 import { edgesOf, orientRing } from '../facadeKit';
 import { block, own, plant } from './blocks';
+import { Fittings, Grid } from './grid';
 import { groundAsl, Site, turned } from './kit';
 import type { Vec3 } from './kit';
 
@@ -20,13 +21,19 @@ export const buildEckart: FacadeBuilder = (context) => {
     const x = -1410.6 + i * 6.3, z = 1535.4 + i * 1.7, y = 35.2 + i * 0.55;
     site.prism(smooth, turned(x, z, 35, 5.6, yaw), y - 0.4, y + 0.7);
     site.prism(site.glazing(0x4a5b61), turned(x - 1.7, z - 0.5, 32, 1.4, yaw), y + 0.7, y + 1.25);
+    // Deep beams cross every tray, so the roof reads as a grid from the hill.
+    for (let k = -4; k <= 4; k++) site.box(smooth, x + 0.302 * k * 4.2, z - 0.953 * k * 4.2, y + 0.5, y + 1.4, 0.4, 6.1, yaw);
   }
   const east: PlanPoint[] = [[-1380.5, 1506.5], [-1369.1, 1509.6], [-1375.8, 1533], [-1372, 1536.1], [-1385.5, 1576.7], [-1396.3, 1572.3], [-1393.9, 1564.1], [-1380.8, 1523], [-1387.3, 1521.1]];
   block(site, {
     ring: east, floors: [38.4], top: 42.6, wall: aggregate, windows: 'ribbon', frame, sill: 0.9, head: 2.8, pitch: 1.5, end: 1.2, shortest: 5, roof: pale,
     band: { material: smooth, out: 0.4, below: 0.4, above: 0.7 }, doors: [{ ...door, width: 2.4, height: 2.5, canopy: smooth }],
   });
-  plant(site, 42.6, [[-1378, 1520, 4, 6, 1.8], [-1382, 1553, 5, 8, 2.2]], yaw);
+  // White roof with the walled plant yard at its north end.
+  const g = new Grid(site, [-1380.5, 1506.5], [-0.302, 0.953]), f = new Fittings(g);
+  for (const [s, t] of [[[1, 12.6], [-10.4, -10]], [[12.4, 12.8], [-10.4, -1]], [[1, 1.4], [-10.4, -1]]] as [[number, number], [number, number]][]) g.box(smooth, s, t, [42.5, 44.6]);
+  f.handler([2.4, 6.4], [-8.4, -5], 42.55, 1.8, 3); f.handler([7.6, 11.4], [-8.6, -6], 42.55, 1.6, 2); g.box(f.metal, [3, 11.6], [-3.6, -2.8], [43, 43.7]);
+  f.vents(42.55, [[30, -4, 0.5, 0.3], [38, -3, 0.5, 0.3], [47, -5, 0.6, 0.3], [56, -4, 0.5, 0.3]]);
   return site.finish();
 };
 

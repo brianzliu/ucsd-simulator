@@ -59,8 +59,8 @@ export const buildMarineConservation: FacadeBuilder = (context) => {
   g.rail([[38.6, TOP + 0.05, 1.6], [38.6, TOP + 0.05, 7.8], [42.8, TOP + 0.05, 7.8]], m.plain(0xd9ad2f, 0.6), { collide: false });
   for (const s of [bay * 2, bay * 6]) f.downpipe(f.metal, 's', W, s + 0.32, [63.3, TOP]);
   // Concrete stair with glass sides climbs the south-west end, from the drive to both galleries.
-  const base = g.ground(-2.4, 16.6);
-  g.openStairs(old, old, [-2.4, base, 16.6], [-2.4, DECK, 8.8], 1.5, f.metal); g.box(old, [-3.2, 0], [6.4, 8.8], [DECK - 0.25, DECK]); g.block([-3.2, 0], [6.4, 8.8], [DECK - 0.25, DECK], true);
+  const base = g.ground(-2.4, 20.8);
+  g.openStairs(old, old, [-2.4, base, 20.8], [-2.4, DECK, 8.8], 1.5, f.metal); g.box(old, [-3.2, 0], [6.4, 8.8], [DECK - 0.25, DECK]); g.block([-3.2, 0], [6.4, 8.8], [DECK - 0.25, DECK], true);
   g.openStairs(old, old, [-2.4, DECK, 6.4], [-2.4, THREE, -0.9], 1.5, f.metal);
   g.box(old, [-3.2, 0], [-3, -0.9], [THREE - 0.25, THREE]); g.block([-3.2, 0], [-3, -0.9], [THREE - 0.25, THREE], true);
   g.rail([[-3.1, THREE, -0.9], [-3.1, THREE, -2.9], [0, THREE, -2.9], [0, THREE, -1.9]], f.metal, clear);

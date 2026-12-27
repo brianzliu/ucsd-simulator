@@ -23,6 +23,8 @@ const ENTRANCES: Record<string, readonly [x: number, z: number, yaw: number]> = 
   osm_kaplan_lab_experimental_aquarium_31843519: [-1496.4, 1723.1, Math.PI],
   osm_spiess_hall_31817925: [-1267, 1332.4, Math.PI],
   osm_marine_conservation_facility_31819901: [-1331.45, 1112.01, 0.752],
+  osm_deep_sea_drilling_west_31841722: [-1314.9, 1522.75, Math.PI / 2],
+  osm_deep_sea_drilling_east_31817469: [-1268.85, 1530.4, -Math.PI / 2],
   osm_isaacs_hall_31816526: [-1388.97, 1264.75, -Math.PI / 2],
   osm_ritter_hall_31817642: [-1490.9, 1770.4, 0],
 };

@@ -2,6 +2,7 @@ import type { FacadeBuilder, PlanPoint } from '../facadeKit';
 import { edgesOf, orientRing } from '../facadeKit';
 import { block, own } from './blocks';
 import type { Door } from './blocks';
+import { Fittings, Grid } from './grid';
 import { groundAsl, offsetRing, rect, Site } from './kit';
 
 const redwoods = (site: Site) => ({
@@ -64,7 +65,7 @@ export const buildMunk: FacadeBuilder = (context) => {
   return site.finish();
 };
 
-interface Lab { floors: number[]; top: number; out?: number }
+interface Lab { floors: number[]; top: number; out?: number; roof: (f: Fittings, y: number) => void }
 
 /** Revelle Laboratory buildings: flat gravel roofs, buff stucco spandrels, redwood boards, strip windows. */
 const revelleLab = (lab: Lab): FacadeBuilder => (context) => {
@@ -77,16 +78,17 @@ const revelleLab = (lab: Lab): FacadeBuilder => (context) => {
   // Stucco spandrel under each strip window.
   for (const edge of edgesOf(orientRing(ring))) if (edge.length > 5) for (const floor of lab.floors)
     site.onEdge(c.stucco, edge, 0.8, edge.length - 0.8, floor - 0.35, floor + 0.85, 0, 0.1);
-  const xs = ring.map(([x]) => x), zs = ring.map(([, z]) => z);
-  const x = (Math.min(...xs) + Math.max(...xs)) / 2, z = (Math.min(...zs) + Math.max(...zs)) / 2;
-  site.box(site.m.plain(0xb2aea4, 0.7), x, z, lab.top + 0.4, lab.top + 1.5, 2.6, 4.2);
+  lab.roof(new Fittings(new Grid(site, [0, 0])), lab.top + 0.44);
   return site.finish();
 };
 
-export const buildLab1000 = revelleLab({ floors: [43.6], top: 46.9, out: 1.7 });
-export const buildLab2000 = revelleLab({ floors: [38.9, 42.4], top: 45.5 });
-export const buildLab3000 = revelleLab({ floors: [43.9, 47.4], top: 50.4 });
-export const buildLab4000 = revelleLab({ floors: [45.1, 48.5, 51.9], top: 55 });
+export const buildLab1000 = revelleLab({ floors: [43.6], top: 46.9, out: 1.7, roof: (f, y) => { f.skylight([-1386, -1384.6], [1396, 1398.4], y, 0.25); f.vents(y, [[-1383, 1405, 0.5, 0.2], [-1377, 1424, 0.5, 0.2]]); } });
+export const buildLab2000 = revelleLab({ floors: [38.9, 42.4], top: 45.5, roof: (f, y) => { for (let i = 0; i < 4; i++) f.skylight([-1388.6, -1385.2], [1474 + i * 1.9, 1475.7 + i * 1.9], y, 0.2); f.vents(y, [[-1380, 1467, 0.5, 0.2], [-1386, 1489, 0.6, 0.25]]); } });
+export const buildLab3000 = revelleLab({ floors: [43.9, 47.4], top: 50.4, roof: (f, y) => { f.vents(y, [[-1367, 1487.6, 0.6, 0.45], [-1365, 1471, 0.5, 0.2]]); f.handler([-1366.4, -1364.6], [1476, 1478.6], y, 0.9, 1); } });
+export const buildLab4000 = revelleLab({ floors: [45.1, 48.5, 51.9], top: 55, roof: (f, y) => {
+  for (const x of [-1367.8, -1360.6, -1353.4]) for (const z of [1402, 1406.2]) f.skylight([x - 2.5, x + 2.5], [z - 0.7, z + 0.7], y, 0.35);
+  f.vents(y, [[-1355.4, 1416, 0.6, 0.45], [-1354.6, 1426.4, 0.6, 0.45]]); f.skylight([-1357.6, -1356.4], [1428.4, 1429.6], y);
+} });
 
 /** Scripps Crossing: cable-stayed footbridge over La Jolla Shores Drive with its red lift tower. */
 export function buildCrossing(site: Site) {
