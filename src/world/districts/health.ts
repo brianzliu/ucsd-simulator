@@ -16,6 +16,7 @@ import { cottages } from './health/cottages';
 import { medicalTeaching } from './health/mtf';
 import { researchServices } from './health/som';
 import { stein } from './health/stein';
+import { trailers } from './health/trailers';
 import { spinalNorth, spinalSouth, vaCanopy, vaMedicalCenter } from './health/va';
 
 /** Health sciences: the School of Medicine, East Campus hospitals and VA Medical Center exteriors. */
@@ -41,6 +42,7 @@ export const health: DistrictModule = {
     osm_altman_clinical_and_translational_re_8725479: actri,
     osm_campus_point_parking_structure_6729677: campusPointParking,
     ...sheds,
+    ...trailers,
     osm_va_medical_center_449875234: vaMedicalCenter,
     osm_bldg_1036043050: vaCanopy,
     osm_spinal_cord_injury_building_39337936: spinalNorth,
