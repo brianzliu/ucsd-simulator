@@ -28,7 +28,21 @@ The photographs stay in the git-ignored `map-agents/building-runs/muir/refs/`. T
 | 1 m DEM (`public/data/ucsd_dem_1m.bin.gz`) | Ground levels |
 | USGS NAIP orthoimagery | Roof colour, monitors, paving, furniture positions |
 
+## Photographs and records added in December 2026
+
+| Source | Used for |
+| --- | --- |
+| https://www.heritagearchitecture.com (Tuolumne Apartments renovation) | Tuolumne dark steel balcony rails, board marks, window bands |
+| https://muir.ucsd.edu and Wikimedia Commons (Tioga, Tenaya, Tamarack, Main Gym, McGill) | Overhanging corner rooms, roof guard posts, Tamarack canopy, terrace and sign, gymnasium front |
+| UC San Diego historic resources inventory for Muir College (PDF, 2020s) | Dates, materials and plans of Tuolumne, Tioga, Tenaya, Mandler, McGill and Biology |
+| Esri World Imagery export | White roofs of the housing, plant and skylight positions |
+
 ## Inferred
+
+- Entrances of Tioga, Tenaya and the Tuolumne houses: position, canopy and planters. Tuolumne's outside stairs and the bridges between its houses are not modelled.
+- Roof plant: position from the aerial, shape estimated.
+- McGill: stair doors at the foot of the end towers, pour strips and downpipes.
+- Rec Gym (in the Revelle area): everything but plan and heights. No outside photograph was found; the column bays follow an indoor one.
 
 - Mandeville: north and service-court elevations, plaza-level rooms under the upper floors, print lab walls, and the stair into the north court.
 - Mandeville Auditorium: east, south and west elevations continue the photographed north side.
@@ -37,7 +51,7 @@ The photographs stay in the git-ignored `map-agents/building-runs/muir/refs/`. T
 - Tioga, Tenaya and Tamarack: sides away from the quads repeat the photographed strips.
 - Tuolumne: window and balcony order on individual houses.
 - Stewart Commons: north and east walls, annex elevations, terrace canopy shape.
-- Main Gym: north, south and west walls.
+- Main Gym: north, south and west walls, including the columns on the end walls.
 - Natatorium: the east wall is taken as solid, the south wall repeats the glass of the west and north walls, and the doors stay closed.
 - Quads: exact table, bench and mulch-bed positions where trees hide them from above. The Middle Quad paving module is estimated.
 

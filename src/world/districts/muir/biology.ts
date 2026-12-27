@@ -55,7 +55,8 @@ export function muirBiology(context: FacadeContext): FacadeResult {
     }
   }
 
-  site.face('w', x[0]).box(dark, [312.6, 314.8], [13, 15.8], [0, 0.05]);
+  site.entrance('w', x[0], 312, { width: 2, canopy: 1.6 });
+  site.entrance('w', x[0] + 1.62, 302.2, { width: 2.4, canopy: 0 });
   // East lift tower beside the open landings.
   site.stand(board, [-309.4, -304.6], 38, [300.3, 303.9]);
   // Narrow ends: two blank walls and a stack of balconies.
@@ -76,7 +77,16 @@ export function muirBiology(context: FacadeContext): FacadeResult {
     face.box(frame, [middle - 0.05, middle + 0.05], [13.4, 17.2], [-1.78, -1.7]);
     if (side === 'n') site.block(hall, [18, 18.4], [at, at + 1.8], true);
   }
-  site.box(boardDark, [-321, -314], [roofY, 37.2], [283, 331]);
+  // Plant spine: a low deck with three taller blocks, fans between them, and the lift lobby joining it to the east tower.
+  site.mass(boardDark, [-321, -316], [roofY, 36.8], [289, 330]);
+  for (const z of [[282, 290], [301.6, 308.4], [321.8, 329.4]] as Range[]) site.mass(board, [-321.4, -315.4], [roofY, 37.5], z);
+  site.mass(board, [-315.4, -309.4], [roofY, 37.7], [299.6, 303.9]);
+  const steel = site.materials.plain(0xa7a9a6, 0.6, 0.3);
+  for (const z of [293, 297, 312, 316]) {
+    site.box(steel, [-319.8, -317.4], [36.8, 37.3], [z - 1.2, z + 1.2]);
+    site.box(dark, [-319.5, -317.7], [37.3, 37.34], [z - 0.9, z + 0.9]);
+  }
+  for (const [vx, vz, h] of [[-325, 276, 0.9], [-324.6, 292, 1.3], [-325.4, 311, 0.8], [-324.8, 326, 1.2], [-312.6, 288, 1], [-312, 313, 1.4], [-312.8, 326, 0.9]]) site.box(steel, [vx - 0.7, vx + 0.7], [roofY, roofY + h], [vz - 0.6, vz + 0.6]);
   site.face('e', x[1]).sign('Biology Building', 330.5, 15.6, 0.42, 0.04);
   return site.finish();
 }
