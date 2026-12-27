@@ -137,6 +137,8 @@ export interface PathSpec {
   crossing?: 'marked' | 'unmarked';
   /** A route across paving that another module draws: people follow it, but it has no ribbon of its own. */
   onPaving?: boolean;
+  /** A lane for scooters, boards and bicycles. Walkers keep off it. */
+  wheels?: boolean;
   /** Set on every vehicle road (see roadAlignments.json). Its points are already smoothed. */
   road?: RoadSpec;
 }

@@ -30,6 +30,7 @@ import { buildRimacGrounds } from './rimacGrounds';
 import { buildSeventhLandscape } from './seventhLandscape';
 import { buildMarshallLandscape } from './marshallLandscape';
 import { sinkTerrainUnderSite } from './marshallSite';
+import { buildScooterLanes } from './scooterLanes';
 import { buildSunGodSite, plantSunGodBeds, SUN_GOD_TREES } from './sunGod';
 import { buildTritonCenterLandscape } from './tritonCenterLandscape';
 import { DISTRICT_MODULES } from './districts';
@@ -173,6 +174,12 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   colliders.push(...tagColliders(sunGodSite.colliders, 'module:sunGod'));
   groundCover.cover(sunGodSite.ground);
   await finish(sunGodSite.group, [tracedCover]);
+
+  // The scooter lanes beside Ridge Walk and the crossings over them.
+  const scooterLanes = buildScooterLanes();
+  group.add(tagSource(scooterLanes.group, 'module:scooterLanes'));
+  groundCover.cover(scooterLanes.ground);
+  await finish(scooterLanes.group, [tracedCover]);
 
   // 6. Triton Center plaza, terrace steps, planting, furniture and trees
   const tritonLandscape = buildTritonCenterLandscape(textures);

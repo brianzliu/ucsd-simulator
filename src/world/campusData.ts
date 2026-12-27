@@ -1,3 +1,4 @@
+import { withScooterLanes } from './scooterLanes/paths';
 import { withSunGodPaths } from './sunGod/paths';
 import { applyNorthCampusSurvey } from './buildingMeshes/northCampusSurvey';
 import type {
@@ -1537,7 +1538,7 @@ export const SOURCE_PATHS: PathSpec[] = [
 /** Input of scripts/build_walk_alignments.mjs. */
 export const WALK_SOURCE: PathSpec[] = settleCrossings(alignRoads(SOURCE_PATHS));
 
-export const PATHS: PathSpec[] = withSunGodPaths(cutAtBridge(alignWalks(WALK_SOURCE)));
+export const PATHS: PathSpec[] = withScooterLanes(withSunGodPaths(cutAtBridge(alignWalks(WALK_SOURCE))));
 
 export const STUART_ARTWORKS: StuartArtworkSpec[] = [
   {
