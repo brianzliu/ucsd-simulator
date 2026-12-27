@@ -72,6 +72,17 @@ export function leaf(s: Site, colour: Mat, frame: Mat, e: FacadeEdge, u: number,
   s.onEdge(s.m.plain(0xc3c7c7, 0.45, 0.4), e, u + width / 2 - 0.16, u + width / 2 - 0.05, y + 0.95, y + 1.02, out + 0.07, 0.05);
 }
 
+/** Straight flight of open treads between two stringers, with a ramp to walk on. */
+export function openStair(s: Site, tread: Mat, stringer: Mat, foot: Vec3, top: Vec3, width: number, riser = 0.18) {
+  const dx = top[0] - foot[0], dz = top[2] - foot[2], run = Math.hypot(dx, dz), rise = top[1] - foot[1], n = Math.max(2, Math.round(rise / riser)), yaw = Math.atan2(-dz, dx);
+  for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; s.box(tread, foot[0] + dx * t, foot[2] + dz * t, foot[1] + rise * (i + 1) / n - 0.06, foot[1] + rise * (i + 1) / n, run / n + 0.03, width, yaw); }
+  for (const side of [-1, 1]) {
+    const ox = -dz / run * side * (width / 2 + 0.04), oz = dx / run * side * (width / 2 + 0.04);
+    s.beam(stringer, [foot[0] + ox, foot[1] - 0.05, foot[2] + oz], [top[0] + ox, top[1] - 0.05, top[2] + oz], 0.07, 0.3);
+  }
+  s.ramp(foot, top, width);
+}
+
 /** Half-cylinder wall light. */
 export function sconce(s: Site, m: Mat, e: FacadeEdge, u: number, y: number) {
   const [x, , z] = point(e, u, 0, 0.09);
