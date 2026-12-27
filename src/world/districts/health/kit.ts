@@ -378,6 +378,12 @@ export class Build {
     this.c.batch.add(mesh);
   }
 
+  /** Any object, positioned in world metres. */
+  place(object: THREE.Object3D, x: number, y: number, z: number) {
+    object.position.set(x - this.c.origin.x, y - this.c.baseY, z - this.c.origin.z);
+    this.c.batch.add(object);
+  }
+
   collide(x: number, z: number, y0: number, y1: number, w: number, d: number, yaw = 0, walkableTop = false) {
     this.colliders.push({
       id: `${this.c.spec.id}_h${this.colliders.length}`, cx: x, cz: z, cy: (y0 + y1) / 2,

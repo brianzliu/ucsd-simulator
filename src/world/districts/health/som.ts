@@ -33,32 +33,6 @@ export const medicalTeaching: FacadeBuilder = (context) => {
   return b.done();
 };
 
-/** Stein Clinical Research: a faceted laboratory wing, an open drum and a low clinic. No photograph found. */
-export const stein: FacadeBuilder = (context) => {
-  const b = new Build(context), p = b.p;
-  const wing: Ring = [[339.3, 580.7], [328, 586], [324, 585.6], [321.8, 578], [317.7, 569.2], [311.4, 559.6], [313.4, 556.2], [320.3, 552.8], [324.8, 546.7], [334.5, 543.9], [345.6, 542.8], [350.7, 550.8], [353.9, 556.8], [358.4, 568.9], [356.2, 572.6], [346, 577.6]];
-  const circle = (r: number): Ring => Array.from({ length: 20 }, (_, i) => [346 + Math.cos(i * Math.PI / 10) * r, 591.4 + Math.sin(i * Math.PI / 10) * r] as const);
-  const clinic = box(326.4, 364.2, 603, 616.6);
-  const parts: Array<[Ring, number, Array<[number, number]>]> = [
-    [wing, 14.1, [[-3, -1], [1.3, 3.3], [5.6, 7.6], [9.9, 11.9]]], [clinic, 9.6, [[-3, -1], [1.3, 3.3], [5.6, 7.6]]],
-  ];
-  for (const [ring, top, rows] of parts) {
-    const foot = b.body(p.glassDark, ring, top);
-    for (const e of b.edges(ring)) b.openings(p.sand, e, foot, top + 0.4, { rows, bay: 3.8, pier: 1.4, end: 1, frame: p.frame, lites: 2 });
-  }
-  const drum = circle(10.8), foot = b.foot(drum);
-  b.prism(p.sand, p.sand, drum, foot, 19.2, [circle(9.6)]);
-  b.prism(p.roof, p.sand, circle(9.7), foot, 9.8);
-  b.blockRing(drum, foot, 19);
-  for (const e of b.edges(drum)) for (const y of [-2.8, 1.4, 5.6, 9.9, 14.1]) b.on(p.glassDark, e, 0.9, e.length - 0.9, y, y + 2.1, -0.02, 0.06);
-  for (const y of [9.2, 18.4]) for (const e of b.edges(drum)) b.on(p.concretePale, e, -0.1, e.length + 0.1, y, y + 0.35, 0, 0.18);
-  b.plant(p.unit, box(327, 343, 555, 571), 14.1, 2.2);
-  const door = b.face(clinic, 345, 616.6);
-  b.doors(door, door.length / 2, b.ground(345, 618.5), 3.4, 2.5, 0.32);
-  b.on(p.concretePale, door, door.length / 2 - 3, door.length / 2 + 3, b.ground(345, 618.5) + 2.9, b.ground(345, 618.5) + 3.2, 0.3, 2.4);
-  return b.done();
-};
-
 /** Central Research Services: plain two-level service building with docks on the low side. */
 export const researchServices: FacadeBuilder = (context) => {
   const b = new Build(context), p = b.p;

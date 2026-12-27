@@ -13,7 +13,8 @@ import { medicalEducation } from './health/met';
 import { campusPointParking, sheds, garages } from './health/services';
 import { skaggs } from './health/skaggs';
 import { cottages } from './health/cottages';
-import { medicalTeaching, researchServices, stein } from './health/som';
+import { medicalTeaching, researchServices } from './health/som';
+import { stein } from './health/stein';
 import { spinalNorth, spinalSouth, vaCanopy, vaMedicalCenter } from './health/va';
 
 /** Health sciences: the School of Medicine, East Campus hospitals and VA Medical Center exteriors. */
