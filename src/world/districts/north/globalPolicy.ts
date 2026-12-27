@@ -144,9 +144,9 @@ export const policyOffices: FacadeBuilder = (context) => {
   for (const to of landings) {
     const mid = (from + to) / 2;
     // Up the left side to a half landing, back down the right side to the deck in front.
-    s.stairs(hall, v(x0 + 0.85, from, -372.1), v(x0 + 0.85, mid, -375), 1.5, 0.17, 0.22);
+    s.stairs(hall, v(x0 + 0.85, from, -372.1), v(x0 + 0.85, mid, -375), 1.5, 0.17, 0.22, true);
     s.box(hall, (x0 + x1) / 2, -375.7, up(mid - 0.25), up(mid), x1 - x0, 1.45, 0, true, true);
-    s.stairs(hall, v(x1 - 0.85, mid, -375), v(x1 - 0.85, to, -372.1), 1.5, 0.17, 0.22);
+    s.stairs(hall, v(x1 - 0.85, mid, -375), v(x1 - 0.85, to, -372.1), 1.5, 0.17, 0.22, true);
     s.rail([v(x0 + 1.65, from, -372.1), v(x0 + 1.65, mid, -375), v(x1 - 1.65, mid, -375), v(x1 - 1.65, to, -372.1)], look.steel, { rails: 3, height: 1 });
     // Deck with a bowed edge.
     const bow: PlanPoint[] = [[x0, -372.1], [x1, -372.1], [x1, z - 0.1], ...Array.from({ length: 7 }, (_, i): PlanPoint => { const t = i / 6; return [x1 - 0.5 - (x1 - x0 - 1) * t, z + 0.55 * Math.sin(Math.PI * t) ** 0.5]; }), [x0, z - 0.1]];
