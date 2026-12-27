@@ -1,8 +1,9 @@
 import { centerHall } from './central/centerHall';
 import { facultyClub } from './central/facultyClub';
 import { buildCentralLandscape } from './central/landscape';
-import { campHall, careerCenter, chancellorsComplex, eastOffices, northCottage, studentHealth, thriftShop } from './central/lowRise';
-import { internationalCenter, pub, studentCenter } from './central/studentCenter';
+import { campHall, chancellorsComplex, eastOffices, northCottage, thriftShop } from './central/lowRise';
+import { careerCenter, internationalCenter, studentHealth } from './central/services';
+import { pub, studentCenter } from './central/studentCenter';
 import { studentServices } from './central/studentServices';
 import { priceCenterEast } from '../priceCenter/east';
 import type { DistrictModule } from './index';
