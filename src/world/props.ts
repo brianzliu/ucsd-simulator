@@ -196,8 +196,8 @@ export function buildCampusProps(
   // Authored plazas bring their own benches, so the inferred ones stay off their decks.
   // To one side of a door, so nothing lands in the straight walk up to it.
   const besideDoor = ({ spec, worldPos, worldYawRad }: DoorPortalWorld): [number, number] => {
-    // Bins to the right of this door would hide the building's name.
-    const side = spec.buildingId === 'cog_sci_building' ? -4.5 : 4;
+    // Bins to the right of these doors would hide the building's name.
+    const side = spec.buildingId === 'cog_sci_building' || spec.buildingId === 'osm_center_for_magnetic_recording_resear_31817156' ? -4.5 : 4;
     return [worldPos.x + Math.cos(worldYawRad) * side, worldPos.z - Math.sin(worldYawRad) * side];
   };
   // Bins stand near main entrances and benches along the wider walks. Neither layer is mapped by the campus survey.

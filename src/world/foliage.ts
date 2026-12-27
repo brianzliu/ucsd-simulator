@@ -275,9 +275,7 @@ export function buildCampusFoliage(
     // Keep trees out of CMRR, Powell Lab, WLH outer shell, HDSI, and the sunlit Warren Mall lawns.
     const inCmrr = x >= 169 && x <= 238 && z >= 29 && z <= 90;
     const inPowell = x >= 242 && x <= 264 && z >= 34 && z <= 74;
-    const inWlhShell =
-      x >= 275 && x <= 344 && z >= 25 && z <= 105 &&
-      !(x >= 315 && x <= 326.5 && z >= 46.5 && z <= 73);
+    const inWlhShell = x >= 275 && x <= 342.5 && z >= 25 && z <= 105 && !(x >= 334 && z >= 63);
     const inHdsi = x >= 344 && x <= 388 && z >= 31 && z <= 103;
     const inNorthLawn = x >= 214 && x <= 273 && z >= -2 && z <= 10;
     const inCheckerLawns = x >= 273 && x <= 299 && z >= -1.5 && z <= 25;

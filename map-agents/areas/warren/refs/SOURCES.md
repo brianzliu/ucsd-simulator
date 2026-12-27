@@ -15,10 +15,14 @@ the campus survey extrusions, lidar and the 1 m DEM; photographs set bays, mater
 | Commons: `SME-Building.png`, `Structural_and_Materials_Engineering.jpg`, `UCSD_SME_Building.jpg`; https://safdierabines.com SME portfolio | North glass bays, court galleries, canopy, bridge | SME |
 | https://ehdd.com/project/design-and-innovation-building/, https://today.ucsd.edu Design and Innovation Building opening story | Terrace, ribbed metal storeys, concrete block | Design and Innovation Building |
 | Commons: `Engineering-II_Building,_UCSD.JPG`, `EBU_II.jpg` | Pink portal and sawtooth offices | Engineering II |
-| Commons: `Warren_Lecture_Hall,_UCSD.JPG` | North screen wall, foyer, lettering | Warren Lecture Hall |
+| Commons: `Warren_Lecture_Hall,_UCSD.JPG`, `Earl_Warren_College_2024-11-09_2.jpg` | North front by day and by night | Lecture hall: name at the east end, open frame, court stair, front stair, door recess |
 | Commons: `Charles_Lee_Powell_Structural_Systems_Laboratory.jpg` | Steel frame, concrete panels, name | Powell Structural Laboratory |
 | https://stuartcollection.ucsd.edu/artist/nauman.html, https://oceanlight.com (Vices and Virtues) | Neon word pairs by side | Word order, outline letters, colours, sequence |
-| Commons: `Literature_Building,_UCSD.jpg`, `Center_for_Magnetic_Recording.jpg`, `UCSD_Center_for_Memory_and_Recording_Research.jpg` | HDSI and CMRR | Checked the existing facades, which were kept |
+| Commons: `Literature_Building,_UCSD.jpg`; https://datascience.ucsd.edu uploads `HDSI-Building-3-scaled.jpg`, `HDSI_Building_Cropped-scaled.jpg`, `HDSI_Building_Drone-scaled.jpg`, `DataScienceBuilding-scaled-e1688595672701.jpg`, `Slide_1_HDSI_Aerial-1536x864.jpg` | Data Science from the south, south-east and north, the west walk and the mural | Data Science storeys, boxes, colours, name strip, signs, garden terrace; mural layout |
+| Commons: `Center_for_Magnetic_Recording.jpg`, `UCSD_Center_for_Memory_and_Recording_Research.jpg`; https://today.ucsd.edu `cmrr-35-years.jpg` (planning model) | North entrance, south-east side, whole massing | Recording centre block, hoods, red frames, steps, signs |
+| https://cer.ucsd.edu `serf-1stfloor`, `serf-2ndfloor` (floor plans, 2013) | SERF plans | Colonnade, office strips, stairs, doors |
+| https://astro.ucsd.edu laboratories page | High Bay Physics described as a tall crane hall | High Bay Physics tall bay |
+| USGS 3DEP lidar `CA_SanDiegoQL2_2014` (point cloud) | Roofs and ground | Roof levels of all the laboratories and small buildings |
 | https://en.wikipedia.org/wiki/File:Warren_Res_Halls.jpg | Residence halls, green, sand courts | Halls, red window frames and pergolas |
 | Commons: `Warren_Apartments,_UCSD.JPG` | Apartments from Voigt Drive | Stucco, small windows, stacked balconies |
 | Commons: `Canyonview_West_Pool.jpg`, `Canyonview_East_Pool.jpg`, `Canyonview_Aquatics_Center_01.jpg`; https://recreation.ucsd.edu aquatic centers page (drone view) | Pools, stands, collectors, canopy | Canyonview |
@@ -28,3 +32,17 @@ the campus survey extrusions, lidar and the 1 m DEM; photographs set bays, mater
 
 No close photograph was found for SERF, High Bay Physics, the Student Activity Center, Canyon Vista or the small
 service buildings. Their window patterns are inferred.
+
+## Laboratories and lecture hall: what is estimated
+
+- Warren Lecture Hall: the west gallery's underside and doors, the south windows, the room doors round the court and
+  the species of the court trees. The mural is an original pattern with the real layout, not a copy of the artwork.
+- Data Science: the main door under the teal soffit is inferred from the photographs of the walk. Windows on the east
+  sides of the north wing, the terrace furniture and the bed planting are guesses.
+- Recording centre: the north and west windows of the laboratory block and the picnic patio details. The planning
+  model shows the ribbon windows on the north side, but the building may differ.
+- SERF: levels, plan, awnings and roof frames are measured. Wall colour, window size, door look and the wings' windows
+  are guessed. The south door at the east end is an exit on the plan and is used as the entrance.
+- High Bay Physics: volumes, red copings and ventilators are measured. Block walls, doors, shutters and windows are guessed.
+- Small buildings: outlines, roof levels, skylights, trellises, awnings and the module's deck are measured; walls, doors
+  and windows are guessed.

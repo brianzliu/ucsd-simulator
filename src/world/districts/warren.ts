@@ -10,8 +10,12 @@ import { lectureHall } from './warren/lectureHall';
 import { buildLandscape } from './warren/landscape';
 import { powellFocht } from './warren/powellFocht';
 import { powellLab } from './warren/powellLab';
+import { highBay } from './warren/highBay';
+import { labGrounds } from './warren/labGrounds';
+import { recordingCenter } from './warren/recordingCenter';
 import { residences } from './warren/residences';
 import { serf } from './warren/serf';
+import { smallBuildings } from './warren/smallBuildings';
 import { sme } from './warren/sme';
 
 export const warren: DistrictModule = {
@@ -30,6 +34,13 @@ export const warren: DistrictModule = {
     canyonview_aquatics: canyonview,
     ...residences,
     ...annexes,
+    osm_center_for_magnetic_recording_resear_31817156: recordingCenter,
+    osm_high_bay_physics_31817888: highBay,
+    ...smallBuildings,
   },
-  buildLandscape,
+  buildLandscape: (textures, materials) => {
+    const mall = buildLandscape(textures, materials), labs = labGrounds(materials);
+    mall.group.add(labs.group);
+    return { ...mall, colliders: [...mall.colliders, ...labs.colliders] };
+  },
 };
