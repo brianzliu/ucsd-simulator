@@ -195,8 +195,8 @@ interface Shown { site: string; traced: boolean; planes: [nx: number, nz: number
 export class WindowViews {
   readonly group = new THREE.Group();
   private readonly shown: Shown[] = [];
-  /** By site and view. Null while on its way, and false if there is no such file. */
-  private readonly pictures = new Map<string, Picture | null | false>();
+  /** By site and view. Undefined until wanted, null while on its way, and false if there is no such file. Keys are never added or deleted during play, because Safari keeps the old tables. */
+  private readonly pictures = new Map<string, Picture | null | false | undefined>();
   private wait = 0;
   private live: LiveRoom | null = null;
   private building = false;
@@ -210,6 +210,7 @@ export class WindowViews {
       mesh.visible = false; mesh.renderOrder = 2; mesh.raycast = () => {};
       this.group.add(mesh);
       this.shown.push({ site: site.id, view, traced: !standpoint(view).glass, planes: planesOf(view), live: site.live ?? LIVE, picture: `${site.id}/${view.like ?? view.id}`, mesh, box: new THREE.Box3().setFromBufferAttribute(mesh.geometry.getAttribute('position') as THREE.BufferAttribute), away: Infinity });
+      this.pictures.set(`${site.id}/${view.like ?? view.id}`, undefined);
     }
   }
 
@@ -254,11 +255,11 @@ export class WindowViews {
       const away = near.find((one) => one.picture === name)!;
       if (away.away < (away.view.reach ?? REACH) + 40 && wanted.size < HELD) continue;
       picture.light.dispose(); picture.far?.dispose();
-      this.pictures.delete(name);
+      this.pictures.set(name, undefined);
       for (const one of this.shown) if (one.picture === name) hang(one.mesh.material, null);
     }
     for (const name of wanted) {
-      if (this.pictures.has(name)) continue;
+      if (this.pictures.get(name) !== undefined) continue;
       this.pictures.set(name, null);
       const [site, view] = name.split('/');
       loadPicture(site, view, near.find((one) => one.picture === name)!.traced).then((picture) => { this.pictures.set(name, picture); }, () => { this.pictures.set(name, false); });
@@ -288,7 +289,7 @@ export class WindowViews {
   /** Puts the real room away, for when the player walks into one, and the pictures too if memory is short. */
   rest(pictures = false): void {
     this.building = false; this.turn++;
-    if (pictures) for (const [name, picture] of this.pictures) if (picture) { picture.light.dispose(); picture.far?.dispose(); this.pictures.delete(name); }
+    if (pictures) for (const [name, picture] of this.pictures) if (picture) { picture.light.dispose(); picture.far?.dispose(); this.pictures.set(name, undefined); }
     if (!this.live) return;
     for (const { mesh: { material: { uniforms } } } of this.shown) { uniforms.uLive.value = 0; uniforms.uRoom.value = null; }
     this.live.dispose(); this.live = null;
