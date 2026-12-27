@@ -30,7 +30,7 @@ import { buildRimacGrounds } from './rimacGrounds';
 import { buildSeventhLandscape } from './seventhLandscape';
 import { buildMarshallLandscape } from './marshallLandscape';
 import { sinkTerrainUnderSite } from './marshallSite';
-import { buildScooterLanes } from './scooterLanes';
+import { buildScooterLanes, plantScooterLanes } from './scooterLanes';
 import { buildSunGodSite, plantSunGodBeds, SUN_GOD_TREES } from './sunGod';
 import { buildTritonCenterLandscape } from './tritonCenterLandscape';
 import { DISTRICT_MODULES } from './districts';
@@ -238,6 +238,7 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   for (const part of [foliageResult.group, propsResult.group, doorMats.group, life.group]) takeShrubs(part);
   for (const [kind, plants] of Object.entries(marshallLandscape.bedPlants)) authoredPlants[kind as AuthoredKind].push(...plants);
   for (const [kind, plants] of Object.entries(plantSunGodBeds(colliders))) authoredPlants[kind as AuthoredKind].push(...plants);
+  for (const [kind, plants] of Object.entries(plantScooterLanes(colliders))) authoredPlants[kind as AuthoredKind].push(...plants);
   // Traced plazas, lawns and beds bring their own planting, so the surveyed beds stop at their edge.
   foliageResult.plantUnderstory(propsResult.colliders, authoredPlants, [pathCover, tracedCover]);
   await rest();

@@ -1,19 +1,27 @@
 import * as THREE from 'three';
+import type { ColliderBox } from '../../types/world';
 import { makeSurfaceProcedural, type ProceduralSurfaceKind } from '../../engine/proceduralSurface';
 import { Drape, type XZ } from '../drape';
 import { roadNetwork } from '../roadNetwork';
 import { sampleElevation } from '../terrain';
+import { mulberry32 } from '../vegetation/atlas';
+import type { AuthoredKind } from '../vegetation/authoredPlants';
+import type { PlantInstance } from '../vegetation/field';
 import { Paint } from './paint';
 import { LANES, MUIR_CROSSING, type Lane } from './paths';
 
 /**
  * The scooter and bicycle lanes along the east side of Ridge Walk: dark asphalt with a white line down the middle, the
- * plain concrete crossings that lead over them, and their paint. lanes.json holds the plan and is made from the campus
- * basemap (map-agents/areas/ridge_walk/trace/build_lanes.py). The beds between walk and lane belong to the land cover.
+ * plain concrete crossings that lead over them, and their paint, and
+ * the planted strip that parts them from the walk. lanes.json holds the plan and is made from the campus
+ * basemap (map-agents/areas/ridge_walk/trace/build_lanes.py).
  */
 
 /** Height of the lanes, and of Ridge Walk (`walkSurface` in buildings.ts), over the ground. */
 const LANE_LIFT = 0.1, WALK_LIFT = 0.165;
+const BED_LIFT = 0.07;
+/** Concrete at an open end of a lane, which eases down to the paving there. */
+const APRON = 2.4;
 const WHITE = 0xe4e4de, GREEN = 0x86bd5c, TACTILE = 0xd9a32c;
 const NORTH: XZ = [0, -1], SOUTH: XZ = [0, 1];
 /** Bars of a slow zone from its outer end inwards: where each begins, as a share of the zone, and how much it fills. */
@@ -43,7 +51,7 @@ const drift = (hex: number, amount: number) => {
 const onRoad = (x: number, z: number) => 1 - THREE.MathUtils.smoothstep(roadNetwork()?.edgeAt(x, z) ?? 9, -0.15, 0.2);
 
 function ground(): THREE.Group {
-  const group = new THREE.Group(), lanes = new Drape(), paving = new Drape(), grey = drift(0x55565a, 0.04), concrete = drift(0xb9b0a6, 0.03);
+  const group = new THREE.Group(), lanes = new Drape(), paving = new Drape(), beds = new Drape(), grey = drift(0x55565a, 0.04), concrete = drift(0xb9b0a6, 0.03), mulch = drift(0x7d5c42, 0.06);
   group.name = 'scooter_lane_ground';
   for (const lane of LANES) {
     for (const [from, to] of asphalt(lane)) {
@@ -57,13 +65,27 @@ function ground(): THREE.Group {
         height: (x, z) => sampleElevation(x, z) + THREE.MathUtils.lerp(WALK_LIFT - 0.012, LANE_LIFT, THREE.MathUtils.clamp((x - lane.walk) / Math.max(0.3, edge - lane.walk), 0, 1)) });
     }
   }
+  for (const lane of LANES) {
+    for (const [from, to] of lane.beds) {
+      const edge = stretch(lane, from, to).map(([x, z]): XZ => [x - lane.width / 2 + 0.02, z]);
+      beds.add([[lane.walk - 0.1, from], ...edge, [lane.walk - 0.1, to]], { cell: 1, color: mulch, height: (x, z) => sampleElevation(x, z) + BED_LIFT });
+    }
+    const [[, first], [, last]] = [lane.line[0], lane.line[lane.line.length - 1]];
+    for (const [z, way] of [[first, -1], [last, 1]]) {
+      if (lane.id === 'marshall' || lane.id === 'sixth' && way > 0) continue;
+      const x = middle(lane, z), half = lane.width / 2 + 0.25;
+      paving.add([[x - half, z], [x + half, z], [x + half, z + way * APRON], [x - half, z + way * APRON]], { cell: 0.8, color: concrete,
+        height: (px, pz) => sampleElevation(px, pz) + THREE.MathUtils.lerp(LANE_LIFT, 0.012, Math.abs(pz - z) / APRON) });
+    }
+  }
   // The open paving at both ends of the Marshall lane, between Ridge Walk and the plazas.
   const down = (x: number, z: number, walk: number) => sampleElevation(x, z) + THREE.MathUtils.lerp(WALK_LIFT - 0.012, LANE_LIFT, THREE.MathUtils.clamp((x - walk) / 2, 0, 1));
   paving.add([[-282.3, -145.5], [-280.4, -145.5], [-280.4, -126.3], [-285, -126.3], [-284.4, -133]], { cell: 1, color: concrete, height: (x, z) => down(x, z, -284) });
   paving.add([[-284.7, -33.4], [-280, -33.4], [-279.9, -30.6], [-284.5, -30.6]], { cell: 1, color: concrete, height: (x, z) => down(x, z, -284.5) });
   // Both sides of Muir Lane, where the lane crosses it. The pavement slips under the road.
-  const [[ax, az], , [bx]] = MUIR_CROSSING;
-  paving.add([[ax - 1.7, az], [ax + 1.7, az], [bx + 1.7, 164.2], [bx - 1.7, 164.2]], { cell: 0.75, color: concrete,
+  const [[ax, az]] = MUIR_CROSSING;
+  const kerbside = [[[-281.3, az], [ax + 4.5, az], [ax + 4.5, 157], [-281.3, 157]], [[-284.5, 157], [-268, 157], [-268, 164.2], [-284.5, 164.2]]] as const;
+  for (const ring of kerbside) paving.add(ring, { cell: 0.75, color: concrete,
     height: (x, z) => sampleElevation(x, z) + THREE.MathUtils.lerp(LANE_LIFT, -0.06, onRoad(x, z)) });
   const add = (name: string, drape: Drape, kind: ProceduralSurfaceKind) => {
     const mesh = new THREE.Mesh(drape.skirt(0.3).geometry(), makeSurfaceProcedural(new THREE.MeshStandardMaterial({ name: name.replaceAll('_', ' '), vertexColors: true, roughness: 0.93 }), kind));
@@ -73,6 +95,7 @@ function ground(): THREE.Group {
   };
   add('scooter_lanes', lanes, 'asphalt');
   add('scooter_lane_crossings', paving, 'hard');
+  add('scooter_lane_beds', beds, 'mulch');
   return group;
 }
 
@@ -119,4 +142,22 @@ export function buildScooterLanes(): { group: THREE.Group; ground: THREE.Group }
   group.userData.source = 'scooterLanes/lanes.json';
   group.add(surface, markings());
   return { group, ground: surface };
+}
+
+/** Low grasses and agaves in the strips beside the lanes, set back from both edges. */
+export function plantScooterLanes(solids: readonly ColliderBox[]): Partial<Record<AuthoredKind, PlantInstance[]>> {
+  const rng = mulberry32(2019), plants: Record<'grass' | 'strap' | 'sage' | 'agave', PlantInstance[]> = { grass: [], strap: [], sage: [], agave: [] };
+  const tints = { grass: [0x94966a, 0x87905e], strap: [0x76914e, 0x82985a], sage: [0x9aa483, 0x8d9a78], agave: [0xa3b8a8, 0x93ad9c] };
+  for (const lane of LANES) {
+    const near = solids.filter(({ cx, cz }) => Math.abs(cx - lane.line[0][0]) < 12 && cz > lane.line[0][1] - 5 && cz < lane.line[lane.line.length - 1][1] + 5);
+    for (const [from, to] of lane.beds) {
+      for (let z = from + 0.7; z < to - 0.5; z += 1.05 + rng() * 0.5) {
+        const west = lane.walk + 0.55, east = middle(lane, z) - lane.width / 2 - 0.5, x = east > west ? west + rng() * (east - west) : (west + east) / 2, pick = rng();
+        if (east < west - 0.4 || near.some((b) => Math.hypot(x - b.cx, z - b.cz) < Math.hypot(b.halfW, b.halfD) + 0.35)) continue;
+        const run = Math.sin(z * 0.17 + lane.walk), kind = pick < 0.08 ? 'agave' : run > 0.35 ? 'strap' : run > -0.5 ? 'grass' : 'sage', size = 0.4 + 0.22 * rng();
+        plants[kind].push({ x, y: sampleElevation(x, z) + 0.04, z, yaw: rng() * 7, scaleXZ: size, scaleY: size * (0.85 + 0.3 * rng()), color: new THREE.Color(tints[kind][Math.floor(rng() * 2)]) });
+      }
+    }
+  }
+  return plants;
 }

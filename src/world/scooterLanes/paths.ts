@@ -10,6 +10,8 @@ export interface Lane {
   walk: number; east: number;
   /** Concrete crossings, and zones of white bars from their outer end inwards, as z. */
   crossings: number[][]; bars: number[][];
+  /** Planted strips between Ridge Walk and the lane, as z. */
+  beds: number[][];
 }
 export const LANES: readonly Lane[] = site.lanes;
 

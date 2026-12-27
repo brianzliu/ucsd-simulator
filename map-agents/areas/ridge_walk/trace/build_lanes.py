@@ -5,7 +5,7 @@
 
 The middle and the width of each lane come from the "Bike Path" outlines of the campus basemap that
 scripts/fetch_land_cover_sources.py saves (not committed). `REACHES` holds what only the aerial shows: the concrete
-crossings, the zones of white bars and the ends. All numbers are world metres, x east and z south.
+crossings, the zones of white bars and the ends. `beds` are the planted strips between walk and lane. All numbers are world metres, x east and z south.
 """
 import json
 import statistics
@@ -27,7 +27,7 @@ REACHES = [
     dict(id='urey', name='Ridge Walk scooter lane, Urey Hall', find=(-291, 633, -284, 668.2), ends=(633.2, 668.0), walk=-290.2, east=-285.0,
          crossings=[], bars=[(633.9, 640), (665.2, 659)]),
     dict(id='theatre', name='Ridge Walk scooter lane, Theatre District', find=(-347, 851, -342, 948), ends=(851.5, 947.8), walk=-348.8, east=-342.4, kind='Sidewalk',
-         crossings=[(872.3, 876.8)], bars=[(850.4 + 1.4, 859.4), (943.4, 934.2)]),
+         crossings=[(872.3, 876.8)], beds=[(851.5, 872.3), (883.0, 944.9)], bars=[(850.4 + 1.4, 859.4), (943.4, 934.2)]),
 ]
 
 
@@ -56,8 +56,11 @@ def main() -> None:
         middle = [(x, z) for z, x, w in rows if abs(w - width) < 0.35]
         middle = [(middle[0][0], z0), *middle, (middle[-1][0], z1)]
         line = [[round(x, 2), round(z, 2)] for x, z in LineString(middle).simplify(0.06).coords]
+        stops = [z0, *(z for c in reach['crossings'] for z in c), z1]
+        beds = reach.get('beds') or list(zip(stops[::2], stops[1::2]))
         lanes.append(dict(id=reach['id'], name=reach['name'], width=width, line=line, walk=reach['walk'], east=reach['east'],
-                          crossings=[list(c) for c in reach['crossings']], bars=[list(b) for b in reach['bars']]))
+                          crossings=[list(c) for c in reach['crossings']], bars=[list(b) for b in reach['bars']],
+                          beds=[list(b) for b in beds]))
         print(reach['id'], width, line)
     note = 'Scooter and bicycle lanes beside Ridge Walk. Written by map-agents/areas/ridge_walk/trace/build_lanes.py.'
     out = ROOT / 'src/world/scooterLanes/lanes.json'
