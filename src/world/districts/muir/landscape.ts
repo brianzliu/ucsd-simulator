@@ -121,15 +121,14 @@ export function buildMuirLandscape(materials: DistrictMaterials): DistrictLandsc
     mulch.add(Array.from({ length: 14 }, (_, i): Point => [x + rx * Math.cos(i * Math.PI / 7), z + rz * Math.sin(i * Math.PI / 7)]), 1, 0.05);
   }
 
-  // Mandeville's plaza deck between and around the sunken courts.
+  // Mandeville's plaza deck between and around the southern courts. The north terrace and the auditorium's forecourt are in sunGod/ground.ts.
   const deck: [Range, Range][] = [
     [[-259.6, -245.4], [385.6, 412]], [[-285.2, -281], [385.6, 412]], [[-223.6, -218.6], [385.6, 412]],
-    [[-285.2, -221.6], [327, 336.2]], [[-285.2, -279.3], [336.2, 361.2]], [[-226.5, -223.9], [336.2, 361.2]],
   ];
   for (const [x, z] of deck) concrete.add(rect(x, z), 1.5, 0.045);
-  // Mandeville: auditorium forecourt with slatted benches, and the round stone bench by the gallery.
-  concrete.add([[-172, 338], [-158, 334.6], [-153.6, 358.6], [-187, 358.6], [-181, 350]], 1.5, 0.045);
-  for (const [x, z, yaw] of [[-155.6, 356.4, 0], [-158.8, 356.2, 0], [-160, 339, 0.25], [-164.6, 340.2, 0.25]]) bench(x, z, 2.4, yaw, wood);
+  // Mandeville: slatted benches under the auditorium's overhang, and the round stone bench by the gallery.
+  concrete.add(rect([-187, -153.6], [354.6, 358.6]), 1.5, 0.045);
+  for (const [x, z, yaw] of [[-155.6, 356.4, 0], [-158.8, 356.2, 0]]) bench(x, z, 2.4, yaw, wood);
   const plazaY = sampleElevation(-307.2, 389.4);
   const stone = new THREE.CylinderGeometry(1.35, 1.3, 0.16, 20).translate(-307.2, plazaY + 0.42, 389.4);
   const base = new THREE.CylinderGeometry(0.55, 0.6, 0.5, 12).translate(-307.2, plazaY + 0.12, 389.4);

@@ -80,10 +80,11 @@ export class Drape {
   /** Piece edges that no neighbour has met at the same heights yet. */
   private readonly open = new Map<string, readonly number[]>();
 
-  add(ring: readonly XZ[], options: DrapeOptions): void {
-    const outline = ring.map(([x, z]) => new THREE.Vector2(x, z));
-    for (const face of THREE.ShapeUtils.triangulateShape(outline, [])) {
-      const triangle: Piece = face.map((i) => ring[i]);
+  /** `openings` are holes of any shape in the outline. */
+  add(ring: readonly XZ[], options: DrapeOptions, openings: ReadonlyArray<readonly XZ[]> = []): void {
+    const plan = (points: readonly XZ[]) => points.map(([x, z]) => new THREE.Vector2(x, z)), corners = [ring, ...openings].flat();
+    for (const face of THREE.ShapeUtils.triangulateShape(plan(ring), openings.map(plan))) {
+      const triangle: Piece = face.map((i) => corners[i]);
       const [x0, , x1] = boxOf(triangle), { cell } = options;
       for (let i = Math.floor(x0 / cell); i * cell < x1; i++) {
         const strip = clipConvex(clipConvex(triangle, { nx: -1, nz: 0, k: i * cell }), { nx: 1, nz: 0, k: -(i + 1) * cell });

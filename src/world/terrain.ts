@@ -10,6 +10,7 @@ import { DEM_ELEVATIONS_REL, DEM_GRID } from './terrainData';
 import { PILOT_TERRAIN_PATCHES, PILOT_TERRAIN_STEP } from './pilotTerrainData';
 import { getRecipeTerrainPads } from './terrainPads';
 import { roadNetwork } from './roadNetwork';
+import { sunGodGroundDip, sunGodSiteOver } from './sunGod/cover';
 import { applySculpt, resetSculptCache, sculptDetailZones } from './terrainSculpt';
 import { geoToWorld } from './projection';
 import { recipeRegistry } from './buildingPipeline/recipe';
@@ -516,7 +517,7 @@ export function createTerrainMesh(
     ...sculptDetailZones(),
     ...COURT_RIM_ZONES,
   ];
-  const drawnGround = (x: number, z: number) => sampleElevation(x, z) - (roadNetwork()?.bedAt(x, z) ?? 0);
+  const drawnGround = (x: number, z: number) => sampleElevation(x, z) - Math.max(roadNetwork()?.bedAt(x, z) ?? 0, sunGodGroundDip(x, z));
   const slope = { x: 0, y: 1, z: 0 };
   const geometries = buildTerrainGeometries({
     bounds, normal: (x, z) => sampleTerrainNormal(x, z, slope),
@@ -528,6 +529,10 @@ export function createTerrainMesh(
         minZ < zone.maxZ && minZ + size > zone.minZ)) return true;
       // The DEM and pavement tests are sampled every metre; only a detail zone asks for finer cells.
       if (size < 1.01) return false;
+      // Below the drawn ground of the Sun God site the terrain is out of sight, so only its edge needs care.
+      const site = sunGodSiteOver(minX, minZ, size);
+      if (site === 'edge') return true;
+      if (site === 'inside') return demNeedsSplit(cell) ?? false;
       // Off the 1 m DEM (open ocean, far east) a coarse base grid is all the 10 m survey supports.
       return (demNeedsSplit(cell) ?? size > baseStep) || pavementNeedsSplit(cell);
     },
