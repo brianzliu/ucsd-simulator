@@ -22,12 +22,12 @@ function joints(s: Site, p: TritonPalette, e: FacadeEdge, low: number, high: num
     for (let i = 0; i <= n; i++) {
       const u = e.length * i / n, open = i < n && clear(u + 0.7, h);
       if (open) from ??= u;
-      else if (from !== undefined) { s.onEdge(p.joint, e, from, u, y(h - 0.018), y(h + 0.018), 0, 0.012); from = undefined; }
+      else if (from !== undefined) { s.onEdge(p.joint, e, from, u, y(h - 0.018), y(h + 0.018), 0, 0.035); from = undefined; }
     }
   }
   for (let i = 1; i < n; i++) for (let k = 0; k <= rows; k++) {
     const a = Math.max(low, CORNER + step * (k - 1)), b = Math.min(high, CORNER + step * k), u = e.length * i / n;
-    if (b > a && clear(u, (a + b) / 2)) s.onEdge(p.joint, e, u - 0.018, u + 0.018, y(a), y(b), 0, 0.012);
+    if (b > a && clear(u, (a + b) / 2)) s.onEdge(p.joint, e, u - 0.018, u + 0.018, y(a), y(b), 0, 0.035);
   }
 }
 
@@ -52,6 +52,7 @@ function gallery(s: Site, p: TritonPalette) {
   s.deck(orientRing(upper), y(TOP - 1.2), y(TOP - 0.55), 3);
   joints(s, p, north, -2.6, TOP, (u, h) => !(h < CORNER - 0.01 && u < cut) && !(u > window.u0 - 0.1 && u < window.u1 + 0.1 && h < 10.6));
   joints(s, p, east, CORNER, TOP, () => true);
+  joints(s, p, run(NW, SW), -1.4, TOP, () => true);
 
   // Glazed lobby under the overhanging north-east corner.
   const lobby = orientRing([on(north, cut, -0.1), on(north, inset, -inset), on(run(SE, NE), 0.2, -inset), on(run(SW, SE), 46.2 - cut)]), base = y(-2.35);
@@ -98,7 +99,7 @@ function hall(s: Site, p: TritonPalette) {
   s.deck(ring, y(HALL_TOP - 0.9), y(HALL_TOP - 0.35), 3);
   // Champagne metal on the alley side.
   const alley = edgesOf(ring).find((e) => e.normal[0] > 0.9 && e.length > 20)!;
-  for (let u = 1.5; u < alley.length; u += 1.5) s.onEdge(p.joint, alley, u - 0.012, u + 0.012, y(-4), y(HALL_TOP), 0, 0.012);
+  for (let u = 1.5; u < alley.length; u += 1.5) s.onEdge(p.joint, alley, u - 0.012, u + 0.012, y(-4), y(HALL_TOP), 0, 0.035);
 
   // Horizontal shades over the upper two thirds of the glass, doors below them.
   for (let i = 0; i < 6; i++) {
@@ -110,7 +111,7 @@ function hall(s: Site, p: TritonPalette) {
   }
 
   // Steel stair in the gap between the hall and the gallery, with a door at every landing.
-  const x0 = 180.95, z0 = 322.9, dir: PlanPoint = [0.153, 0.988], over: PlanPoint = [0.988, -0.153];
+  const x0 = 179.95, z0 = 322.9, dir: PlanPoint = [0.153, 0.988], over: PlanPoint = [0.988, -0.153];
   const at = (u: number, v: number, h: number): Vec3 => [x0 + dir[0] * u + over[0] * v, y(h), z0 + dir[1] * u + over[1] * v], steel = p.rail;
   const yaw = Math.atan2(-dir[1], dir[0]);
   const slab = (u0: number, u1: number, v0: number, v1: number, h: number) => { const [x, , z] = at((u0 + u1) / 2, (v0 + v1) / 2, h); s.box(p.slab, x, z, y(h - 0.18), y(h), u1 - u0, v1 - v0, yaw, true, true); };

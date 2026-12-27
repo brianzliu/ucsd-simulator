@@ -54,10 +54,12 @@ export function terrace(materials: DistrictMaterials) {
     s.box(p.cream, x, z, g + 0.36, g + 0.46, length, 0.95, yaw);
     s.collide(x, z, g - 0.4, g + 0.46, length, 0.95, yaw, true);
   }
-  for (const u of [10.2, 22, 34.8, 47]) { const [x, z] = at(u, -3.4), g = groundAsl(x, z); s.box(p.dark, x, z, g - 0.3, g + 1.15, 0.24, 0.24, yaw, true); s.box(p.lamp, x, z, g + 0.96, g + 1.06, 0.25, 0.25, yaw); }
+  for (const u of [7.7, 21.8, 32.2, 47.5]) { const [x, z] = at(u, -3.4), g = groundAsl(x, z); s.box(p.dark, x, z, g - 0.3, g + 1.15, 0.24, 0.24, yaw, true); s.box(p.lamp, x, z, g + 0.96, g + 1.06, 0.25, 0.25, yaw); }
 
   // Concrete bollards along the Gilman Drive kerb.
   for (let i = 0; i < 26; i++) { const x = 122 + i * 3, z = 438.9 - (x - 122) * 0.004, g = groundAsl(x, z); s.column(p.precast, x, z, g - 0.3, g + 0.62, 0.52, true); s.column(p.precast, x, z, g + 0.62, g + 0.8, 0.36); }
+  // Plain concrete below the Gilman Drive trellis, where the land cover still shows the building site.
+  s.drape(s.ground('hard', 0xd6d0c4), orientRing([[190.5, 425.6], [203, 426], [226, 422.9], [226, 428.6], [190.5, 434.6]]), 0.07);
   s.finish();
   return { group: s.batch.finish(), colliders: s.colliders };
 }
