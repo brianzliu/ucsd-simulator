@@ -18,7 +18,7 @@ export interface Hole extends Omit<Opening, 'u0' | 'u1' | 'y0' | 'y1'> { side: S
 
 const LACE_GLSL = /* glsl */ `
   if (abs(vPsNormal.y) < 0.5) {
-    vec2 q = psProject(vPsWorld, vPsNormal);
+    vec2 q = psProject(vPsWorld, abs(vPsNormal));
     float seen = 1.0 - smoothstep(0.012, 0.05, max(fwidth(q.x), fwidth(q.y)));
     if (seen > 0.0) {
       // Trowelled flecks: flat islands of plaster with a lit upper edge and a shaded lower one.
