@@ -40,3 +40,7 @@ Estimated:
 - Solis Hall: the doors and windows of the lower floor on the south and east sides, the glazing round the lobby corner, and the step sizes of the south stairs. OpenStreetMap and the aerial show the stairs, and the lidar gives both ends.
 - Residence halls: no photograph of their walls was found. Window sizes, stucco colour, railings, the position of every entrance, the canopies with the names, and the windows of the glazed stair halls are estimated. The upper corridors are not modelled. The footbridge railing and piers are estimated.
 - Extension: which bays are glazed, the letters beside the doors, the ramps and landings, and the furniture under the umbrellas. The door positions of B, D, G, M, N, O and P are estimated. Those of E, H, J and K follow their porches in the aerial.
+
+## Oceanview footbridge
+
+Line: OpenStreetMap way 77707337 and Esri World Imagery (viewed only). The call box at its east end is listed by the campus as "Marshall Pedestrian Bridge". Heights: the dining floor at the west end and the lidar ground at the east end. Estimated: the piers, the girders, the railing pattern, and the exact place and look of the doors into the dining room.

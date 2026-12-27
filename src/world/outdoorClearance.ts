@@ -4,6 +4,7 @@ import { BUILDINGS } from './campusData';
 import { PRICE_WEST_FOUNTAIN_BASINS } from './priceCenterFountainData';
 import { FOUNTAIN as REVELLE_FOUNTAIN } from './districts/revelle/landscape';
 import { MESA_BRIDGE } from './districts/health/mesaBridge';
+import { OCEANVIEW_BRIDGE } from './districts/marshall/oceanviewBridge';
 import { POOLS } from './districts/warren/landscape';
 import scrippsGrounds from './districts/sio/grounds.json';
 import { distanceToRing, gapToRingBox, pointInRing, type Ring } from './northCampusClearance';
@@ -164,7 +165,7 @@ export class OutdoorClearance {
 export function campusClearance(paths: readonly PathSpec[], doors: readonly DoorPortalWorld[]): OutdoorClearance {
   const { x, z, half } = REVELLE_FOUNTAIN;
   return new OutdoorClearance(BUILDINGS, paths, doors, [
-    ...POOLS.map(({ ring }) => ring as Ring), MESA_BRIDGE,
+    ...POOLS.map(({ ring }) => ring as Ring), MESA_BRIDGE, OCEANVIEW_BRIDGE,
     ...PRICE_WEST_FOUNTAIN_BASINS as Ring[],
     [[x - half, z - half], [x + half, z - half], [x + half, z + half], [x - half, z + half]],
   ]);

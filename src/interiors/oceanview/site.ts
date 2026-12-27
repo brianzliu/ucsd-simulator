@@ -47,7 +47,7 @@ const view = (id: string, x: number, y: number, z: number, ...glass: Pane[][]): 
 const EYE = DINING + 1.75, NORTH = 14, EAST = 13, SOUTH = 12;
 
 export const SITE: InteriorSite = {
-  id: 'oceanview', title: 'OceanView Terrace', note: 'Dining hall of Thurgood Marshall College', doors: ['oceanview_terrace_east'],
+  id: 'oceanview', title: 'OceanView Terrace', note: 'Dining hall of Thurgood Marshall College', doors: ['oceanview_terrace_east', 'oceanview_terrace_bridge'],
   views: flatViews([
     view('stairs', -12.6, 5.3, 2.3, panes([NORTH], 5, 19)),
     view('study', -27.4, STUDY + 1.7, 2.6, panes([NORTH], 21, 37, 4, 5)),
