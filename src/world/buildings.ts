@@ -1410,14 +1410,10 @@ function getSharedPathMaterial(
       }), 'earth', SURFACE_TEXTURE_MEAN.coastalSandstone);
       break;
     case 'ridge_paver':
-      mat = new THREE.MeshStandardMaterial({
-        map: getRepeatedTex(textures.ridgeWalkPavers, 1, 1),
-        roughness: 0.78,
-        metalness: 0.03,
-        polygonOffset: true,
-        polygonOffsetFactor: -2,
-        polygonOffsetUnits: -2,
-      });
+      // Ridge Walk is plain pale concrete in the aerials and photographs (areas/ridge_walk/refs/SOURCES.md).
+      mat = makeSurfaceProcedural(new THREE.MeshStandardMaterial({
+        color: 0xcbc5b8, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+      }), 'hard');
       break;
     case 'snake_slate':
       mat = new THREE.MeshStandardMaterial({
