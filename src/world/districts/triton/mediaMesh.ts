@@ -46,7 +46,6 @@ const show = {
   uWash: { value: [new THREE.Color(), new THREE.Color(), new THREE.Color()] },
 };
 const washes = SCENES.map(({ from, to = from }) => [from.map((c) => new THREE.Color(c)), to.map((c) => new THREE.Color(c))]);
-const later = new THREE.Color();
 let directed = NaN;
 
 /** Chooses the scene for this moment. It runs as the drum is drawn, so it needs no call from the game. */
@@ -59,7 +58,7 @@ function direct(): void {
   const next = (scene + 1) % SCENES.length, { seconds } = SCENES[scene];
   const turn = THREE.MathUtils.smoothstep(at, seconds - TURN, seconds), run = at / seconds;
   show.uShow.value.set(scene, next, turn, run);
-  show.uWash.value.forEach((colour, i) => colour.copy(washes[scene][0][i]).lerp(washes[scene][1][i], run).lerp(later.copy(washes[next][0][i]), turn));
+  for (let i = 0; i < 3; i++) show.uWash.value[i].copy(washes[scene][0][i]).lerp(washes[scene][1][i], run).lerp(washes[next][0][i], turn);
 }
 
 const PICTURES = /* glsl */ `
