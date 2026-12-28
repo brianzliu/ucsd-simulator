@@ -24,5 +24,9 @@ export const open: OpenRoom = async ({ from, say, pause }) => {
   for (const off of [-0.13, 0.13]) room.bar(fit.m.brass, [x + off, DINING + 0.75, z - 0.16], [x + off, DINING + 1.35, z - 0.16], 0.03);
   room.door('oceanview_terrace_east', [-12.8, 0, 1.3], 0);
   room.door('oceanview_terrace_bridge', [x, DINING, 35.3], Math.PI);
+  // Doors to the passage under the study, which leads to the footbridge of the residence halls.
+  room.box(fit.m.dark, -17.6, -17.56, 0, 2.3, 6.95, 8.65);
+  for (const z of [7.02, 7.84]) { room.box(fit.m.walnut, -17.56, -17.53, 0.03, 2.2, z, z + 0.76); room.box(fit.m.brass, -17.53, -17.5, 0.85, 1.35, z === 7.02 ? 7.64 : 7.94, z === 7.02 ? 7.68 : 7.98); }
+  room.door('oceanview_terrace_north_bridge', [-16.2, 0, 7.8], Math.PI / 2);
   await pause(); return room.open(from, { sunColor: 0xffdcae, sunIntensity: 3, ambientSkyColor: 0xf4f3ee, ambientGroundColor: 0xe2d8c6, ambientIntensity: 1.7, sunDirection: [-0.86, 0.43, 0.27] });
 };

@@ -625,6 +625,7 @@ const BASE_BUILDINGS: BuildingSpec[] = [
     doorPortals: [
       portal('oceanview_terrace', 'east', 'Oceanview Terrace Dining Entrance', [-19.04, 0, -5.86], -1.5708),
       portal('oceanview_terrace', 'bridge', 'Oceanview Terrace from the Footbridge', [20.6, 8.2, -12.23], 2.682),
+      portal('oceanview_terrace', 'north_bridge', 'Oceanview Terrace from the Residence Halls', [-17.4, 0.85, 8.46], -1.5708),
     ],
     description: 'Marshall College dining hall and ocean-facing terrace.',
   },
