@@ -63,6 +63,8 @@ function direct(): void {
 }
 
 const PICTURES = /* glsl */ `
+  /** This spot in discs, and the width of a pixel in discs. */
+  vec2 ledAt; float ledPixel;
   uniform vec4 uShow; uniform float uTime, uNight, uFine;
   varying vec2 vSheet;
   float ledHash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -144,12 +146,13 @@ const PICTURES = /* glsl */ `
     return mix(sky, water, smoothstep(-0.06, 0.06, deep));
   }
 
-  /** Every fourth disc of every fourth row. Too fine to tell apart from afar, where the mean is drawn. */
-  vec3 ledPoints(vec2 p, vec2 cell, float far) {
+  /** Every fourth disc of every fourth row. They stay apart for longer than the others do, then fade to their mean. */
+  vec3 ledPoints(vec2 p) {
     float turn = p.x / ${RADIUS.toFixed(1)} + p.y * 0.05 - uTime * 0.12;
     vec3 hue = 0.5 + 0.5 * cos(turn * 2.0 + vec3(0.4, 2.3, 4.4)); hue = mix(vec3(1.0, 0.25, 0.30), hue, 0.75); hue *= hue;
-    vec2 grid = floor(cell * 0.25);
-    float lit = step(max(cell.x - grid.x * 4.0, cell.y - grid.y * 4.0), 0.5);
+    vec2 grid = floor((ledAt + 1.5) * 0.25); p = (grid * 4.0 + 0.5) * vec2(${PITCH}, ${(PITCH * Math.sqrt(3) / 2).toFixed(5)});
+    float r = max(0.37, ledPixel * 0.75), away = length((ledAt - grid * 4.0 - 0.5) * vec2(1.0, 0.866));
+    float lit = (1.0 - smoothstep(r * 0.8, r * 1.2, away)) * 0.137 / (r * r), far = smoothstep(0.8, 1.9, ledPixel);
     float wave = 0.5 + 0.5 * sin(p.x / ${RADIUS.toFixed(1)} * 6.0 + p.y * 0.4 - uTime * 1.3), blink = 0.35 + 0.65 * smoothstep(0.2, 0.8, ledNoise(grid * 0.7 + uTime * 0.5));
     return hue * mix(lit * blink * 3.2, 0.19, far) * (0.4 + 0.9 * wave) + hue * 0.04 * wave;
   }
@@ -174,11 +177,11 @@ const PICTURES = /* glsl */ `
     return mix(c, vec3(0.04, 0.36, 0.74), 1.0 - smoothstep(-0.03 - s, -0.03 + s, d));
   }
 
-  vec3 ledScene(float which, vec2 p, vec2 cell, float far, float soft, float run) {
+  vec3 ledScene(float which, vec2 p, float soft, float run) {
     if (which < 0.5) return ledName(p, soft);
     if (which < 1.5) return ledSwell(p);
     if (which < 2.5) return ledSunset(p, run);
-    if (which < 3.5) return ledPoints(p, cell, far);
+    if (which < 3.5) return ledPoints(p);
     return ledFork(p, soft);
   }
 `;
@@ -197,9 +200,10 @@ function material(): THREE.MeshStandardMaterial {
       {
         // Discs in honeycomb order: every other row is shifted by half a disc.
         vec2 pitch = vec2(${PITCH}, ${(PITCH * Math.sqrt(3) / 2).toFixed(5)});
-        vec2 q = vSheet / pitch; float row = floor(q.y); q.x += 0.5 * mod(row, 2.0);
+        vec2 q = vSheet / pitch; ledAt = q; float row = floor(q.y); q.x += 0.5 * mod(row, 2.0);
         vec2 cell = vec2(floor(q.x), row), inner = (fract(q) - 0.5) * vec2(1.0, 0.866);
-        float width = max(length(dFdx(q)), length(dFdy(q))), far = smoothstep(0.20, 0.48, width);
+        float width = max(length(dFdx(vSheet)), length(dFdy(vSheet))) / pitch.x; ledPixel = width;
+        float far = smoothstep(0.20, 0.48, width);
         // By day the sun outshines the display, and more of the glass shows through.
         float dark = smoothstep(0.02, 0.45, uNight);
         float r = length(inner), disc = 1.0 - smoothstep(0.37 - width * 0.6, 0.37 + width * 0.6, r);
@@ -207,10 +211,10 @@ function material(): THREE.MeshStandardMaterial {
         // Each disc shows one colour. From afar they blend into the picture, so nothing shimmers.
         vec2 at = mix((cell + vec2(0.5 - 0.5 * mod(row, 2.0), 0.5)) * pitch, vSheet, far);
         float soft = 0.03 + 0.6 * width * pitch.x;
-        vec3 light = ledScene(uShow.x, at, cell, far, soft, uShow.w);
+        vec3 light = ledScene(uShow.x, at, soft, uShow.w);
         if (uShow.z > 0.0) {
           float turned = mix(step(ledHash(cell + 7.0), uShow.z), uShow.z, far);
-          light = mix(light, ledScene(uShow.y, at, cell, far, soft, 0.0), turned);
+          light = mix(light, ledScene(uShow.y, at, soft, 0.0), turned);
         }
         // Discs and wires cover this much of the view on average.
         float cover = mix(max(disc * 0.96, wire * 0.75), 0.50, far), glare = clamp(dot(light, vec3(0.3, 0.6, 0.25)) * 1.6, 0.0, 1.0) * float(gl_FrontFacing);
@@ -273,7 +277,8 @@ export function buildDisplayLight(groundAt: (x: number, z: number) => number): T
     // Lit paving is its own colour times the light, so this multiplies what is already drawn.
     blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
     uniforms: { fogColor: { value: new THREE.Color() }, fogNear: { value: 1 }, fogFar: { value: 1000 }, ...show, uTime: air.uTime, uNight: air.uNight },
-    vertexShader: 'varying vec3 vAt; varying float vDepth; void main() { vAt = position; vec4 v = modelViewMatrix * vec4(position, 1.0); vDepth = -v.z; gl_Position = projectionMatrix * v; }',
+    // By day there is nothing to see, so nothing is filled.
+    vertexShader: 'uniform float uNight; varying vec3 vAt; varying float vDepth; void main() { vAt = position; vec4 v = modelViewMatrix * vec4(position, 1.0); vDepth = -v.z; gl_Position = uNight > 0.08 ? projectionMatrix * v : vec4(2.0, 2.0, 2.0, 1.0); }',
     fragmentShader: /* glsl */ `
       uniform vec3 uWash[3]; uniform float uTime, uNight, fogNear, fogFar;
       varying vec3 vAt; varying float vDepth;

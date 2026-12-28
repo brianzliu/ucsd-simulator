@@ -170,7 +170,7 @@ export function createDrumHalo(centre: THREE.Vector3, drum: { r: number; low: nu
         vec4 view = viewMatrix * vec4(at, 1.0);
         vEye = cameraPosition - axis; vRay = at - cameraPosition;
         vFade = fogFade(-view.z) * uHaze * smoothstep(0.35, 0.8, far / length(vEye));
-        gl_Position = vFade > 0.02 ? projectionMatrix * view : vec4(2.0, 2.0, 2.0, 1.0);
+        gl_Position = uHaze > 0.06 && vFade > 0.0 ? projectionMatrix * view : vec4(2.0, 2.0, 2.0, 1.0);
       }`,
     fragmentShader: /* glsl */ `
       uniform vec4 uDrum; uniform vec3 uWash[3]; uniform float uStrength;
