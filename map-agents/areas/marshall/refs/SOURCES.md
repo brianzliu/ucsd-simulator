@@ -44,3 +44,7 @@ Estimated:
 ## Oceanview footbridge
 
 Line: OpenStreetMap way 77707337 and Esri World Imagery (viewed only). The call box at its east end is listed by the campus as "Marshall Pedestrian Bridge". Heights: the dining floor at the west end and the lidar ground at the east end. Estimated: the piers, the girders, the railing pattern, and the exact place and look of the doors into the dining room.
+
+## Offices A, C and F and the joined classrooms
+
+Plans come from OpenStreetMap, heights from the lidar, and porches, roof joints, vents and pergolas from the aerial. Siding, windows, door positions, letters and ramps are estimated after the offices next to them that visitors photographed. The three classroom blocks have no known letter, so they carry none.

@@ -8,44 +8,23 @@ import { massesOf, type Fitted } from './homes';
 import { estancia, ESTANCIA_IDS } from './estancia';
 import { serviceYard, YARD_IDS } from './serviceYard';
 
-/** Marshall offices A, C and F (l), laboratories by Genesee Avenue (b), University House (u), sheds (c) and the fire station (f). */
+/** University House (u) and small service buildings (c). Laboratories by Genesee Avenue are in eastSide/plans.json. */
 const CAMPUS = data as Fitted[];
 const glazed = { w: 1.6, h: 1.55, sill: 0.95, panes: 1 };
 const STYLES: Record<string, Style> = {
-  l: { wall: 0xd8cdb8, siding: 'boards', trim: 0x8b7c66, frame: 0xe9e5da, roof: 0xcfc8bb, roofing: 'paint', storey: 3.4, windows: [{ w: 1.7, h: 1.25, sill: 1, panes: 2 }, { w: 1.2, h: 1.25, sill: 1, panes: 1 }], pitch: 3.4, parapet: 0.12 },
-  b: { wall: 0xdad5ca, trim: 0xf0eee8, frame: 0x596165, roof: 0xcbc7be, roofing: 'paint', storey: 4.6, windows: [{ ...glazed, h: 2, sill: 1 }], ribbon: true, pitch: 4, parapet: 0.8 },
-  f: { wall: 0xb86a4c, trim: 0xe6e0d4, frame: 0x4a4d4f, roof: 0xd8d5cc, roofing: 'paint', storey: 6, windows: [{ w: 1.8, h: 1.6, sill: 1, panes: 2 }], pitch: 5, parapet: 0.6 },
   u: { wall: 0xf5f1e8, trim: 0xf5f2ea, frame: 0x5b4331, roof: 0xe9e7e1, roofing: 'paint', storey: 5, windows: [{ w: 2.6, h: 2.35, sill: 0.1, panes: 2 }, { w: 1.5, h: 1.3, sill: 1.05, panes: 2 }], pitch: 4.6, parapet: 0.3 },
   c: { wall: 0xcfc8ba, trim: 0xded9ce, frame: 0x5d6365, roof: 0xc3beb3, roofing: 'paint', storey: 3.6, windows: [glazed], pitch: 4.2, parapet: 0.3 },
 };
 /** Entrances, on the wall nearest each marker. */
 const DOORS: Record<string, readonly [x: number, z: number]> = {
-  osm_c_1581730804: [-511.6, -72.7], osm_a_1112668821: [-539.8, -35.3], osm_f_31841108: [-532.7, -64.3],
-  osm_bfs_main_building_1163124120: [708.9, -467.4], osm_bfs_laboratory_and_growing_rooms_1163124119: [734.2, -467.5], osm_west_health_institute_31810565: [-378.7, -1131.5], osm_audrey_geisel_university_house_399551289: [-1044.1, 169.6],
+  osm_bfs_main_building_1163124120: [708.9, -467.4], osm_bfs_laboratory_and_growing_rooms_1163124119: [734.2, -467.5], osm_audrey_geisel_university_house_399551289: [-1044.1, 169.6],
 };
 
 function building(skin: Skin, item: Fitted) {
   const masses = massesOf(item), ground = item.g / 10, base = STYLES[item.k], style = { ...base }, doors: Doorway[] = [], id = item.id || '';
-  if (id.startsWith('osm_west_health')) Object.assign(style, { storey: 4, wall: 0xe6e1d5 });
   const mark = DOORS[id];
   if (mark) doors.push({ ...onWall(masses, ...mark), w: 1.7, h: 2.25, color: 0x6d7f86 });
-  if (item.k === 'f') { const m = masses[0]; for (let i = -1; i < 2; i++) doors.push({ x: m.x + i * 6, z: m.z - m.d / 2, w: 4.4, h: 4.4, garage: true, color: 0xa8322b }); }
   raise(skin, masses, style, ground, doors, masses[0].x * 7 + masses[0].z);
-  if (item.k === 'b') for (const m of masses.filter((m) => m.w * m.d > 300 && !masses.some((o) => o.top > m.top + 0.5 && Math.hypot(o.x - m.x, o.z - m.z) < 6))) {
-    skin.box('paint', 0xb3b5b2, m.x + m.w * 0.12, m.z, m.top, m.top + 2.2, m.w * 0.16, m.d * 0.3, m.turn);
-  }
-}
-
-/** Stepped seating: rows climb away from the field. */
-function bleachers(skin: Skin, x: number, z: number, length: number, rows: number, facing: number) {
-  const nx = Math.cos(facing), nz = Math.sin(facing), turn = facing + Math.PI / 2, base = Math.min(...[0, rows].map((i) => sampleElevation(x - nx * i * 0.8, z - nz * i * 0.8)));
-  for (let i = 0; i < rows; i++) {
-    const cx = x - nx * i * 0.8, cz = z - nz * i * 0.8, y = base + 0.45 + i * 0.38;
-    skin.box('paint', 0xa9adae, cx, cz, i ? y - 0.42 : base - 0.5, y, length, 0.8, turn); skin.box('paint', 0x2d5f94, cx - nx * 0.18, cz - nz * 0.18, y, y + 0.07, length - 1.4, 0.34, turn);
-    skin.collide(cx, cz, base - 0.5, y, length, 0.8, turn, true);
-  }
-  const top = base + rows * 0.38 + 0.4, bx = x - nx * rows * 0.8, bz = z - nz * rows * 0.8;
-  skin.box('paint', 0x8a9092, bx, bz, base - 0.5, top + 1, length, 0.1, turn); skin.collide(bx, bz, base - 0.5, top + 1, length, 0.12, turn);
 }
 
 /** Wooden veranda, terrace and walled court of University House. */
@@ -68,11 +47,9 @@ export function campusBlocks(materials: DistrictMaterials): { group: THREE.Group
   const skin = new Skin(materials, 'west_campus');
   for (const item of CAMPUS) building(skin, item);
   veranda(skin);
-  bleachers(skin, -272, -732.6, 29, 14, 0.05);
-  bleachers(skin, -249.6, -514, 21, 8, -0.72);
   serviceYard(skin);
   estancia(skin);
   return { group: skin.finish(), colliders: skin.colliders };
 }
 
-export const CAMPUS_IDS = [...CAMPUS.flatMap(({ id }) => id ? [id] : []), ...YARD_IDS, ...ESTANCIA_IDS, 'osm_bldg_867464123', 'osm_bldg_1124459354'];
+export const CAMPUS_IDS = [...CAMPUS.flatMap(({ id }) => id ? [id] : []), ...YARD_IDS, ...ESTANCIA_IDS];
