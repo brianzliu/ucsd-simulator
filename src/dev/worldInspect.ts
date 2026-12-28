@@ -9,6 +9,7 @@ import { sourceFileOf, sourceOf } from '../world/provenance';
 import { sampleBaseElevation, sampleElevation, sampleSurveyElevation, sampleTerrainNormal } from '../world/terrain';
 import { featuresAt } from '../world/terrainSculpt';
 import type { CampusRenderer } from '../engine/renderer';
+import type { WalkReport } from './walkCheck';
 import type { LightingRig } from '../engine/lighting';
 import { computeTimeOfDayLighting } from '../engine/lighting';
 
@@ -38,6 +39,7 @@ type Command =
   | { op: 'probe'; x: number; z: number; ceiling?: number }
   | { op: 'perf'; frames?: number }
   | { op: 'walk'; points: (number[] | { x: number; z: number; y?: number })[] }
+  | { op: 'reach'; bounds?: [number, number, number, number]; only?: string[] }
   | { op: 'lint'; bounds: [number, number, number, number]; limit?: number };
 
 interface InspectorOptions {
@@ -309,6 +311,8 @@ export function installWorldInspector({ world, scene, camera, renderer, lighting
     };
   }
 
+  let walks: WalkReport & { error?: string } | undefined;
+
   window.ucsdWorld = async (command) => {
     switch (command.op) {
       case 'cam':
@@ -357,6 +361,16 @@ export function installWorldInspector({ world, scene, camera, renderer, lighting
         });
         if (points.length < 2 || points.length > 256) throw new Error('Walk requires 2 to 256 waypoints.');
         return walkRoute(world.colliders, points);
+      }
+      case 'reach': {
+        // Starts with `bounds`; without them it tells how far the walks have come.
+        if (command.bounds) {
+          const report: typeof walks = walks = { done: false, stage: 'start', checked: {}, faults: [] };
+          const { checkWalks } = await import('./walkCheck');
+          checkWalks(world, grid, report, command.bounds, command.only)
+            .catch((error: Error) => { report.error = error.stack ?? error.message; }).finally(() => { report.done = true; });
+        }
+        return walks;
       }
       case 'lint': {
         const { auditWorld } = await import('../world/worldAudit');
