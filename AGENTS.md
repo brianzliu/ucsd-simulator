@@ -117,6 +117,7 @@ All campus geometry, physics, traffic routes, radar blips, and portal markers op
 | `src/game/characterAppearance.ts` | `createPedestrianIdentity()`: name and family of a passer-by, shared by the crowd and NPC chat. |
 | `src/game/routes.ts` | `compileRoute()` and `sampleRoute()` for shuttles, cars and walkers. |
 | `public/people/` + `scripts/build_people.py` | Generated bodies, clothes and textures made from CC0 MakeHuman data. Sources and licence are in [docs/people.md](docs/people.md). `scripts/build_beachwear.py` makes `beachwear.bin.gz`, which `beachwear.ts` turns into swimwear for a `Look` with `swim`. |
+| `scripts/walk_check.mjs` + `src/dev/walkCheck.ts` | Walks every footpath, door, stair, ramp and sloping bridge with the physics of the player and lists what cannot be reached. `--bounds=minX,minZ,maxX,maxZ` checks one area. Run it after adding stairs, decks, railings or doors. |
 | `scripts/people_lab.mjs` + `src/dev/people-lab.html` | `measure` reports foot slide, foot height, crowd contacts and frame time. `film <dir>` writes contact sheets. Both include real campus stairs. Run it after changing people, paths or walking ground. |
 | `scripts/gait_bench.mjs` + `src/dev/gaitBench.ts`, `gaitScenes.ts` | The gait alone in Node, without a browser: `measure`, `cycle` (against published joint angles), `trace`, `time` and `film`. |
 | `src/game/player.ts` | `StudentController` — input, movement physics, sprint, `[1/2/3/4/Tab]` foot, skateboard, scooter and jetpack, `[F]` portal trigger, district & portal proximity tracking. Shows a `Person`; `idle(dt)` keeps it breathing while input is paused. |
@@ -159,7 +160,7 @@ All campus geometry, physics, traffic routes, radar blips, and portal markers op
    - Choose `coord` using real WGS84 `{ lat, lon }` (check alignment with `geoToWorld` or existing neighbors).
    - Pick `style`: `'brutalist' | 'stucco_modern' | 'glass_tech' | 'coastal_wood' | 'athletic_metal' | 'residential_tower' | 'midcentury_modern'`.
    - Attach one or more `DoorPortalSpec` entries via the `portal(buildingId, suffix, label, localOffset, facingYawRad)` helper.
-     - `localOffset` is `[x, y, z]` in **building-local meters** before `rotationDeg` is applied; place entrance portals ~`0.5m` outside the wall (`width/2 + 0.5` or `depth/2 + 0.5`) so the mat lies clear of the wall.
+     - `localOffset` is `[x, y, z]` in **building-local meters** before `rotationDeg` is applied; place entrance portals ~`0.5m` outside the wall (`width/2 + 0.5` or `depth/2 + 0.5`) so the mat lies clear of the wall. Set `floorY` when the floor outside the door is a deck, a porch or a sunken court and not the ground.
 2. If the building footprint sits on sloping terrain and needs a flat foundation, add a `pad` (or `polygon`) feature to `src/world/terrainSculpt.json` (see §3a).
 3. `LandmarkDiscovery` (`src/game/landmarkDiscovery.ts`) and `CampusHud` (`src/ui/hud.ts`) automatically pick up entries in `BUILDINGS` for landmark discovery and radar footprints.
 
@@ -179,6 +180,8 @@ All campus geometry, physics, traffic routes, radar blips, and portal markers op
 1. Add the `kind` to `StuartArtworkSpec['kind']` in `src/types/world.ts` if introducing a new sculpture type.
 2. Add the metadata entry to `STUART_ARTWORKS` in `src/world/campusData.ts`.
 3. Add its `case` to `buildStuartArtwork` in `src/world/landmarks.ts`.
+
+When a building or a district module already draws the work, use the kind `elsewhere` and skip steps 1 and 3. The entry then only puts it on the map and lets people find it, within `radiusMeters` (26 if left out).
 
 ### 3a. Sculpting the Terrain (agent workflow)
 The ground is the 1 m lidar DEM. To change it (flatten a building pad, grade a walk or stair bank, dig a swale, raise a berm or a terrace), append a feature to `src/world/terrainSculpt.json`. No TypeScript edit is needed, and physics, foliage, paths and the mesh all pick it up.

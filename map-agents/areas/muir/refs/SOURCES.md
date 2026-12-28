@@ -39,7 +39,7 @@ The photographs stay in the git-ignored `map-agents/building-runs/muir/refs/`. T
 
 ## Inferred
 
-- Entrances of Tioga, Tenaya and the Tuolumne houses: position, canopy and planters. Tuolumne's outside stairs and the bridges between its houses are not modelled.
+- Entrances of Tioga, Tenaya and the Tuolumne houses: position, canopy and planters.
 - Roof plant: position from the aerial, shape estimated.
 - McGill: stair doors at the foot of the end towers, pour strips and downpipes.
 - Rec Gym (in the Revelle area): everything but plan and heights. No outside photograph was found; the column bays follow an indoor one.
@@ -49,7 +49,7 @@ The photographs stay in the git-ignored `map-agents/building-runs/muir/refs/`. T
 - AP&M: north side of the bar and north wing, from distant photographs and the south side.
 - Biology: west ground-floor service door. Humanities: tower base door and auditorium south doors.
 - Tioga, Tenaya and Tamarack: sides away from the quads repeat the photographed strips.
-- Tuolumne: window and balcony order on individual houses.
+- Tuolumne: window and balcony order on individual houses. The two street flights, the galleries and the openings of the stair tower are in the renovation photographs, and the USGS lidar (`CA_SanDiegoQL2_2014`) gives the tower and the raised court. The course of the stair inside the tower, the lift and the doors on the galleries are estimated.
 - Stewart Commons: north and east walls, annex elevations, terrace canopy shape.
 - Main Gym: north, south and west walls, including the columns on the end walls.
 - Natatorium: the east wall is taken as solid, the south wall repeats the glass of the west and north walls, and the doors stay closed.
