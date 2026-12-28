@@ -1,16 +1,14 @@
-import * as THREE from 'three';
 import type { FacadeBuilder, PlanPoint } from '../facadeKit';
 import { orientRing } from '../facadeKit';
 import { Site, offsetRing } from '../sio/kit';
 import { doors } from '../central/shell';
-import { airHandler, canvasMap, circle, drum, onCircle, palette, run, UP } from './kit';
+import { airHandler, circle, drum, onCircle, palette, run, UP } from './kit';
+import { BLADE, buildMediaMesh, DRUM_CENTRE, DRUM_GRADE, VEIL } from './mediaMesh';
 
-const GRADE = -1.05;
+const GRADE = DRUM_GRADE;
 const y = (h: number) => UP + GRADE + h;
-const C: PlanPoint = [140.9, 332.9], RAD = Math.PI / 180;
+const C = DRUM_CENTRE, RAD = Math.PI / 180;
 const FLOORS = [5.6, 10, 14.1, 18.2, 22.4] as const;
-/** Angles run from south towards east. The veil comes in two sheets with a dark slot between them. */
-const VEIL = { from: -13 * RAD, to: 200 * RAD, r: 14.1, low: 4.9, high: 27.2 }, BLADE = { from: -160 * RAD, to: -19 * RAD, r: 14.6, low: 9.6, high: 29.6 };
 const TERRACE = 22.4, PENTHOUSE = 29.2;
 
 /** Where two circles overlap: the penthouse is the drum cut by a second circle further west. */
@@ -19,23 +17,6 @@ function lens(r: number, west: PlanPoint, w: number): PlanPoint[] {
   const points = [...circle(C, r, 72).filter((p) => inside(p, west, w)), ...circle(west, w, 72).filter((p) => inside(p, C, r))];
   const cx = points.reduce((a, p) => a + p[0], 0) / points.length, cz = points.reduce((a, p) => a + p[1], 0) / points.length;
   return orientRing(points.sort((a, b) => Math.atan2(a[1] - cz, a[0] - cx) - Math.atan2(b[1] - cz, b[0] - cx)));
-}
-
-let printed: THREE.MeshStandardMaterial | undefined;
-/** A plain fork leaning to one side. It stands in for the printed graphic and is not the university's mark. */
-function fork(): THREE.MeshStandardMaterial {
-  if (printed) return printed;
-  const map = canvasMap(512, 512, (pen) => {
-    pen.translate(256, 262); pen.rotate(0.6); pen.lineJoin = 'miter'; pen.lineCap = 'butt';
-    const strokes = () => {
-      pen.beginPath(); pen.moveTo(0, 225); pen.lineTo(0, -165);
-      pen.moveTo(-112, -120); pen.bezierCurveTo(-112, 90, 112, 90, 112, -120); pen.stroke();
-      for (const [x, z] of [[-112, -112], [0, -157], [112, -112]]) { pen.beginPath(); pen.moveTo(x - 26, z); pen.lineTo(x, z - 55); pen.lineTo(x + 26, z); pen.closePath(); pen.stroke(); pen.fill(); }
-    };
-    pen.strokeStyle = pen.fillStyle = '#e8d94e'; pen.lineWidth = 50; strokes();
-    pen.strokeStyle = pen.fillStyle = '#2f86bd'; pen.lineWidth = 32; strokes();
-  });
-  return printed = new THREE.MeshStandardMaterial({ color: map ? 0xffffff : 0x2f86bd, map, transparent: true, opacity: map ? 0.92 : 0, depthWrite: false, roughness: 0.7, side: THREE.FrontSide });
 }
 
 export const alumni: FacadeBuilder = (context) => {
@@ -76,10 +57,9 @@ export const alumni: FacadeBuilder = (context) => {
     for (const k of [-1, 1]) { const q = onCircle([x, z], 0.75, deg * RAD + k * 1.57); s.box(p.charcoal, q[0], q[1], y(TERRACE + high * 0.6 - 0.04), y(TERRACE + high * 0.6), 0.44, 0.44, deg * RAD); s.box(p.charcoal, q[0], q[1], y(TERRACE), y(TERRACE + high * 0.6), 0.32, 0.05, deg * RAD); }
   }
 
-  // The perforated sheets hang clear of the drum on pale posts and hoops.
+  // The sheets hang clear of the drum on pale posts and hoops.
   for (const v of [VEIL, BLADE]) {
     const n = Math.round((v.to - v.from) / 0.142), step = (v.to - v.from) / n, tall = v === BLADE;
-    drum(s, p.veilSheet, C, v.r + 0.09, y(v.low), y(v.high), v.from, v.to, n);
     const hoops = [v.low + 0.05, ...FLOORS.slice(tall ? 1 : 0).map((h) => h + 0.2), ...tall ? [26] : [], v.high - 0.06].filter((h) => h >= v.low);
     for (let i = 0; i <= n; i++) {
       const a = v.from + step * i, [x, z] = onCircle(C, v.r, a);
@@ -92,9 +72,10 @@ export const alumni: FacadeBuilder = (context) => {
     // Heavier portal frames where the sheet rises above the terrace.
     if (!tall) for (const deg of [20, 62, 104, 146]) { const a = deg * RAD, [x, z] = onCircle(C, v.r - 0.2, a), [ix, iz] = onCircle(C, v.r - 1.9, a); s.box(p.veilSteel, x, z, y(TERRACE), y(v.high), 0.26, 0.3, a); s.beam(p.veilSteel, [x, y(v.high - 0.15), z], [ix, y(v.high - 0.15), iz], 0.26, 0.3); if (deg === 62 || deg === 104) s.box(p.veilSteel, ix, iz, y(TERRACE), y(v.high), 0.26, 0.3, a); }
   }
-  const print = new THREE.Mesh(new THREE.CylinderGeometry(VEIL.r + 0.2, VEIL.r + 0.2, 12.4, 18, 1, true, 6 * RAD, 50 * RAD), fork());
-  print.position.set(C[0] - context.origin.x, GRADE + 13.2 - context.baseY, C[1] - context.origin.z);
-  s.batch.add(print);
+  // Hung on them is the LED media mesh.
+  const mesh = buildMediaMesh();
+  mesh.position.set(C[0] - context.origin.x, GRADE - context.baseY, C[1] - context.origin.z);
+  s.batch.add(mesh);
 
   // Doors on the plaza side.
   const south = run([C[0] - 3, C[1] + 12.02], [C[0] + 3, C[1] + 12.02]);

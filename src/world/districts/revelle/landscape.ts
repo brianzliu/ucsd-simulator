@@ -252,7 +252,7 @@ export function revelleLandscape(m: DistrictMaterials): DistrictLandscape {
   fleetCourts(s, p, m);
   tataRamp(s, p);
   laJollaProject(s);
-  const morse = buildMorsePole(s, batch.group);
+  buildMorsePole(s, batch.group);
   const colliders = s.finish();
-  return { group: batch.finish(), colliders, animatedCallbacks: [water, morse] };
+  return { group: batch.finish(), colliders, animatedCallbacks: [water] };
 }

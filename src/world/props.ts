@@ -5,6 +5,7 @@ import { geoToWorld } from './projection';
 import { campusClearance, type OutdoorClearance } from './outdoorClearance';
 import { createKitMaterial, scatter, solid, type Spot } from './propKit';
 import { SolidGrid, SpotFinder, type GroundCover } from './spotFinder';
+import { buildDisplayLight } from './districts/triton/mediaMesh';
 import { buildStreetLamps } from './streetLamps';
 import * as furniture from './streetFurniture';
 import { mulberry32 } from './vegetation/atlas';
@@ -234,6 +235,7 @@ export function buildCampusProps(
   const lamps = buildStreetLamps(paths, clearance, solids);
   group.add(lamps.group);
   colliders.push(...lamps.colliders);
+  group.add(buildDisplayLight((x, z) => solids.groundAt(x, z)));
 
   return {
     group,

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createLightCones } from '../engine/lightVolume';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { proceduralSurfaceMaterial } from '../engine/proceduralSurface';
 import type { UcsdTextureSet } from '../engine/textures';
@@ -367,6 +368,7 @@ export function buildTritonCenterLandscape(_textures?: UcsdTextureSet): {
     mesh.receiveShadow = true;
     group.add(mesh);
     if (heads) { heads.name = 'triton_lamp_heads'; group.add(heads); }
+    if (heads) group.add(createLightCones(list.map((item) => ({ x: item.x + 0.7 * Math.cos(item.yaw), y: ground(item.x, item.z) + 4.74, z: item.z - 0.7 * Math.sin(item.yaw), drop: 4.6 })), 0xffdca0, 0.62, 0.05));
   }
 
   // Rojo Negro: three wood totem slabs with ceramic tiles (photo: pale redwood, cut-out silhouettes, glazed ceramic discs).

@@ -30,11 +30,18 @@ Metres above the pavement at the entrance. Shadows on the aerial (sun about 56 d
 ## Read from photographs or the aerial
 - Administrative Services: glass block with fins and three sunshades, set-back bay with two full-height columns, round columns, open passage with its lit plinths, timber-lined box on the north side, dark wings with narrow windows, names and 9500, roof yards, court with strings of lights, trellis, bollards.
 - Health and Wellness: open concrete frame, balconies, outside stairs, two video walls, name on the beam, timber soffit, gridded north and east fronts, screened roof yard.
-- Alumni: glass drum, two perforated sheets with the dark slot between them, ribbed penthouse, sixth-floor terrace, printed graphic.
+- Alumni: glass drum, two perforated sheets with the dark slot between them, ribbed penthouse, sixth-floor terrace.
 - The Strauss: metal panels, glazed corner, large north window, STRAUSS and 9560, dark block behind.
 - Jacobs Celebration Hall: six shaded glass bays, tan bands, steel stairs at both ends, seat steps with two stairs, canopy with 26 rows of panels.
 - Parking: open decks, coloured level panels, lift house, ramp slot, stalls on the roof.
 - Plaza: herringbone pavers, two planted beds with rounded corners by the health building and four north of the administration wing, boulders, long benches.
+
+## LED media mesh of the Alumni building
+Looked at on 28 December 2026.
+- today.ucsd.edu, `a-new-place-to-gather`: about 165,000 discs, each hung by hand, that show artwork while people inside keep their view and daylight. Both sheets together measure 1,890 square metres, which gives 0.115 m between discs in honeycomb order. The next photograph shows about 17 discs across a 2 m panel, which agrees.
+- homecoming.ucsd.edu, `_images/homepage/2026/king-triton-homecoming-tawc-2880x740.jpg`: the display switched on in low sun. White and yellow capitals over a blue and violet wash, nearly opaque where it is bright, with the glass in view where it is dark, and coloured points on every fourth disc along the foot and on the west sheet. So both sheets are lit.
+- The same site, `triton-center-building-1100x740.jpg`: the mesh at midday, silvery and see-through, with a yellow and blue fork. The fork is missing from the Homecoming picture, so it is taken to be one of the pictures on the display and not a print.
+- No photograph or video of the display at night was found. Its night brightness, the glow on the plaza, the order and length of the scenes and all motion are our own. The pictures are drawn in our shader and use no university mark.
 
 ## Estimated
 - Health and Wellness south and west fronts, and the exact run of its outside stairs.
@@ -43,4 +50,4 @@ Metres above the pavement at the entrance. Shadows on the aerial (sun about 56 d
 - The Strauss west wall, the hall's alley side, the plant between hall and garage.
 - The ramp at the south end of the terrace and the outer edges of the terrace.
 - Inner columns and lower levels of the parking structure.
-- Positions of bike racks, bins and pole lamps. The pictures on the video walls are our own, and a plain fork stands in for the graphic on the Alumni veil, because we show no university marks.
+- Positions of bike racks, bins and pole lamps, and the light cones under the lamps. The pictures on the video walls are our own, and a plain fork stands in for the one on the Alumni display, because we show no university marks.
