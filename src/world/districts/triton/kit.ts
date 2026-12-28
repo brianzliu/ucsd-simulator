@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OCEAN_Y } from '../../terrain';
 import type { DistrictMaterials, FacadeEdge, PlanPoint } from '../facadeKit';
 import { healthPalette } from '../health/palette';
-import type { Site, Vec3 } from '../sio/kit';
+import type { Site } from '../sio/kit';
 
 /** Metres above sea level at world y = 0. Site takes heights above sea level, this folder thinks in world y. */
 export const UP = -OCEAN_Y;
@@ -37,9 +37,8 @@ function perforated(color: number, opacity: number) {
 
 function make(m: DistrictMaterials) {
   const p = healthPalette(m);
-  const silver = new THREE.MeshStandardMaterial({ color: 0xccccca, roughness: 0.34, metalness: 0.55, envMap: p.glassBlue.envMap, envMapIntensity: 0.9 });
   return {
-    ...p, silver,
+    ...p, silver: m.plain(0xc3c8cb, 0.4, 0.18),
     roofWhite: m.plain(0xf1f1ed, 0.85), bench: m.plain(0x6f6052, 0.85), joint: m.plain(0x94928c, 0.6, 0.2), cream: m.masonry(0xf3e7d0), steelCream: m.plain(0xf0e2c6, 0.6), wallTan: m.masonry(0xdcbd97), slab: m.masonry(0xd3cbbd),
     grey: m.masonry(0xbdb9b0), blackPanel: m.plain(0x4a4f54, 0.5, 0.25), blackRib: m.plain(0x25282b, 0.5, 0.3), mullion: m.plain(0x2a3034, 0.5, 0.25), warmWood: m.plain(0xa8623a, 0.65),
     lamp: m.glass(0xf6ecd4, 0xffdf9e), hazard: m.plain(0xf0c022, 0.6), sky: m.plain(0x4aa7c4, 0.6), veilSteel: m.plain(0xb9b3a6, 0.5, 0.25),
@@ -117,4 +116,3 @@ export function canvasMap(width: number, height: number, draw: (pen: CanvasRende
   map.anisotropy = 8;
   return map;
 }
-export const lift = ([x, y, z]: Vec3): Vec3 => [x, y + UP, z];

@@ -7,7 +7,7 @@ import { FLOOR } from './strauss';
 
 /** Seat steps between the plaza and the hall. s runs north along the canopy, t east from its edge. */
 export const TERRACE = { south: 3, north: 45.5, edge: -1.6, stairs: [[8.6, 11.8], [33.2, 36.4]] as const };
-const TIERS = [[-1.6, -0.25], [-0.55, 0.2], [0.5, FLOOR]] as const;
+const TIERS = [[-1.6, -0.302], [-0.55, 0.175], [0.5, FLOOR]] as const;
 const y = (h: number) => UP + h;
 
 export function terrace(materials: DistrictMaterials) {
