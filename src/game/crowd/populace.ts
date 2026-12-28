@@ -92,7 +92,7 @@ export class Populace {
     this.group.userData.populace = this;
     for (const path of PATHS) {
       const route = routes.get(path.id);
-      if (!route || path.stairs || path.isElevatedTrack || route.totalLength < 18) continue;
+      if (!route || path.stairs || path.wheels || path.isElevatedTrack || route.totalLength < 18) continue;
       // Car parks and back lanes get people walking to their cars, along the edge.
       const lane = /unclassified|living_street/.test(path.road?.class ?? '');
       if (!lane && (path.road || !WALKS.has(path.surface))) continue;

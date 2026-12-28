@@ -49,6 +49,8 @@ export class Walker {
   prop: Prop | null = null;
   rider: Rider | null = null;
   crank: THREE.Object3D | null = null;
+  /** Rides a scooter rather than a board. */
+  scooter = false;
   dapTimer = 0;
   dapYaw = 0;
   waveTimer = 0;
@@ -309,6 +311,7 @@ export class Walker {
       this.rolled += speed * dt;
       const motion = { speed, rolled: this.rolled, time: this.clock, lean: this.lean, grounded: true, vertical: 0 };
       if (this.crank) { this.rider.bicycle(motion); this.crank.rotation.x = this.rolled / 0.92; }
+      else if (this.scooter) this.rider.scooter(motion);
       else this.rider.skateboard(dt, motion, true);
       for (const wheel of this.prop!.wheels) wheel.rotation.x += (speed * dt) / this.prop!.wheelRadius;
     }

@@ -1,5 +1,5 @@
 import type { PathSpec } from '../../types/world';
-import { worldToGeo } from '../projection';
+import { geoToWorld, worldToGeo } from '../projection';
 import site from './lanes.json';
 
 export interface Lane {
@@ -30,4 +30,19 @@ export function withScooterLanes(paths: readonly PathSpec[]): PathSpec[] {
       points: (id === 'sixth' ? [...line, MUIR_CROSSING[1]] : line).map(([x, z]) => worldToGeo(x, z)),
     })),
   ];
+}
+
+/**
+ * The way of someone who rides the whole of Ridge Walk: the lanes, the bike path past Sun God Lawn, and the shared
+ * paving between them. Only the crowd uses it, so it is not on the map.
+ */
+export function ridgeRide(paths: readonly PathSpec[]): PathSpec {
+  const mapped = (id: string) => paths.find((path) => path.id === id)!.points.map((point) => geoToWorld(point)).map(({ x, z }) => [x, z]);
+  const lane = (id: string) => mapped(`scooter_lane_${id}`), near = ([x, z]: number[]) => Math.hypot(x + 265.8, z - 220) < 8;
+  const main = mapped('sungod_bike_main'), west = mapped('sungod_bike_west'), last = west[west.length - 1][1];
+  const line = [
+    ...lane('marshall'), [-284.6, -26], [-285, -8], [-283, 8], ...lane('sixth'), ...main.slice(1, main.findIndex(near) + 1), ...west,
+    ...mapped('ridge_walk').filter(([, z]) => z > last + 6 && z < 478), ...lane('revelle'), ...lane('urey'),
+  ];
+  return { id: 'ridge_ride', name: 'Ridge Walk by scooter', surface: 'asphalt_walk', widthMeters: 2.6, onPaving: true, wheels: true, points: line.map(([x, z]) => worldToGeo(x, z)) };
 }
