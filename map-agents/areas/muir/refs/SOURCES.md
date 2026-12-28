@@ -64,3 +64,17 @@ The photographs stay in the git-ignored `map-agents/building-runs/muir/refs/`. T
 | 1 m USGS DEM | Level court and field platforms | Heights |
 
 Inferred: fence, net, hoop, goal and floodlight sizes, the floodlights on the west side, and the gate positions.
+
+## Sun God Lawn, Mandeville garden and the grove to Library Walk
+
+Modelled as it stood on 17 April 2026, the date of the newest clear aerial.
+
+| Source | Shows | Used for |
+| --- | --- | --- |
+| Campus GIS basemap, ground polygons | Walks, roads, lawns, beds and car parks | Outlines in `src/world/sunGod/site.json` |
+| Esri World Imagery at 0.1 m, 17 April 2026 | Drop-off loop, new walk and bike path, crossings, tree canopy | Parts the basemap leaves blank, paint, tables, plant beds |
+| Public photographs of Sun God | Shape, colours, arch and boulders | `sunGod/statue.ts` |
+| Public photographs and the plan of Two Running Violet V Forms | V plan, poles and mesh | `sunGod/violet.ts` |
+| 1 m USGS DEM and lidar | Ground, roof monitors of Mandeville's lower studios | Heights |
+
+Inferred: single tree positions in the grove (the canopy is measured), plants in the beds, bollards, furniture heights, the cafe hut, the trellis details, the heights of the two mesh bands of the violet fences, and the glazing on the sides of the studio monitors.

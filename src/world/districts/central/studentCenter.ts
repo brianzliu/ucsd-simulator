@@ -13,7 +13,7 @@ function tones(s: Site) {
   return {
     m, siding: lined(m, 0x746a5e, { angle: Math.PI / 4 }), trim: m.plain(0x453e37, 0.75), red: m.plain(0x8f3b31, 0.75), redBoards: lined(m, 0xb4493a, { angle: Math.PI / 4 }),
     frame: m.plain(0x2f2b28, 0.55, 0.3), glass: coolGlass(m, 0x34454e, 0x8c8470), roof: s.tone(0xdedbd0), coping: m.plain(0x514a42, 0.6, 0.2),
-    galv: m.plain(0xaab0b0, 0.45, 0.45), white: m.plain(0xe9e7df, 0.6), paving: s.pattern('paving', 0xb7a88e), concrete: s.tone(0xb2ada2), dark: m.plain(0x22211f, 0.85),
+    galv: m.plain(0xaab0b0, 0.45, 0.45), white: m.plain(0xe9e7df, 0.6), paving: s.tone(0xb7a88e), concrete: s.tone(0xb2ada2), dark: m.plain(0x22211f, 0.85),
     wood: m.plain(0x9b5a37, 0.8), louvre: m.plain(0x5c5349, 0.7), leaves: [m.plain(0x4c6b35, 1), m.plain(0x5f7f3c, 1), m.plain(0x3c5830, 1)] as const, soil: m.plain(0x4f4032, 1),
   };
 }

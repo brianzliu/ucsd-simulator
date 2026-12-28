@@ -13,7 +13,7 @@ import { Site, type Vec3 } from './kit';
  */
 export const buildMarineConservation: FacadeBuilder = (context) => {
   const site = Site.facade(context), g = new Grid(site, [-1376.9, 1134.4], [0.73, -0.683]), f = new Fittings(g), { m } = site;
-  const old = site.pattern('boardForm', 0xaaa498), smooth = site.pattern('panels', 0xcdc9bf), cedar = site.pattern('boardsH', 0xb9834f), stone = site.pattern('paving', 0xd6cab2);
+  const old = site.pattern('boardForm', 0xaaa498), smooth = site.pattern('panels', 0xcdc9bf), cedar = site.pattern('boardsH', 0xb9834f), stone = site.tone(0xd6cab2);
   const blue = m.plain(0x23456f, 0.55), frame = m.plain(0x8f938f, 0.5, 0.2), post = m.plain(0xb3ada0, 0.6, 0.1), slat = m.plain(0xc08c57, 0.8), rust = m.plain(0x6b402b, 0.85), glass = site.glazing(0x36505a);
   const bed = site.ground('mulch', 0x6f5f44), leaf = m.plain(0x6c8a4d, 0.9), bloom = m.plain(0xd9583a, 0.8), white = site.tone(0xe6e3db);
   const ONE = 62.9, DECK = 67, THREE = 70.95, TOP = 74.8, L = 43.5, W = 16;
@@ -125,7 +125,7 @@ export const buildMarineConservation: FacadeBuilder = (context) => {
   // Stair with glass sides from the terrace to the walk on the north-east.
   const toe = g.ground(66.4, -2.4);
   g.openStairs(smooth, smooth, [66.4, toe, -2.4], [59.4, THREE, -2.4], 1.7, f.metal);
-  site.path(site.pattern('paving', 0xcabfa9), [g.at(66.2, -2.4), g.at(67.6, -2.4), g.at(67.8, 3), g.at(66.4, 9), g.at(62.6, 13.4), g.at(57, 16.4), g.at(49, 16.6)], 1.8, 0.1);
+  site.path(site.tone(0xcabfa9), [g.at(66.2, -2.4), g.at(67.6, -2.4), g.at(67.8, 3), g.at(66.4, 9), g.at(62.6, 13.4), g.at(57, 16.4), g.at(49, 16.6)], 1.8, 0.1);
 
   // --- Meeting-room terrace towards the bluff, level with the deck -------------------------------------------------------------------------------
   const court = g.ring([[42.2, -18.5], [44.2, -30.6], [60.4, -30.6], [60.4, -11], [42.2, -11]]);

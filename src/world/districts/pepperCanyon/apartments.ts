@@ -133,7 +133,7 @@ const lodge: FacadeBuilder = (context) => {
   const [tx, , tz] = point(west, west.length / 2, 0, 0.12);
   s.text('The Lodge', tx, base + 3.2, tz, west.yaw, 0.5, '#4b392c', '600 100px Georgia, serif');
   // Lodge Quad: a sunk square in scored paving, with pale tables along the west edge.
-  s.drape(s.pattern('paving', 0xb9b2a4), turned(677, 361.4, 8.4, 8.4, YAW), 0.05); s.drape(stone, turned(677, 361.4, 7.6, 7.6, YAW), 0.06);
+  s.drape(s.tone(0xb9b2a4), turned(677, 361.4, 8.4, 8.4, YAW), 0.05); s.drape(stone, turned(677, 361.4, 7.6, 7.6, YAW), 0.06);
   const white = m.plain(0xeeece5, 0.6), steel = m.plain(0x8f9698, 0.45, 0.5), blue = m.plain(0x3a7fc0, 0.85);
   for (const [i, [px, pz]] of ([[664.6, 352.6], [667.8, 354.2], [663.2, 357.4], [666.6, 359], [661.6, 365], [665, 366.4]] as const).entries()) picnic(s, { top: white, leg: steel }, px, pz, { cloth: i === 3 ? blue : undefined, turn: i });
   return s.finish();

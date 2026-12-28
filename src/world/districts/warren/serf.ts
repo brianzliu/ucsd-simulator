@@ -42,7 +42,7 @@ export const serf: FacadeBuilder = (context) => {
   // Offices: one cell wide on the west, south and east, carried on columns.
   const upper = (ring: PlanPoint[], y1: number, holes: (e: FacadeEdge) => Opening[]) => {
     s.walls(ring, up(y1) - 0.25, wall, holes, { y0: up(FLOORS[1] - 0.35), glass }); s.prism(trim, ring, up(FLOORS[1] - 0.42), up(FLOORS[1] - 0.35));
-    s.flatRoof(ring, up(y1), y1 > 14 ? roof : s.pattern('paving', 0xb8b3a6), wall, y1 > 14 ? 0.45 : 0.9, trim);
+    s.flatRoof(ring, up(y1), y1 > 14 ? roof : s.tone(0xb8b3a6), wall, y1 > 14 ? 0.45 : 0.9, trim);
   };
   upper(quad(0, 0, 4, 19.3), ROOF, (e) => facing(e) === 'w' ? [1, 2, 3].flatMap((i) => spaced(e, 6, 2, FLOORS[i] + 0.9, FLOORS[i] + 2.9)) : []);
   upper(quad(12.8, 22.6, 60.7, 26.6), DECK, (e) => facing(e) === 's' ? [1, 2].flatMap((i) => spaced(e, 14, 2.2, FLOORS[i] + 0.9, FLOORS[i] + 2.9)) : []);

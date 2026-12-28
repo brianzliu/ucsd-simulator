@@ -15,7 +15,7 @@ const TERRACE: PlanPoint[] = [[441.5, 171.6], [445, 172.4], [448.4, 173.6], [451
 export function buildPepperCanyonLandscape(m: DistrictMaterials): DistrictLandscape {
   const s = Site.ground('pepper_canyon_grounds', m);
   const canvas = m.plain(0xefeee8, 0.8), steel = m.plain(0x8f9698, 0.45, 0.5), dark = m.plain(0x35393c, 0.5, 0.4), wood = m.plain(0x9a6c45, 0.8);
-  const pale = s.tone(0xcfc3ab), pavers = s.pattern('paving', 0xb9b0a2), white = m.plain(0xf1f1ee, 0.4, 0.05), orange = m.plain(0xd9762c, 0.7);
+  const pale = s.tone(0xcfc3ab), pavers = s.tone(0xb9b0a2), white = m.plain(0xf1f1ee, 0.4, 0.05), orange = m.plain(0xd9762c, 0.7);
   const lawn = s.ground('lawn', 0x4f7a34), leaf = m.plain(0x51703a, 1), boulder = s.tone(0xa89a83);
 
   // Paved forecourts around the kiosk and at the foot of the station stairs.

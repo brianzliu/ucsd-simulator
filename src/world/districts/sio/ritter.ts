@@ -59,7 +59,7 @@ export const buildRitter: FacadeBuilder = (context) => {
   g.box(concrete, [-1493.2, -1488.6], [S, S + 1.9], [10, 10.98], true, true);
   const step = g.ground(-1490.9, S + 2.6);
   if (step > 10.98) g.box(concrete, [-1493.2, -1488.6], [S + 1.9, S + 2.4], [10.2, (step + 10.98) / 2], true, true);
-  site.path(site.pattern('paving', 0xc2b8a6), [[-1490.9, S + 1.8], [-1492.6, 1777.6]], 2.4, 0.11);
+  site.path(site.tone(0xc2b8a6), [[-1490.9, S + 1.8], [-1492.6, 1777.6]], 2.4, 0.11);
   f.bikes(-1487.4, S + 1.7, 3, 's');
 
   // --- Link and the white wing ------------------------------------------------------------------------------------------------------
