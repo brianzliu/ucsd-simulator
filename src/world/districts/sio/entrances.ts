@@ -26,6 +26,11 @@ const ENTRANCES: Record<string, readonly [x: number, z: number, yaw: number]> = 
   osm_deep_sea_drilling_west_31841722: [-1314.9, 1522.75, Math.PI / 2],
   osm_deep_sea_drilling_east_31817469: [-1268.85, 1530.4, -Math.PI / 2],
   osm_isaacs_hall_31816526: [-1388.97, 1264.75, -Math.PI / 2],
+  osm_eelgrass_379782063: [-1082.3, 1748.8, 2.156],
+  osm_kelp_31843033: [-1096.9, 1776.3, 0.585],
+  osm_limu_31818092: [-1115.6, 1806.2, Math.PI / 2],
+  osm_rockweed_379782064: [-1083.6, 1829.4, -Math.PI / 2],
+  osm_coralina_379782062: [-1088, 1719.7, -0.951],
   osm_ritter_hall_31817642: [-1490.9, 1770.4, 0],
 };
 

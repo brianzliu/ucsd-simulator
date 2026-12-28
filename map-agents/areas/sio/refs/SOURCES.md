@@ -264,4 +264,14 @@ Estimates in this work:
 
 ## Inferred
 
-No usable photograph was found for these, so they continue the pattern of the evidenced side or of the neighbouring building of the same period: Deep Sea Drilling, ODP, the Hubbs conference centre, aquarium service sheds and education annexes, the Experimental Aquarium buildings, most of Eckart, and most rear elevations. The five Coast Apartments blocks in the area keep the generic shell.
+No usable photograph was found for these, so they continue the pattern of the evidenced side or of the neighbouring building of the same period: Deep Sea Drilling, ODP, the Hubbs conference centre, aquarium service sheds and education annexes, the Experimental Aquarium buildings, most of Eckart, and most rear elevations.
+
+## Seaweed Canyon stores and workshops
+
+| Source | What it shows | Used for |
+| --- | --- | --- |
+| https://land-lab.com/?p=1404 (landLAB, eight photographs) | Eelgrass, Rockweed, the west side of Coralina, the swales, the block wall and its rail | Panels, overhangs, roller doors, lettering, pipes, conduits, river stones, red kerbs |
+| Esri World Imagery (viewed only) | The whole yard | Roof lines, rooflights, vents, containers, boats, hydrants, the old gabled building |
+| USGS 3DEP lidar | Roofs and ground | Heights and slopes |
+
+Estimated: every wall of Kelp and Limu, the east side of Coralina, the back walls of Eelgrass and Rockweed, and the walls of the old gabled building.
