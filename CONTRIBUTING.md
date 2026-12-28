@@ -43,7 +43,7 @@ The game has a Credits page, on the start screen and below the controls. To be o
 { "name": "Your name", "github": "your-username", "made": ["Center Hall"] }
 ```
 
-If a player would notice your change, also add a line to the newest entry of [changelog.json](src/ui/changelog.json), which the game shows as **What's new**. Write it in plain words, not as a commit message:
+If a player would notice your change, also add a line to the newest entry of [changelog.json](src/ui/changelog.json), which the game shows under **Updates**. For a big change, also put a few words in `highlights`: the start screen lists those. Write it in plain words, not as a commit message:
 
 ```json
 { "text": "Center Hall has its real windows and stairs.", "by": ["your-username"] }

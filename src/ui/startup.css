@@ -101,7 +101,8 @@ kbd {
   overflow: auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
-  padding: max(clamp(28px, 11vh, 150px), env(safe-area-inset-top, 0px)) 0 calc(28px + var(--foot));
+  scroll-padding-bottom: 6rem;
+  padding: max(clamp(28px, 5vh, 150px), env(safe-area-inset-top, 0px)) 0 calc(28px + var(--foot));
   color: var(--ink);
   font: 500 1rem/1.4 var(--font);
   --tape-in: var(--edge);
@@ -118,6 +119,8 @@ kbd {
 .ucsd-front-foot {
   position: sticky;
   top: 100%;
+  bottom: 0;
+  z-index: 2;
   width: fit-content;
   max-width: 100%;
   margin-top: 1.5rem;

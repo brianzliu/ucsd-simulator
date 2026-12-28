@@ -1,5 +1,5 @@
 import { drawn, QUALITY, QUALITY_LEVELS, type QualityLevel } from '../engine/quality';
-import { buildChangelogMarkup } from './changelog';
+import { buildChangelogMarkup, buildRecentUpdatesMarkup } from './changelog';
 import { buildControlsMarkup } from './controls';
 import { buildCreditsMarkup } from './credits';
 import './gameUi.css';
@@ -22,13 +22,16 @@ export function createStartScreen(saved: string | null, onQuality: (level: Quali
         <span>${saved === null ? 'Story' : 'Continue story<small></small>'}</span> <span class="ucsd-start-stage">Alpha</span>
       </button>
       ${saved === null ? '' : '<button type="button" data-start="new">New story</button>'}
-      <button type="button" class="ucsd-start-controls" aria-haspopup="dialog">Controls</button>
-      <div class="ucsd-start-pair"><button type="button" class="ucsd-start-news" aria-haspopup="dialog">What’s new</button><button type="button" class="ucsd-start-credits" aria-haspopup="dialog">Credits</button></div>
+      <div class="ucsd-start-pair"><button type="button" class="ucsd-start-controls" aria-haspopup="dialog">Controls</button><button type="button" class="ucsd-start-credits" aria-haspopup="dialog">Credits</button></div>
     </div>
     <div class="ucsd-start-quality" role="radiogroup" aria-labelledby="ucsd-quality-title">
       <p id="ucsd-quality-title">Graphics</p>
       ${QUALITY_LEVELS.map((level) => `<label><input type="radio" name="quality" value="${level}"${level === drawn.level ? ' checked' : ''} /><span>${QUALITY[level].label}</span></label>`).join('')}
     </div>
+    <section class="ucsd-start-updates" aria-labelledby="ucsd-updates-title">
+      <header><h2 id="ucsd-updates-title">Updates</h2><button type="button" class="ucsd-start-news" aria-haspopup="dialog">All updates</button></header>
+      <div class="ucsd-start-updates-list" tabindex="0" role="group" aria-labelledby="ucsd-updates-title">${buildRecentUpdatesMarkup()}</div>
+    </section>
     <footer class="ucsd-front-foot"><p>Unofficial project. Not affiliated with or endorsed by UC San Diego.</p><p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p></footer>
 
     <dialog class="sheet ucsd-start-help" aria-labelledby="ucsd-controls-title">
@@ -41,7 +44,7 @@ export function createStartScreen(saved: string | null, onQuality: (level: Quali
 
     <dialog class="sheet ucsd-start-changes" aria-labelledby="ucsd-news-title">
       <header class="sheet-head">
-        <h2 id="ucsd-news-title">What’s new</h2>
+        <h2 id="ucsd-news-title">All updates</h2>
         <form method="dialog"><button type="submit" class="button" autofocus>Close</button></form>
       </header>
       <div class="sheet-body">${buildChangelogMarkup()}</div>

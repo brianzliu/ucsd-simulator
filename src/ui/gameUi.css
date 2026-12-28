@@ -48,6 +48,20 @@
 .ucsd-start-quality :checked + span { background: var(--pacific); color: #fff; }
 .ucsd-start-quality :focus-visible + span { outline: 3px solid var(--ink); outline-offset: -6px; outline-color: #fff; box-shadow: inset 0 0 0 3px var(--ink); }
 
+/* The latest updates, in a small window that scrolls. */
+.ucsd-start-updates { width: min(30rem, 100%); margin-top: 3px; background: var(--foam); }
+.ucsd-start-updates > header { display: flex; align-items: center; justify-content: space-between; padding-left: var(--edge); background: var(--ink); color: #fff; }
+.ucsd-start-updates h2 { font-size: 1rem; font-weight: 700; }
+.ucsd-start-news { min-height: 44px; padding: 0 1em; border: 0; background: none; color: inherit; font: 600 0.9rem/1.2 var(--font); cursor: pointer; }
+.ucsd-start-news:hover { background: var(--pacific); }
+.ucsd-start-updates-list { max-height: clamp(8.5rem, 95dvh - 41.5rem, 17rem); overflow: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0.7rem 1rem 0.9rem var(--edge); font-size: 0.95rem; }
+.ucsd-start-updates section + section { margin-top: 0.8rem; }
+.ucsd-start-updates h3 { display: inline; color: var(--pacific); font-size: 1rem; font-weight: 700; }
+.ucsd-start-updates time { margin-left: 0.4em; color: var(--slate); font-size: 0.85rem; white-space: nowrap; }
+.ucsd-start-updates ul { margin: 0.15rem 0 0; padding-left: 1.1em; list-style: disc; }
+.ucsd-start-updates li { padding: 0.08rem 0; }
+.ucsd-start-updates li::marker { color: var(--pacific); }
+
 /* ======================== SHEETS AND BANDS ======================== */
 /* A sheet covers the right edge from top to bottom. A strait crosses the whole screen. */
 :is(.sheet, .strait) {
@@ -361,6 +375,7 @@
   .ucsd-start-actions button:is(:hover, :focus-visible) { padding: 0.35em calc(var(--edge) + 14px) 0.45em 1em; }
   .ucsd-start-actions .ucsd-start-play { min-height: 72px; padding-right: var(--edge); }
   .ucsd-start-quality { margin-top: 1rem; }
+  .ucsd-start-updates { width: min(24rem, 50%); }
   .strait { padding-block: 1.4rem; }
 }
 
