@@ -27,7 +27,7 @@ export class LandmarkDiscovery {
       id: `art_${art.id}`,
       name: `${art.title} (${art.artist})`,
       at: geoToWorld(art.coord, 0),
-      radius: 26,
+      radius: art.radiusMeters ?? 26,
     })),
   ];
 

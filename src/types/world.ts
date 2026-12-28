@@ -172,7 +172,10 @@ export interface StuartArtworkSpec {
   year: number;
   coord: GeoCoord;
   elevationOffset?: number;
-  kind: 'sun_god' | 'fallen_star' | 'bear' | 'snake_path' | 'lead_trees' | 'violet_v';
+  /** Metres from which it counts as found, 26 if left out. */
+  radiusMeters?: number;
+  /** `elsewhere`: a building or a district draws it, and this entry only puts it on the map and lets people find it. */
+  kind: 'sun_god' | 'fallen_star' | 'bear' | 'snake_path' | 'lead_trees' | 'violet_v' | 'elsewhere';
   description: string;
 }
 
