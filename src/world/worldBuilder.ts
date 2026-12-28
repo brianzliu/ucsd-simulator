@@ -176,7 +176,7 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   await finish(sunGodSite.group, [tracedCover]);
 
   // The scooter lanes beside Ridge Walk and the crossings over them.
-  const scooterLanes = buildScooterLanes();
+  const scooterLanes = buildScooterLanes(PATHS);
   group.add(tagSource(scooterLanes.group, 'module:scooterLanes'));
   groundCover.cover(scooterLanes.ground);
   await finish(scooterLanes.group, [tracedCover]);

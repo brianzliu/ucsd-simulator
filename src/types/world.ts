@@ -146,6 +146,8 @@ export interface PathSpec {
 export interface RoadSpec {
   class: string;
   lanes?: number;
+  /** Width in metres of a two-way cycle track along the left side of the points. The lanes for cars share the rest. */
+  cycleTrack?: number;
   /** Traffic runs along the points only: one side of a divided street, or a ramp. */
   oneWay?: boolean;
   /** Concrete pavement instead of asphalt. */
