@@ -6,7 +6,7 @@ interface Survey {
   height?: number;
   stories?: number;
   /** Main entrance in world metres and the way it faces. */
-  door?: readonly [x: number, z: number, yaw: number];
+  door?: readonly [x: number, z: number, yaw: number, floorY?: number];
 }
 
 const [N, E, S, W] = [Math.PI, Math.PI / 2, 0, -Math.PI / 2];
@@ -17,7 +17,7 @@ const SURVEY: Record<string, Survey> = {
   osm_wongavery_library_42854054: { height: 10.2, stories: 2, door: [39.6, 642, W] },
   osm_cellular_and_molecular_medicine_east_31818522: { height: 13.6, stories: 3, door: [4, 503, E] },
   osm_medical_teaching_31840070: { height: 17, stories: 4, door: [206.1, 634.3, S] },
-  osm_medical_education_and_telemedicine_b_130101300: { height: 13.2, stories: 3, door: [248, 665.2, N] },
+  osm_medical_education_and_telemedicine_b_130101300: { height: 13.2, stories: 3, door: [248, 665.2, N, -2.6] },
   osm_skaggs_school_of_pharmacy_and_pharma_103615499: { height: 19.2, stories: 4, door: [184.3, 733.3, 1.39] },
   osm_biomedical_research_facility_ii_brf__103615500: { height: 26.8, stories: 5, door: [228.3, 735.3, W] },
   osm_stein_clinical_research_15068156: { height: 23.2, stories: 4, door: [346, 586, S] },
@@ -56,5 +56,5 @@ export function withHealthSurvey(spec: BuildingSpec): BuildingSpec {
   const origin = geoToWorld(spec.coord, 0), turn = spec.rotationDeg * Math.PI / 180;
   const dx = door[0] - origin.x, dz = door[1] - origin.z;
   const localOffset: [number, number, number] = [dx * Math.cos(turn) - dz * Math.sin(turn), 0, dx * Math.sin(turn) + dz * Math.cos(turn)];
-  return { ...spec, height, stories, doorPortals: spec.doorPortals.map((portal, i) => i ? portal : { ...portal, localOffset, facingYawRad: door[2] - turn }) };
+  return { ...spec, height, stories, doorPortals: spec.doorPortals.map((portal, i) => i ? portal : { ...portal, localOffset, floorY: door[3], facingYawRad: door[2] - turn }) };
 }

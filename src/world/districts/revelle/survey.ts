@@ -1,6 +1,5 @@
 import type { BuildingSpec } from '../../../types/world';
 import { geoToWorld } from '../../projection';
-import { sampleElevation } from '../../terrain';
 import { fleetDoor } from './fleetPlan';
 
 interface Correction {
@@ -51,8 +50,9 @@ export function updateRevelleBuilding(spec: BuildingSpec): BuildingSpec {
     ...spec, height, stories,
     doorPortals: [{
       ...portal,
-      localOffset: [dx * Math.cos(turn) - dz * Math.sin(turn), door.y === undefined ? 0 : door.y - sampleElevation(door.x, door.z),
+      localOffset: [dx * Math.cos(turn) - dz * Math.sin(turn), 0,
         dx * Math.sin(turn) + dz * Math.cos(turn)],
+      floorY: door.y,
       facingYawRad: door.yaw - turn,
     }, ...rest],
   };

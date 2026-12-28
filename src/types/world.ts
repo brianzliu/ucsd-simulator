@@ -51,6 +51,8 @@ export interface DoorPortalSpec {
   label: string;
   /** Offset in building-local meters from building center at ground elevation */
   localOffset: [number, number, number];
+  /** World height of the floor outside the door, where that is not the ground: a porch, a deck or a bridge. Replaces the middle offset. */
+  floorY?: number;
   /** Facing angle in radians (local) */
   facingYawRad: number;
   /** Future interior scene identifier (used by InteriorLoader in future milestones) */
