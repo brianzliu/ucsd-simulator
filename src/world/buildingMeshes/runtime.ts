@@ -9,7 +9,6 @@ import { getVehicleMaterialLibrary } from '../../engine/vehicleMaterials';
 import type { BuildingSpec, ColliderBox } from '../../types/world';
 import { geoToWorld } from '../projection';
 import { matchesSurveyMeshSite, parseSurveyMeshIndex, type SurveyMeshAsset } from './contract';
-import { TRITON_CENTER_IDS } from './tritonCenterSurvey';
 
 export interface LoadedSurveyMesh {
   asset: SurveyMeshAsset;
@@ -85,19 +84,6 @@ export function placeSurveyMesh(mesh: LoadedSurveyMesh, spec: BuildingSpec, base
           // Shaded entrance glass keeps a faint sky-lit teal instead of reading as a solid slab.
           material.emissive.setHex(0x0f3338);
           material.emissiveIntensity = 0.32;
-        }
-      }
-    });
-  }
-  if (typeof document !== 'undefined' && TRITON_CENTER_IDS.has(spec.id)) {
-    // Triton Center glazing reflects the coastal sky (photos show bright blue-teal reflections, not black slabs).
-    root.traverse((object) => {
-      if (!(object instanceof THREE.Mesh)) return;
-      for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
-        if (material instanceof THREE.MeshStandardMaterial && /glass|glazing/i.test(material.name) && !/guardrail/i.test(material.name)) {
-          material.envMap = getVehicleMaterialLibrary().vehicleTextures.envMap;
-          material.envMapIntensity = 1.35;
-          material.needsUpdate = true;
         }
       }
     });
