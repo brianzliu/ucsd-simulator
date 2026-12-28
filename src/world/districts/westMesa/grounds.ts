@@ -89,7 +89,7 @@ export function neighbourhoodGrounds(materials: DistrictMaterials): DistrictLand
     return found;
   };
   const s = site([0, 0]);
-  const paving = [s.ground('hard', 0xb9b1a4), s.ground('hard', 0xa69e92), s.ground('slabs', 0xc3b8a6), s.ground('hard', 0xa8806c)], lawn = s.ground('lawn', 0x5f8145);
+  const paving = [s.ground('hard', 0xb9b1a4), s.ground('hard', 0xa69e92), s.ground('hard', 0xc3b8a6), s.ground('hard', 0xa8806c)], lawn = s.ground('lawn', 0x5f8145);
   for (const [i, d] of drives.entries()) {
     const points = pairs(d, 1).filter((p, k, all) => !k || Math.hypot(p[0] - all[k - 1][0], p[1] - all[k - 1][1]) > 0.5);
     kerbStop(points);

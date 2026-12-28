@@ -8389,149 +8389,20 @@
       "yOrigin": "world",
       "parts": [
         {
-          "id": "service-bollard",
-          "asset": "round-column",
-          "position": [
-            -25,
-            12.93,
-            34
-          ],
-          "size": [
-            0.13,
-            0.86,
-            0.13
-          ],
-          "material": "steel-dark",
-          "estimated": true
-        },
-        {
-          "id": "bench-north-west",
+          "id": "lawn-viewing-seat",
           "asset": "solid-wall",
           "position": [
-            -32,
-            14.4,
-            -33.6
+            -23.7,
+            13.6,
+            -26.5
           ],
           "size": [
-            2.4,
-            0.45,
-            0.55
+            8.8,
+            0.95,
+            0.6
           ],
-          "yaw": 0,
+          "yaw": 40,
           "material": "concrete",
-          "estimated": true
-        },
-        {
-          "id": "bench-north-east",
-          "asset": "solid-wall",
-          "position": [
-            28,
-            14.4,
-            -33.6
-          ],
-          "size": [
-            2.4,
-            0.45,
-            0.55
-          ],
-          "yaw": 0,
-          "material": "concrete",
-          "estimated": true
-        },
-        {
-          "id": "light-standard-north-a",
-          "asset": "round-column",
-          "position": [
-            -18,
-            14.4,
-            -34
-          ],
-          "size": [
-            0.16,
-            6.4,
-            0.16
-          ],
-          "material": "steel-dark",
-          "estimated": true
-        },
-        {
-          "id": "light-standard-north-b",
-          "asset": "round-column",
-          "position": [
-            12,
-            14.4,
-            -34
-          ],
-          "size": [
-            0.16,
-            6.4,
-            0.16
-          ],
-          "material": "steel-dark",
-          "estimated": true
-        },
-        {
-          "id": "light-standard-west-a",
-          "asset": "round-column",
-          "position": [
-            -47,
-            14,
-            -6
-          ],
-          "size": [
-            0.16,
-            6.4,
-            0.16
-          ],
-          "material": "steel-dark",
-          "estimated": true
-        },
-        {
-          "id": "bollard-west-a",
-          "asset": "round-column",
-          "position": [
-            -52.5,
-            14.15,
-            -18
-          ],
-          "size": [
-            0.13,
-            0.86,
-            0.13
-          ],
-          "material": "steel-dark",
-          "estimated": true
-        },
-        {
-          "id": "bollard-west-b",
-          "asset": "round-column",
-          "position": [
-            -52.5,
-            14.05,
-            -10
-          ],
-          "size": [
-            0.13,
-            0.86,
-            0.13
-          ],
-          "material": "steel-dark",
-          "estimated": true
-        },
-        {
-          "id": "bollard-west-c",
-          "asset": "round-column",
-          "position": [
-            -52.5,
-            13.95,
-            -2
-          ],
-          "size": [
-            0.13,
-            0.86,
-            0.13
-          ],
-          "material": "steel-dark",
           "estimated": true
         }
       ]

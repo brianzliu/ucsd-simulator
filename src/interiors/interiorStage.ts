@@ -6,7 +6,6 @@ import type { TimeOfDayLighting } from '../types/engine';
 import type { ColliderBox, DoorPortalWorld, WorldCoord } from '../types/world';
 import type { InteriorCellHandle } from '../world/interiorBridge';
 import { sampleWalkingGround } from '../world/walkingGround';
-import type { Outlook } from './outlook';
 
 interface StageOptions {
   scene: THREE.Scene;
@@ -18,7 +17,7 @@ interface StageOptions {
   /** Doors on the campus map. A way out with the id of one of them leads there. */
   doors: readonly DoorPortalWorld[];
   /** Photographs the campus for the windows of a room. */
-  photograph(outlook: Outlook): void;
+  photograph(cell: InteriorCellHandle): void;
   /** Told where the player would be if they were still outside, or null once they are. */
   onChange(cell: InteriorCellHandle | null, door: WorldCoord | null): void;
 }
@@ -56,7 +55,7 @@ export class InteriorStage {
     try {
       const cell = await coming, { player, scene, outdoors } = this.options;
       this.door = this.outside(portal);
-      for (const outlook of cell.outlooks ?? []) this.options.photograph(outlook);
+      this.options.photograph(cell);
       player.setLocomotionMode('foot', true);
       scene.remove(...outdoors);
       this.background = scene.background;

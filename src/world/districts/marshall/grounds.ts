@@ -6,6 +6,7 @@ import { COGNITIVE_SCIENCE, COMMUNICATION } from './grid';
 import { asl, laceStucco, Plan } from './plan';
 import { extensionGrounds } from './extension';
 import { hallGrounds } from './hallGrounds';
+import { oceanviewBridge } from './oceanviewBridge';
 import { solisGrounds } from './solisGrounds';
 
 const FLOOR = 14.5;
@@ -20,6 +21,7 @@ export function marshallGrounds(materials: DistrictMaterials): DistrictLandscape
   patio(site);
   solisGrounds(site);
   hallGrounds(site);
+  oceanviewBridge(site);
   extensionGrounds(site, materials);
   const { colliders = [] } = site.finish();
   return { group: site.batch.finish(), colliders };

@@ -62,7 +62,7 @@ export function labGrounds(materials: DistrictMaterials): DistrictLandscape {
   lowWall(s, block, cast, [[344.8, 97.4], [344.8, 102.6], [350.6, 102.6]], ground(347, 100) + 0.5); bed(rect(345, 97.4, 350.8, 102.4)); plants.bed(345.4, 98, 350.4, 102, 1.4, ['shrub']);
 
   // --- Garden terrace in the south-east corner ----------------------------------------------------------------------------------
-  const pave = s.pattern('paving', 0xc4bbaa), t = ground(371, 69);
+  const pave = s.tone(0xc4bbaa), t = ground(371, 69);
   s.drape(pave, rect(366.2, 65.6, 379, 73), 0.2, 2);
   lowWall(s, block, cast, [[366.4, 74.4], [366.4, 78.1], [373.4, 78.1], [373.4, 73.1], [376, 73.1]], t + 0.9, 0.3); lowWall(s, block, cast, [[379, 73.1], [379.1, 67]], t + 0.9, 0.3);
   // Timber pergola over the seating corner.
@@ -72,7 +72,7 @@ export function labGrounds(materials: DistrictMaterials): DistrictLandscape {
   s.drape(pave, rect(366.5, 73, 373.3, 78), 0.2, 2);
   const table = (x: number, z: number, y = ground(x, z) + 0.2) => {
     s.column(steel, x, z, up(y), up(y + 0.7), 0.09); s.column(cream, x, z, up(y + 0.7), up(y + 0.75), 1, true);
-    for (let i = 0; i < 3; i++) { const a = i * 2.1 + x; s.box(dark, x + Math.cos(a), z + Math.sin(a), up(y + 0.4), up(y + 0.46), 0.42, 0.42, -a); s.box(dark, x + Math.cos(a) * 1.2, z + Math.sin(a) * 1.2, up(y + 0.46), up(y + 0.85), 0.05, 0.42, -a); }
+    for (let i = 0; i < 3; i++) { const a = i * 2.1 + x; s.column(dark, x + Math.cos(a), z + Math.sin(a), up(y), up(y + 0.4), 0.04); s.box(dark, x + Math.cos(a), z + Math.sin(a), up(y + 0.4), up(y + 0.46), 0.42, 0.42, -a); s.box(dark, x + Math.cos(a) * 1.2, z + Math.sin(a) * 1.2, up(y + 0.46), up(y + 0.85), 0.05, 0.42, -a); }
   };
   for (const [x, z] of [[368.4, 75.6], [371.4, 75.6], [369.4, 69.6], [373.6, 68.4], [376.6, 70.6]] as const) table(x, z);
   bed([[380, 65.8], [386.4, 65.8], [373.8, 84], [364, 92.4], [362.6, 92.4], [362.6, 78.6], [373.8, 78.6], [373.8, 73.6], [379.6, 73.6]]);

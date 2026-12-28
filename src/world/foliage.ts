@@ -383,7 +383,7 @@ export function buildCampusFoliage(
       const commonSpecies = globalCount.indexOf(Math.max(...globalCount));
       const growRng = mulberry32(8157);
       const blockedAt = (x: number, z: number): boolean =>
-        insideBuilding(x, z, 1.6) ||
+        insideBuilding(x, z, 1.6) || clearance.toBuilding(x, z) < 0.8 ||
         northernPaths.some(({ a, b, halfWidth }) => {
           const dx = b.x - a.x;
           const dz = b.z - a.z;
@@ -580,7 +580,7 @@ export function buildCampusFoliage(
 
     // Accent California Fan Palms outside the surveyed central-courtyard area.
     const accentPalmCoords: Array<[number, number]> = [
-      [-205, 255], [-248, 255], [-305, 702], [-358, 702],
+      [-305, 702], [-358, 702],
     ];
     for (const [px, pz] of accentPalmCoords) {
       const py = sampleElevation(px, pz);

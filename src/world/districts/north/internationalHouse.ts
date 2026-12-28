@@ -82,7 +82,7 @@ export const instituteOfTheAmericas: FacadeBuilder = (context) => {
 
 /** Fountain court between the three buildings: pale paving ruled with brick, trees in the corners. */
 export function fountainCourt(m: DistrictMaterials) {
-  const s = Site.ground('international_house_grounds', m), pale = s.pattern('paving', 0xcdbba2), brick = m.plain(0xa4604a, 0.9), stone = s.tone(0xd8cbb0), leaf = m.plain(0x5b7440, 1), mulch = s.ground('mulch', 0x6d543d);
+  const s = Site.ground('international_house_grounds', m), pale = s.tone(0xcdbba2), brick = m.plain(0xa4604a, 0.9), stone = s.tone(0xd8cbb0), leaf = m.plain(0x5b7440, 1), mulch = s.ground('mulch', 0x6d543d);
   s.drape(pale, box4(-359, -473.8, -329.4, -444.6), 0.055, 1.5);
   for (let x = -357; x <= -331; x += 5.2) s.path(brick, [[x, -473.4], [x, -459], [x, -445]], 0.45, 0.085);
   for (let z = -471; z <= -446; z += 5) s.path(brick, [[-358.6, z], [-344, z], [-329.8, z]], 0.45, 0.085);

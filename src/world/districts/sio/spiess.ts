@@ -72,7 +72,7 @@ export const buildSpiess: FacadeBuilder = (context) => {
   // --- Terrace over a buff sign wall, reached by the gallery stair and the lift tower ---------------------------------------------
   const terrace = g.rect([XT, road0], [NB, S]);
   g.walls(terrace, [64.6, MAIN - 0.3], buff, [], { core: false });
-  site.deck(terrace, MAIN - 0.3, MAIN); site.prism(site.pattern('paving', 0xb9a38c), terrace, MAIN - 0.3, MAIN);
+  site.deck(terrace, MAIN - 0.3, MAIN); site.prism(site.tone(0xb9a38c), terrace, MAIN - 0.3, MAIN);
   site.band(steel, terrace, MAIN - 0.35, MAIN - 0.02, 0, 0.14);
   g.onWall(board, 's', S, [XT, road0], [MAIN - 0.02, MAIN + 0.75], [0, 0.12]);
   g.rail([[XT, MAIN + 0.35, S - 0.05], [road0, MAIN + 0.35, S - 0.05]], red, { rails: 4, height: 0.85 });
@@ -129,13 +129,13 @@ export const buildSpiess: FacadeBuilder = (context) => {
   }
   // Red-railed gallery along the west front.
   const walk: Span = [XE - 1.7, XE];
-  g.box(site.pattern('paving', 0xa89c88), walk, [S + 0.05, SE], [MAIN - 0.16, MAIN]); g.block(walk, [S + 0.05, SE], [MAIN - 0.2, MAIN], true);
+  g.box(site.tone(0xa89c88), walk, [S + 0.05, SE], [MAIN - 0.16, MAIN]); g.block(walk, [S + 0.05, SE], [MAIN - 0.2, MAIN], true);
   g.onWall(steel, 'w', XE, [S + 0.05, SE], [MAIN - 0.42, MAIN - 0.1], [1.62, 1.76]);
   for (let t = S + 2; t < SE; t += step) site.beam(steel, g.p(XE, MAIN - 1.5, t), g.p(XE - 1.6, MAIN - 0.3, t), 0.1, 0.1);
   g.rail([[XE, MAIN, SE], [XE - 1.64, MAIN, SE], [XE - 1.64, MAIN, S + 0.1]], red, { rails: 5, spacing: 2.02, size: 0.055 });
   // Terrace on the buff block at the north-west corner of the wing.
   const nook = g.rect([-1229.35, -1223.6], [1325.9, 1331]);
-  g.walls(nook, [65, MAIN - 0.05], buff, [], { core: false }); site.deck(nook, MAIN - 0.3, MAIN); site.prism(site.pattern('paving', 0xa89c88), nook, MAIN - 0.2, MAIN);
+  g.walls(nook, [65, MAIN - 0.05], buff, [], { core: false }); site.deck(nook, MAIN - 0.3, MAIN); site.prism(site.tone(0xa89c88), nook, MAIN - 0.2, MAIN);
   g.rail([[-1229.2, MAIN, 1331], [-1229.2, MAIN, 1326.05], [-1223.75, MAIN, 1326.05], [-1223.75, MAIN, 1331]], red, { rails: 5 });
 
   // --- Roofs --------------------------------------------------------------------------------------------------------------------------

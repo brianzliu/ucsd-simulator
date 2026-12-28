@@ -14,7 +14,7 @@ const CORNERS_PER_REST = 600_000;
 const PENDING_BYTES = 40e6;
 const VARYING = ['position', 'normal', 'tangent', 'uv', 'uv1', 'color'];
 /** Surface shaders (proceduralSurface.ts) that vary around the base colour. */
-const PAINTED_SURFACES = new Set(['hard', 'slabs', 'asphalt']);
+const PAINTED_SURFACES = new Set(['hard', 'asphalt']);
 const MATERIAL_IDENTITY = new Set(['uuid', 'id', 'name', 'version', '_listeners']);
 
 const IDENTITY = new THREE.Matrix4();

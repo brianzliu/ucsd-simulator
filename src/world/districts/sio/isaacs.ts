@@ -40,7 +40,7 @@ export const buildIsaacs: FacadeBuilder = (context) => {
   const land = g.ground(-1.6, 11.2);
   g.box(f.concrete, [-2.2, 0], [9.6, 12.9], [land - 0.7, ONE + 0.01], true, true);
   if (ONE - land > 0.2) g.stairs(f.concrete, [-3.6, g.ground(-3.6, 11.2), 11.2], [-2.2, ONE + 0.01, 11.2], 3.3);
-  site.path(site.pattern('paving', 0xc2b8a6), [g.at(-3.4, 11.2), g.at(-5, 11.6), g.at(-6.6, 13), g.at(-8, 15.4), g.at(-10.4, 18)], 1.9, 0.1);
+  site.path(site.tone(0xc2b8a6), [g.at(-3.4, 11.2), g.at(-5, 11.6), g.at(-6.6, 13), g.at(-8, 15.4), g.at(-10.4, 18)], 1.9, 0.1);
   // Flagpole on the bank.
   const pole = g.ground(-3.2, 7.6);
   g.column(f.metal, -3.2, 7.6, [pole - 0.3, pole + 11.5], 0.13, true); g.column(f.metal, -3.2, 7.6, [pole + 11.5, pole + 11.7], 0.24); g.column(f.concrete, -3.2, 7.6, [pole - 0.3, pole + 0.12], 0.7);

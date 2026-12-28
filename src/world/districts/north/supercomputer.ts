@@ -79,7 +79,7 @@ export const supercomputerCenter: FacadeBuilder = (context) => {
   const glassFront = edgeNear(link, -164, -366.5);
   for (const y of floors.slice(1)) s.onEdge(concrete.wall, glassFront, 0, glassFront.length, up(y - 0.4), up(y), 0, 0.5);
   for (const y of floors.slice(2)) { const a = on(glassFront, 0.1, 0.45), b = on(glassFront, glassFront.length - 0.1, 0.45); s.rail([v(a[0], y, a[1]), v(b[0], y, b[1])], concrete.metal, { rails: 4, collide: false }); }
-  const paving = s.pattern('paving', 0xcabfa9), cast = s.tone(0xbdb4a2);
+  const paving = s.tone(0xcabfa9), cast = s.tone(0xbdb4a2);
   s.stairs(paving, v(-150.4, 8.05, -369.4), v(-155.6, 9.9, -369.4), 7, 0.16); s.prism(paving, box4(-163, -373.4, -155.6, -362.6), up(8), up(9.9)); s.deck(box4(-163, -373.4, -155.6, -362.6), up(8), up(9.9));
   for (const z of [-372.7, -369.4, -366.1]) s.rail([v(-150.6, 8.1, z), v(-155.6, 9.9, z)], concrete.metal, { rails: 1, height: 0.92 });
   s.rail([v(-155.7, 9.9, -373.3), v(-162.4, 9.9, -373.3)], concrete.metal, { rails: 4 }); s.rail([v(-155.7, 9.9, -365.8), v(-155.7, 9.9, -362.8)], concrete.metal, { rails: 4 });

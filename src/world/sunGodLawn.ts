@@ -1,6 +1,7 @@
-import survey from './sunGodLawnSurvey.json';
+import site from './sunGod/site.json';
 
-const outline = survey.outline;
+/** The mown grass, without the planted corner behind the statue. */
+const outline = (site.surfaces.lawn as number[][][][]).map(([ring]) => ring).reduce((a, b) => (b.length > a.length ? b : a));
 const west = Math.min(...outline.map(([x]) => x));
 const east = Math.max(...outline.map(([x]) => x));
 const north = Math.min(...outline.map(([, z]) => z));

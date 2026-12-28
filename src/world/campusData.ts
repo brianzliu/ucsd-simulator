@@ -1,3 +1,4 @@
+import { withSunGodPaths } from './sunGod/paths';
 import { applyNorthCampusSurvey } from './buildingMeshes/northCampusSurvey';
 import type {
   BuildingSpec,
@@ -622,6 +623,7 @@ const BASE_BUILDINGS: BuildingSpec[] = [
     footprint: [{ lat: 32.882979, lon: -117.242525 }, { lat: 32.882976, lon: -117.242791 }, { lat: 32.883029, lon: -117.242791 }, { lat: 32.88303, lon: -117.242856 }, { lat: 32.883085, lon: -117.242857 }, { lat: 32.883084, lon: -117.242922 }, { lat: 32.883118, lon: -117.242922 }, { lat: 32.883133, lon: -117.242946 }, { lat: 32.883156, lon: -117.242963 }, { lat: 32.883183, lon: -117.242972 }, { lat: 32.883227, lon: -117.242968 }, { lat: 32.883247, lon: -117.242957 }, { lat: 32.883275, lon: -117.242926 }, { lat: 32.883313, lon: -117.242925 }, { lat: 32.883314, lon: -117.242526 }],
     doorPortals: [
       portal('oceanview_terrace', 'east', 'Oceanview Terrace Dining Entrance', [-19.04, 0, -5.86], -1.5708),
+      portal('oceanview_terrace', 'bridge', 'Oceanview Terrace from the Footbridge', [20.6, 8.2, -12.23], 2.682),
     ],
     description: 'Marshall College dining hall and ocean-facing terrace.',
   },
@@ -1535,7 +1537,7 @@ export const SOURCE_PATHS: PathSpec[] = [
 /** Input of scripts/build_walk_alignments.mjs. */
 export const WALK_SOURCE: PathSpec[] = settleCrossings(alignRoads(SOURCE_PATHS));
 
-export const PATHS: PathSpec[] = cutAtBridge(alignWalks(WALK_SOURCE));
+export const PATHS: PathSpec[] = withSunGodPaths(cutAtBridge(alignWalks(WALK_SOURCE)));
 
 export const STUART_ARTWORKS: StuartArtworkSpec[] = [
   {
@@ -1543,7 +1545,7 @@ export const STUART_ARTWORKS: StuartArtworkSpec[] = [
     title: 'Sun God',
     artist: 'Niki de Saint Phalle',
     year: 1983,
-    coord: { lat: 32.8786, lon: -117.23966 },
+    coord: { lat: 32.878587, lon: -117.239742 },
     kind: 'sun_god',
     description: 'Fourteen-foot fiberglass winged figure atop a concrete arch on Sun God Lawn.',
   },

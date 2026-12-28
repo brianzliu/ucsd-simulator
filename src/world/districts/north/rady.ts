@@ -14,7 +14,7 @@ function radyLook(s: Site) {
   };
   const stone = s.pattern('panels', 0xcbc0ab), brown = s.pattern('panels', 0x7f6c62, 0.55, 0.15);
   const base: WallLook = { wall: stone, frame, glass, dark, metal, roof, cells, parapet: 0.3 };
-  return { stone, brown, base, upper: { ...base, wall: brown }, wood: s.pattern('boardsH', 0x7c4228), white: m.plain(0xdcdcd6, 0.6), paving: s.pattern('paving', 0xc6bca8), column: m.plain(0xb9bab6, 0.4, 0.35) };
+  return { stone, brown, base, upper: { ...base, wall: brown }, wood: s.pattern('boardsH', 0x7c4228), white: m.plain(0xdcdcd6, 0.6), paving: s.tone(0xc6bca8), column: m.plain(0xb9bab6, 0.4, 0.35) };
 }
 type Look = ReturnType<typeof radyLook>;
 const FLOORS = [18.9, 23.2, 27.5, 31.9] as const;

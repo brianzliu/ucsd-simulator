@@ -77,7 +77,7 @@ export const buildScholander: FacadeBuilder = (context) => {
 
   // Patio with pink umbrellas behind the block, on its own terrace against the slope.
   const yard = 13.4;
-  g.box(site.pattern('paving', 0xc2b8a6), [16.4, 24.4], [D, 18.4], [9.6, yard], true, true);
+  g.box(site.tone(0xc2b8a6), [16.4, 24.4], [D, 18.4], [9.6, yard], true, true);
   const rose = m.plain(0xd9a7a0, 0.85);
   f.umbrella(18.6, 15.8, rose, yard); f.umbrella(21.2, 14.6, rose, yard); f.umbrella(21.6, 17, rose, yard);
   g.rail([[16.6, yard, 18.3], [21.4, yard, 18.3]], f.metal, { rails: 4 });

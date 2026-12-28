@@ -154,8 +154,9 @@ export function buildCampusLife(colliders: readonly ColliderBox[], portals: read
   add(new Slackline('marshall_slackline', spot(-366, -132, 6)));
   add(picnic('marshall_picnic', spot(-376, -92, 2)));
   add(picnic('matthews_picnic', spot(229, 210, 2), 3, 0x3a6fb0));
-  add(picnic('sungod_picnic', spot(-171, 257, 2), 4, 0x4f7f4a));
-  add(picnic('sungod_picnic_b', spot(-268, 300, 2), 3));
+  add(new Frisbee('sungod_disc', spot(-246, 276, 9), 4, 8, 0x4a9bd0));
+  add(picnic('sungod_picnic', spot(-222, 256, 2), 4, 0x4f7f4a));
+  add(picnic('sungod_picnic_b', spot(-262, 297, 2), 3));
   add(picnic('seventh_picnic', spot(-528, -508, 2), 5, 0xc79a3a));
   add(picnic('sixth_picnic', spot(-470, 94, 2), 3, 0x6a4a86));
   add(picnic('north_picnic', spot(460, -282, 2), 4, 0x2f7f86));

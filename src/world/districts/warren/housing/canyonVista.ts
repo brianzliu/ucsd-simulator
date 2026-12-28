@@ -15,7 +15,7 @@ const LOW = -14.4, HIGH = -9.85, ROOF = -5.45;
 const look = (site: Site) => ({
   stucco: site.tone(0xf0e2cb), roof: site.tone(0xb3b5a9), coping: site.m.plain(0xe9e6de, 0.6), joint: site.m.plain(0xc4b8a4, 0.95), base: site.tone(0xcbb596),
   red: site.m.plain(0xa03c30, 0.6), rail: site.m.plain(0xb7babb, 0.45, 0.4), frame: site.m.plain(0x2b2c2d, 0.5, 0.3), glass: site.glazing(), slab: site.tone(0xd3cdc0),
-  tile: site.pattern('paving', 0xb7a48c), vent: site.m.plain(0xc4c3bd, 0.6, 0.3), sign: site.m.plain(0xb8322a, 0.55), white: site.m.plain(0xf3f2ee, 0.6),
+  tile: site.tone(0xb7a48c), vent: site.m.plain(0xc4c3bd, 0.6, 0.3), sign: site.m.plain(0xb8322a, 0.55), white: site.m.plain(0xf3f2ee, 0.6),
 });
 type Look = ReturnType<typeof look>;
 
