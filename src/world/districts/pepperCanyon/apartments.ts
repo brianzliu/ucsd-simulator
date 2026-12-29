@@ -2,6 +2,7 @@ import { orientRing, type FacadeBuilder, type PlanPoint } from '../facadeKit';
 import { along, doors, openStair, picnic, point, unit as roofUnit, wallAt, type Mat } from '../central/shell';
 import { groundAsl, offsetRing, Site, turned, windows, type Opening, type Vec3 } from '../sio/kit';
 import { blocks, doorAt, frameOf, frontsOf, PLANS, taken, YAW, type Cluster, type Local, type Unit } from './apartmentPlans';
+import { courtHall, roadsideCommons } from './commons';
 import { coolGlass } from './shared';
 
 const STOREY = 2.75;
@@ -198,4 +199,6 @@ export const apartments: Record<string, FacadeBuilder> = {
   osm_foodworx_31839265: foodworx,
   osm_pepper_canyon_market_31841315: market,
   osm_bldg_31841184: trailer,
+  osm_bldg_1075921973: courtHall,
+  osm_bldg_31807415: roadsideCommons,
 };

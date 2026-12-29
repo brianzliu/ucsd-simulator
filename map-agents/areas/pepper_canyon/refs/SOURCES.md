@@ -47,3 +47,7 @@ ground from the 1 m DEM, and plan positions from the Esri World Imagery orthopho
 - Apartments: one photograph shows part of one walk-up. Window layout, balcony and stair positions, door colours, and the patios and fins of the Matthews houses are estimated. Blocks east of the car park come from their footprints.
 - The Lodge, Foodworx and Pepper Canyon Market: roofs, skylights, umbrellas and the blue awning are read from the air. Walls, windows, doors and signs are estimated.
 - Lobby door positions at Rya and Vela.
+
+## The two single-storey commons
+
+The hall by the tennis courts and the low gable by the road have no known name or photograph. Plans, ridges, roof sheets, vents and tables are read on the aerial. Walls, doors, windows and the hood are estimated after Foodworx and the apartments.
