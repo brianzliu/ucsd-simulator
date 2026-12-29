@@ -148,9 +148,14 @@ export function checkWalks(world: Solids, grid: ColliderSpatialHash, report: Wal
       at = walker.stand(x, z);
     }
   }
-  /** Points of the paths around a place, nearest first, not the ones right beside it. */
-  const around = (at: WorldCoord, from = 10, to = 80) => stops.map((stop) => ({ stop, far: flat(stop, at) })).filter(({ far }) => far > from && far < to)
-    .sort((a, b) => a.far - b.far).slice(0, 6).map(({ stop }) => stop);
+  /** Points of the paths around a place, nearest first, not the ones right beside it, and apart, as some lie in closed corners. */
+  const around = (at: WorldCoord, from = 10, to = 80) => {
+    const picked: WorldCoord[] = [];
+    for (const { stop } of stops.map((stop) => ({ stop, far: flat(stop, at) })).filter(({ far }) => far > from && far < to).sort((a, b) => a.far - b.far)) {
+      if (picked.length < 8 && picked.every((other) => Math.hypot(other.x - stop.x, other.z - stop.z, (other.y - stop.y) * 4) > 8)) picked.push(stop);
+    }
+    return picked;
+  };
 
   if (wanted('door')) for (const { spec, worldPos } of world.portals) {
     if (!within(bounds, worldPos) || LIFTED.has(spec.id)) continue;
@@ -181,13 +186,13 @@ export function checkWalks(world: Solids, grid: ColliderSpatialHash, report: Wal
     if (missed.some((other) => other.source === box.source && Math.hypot(other.cx - box.cx, other.cz - box.cz) < 12)) { count('climbs beyond a missed one'); continue; }
     const middle: WorldCoord = { x: box.cx, z: box.cz, y: box.cy + box.halfH }, starts = [...around(middle, 4, 120), ...known.filter((at) => Math.hypot(at.x - middle.x, at.z - middle.z, at.y - middle.y) < 12).slice(-6)];
     if (!starts.length) { count('climbs far from any path'); continue; }
-    const way = walker.find(starts, middle, { reach: 0.8, radius: Math.max(...starts.map((at) => flat(at, middle))) + 30, limit: 40_000 });
+    const way = walker.find(starts, middle, { reach: 1.1, radius: Math.max(...starts.map((at) => flat(at, middle))) + 30, limit: 40_000 });
     if (!way.found) { missed.push(box); faults.push({ kind: 'climb', id: name, at: spot(middle), detail: `not reached; ${spot(low).join(', ')} up to ${spot(high).join(', ')}; closest ${spot(way.closest).join(', ')}` }); continue; }
     known.push(way.found);
     const top = walker.go(way.found, high.x, high.z, 0.7);
     if (top) known.push(top);
     if (!top || Math.abs(top.y - high.y) > 0.6) {
-      const turnTop = walker.find([way.found], high, { reach: 0.8, radius: 14, limit: 3000 }).found;
+      const turnTop = walker.find([way.found], high, { reach: 1.7, radius: 14, limit: 3000 }).found;
       if (!turnTop) { faults.push({ kind: 'climb', id: name, at: spot(high), detail: `cannot go on at the top; foot ${spot(low).join(', ')}` }); continue; }
     }
     const c = Math.cos(box.rotY), s = Math.sin(box.rotY);

@@ -18,7 +18,7 @@ const option = (name) => process.argv.find((arg) => arg.startsWith(`--${name}=`)
 const bounds = option('bounds')?.split(',').map(Number) ?? [-1900, -1300, 1400, 2000], only = option('only')?.split(',');
 if (bounds.length !== 4 || !bounds.every(Number.isFinite)) throw new Error('--bounds needs minX,minZ,maxX,maxZ.');
 
-const routes = process.argv.filter((arg) => arg.startsWith('--walk=')).map((arg) => arg.slice(7).trim().split(/\s+/).map((point) => point.split(',').map(Number)));
+const routes = process.argv.filter((arg) => arg.startsWith('--walk=')).map((arg) => arg.slice(7).trim().split(/\s+/).map((point) => { const at = point.split(',').map(Number); return { x: at[0], z: at.at(-1), y: at.length > 2 ? at[1] : undefined }; }));
 const { game, world } = await buildSolidWorld(`export { checkWalks } from './src/dev/walkCheck'; export { walkRoute } from './src/world/worldAudit'; export { ColliderSpatialHash } from './src/game/physics';`);
 if (routes.length) {
   for (const route of routes) process.stdout.write(`${JSON.stringify(game.walkRoute(world.colliders, route))}\n`);
