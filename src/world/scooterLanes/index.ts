@@ -8,6 +8,7 @@ import { mulberry32 } from '../vegetation/atlas';
 import type { AuthoredKind } from '../vegetation/authoredPlants';
 import type { PlantInstance } from '../vegetation/field';
 import { Paint } from './paint';
+import { paintRoadLanes } from './roadLanes';
 import { paintStreets } from './streets';
 import { LANES, MUIR_CROSSING, type Lane } from './paths';
 
@@ -108,7 +109,7 @@ function ground(): THREE.Group {
   return group;
 }
 
-function markings(paths: readonly PathSpec[]): THREE.Mesh {
+function markings(paths: readonly PathSpec[]): THREE.Mesh[] {
   // Lanes lie highest, other paths at 0.06 and roads just over the ground.
   const lift = (x: number, z: number) => {
     const lane = LANES.find((lane) => z > lane.line[0][1] - 1 && z < lane.line[lane.line.length - 1][1] + 1 && Math.abs(x - middle(lane, z)) < lane.width / 2 + 0.2);
@@ -147,7 +148,11 @@ function markings(paths: readonly PathSpec[]): THREE.Mesh {
   for (const side of [-edge, edge]) paint.line([[ax + side, az], [x(164.8) + side, 164.8]], 0.1, [0.6, 0.6]);
   for (const [at, share] of BARS) paint.band([x(165) - 1.3, 165.1 + at * 4.6], [x(165) + 1.3, 165.1 + at * 4.6], share * 5);
   paintStreets(paint, paths);
-  return paint.mesh('scooter_lane_paint');
+  // The coloured lanes of the streets lie just over the road and under the white.
+  const fields = new Paint((x, z) => sampleElevation(x, z) + 0.038);
+  paintRoadLanes(fields, paint, paths);
+  const surface = makeSurfaceProcedural(new THREE.MeshStandardMaterial({ name: 'painted asphalt', vertexColors: true, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 'asphalt');
+  return [paint.mesh('scooter_lane_paint'), fields.mesh('bicycle_lane_fields', surface)];
 }
 
 /** `ground` is what people walk and ride on. */
@@ -155,7 +160,7 @@ export function buildScooterLanes(paths: readonly PathSpec[]): { group: THREE.Gr
   const group = new THREE.Group(), surface = ground();
   group.name = 'scooter_lane_site';
   group.userData.source = 'scooterLanes/lanes.json';
-  group.add(surface, markings(paths));
+  group.add(surface, ...markings(paths));
   return { group, ground: surface };
 }
 

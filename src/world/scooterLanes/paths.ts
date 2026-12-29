@@ -2,6 +2,7 @@ import type { PathSpec } from '../../types/world';
 import type { XZ } from '../drape';
 import { geoToWorld, worldToGeo } from '../projection';
 import site from './lanes.json';
+import { withRoadLanes } from './roadLanes';
 
 export interface Lane {
   id: string; name: string; width: number;
@@ -51,7 +52,7 @@ export function withScooterLanes(paths: readonly PathSpec[]): PathSpec[] {
   const track = hopkinsTrack(paths).map(([x, z]) => worldToGeo(x, z));
   return [
     ...paths.map((path): PathSpec => path.road && (path.id === HOPKINS_DRIVE || path.id === HOPKINS_LANE) ? { ...path, road: { ...path.road, cycleTrack: TRACK_WIDTH } }
-      : isHopkinsTrack(path) ? { ...path, name: 'Hopkins Drive cycle track', widthMeters: TRACK_WIDTH, points: track, onPaving: true, wheels: true } : CYCLE_PATHS.test(path.id) ? { ...path, wheels: true } : path),
+      : isHopkinsTrack(path) ? { ...path, name: 'Hopkins Drive cycle track', widthMeters: TRACK_WIDTH, points: track, onPaving: true, wheels: true } : CYCLE_PATHS.test(path.id) ? { ...path, wheels: true } : withRoadLanes(path)),
     ...LANES.map(({ id, name, width, line }): PathSpec => ({
       id: `scooter_lane_${id}`, name, surface: 'asphalt_walk', widthMeters: width, onPaving: true, wheels: true,
       points: (id === 'sixth' ? [...line, MUIR_CROSSING[1]] : line).map(([x, z]) => worldToGeo(x, z)),

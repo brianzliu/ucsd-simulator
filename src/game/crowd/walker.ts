@@ -23,7 +23,12 @@ export interface Surroundings {
   others: readonly Body2D[];
   player: Body2D | null;
   playerHead: THREE.Vector3;
+  /** Buses at a stop, which riders in the lane beside them wait for. */
+  buses?: readonly Halted[];
 }
+
+/** A vehicle with its doors open: where its middle is, which way it points and how far its ends are. */
+export interface Halted { x: number; z: number; yaw: number; reach: number }
 
 const push = { x: 0, z: 0 };
 const spot = { x: 0, z: 0, dirX: 0, dirZ: 1 };
@@ -201,16 +206,17 @@ export class Walker {
     corridor.point(this.along, 0, spot);
     const progress = ((body.x - spot.x) * spot.dirX + (body.z - spot.z) * spot.dirZ) * this.direction;
     const before = this.along;
-    this.along = clamp(this.along + this.direction * Math.max(clamp(progress, -0.3, 1.2), this.speed * dt * 0.3), corridor.from, corridor.to);
+    this.along = corridor.wrap(this.along + this.direction * Math.max(clamp(progress, -0.3, 1.2), this.speed * dt * 0.3));
     const end = this.direction > 0 ? corridor.to : corridor.from;
-    if (Math.abs(end - this.along) < 0.8 + this.speed * 0.4 && !lead) this.turnBack();
-    const ahead = clamp(this.along + this.direction * (1.5 + this.speed * 0.75), corridor.from, corridor.to);
+    if (Math.abs(end - this.along) < 0.8 + this.speed * 0.4 && !lead && !corridor.loop) this.turnBack();
+    const ahead = corridor.wrap(this.along + this.direction * (1.5 + this.speed * 0.75));
     corridor.point(ahead, corridor.side(ahead, this.side), spot);
     let wx = spot.x - body.x, wz = spot.z - body.z;
     const far = Math.hypot(wx, wz) || 1;
     wx /= far; wz /= far;
 
-    const slow = this.avoid(around, wx, wz);
+    let slow = this.avoid(around, wx, wz);
+    if (corridor.loop && around.buses) slow = Math.min(slow, this.behindBus(around.buses));
     wx += steer.x; wz += steer.z;
     const turn = wrapAngle(Math.atan2(wx, wz) - this.yaw);
     const quick = this.rider ? 2.4 : 3.6;
@@ -229,8 +235,20 @@ export class Walker {
       }
     }
     this.stuck = Math.abs(this.along - before) < this.pace * dt * 0.12 ? this.stuck + dt : 0;
-    if (this.stuck > 4 && !lead) { this.turnBack(); this.stuck = 0; }
+    if (this.stuck > 4 && !lead && !corridor.loop) { this.turnBack(); this.stuck = 0; }
     this.advance(dt, around, slow);
+  }
+
+  /** Slows down for a bus at its stop, because people step across the lane there. */
+  private behindBus(buses: readonly Halted[]): number {
+    let slow = 1;
+    for (const { x, z, yaw, reach } of buses) {
+      const dx = x - this.body.x, dz = z - this.body.z;
+      if (Math.abs(dx) > 40 || Math.abs(dz) > 40 || Math.cos(yaw - this.yaw) < 0.6) continue;
+      const sin = Math.sin(yaw), cos = Math.cos(yaw), gap = dx * sin + dz * cos - reach;
+      if (gap > -1 && Math.abs(dx * cos - dz * sin) < 4) slow = Math.min(slow, clamp((gap - 1.5) / 9, 0, 1));
+    }
+    return slow;
   }
 
   private turnBack(): void {

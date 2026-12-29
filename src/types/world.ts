@@ -148,6 +148,10 @@ export interface RoadSpec {
   lanes?: number;
   /** Width in metres of a two-way cycle track along the left side of the points. The lanes for cars share the rest. */
   cycleTrack?: number;
+  /** Width in metres of the bicycle lane along each kerb, on streets where scooterLanes/roadLanes.ts paints both lanes. */
+  bikeLanes?: number;
+  /** The middle of the street is a single broken line up to here, in metres along the points. */
+  brokenCentreTo?: number;
   /** Traffic runs along the points only: one side of a divided street, or a ramp. */
   oneWay?: boolean;
   /** Concrete pavement instead of asphalt. */

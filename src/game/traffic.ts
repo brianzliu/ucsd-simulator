@@ -474,6 +474,7 @@ export class CampusTrafficManager {
     if (clampedDt === 0) return;
 
     if (playerPos) Object.assign(visitor, { x: playerPos.x, y: playerPos.y, z: playerPos.z });
+    this.crowd.buses = this.transit.vehicles.filter(({ line, halted }) => line.kind === 'bus' && halted !== null).map(({ state, reach }) => ({ x: state.position.x, z: state.position.z, yaw: state.yaw, reach }));
     this.crowd.update(clampedDt, playerPos);
 
     this.transit.update(clampedDt, playerPos, this.vehicles);
