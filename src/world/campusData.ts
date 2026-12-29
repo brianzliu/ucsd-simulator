@@ -1102,7 +1102,7 @@ const SIXTH_UNMODELLED_UPPER_STAIRS = new Set([
   'osm_steps_1164023346', 'osm_steps_1164023348',
 ]);
 
-/** Mapped steps that the drawn buildings and terraces cover. The ground below is nearly level, so only scraps of treads stuck out of their walls. */
+/** Mapped steps, and one walk, that the drawn buildings and terraces cover. Only scraps of treads stuck out of their walls. */
 const OVERBUILT_STAIRS = new Set([
   'osm_steps_139958505', // terrace of the Student Center
   'osm_steps_769202620', // corner of Atkinson Hall
@@ -1110,6 +1110,7 @@ const OVERBUILT_STAIRS = new Set([
   'osm_steps_1069084349', // wall of the Computer Science and Engineering Building
   'osm_steps_1122512059', // corner of Asante Hall
   'osm_steps_1126381483', // ramp of the Conrad Prebys Music Center
+  'osm_steps_1125443380', 'osm_footway_1125443381', // terrace of the RIMAC Annex, which has this stair itself
 ]);
 
 /** Walks and stairs of the Ridge Walk North site that OpenStreetMap has gained since the snapshot (trace/site/build_walks.py). */
