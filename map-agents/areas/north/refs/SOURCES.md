@@ -33,3 +33,4 @@ Photographs were viewed for modelling only and stay in the git-ignored `map-agen
 - Robinson complex: flights and landing doors of the open stair, garden walls by the link, the pavilion's east side, the auditorium's lobby windows, roof frame and planted terraces, and the place of the name stone.
 - SDSC forecourt planters, machine-hall details and dish sizes. Social Sciences garden side, round balconies and bay positions.
 - ERC: roof vents, wall lamps, parked bicycles, hall names over the Earth Hall landings, the exact place and width of those landings, and the planter layout and drinks machine at Mesa Verde. Its photograph shows a machine there, but not the model.
+- Pangea Parking Structure: the drive from Scholars Drive onto the upper deck is in the Esri World Imagery aerial. Its slope follows the ground at both ends, and the gate island is left out.

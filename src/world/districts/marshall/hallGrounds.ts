@@ -54,10 +54,12 @@ function peaceBridge(site: Site, concrete: THREE.Material, rail: THREE.Material)
 
   // Doors in the north wall of Oceanview Terrace. That the bridge meets the building here is certain; how the doors look is not.
   const glass = m.glass(0x6794a8, 0xffdfa8), dark = m.plain(0x3b3a37, 0.55, 0.35), y = asl(high);
-  site.box(dark, x, south - 0.03, y - 0.02, y + 2.5, 2, 0.06);
+  // The surveyed wall bulges out some 8 cm here.
+  const wall = south - 0.09;
+  site.box(dark, x, wall - 0.03, y - 0.02, y + 2.5, 2, 0.06);
   for (const off of [-0.48, 0.48]) {
-    site.box(glass, x + off, south - 0.07, y + 0.12, y + 2.32, 0.84, 0.03);
-    site.beam(rail, [x + off * 0.28, y + 0.75, south - 0.16], [x + off * 0.28, y + 1.35, south - 0.16], 0.03);
+    site.box(glass, x + off, wall - 0.07, y + 0.12, y + 2.32, 0.84, 0.03);
+    site.beam(rail, [x + off * 0.28, y + 0.75, wall - 0.16], [x + off * 0.28, y + 1.35, wall - 0.16], 0.03);
   }
   site.box(dark, x, south - 0.6, y + 2.62, y + 2.76, width, 1.2);
 }
