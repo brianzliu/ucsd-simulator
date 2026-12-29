@@ -87,6 +87,8 @@ interface Pattern {
   joint: number; dark: number; vary: number;
   /** Offset alternate courses by half a unit. */
   bond?: boolean;
+  /** Rain streaks and faded patches, as a share of the colour. */
+  wear?: number;
 }
 
 const PATTERNS = {
@@ -95,9 +97,16 @@ const PATTERNS = {
   boardForm: { along: 0, up: 0.21, joint: 0.014, dark: 0.16, vary: 0.08 },
   block: { along: 0.4, up: 0.2, joint: 0.014, dark: 0.22, vary: 0.09, bond: true },
   panels: { along: 1.5, up: 1.5, joint: 0.02, dark: 0.22, vary: 0.03 },
-  paving: { along: 1.8, up: 1.8, joint: 0.022, dark: 0.22, vary: 0.05 },
   seam: { along: 0.45, up: 0, joint: 0.05, dark: 0.22, vary: 0.03 },
   shingle: { along: 0.17, up: 0.19, joint: 0.014, dark: 0.3, vary: 0.24, bond: true },
+  ashlar: { along: 0.8, up: 0.4, joint: 0.014, dark: 0.16, vary: 0.13, bond: true },
+  smallTile: { along: 0.4, up: 0.4, joint: 0.014, dark: 0.14, vary: 0.02 },
+  /** Pre-finished wall panels: the joints are modelled, so only weather shows. */
+  sheetMetal: { along: 0, up: 0, joint: 0, dark: 0, vary: 0, wear: 0.16 },
+  /** Roof panels between standing seams, seen from any distance without shimmer. */
+  roofPan: { along: 0.92, up: 0, joint: 0.085, dark: 0.34, vary: 0.025, wear: 0.14 },
+  ribbed: { along: 0.3, up: 0, joint: 0.045, dark: 0.32, vary: 0.02, wear: 0.16 },
+  splitFace: { along: 0.4, up: 0.2, joint: 0.014, dark: 0.3, vary: 0.1, bond: true, wear: 0.14 },
   tile: { along: 0.26, up: 0.36, joint: 0.06, dark: 0.34, vary: 0.18 },
 } satisfies Record<string, Pattern>;
 export type PatternKind = keyof typeof PATTERNS;
@@ -131,6 +140,11 @@ export function patterned(materials: DistrictMaterials, kind: PatternKind, color
         varying vec3 vSioWorld;
         varying vec3 vSioNormal;
         float sioHash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float sioNoise(vec2 p) {
+          vec2 i = floor(p), f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(sioHash(i), sioHash(i + vec2(1.0, 0.0)), f.x), mix(sioHash(i + vec2(0.0, 1.0)), sioHash(i + vec2(1.0, 1.0)), f.x), f.y);
+        }
         float sioJoint(float c, float pitch, float width) {
           float aa = fwidth(c) + 1e-4;
           float d = abs(fract(c / pitch) - 0.5) * pitch;
@@ -153,6 +167,7 @@ export function patterned(materials: DistrictMaterials, kind: PatternKind, color
           float near = 1.0 - smoothstep(25.0, 90.0, length(vViewPosition));
           diffuseColor.rgb *= 1.0 + ${f(p.vary)} * (sioHash(cell) - 0.5) * 2.0 * near;
           diffuseColor.rgb *= 1.0 - ${f(p.dark)} * joint;
+          ${p.wear ? `diffuseColor.rgb *= 1.0 + ${f(p.wear)} * (0.55 * sioNoise(vec2(u * 2.6, v * 0.3)) + 0.45 * sioNoise(vec2(u, v) * 0.45) - 0.5) * (0.35 + 0.65 * near);` : ''}
         }`);
   };
   material.customProgramCacheKey = () => `sio_${kind}`;
@@ -494,22 +509,22 @@ export class Site {
   }
 
   /** Straight stair from the foot to the top, closed underneath, with a matching ramp collider. */
-  stairs(material: THREE.Material, foot: Vec3, top: Vec3, width: number, riser = 0.16, bury = 0.6) {
+  stairs(material: THREE.Material, foot: Vec3, top: Vec3, width: number, riser = 0.16, bury = 0.6, open = false) {
     const dx = top[0] - foot[0], dz = top[2] - foot[2], run = Math.hypot(dx, dz), rise = top[1] - foot[1];
     const steps = Math.max(1, Math.round(rise / riser)), yaw = Math.atan2(-dz, dx);
     for (let i = 0; i < steps; i++) {
       const t = (i + 0.5) / steps;
       this.box(material, foot[0] + dx * t, foot[2] + dz * t, foot[1] - bury, foot[1] + rise * (i + 1) / steps, run / steps + 0.03, width, yaw);
     }
-    this.ramp(foot, top, width);
+    this.ramp(foot, top, width, open);
   }
 
-  /** Walkable sloped collider. */
-  ramp(foot: Vec3, top: Vec3, width: number) {
+  /** Walkable sloped collider. `open` keeps it thin, so that people can pass beneath a flight. */
+  ramp(foot: Vec3, top: Vec3, width: number, open = false) {
     const dx = top[0] - foot[0], dz = top[2] - foot[2], run = Math.hypot(dx, dz), rise = top[1] - foot[1];
-    const parts = Math.max(1, Math.ceil(Math.abs(rise) / 0.8));
+    const parts = Math.max(1, Math.ceil(Math.abs(rise) / (open ? 0.3 : 0.8)));
     for (let i = 0; i < parts; i++) {
-      const t = (i + 0.5) / parts, halfH = Math.max(0.35, Math.abs(rise) / parts * 0.55 + 0.25);
+      const t = (i + 0.5) / parts, halfH = open ? 0.15 : Math.max(0.35, Math.abs(rise) / parts * 0.55 + 0.25);
       this.colliders.push({
         id: `sio_${this.id}_ramp_${this.serial++}`, cx: foot[0] + dx * t, cy: foot[1] + rise * t - halfH + OCEAN_Y, cz: foot[2] + dz * t,
         halfW: width / 2, halfH, halfD: run / parts / 2 + 0.1,

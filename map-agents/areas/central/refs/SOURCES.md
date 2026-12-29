@@ -35,6 +35,20 @@ The photographs stay in the git-ignored `map-agents/building-runs/central/refs/`
 
 Inferred: tree species and heights, the wall and hedge heights (scaled from the photograph), and the gravel's south edge, where the huts stood.
 
+## Added for the 2026 rebuild
+
+| Source | Shows | Used for |
+| --- | --- | --- |
+| https://studenthealth.ucsd.edu/_images/homepage/shs-building_cta.png | Student Health from Library Walk | Ribbed siding, timber trim, posts, hung screens, trellis, name, steps |
+| https://live.staticflickr.com/4009/4617714181_48d6021af4_b.jpg | Student Center red tower | Tower and sign panel |
+| https://live.staticflickr.com/3004/2436669713_c4968ee14b_b.jpg, `2414/2076081327_433587505d` | General Store Co-op | Timber slat screens, pierced block |
+| https://live.staticflickr.com/4002/4527393664_49ca9d3bea_b.jpg | Food co-op front | Red posts, glass, boarded base |
+| https://live.staticflickr.com/4049/4253163064_76519f5ed3_b.jpg | Name wall | Name wall |
+| https://live.staticflickr.com/147/427494307_1fb0500c1b_b.jpg | Pub, north front | Entry, copper bay |
+| https://live.staticflickr.com/3571/3482365092_c56f5f77f2_b.jpg, `3627/3481549773_5c1d6252aa` | International Center | Walls and eaves; its covered walk is not modelled because its place is unclear |
+| https://universitycenters.ucsd.edu (`art-park-20191.jpg`, `artparkopen00.jpg`, `artparkopen02.jpg`) | Art Park | Boards on posts; the paintings are not copied |
+| https://ucsdguardian.org (25 April 2016, original Student Center) | Text | Tenants |
+
 ## Survey data and documents
 
 | Source | Used for |
@@ -47,11 +61,11 @@ Inferred: tree species and heights, the wall and hedge heights (scaled from the 
 ## Inferred
 
 - **Solis Hall**: every side except the west front and north-west lobby; roof units (no usable orthophoto).
-- **Student Health Services**: all walls, windows, porches and signs. Only the footprint, height and roof features are surveyed.
-- **Student Center**: window layout; the positions of the red tower (east end of the co-op building) and of the slatted building (south-east block).
-- **The Pub**: every side except the entry and awning; which wall the photograph shows. The sign uses the building's mapped name, since Porter's Pub has closed.
-- **International Center**: the named passage is placed on the north-east inside corner. Other elevations repeat the photographed bay.
-- **Career Services Center**: side and rear windows.
+- **Student Health Services**: the photographed side is the east end and the south trellis. The other sides repeat it. Rear canopy and window spacing are estimated.
+- **Student Center**: window layout, the order of the shops along the court, the terrace stair, and the place of the red tower and the slatted building. The murals and the painted boards are our own designs.
+- **The Pub**: the north front is photographed. The other sides and the fence and tables of the beer garden are estimated.
+- **International Center**: the entrance passage and the bay beside it are photographed. Other sides repeat that bay.
+- **Career Services Center**: the rear pergola, beds and tables are read from the air only; side and rear windows are estimated.
 - **Faculty Club**: east side, pavilion windows and paving.
-- **Chancellor's Complex and neighbouring offices**: window and door positions. The complex was vacated in 2025 to make way for Triton Center; no source confirmed demolition, so it is kept. The two huts are read from the air only.
+- **Chancellor's Complex and neighbouring offices**: shown as they stood in spring 2025. The newest Esri tiles show the site cleared, with only the large tree left, so they can be removed when Triton Center is modelled there. Window, door and walk positions are estimated, and the huts are read from the air.
 - **Center Hall and Student Services Center**: east side of the services building and the far ends of Center Hall's wings.

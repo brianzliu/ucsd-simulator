@@ -24,7 +24,6 @@ export interface UcsdTextureSet {
   libraryWalkPavers: THREE.CanvasTexture;
   libraryWalkConcrete: THREE.CanvasTexture;
   /** Ridge Walk light coastal sandstone-concrete scored bays with slate trim */
-  ridgeWalkPavers: THREE.CanvasTexture;
   /** Alexis Smith's Snake Path alternating slate & obsidian scale mosaic tiles */
   snakeMosaic: THREE.CanvasTexture;
   /** Weathered dark asphalt with crisp double-yellow centerlines & white edges */
@@ -530,67 +529,6 @@ export function makeLibraryWalkConcrete(appearance = libraryWalkDetail): THREE.C
   return finalizeTexture(canvas);
 }
 
-function makeRidgeWalkPavers(): THREE.CanvasTexture {
-  const size = 512;
-  const { canvas, ctx } = createCanvas(size, size);
-  const rng = mulberry32(1960);
-
-  // Light coastal sandstone / warm architectural broom-finished concrete base
-  ctx.fillStyle = '#d3c7b4';
-  ctx.fillRect(0, 0, size, size);
-
-  // Scored concrete bay slabs (8 bands along V x 4 wide panels across promenade width)
-  const bayCols = 4;
-  const bayRows = 8;
-  const edgeMargin = 38;
-  const innerW = size - edgeMargin * 2;
-  const panelW = innerW / bayCols;
-  const panelH = size / bayRows;
-
-  // Slate/warm granite border channels along east & west edges of Ridge Walk
-  for (const edgeX of [0, size - edgeMargin]) {
-    ctx.fillStyle = '#7b7770';
-    ctx.fillRect(edgeX, 0, edgeMargin, size);
-    for (let r = 0; r < bayRows * 2; r++) {
-      const shade = Math.floor((rng() - 0.5) * 16);
-      ctx.fillStyle = `rgb(${120 + shade}, ${114 + shade}, ${106 + shade})`;
-      ctx.fillRect(edgeX + 2, r * (panelH * 0.5) + 1.5, edgeMargin - 4, panelH * 0.5 - 3);
-    }
-  }
-
-  for (let r = 0; r < bayRows; r++) {
-    const isAccentHeader = r % 4 === 0;
-    for (let c = 0; c < bayCols; c++) {
-      const x = edgeMargin + c * panelW;
-      const y = r * panelH;
-      const tone = Math.floor((rng() - 0.5) * 10);
-
-      if (isAccentHeader) {
-        // Subtle darker warm-taupe/slate header band across the promenade
-        ctx.fillStyle = `rgb(${178 + tone}, ${167 + tone}, ${152 + tone})`;
-      } else {
-        // Warm bright sandstone concrete slabs
-        ctx.fillStyle = `rgb(${214 + tone}, ${203 + tone}, ${184 + tone})`;
-      }
-      ctx.fillRect(x + 1.5, y + 1.5, panelW - 3, panelH - 3);
-
-      // Subtle broom-finish lines across slab
-      ctx.fillStyle = 'rgba(255, 252, 244, 0.14)';
-      ctx.fillRect(x + 1.5, y + 1.5, panelW - 3, 2);
-      ctx.fillStyle = 'rgba(85, 78, 68, 0.22)';
-      ctx.fillRect(x, y, panelW, 1.5);
-      ctx.fillRect(x, y, 1.5, panelH);
-    }
-  }
-
-  // Central bronze-slate graduation stone spine seam highlight
-  ctx.fillStyle = 'rgba(110, 102, 92, 0.24)';
-  ctx.fillRect(size * 0.5 - 2, 0, 4, size);
-
-  addNoiseOverlay(ctx, size, size, rng, 10);
-  return finalizeTexture(canvas);
-}
-
 function makeSnakeMosaic(): THREE.CanvasTexture {
   const size = 512;
   const { canvas, ctx } = createCanvas(size, size);
@@ -947,7 +885,6 @@ export async function createTextureSet(): Promise<UcsdTextureSet> {
     sixthTimberTeal: timber,
     libraryWalkPavers: makeLibraryWalkPavers(),
     libraryWalkConcrete: makeLibraryWalkConcrete(),
-    ridgeWalkPavers: makeRidgeWalkPavers(),
     snakeMosaic: makeSnakeMosaic(),
     asphaltRoad: makeAsphaltRoad(),
     asphaltWalk: makeAsphaltRoad(false),
@@ -978,7 +915,6 @@ export function disposeTextureSet(set: UcsdTextureSet): void {
     set.sixthTimberTeal,
     set.libraryWalkPavers,
     set.libraryWalkConcrete,
-    set.ridgeWalkPavers,
     set.snakeMosaic,
     set.asphaltRoad,
     set.asphaltWalk,

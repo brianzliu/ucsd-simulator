@@ -1,19 +1,27 @@
 import type { DistrictModule } from './index';
 import { buildAquariumService, buildBirch, buildEducation, buildEducationLow, buildSharkShores } from './sio/birch';
-import {
-  buildAdministration, buildCoastalStudies, buildDirector, buildEckart, buildKaplan, buildMsdcA, buildMsdcB, buildMsdcC, buildMsdcD,
-  buildRitter, buildScholander, buildSumner, buildSverdrup, buildTank,
-} from './sio/campusCore';
+import { buildAdministration, buildDirector } from './sio/administration';
+import { buildEckart, buildSverdrup, buildTank } from './sio/campusCore';
+import { buildCoastalStudies } from './sio/coastalStudies';
+import { buildDrillingC, buildDrillingEast, buildDrillingWest, buildHubbsConference, buildOdp } from './sio/drilling';
 import { buildMartinJohnson, buildOldDirector, buildT31 } from './sio/cottages';
 import { buildForum, buildForumHall } from './sio/forum';
 import { buildHubbs } from './sio/hubbs';
 import { buildLab1000, buildLab2000, buildLab3000, buildLab4000, buildMunk } from './sio/igpp';
 import { buildScrippsLandscape } from './sio/landscape';
 import { buildOldScripps } from './sio/oldScripps';
+import { buildMsdcA, buildMsdcB, buildMsdcC, buildMsdcD } from './sio/msdc';
 import { buildPier } from './sio/pier';
+import { buildKaplan, buildRitter } from './sio/ritter';
+import { buildScholander } from './sio/scholander';
+import { buildIsaacs } from './sio/isaacs';
+import { buildMarineConservation } from './sio/marineConservation';
+import { coralina, eelgrass, kelp, limu, rockweed } from './sio/seaweedCanyon';
+import { buildSpiess } from './sio/spiess';
+import { buildSumner } from './sio/sumner';
 import {
-  buildDrillingC, buildDrillingEast, buildDrillingWest, buildHubbsConference, buildHydraulics, buildIsaacs, buildKeck1, buildKeck2, buildKeck3,
-  buildMarineConservation, buildMesom, buildNierenberg, buildNoaa, buildOdp, buildSpiess,
+  buildHydraulics, buildKeck1, buildKeck2, buildKeck3,
+  buildMesom, buildNierenberg, buildNoaa,
 } from './sio/upperCampus';
 import { buildVaughan } from './sio/vaughan';
 
@@ -64,6 +72,11 @@ export const sio: DistrictModule = {
     osm_deep_sea_drilling_east_31817469: buildDrillingEast,
     osm_deep_sea_drilling_building_c_31844763: buildDrillingC,
     osm_odp_core_building_379782036: buildOdp,
+    osm_eelgrass_379782063: eelgrass,
+    osm_kelp_31843033: kelp,
+    osm_limu_31818092: limu,
+    osm_rockweed_379782064: rockweed,
+    osm_coralina_379782062: coralina,
     osm_birch_aquarium_39315120: buildBirch,
     osm_nigella_hillgarth_education_center_1010774418: buildEducation,
     osm_nigella_hillgarth_education_center_1010769834: buildEducationLow,

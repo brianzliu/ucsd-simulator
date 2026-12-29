@@ -13,12 +13,15 @@ export type Span = readonly [from: number, to: number];
 /** Metres above sea level, which the Scripps kit works in. */
 export const asl = (y: number) => y - OCEAN_Y;
 
+/** Footbridge from the second floor of Peace to the entrance floor of Oceanview Terrace: its middle, and both walls it ends at. */
+export const PEACE_BRIDGE = { x: -482.65, width: 2.7, north: -257.5, south: -238.24, low: 13.2, high: 14.05 } as const;
+
 /** Opening in the wall that faces `side` at that grid line. `along` runs in u (nw, se) or v (ne, sw). */
 export interface Hole extends Omit<Opening, 'u0' | 'u1' | 'y0' | 'y1'> { side: Side; at: number; along: Span; y: Span }
 
 const LACE_GLSL = /* glsl */ `
   if (abs(vPsNormal.y) < 0.5) {
-    vec2 q = psProject(vPsWorld, vPsNormal);
+    vec2 q = psProject(vPsWorld, abs(vPsNormal));
     float seen = 1.0 - smoothstep(0.012, 0.05, max(fwidth(q.x), fwidth(q.y)));
     if (seen > 0.0) {
       // Trowelled flecks: flat islands of plaster with a lit upper edge and a shaded lower one.

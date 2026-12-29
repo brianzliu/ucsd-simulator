@@ -1,47 +1,7 @@
 import type { FacadeContext, FacadeResult, PlanPoint } from '../facadeKit';
-import { box, Build, footprint, offsetRing, rect, type Ring } from '../health/kit';
+import { box, Build, footprint, rect, type Ring } from '../health/kit';
+import { blockwork } from '../revelle/palette';
 import { block, canopy, rail, tones } from './kit';
-
-/** Extended Studies: stone-framed glass volumes stacked over a louvred parking podium. */
-export function extendedStudies(context: FacadeContext): FacadeResult {
-  const b = new Build(context), p = b.p;
-  const base: Ring = [[277.6, 1073.8], [336.4, 1076], [334.6, 1120.8], [276.6, 1119]], deck = -22.6;
-  b.body(p.charcoal, base, deck);
-  for (const e of b.edges(base)) {
-    const low = Math.min(b.ground(...e.a), b.ground(...e.b)) - 0.6;
-    b.courses(p.slate, e, low, deck, 0.42, 0.24, 0.16, 0.06);
-    b.uprights(p.slate, e, low, deck + 0.2, 4.2, 0.2, 0.3, 0.04);
-  }
-  const volumes = [
-    { ring: [[278.4, 1074.6], [335.2, 1076.8], [333.8, 1119.6], [278, 1117.8]] as Ring, y0: deck, top: -10.1, floors: 3 },
-    { ring: [[280.2, 1076.6], [335.8, 1078.8], [334, 1120.2], [279.2, 1118]] as Ring, y0: -10.1, top: -1.2, floors: 2 },
-  ];
-  for (const { ring, y0, top, floors } of volumes) {
-    b.body(p.glassGreen, ring, top - 0.5, { foot: y0, roof: p.roofWhite });
-    const north = b.face(ring, 306, 1076), east = b.face(ring, 335, 1098), storey = (top - y0) / floors;
-    for (const e of b.edges(ring)) {
-      b.clad(p.limestone, e, y0 - 0.1, y0 + 0.75, 0, e.length, 0.7);
-      b.clad(p.limestone, e, top - 0.8, top, 0, e.length, 0.7);
-      if (e.index === north.index) {
-        // Curtain wall between stone cheeks, with a dark recessed bay at the corner.
-        for (const [a, c] of [[0, 1], [e.length * 0.72, e.length * 0.72 + 0.8], [e.length - 1, e.length]] as const) b.clad(p.limestone, e, y0, top, a, c, 0.7);
-        b.uprights(p.frame, e, y0 + 0.75, top - 0.8, 1.6, 0.07, 0.16, 0, 1, e.length * 0.72);
-        for (let i = 1; i < floors; i++) b.on(p.glassPale, e, 1, e.length * 0.72, y0 + i * storey - 0.5, y0 + i * storey + 0.5, 0, 0.08);
-        b.on(p.charcoal, e, e.length * 0.72 + 0.8, e.length - 1, y0 + 0.75, top - 0.8, 0, 0.1);
-        b.uprights(p.dark, e, y0 + 0.75, top - 0.8, 0.8, 0.09, 0.3, 0.1, e.length * 0.72 + 0.8, e.length - 1);
-      } else {
-        const rows = Array.from({ length: floors }, (_, i): [number, number] => [y0 + i * storey + 0.75, y0 + (i + 1) * storey - 0.55]);
-        b.openings(p.limestone, e, y0 + 0.7, top - 0.75, { rows, bay: e.index === east.index ? 2.4 : 3, pier: e.index === east.index ? 1.35 : 1.7, end: 2, depth: 0.5, lites: 1 });
-      }
-    }
-  }
-  b.plant(p.panel, [[283.6, 1090.4], [320.6, 1091.6], [320.2, 1101.4], [283.2, 1100.2]], -1.7, 2.7);
-  const north = b.face(base, 306, 1075), g = b.ground(284, 1072);
-  b.doors(north, north.length - 6, g, 3.4, 2.6, 0.3);
-  b.sign('UC San Diego', north, 12, deck - 2.4, 1.7, '#f2f2ee', 0.34, '600 90px Georgia, serif');
-  b.sign('EXTENDED STUDIES', north, north.length - 6, g + 3.5, 0.5, '#f2f2ee', 0.34);
-  return b.done();
-}
 
 /** Central Utilities: the 1960s boiler hall, its low plant decks, stacks and roof ducts. */
 export function centralUtilities(context: FacadeContext): FacadeResult {
@@ -124,71 +84,47 @@ function shed(top: number, ring?: Ring) {
 export const switchingStation = shed(5.9);
 export const satellitePlant = shed(-5.2, [[71.8, 854], [98.8, 854], [98.8, 896], [83.4, 896], [83.4, 869.6], [71.8, 869.6]]);
 
-/** Rec Gym: a tall concrete-block hall with a lower wing of offices and lockers. */
+/**
+ * Rec Gym: a tall hall of pale block between concrete columns, with a lower wing of offices and lockers. Plan and heights
+ * are lidar and the aerial. No photograph of the outside was found, so the column bays follow the ones seen indoors.
+ */
 export function recGym(context: FacadeContext): FacadeResult {
-  const b = new Build(context), p = b.p;
-  const hall: Ring = [[-349.6, 474.4], [-319.6, 474.4], [-319.6, 508.4], [-346, 508.4], [-346, 502], [-349.6, 502]];
-  const wing: Ring = [[-373.4, 476.8], [-349.6, 476.8], [-349.6, 494.6], [-373.4, 494.6]];
-  block(b, p.concretePale, hall, 17.6, { roof: p.roof, coping: p.concreteDark });
+  const b = new Build(context), p = b.p, infill = blockwork(0xcbc3b3);
+  const hall: Ring = [[-350.2, 474.5], [-317.8, 474.5], [-317.8, 508.8], [-346.6, 508.8], [-346.6, 505], [-350.2, 505]];
+  const wing: Ring = [[-371.2, 476.7], [-350.2, 476.7], [-350.2, 494.5], [-371.2, 494.5]];
+  block(b, infill, hall, 17.6, { roof: p.concreteDark, coping: p.concreteDark });
   for (const e of b.edges(hall)) {
-    b.uprights(p.concrete, e, 9, 17.2, 5.6, 0.45, 0.3, 0.22);
-    if (e.length > 20) { b.on(p.glassDark, e, 1, e.length - 1, 15.2, 16.4, 0.24, 0.03); b.uprights(p.frame, e, 15.2, 16.4, 1.4, 0.06, 0.05, 0.26, 1, e.length - 1); }
+    const long = e.length > 20, foot = Math.min(b.ground(...b.at(e, 0, 1)), b.ground(...b.at(e, e.length, 1))) - 0.6;
+    b.on(p.concretePale, e, 0, e.length, 16.6, 17.55, 0.24, 0.2);
+    b.on(p.concreteDark, e, 0, e.length, foot, foot + 1.1, 0.24, 0.08);
+    b.uprights(p.concrete, e, foot, 17.2, 5.6, 0.5, 0.42, 0.22);
+    if (!long) continue;
+    // Clerestory under the beam, then a painted line of downpipes beside every other column.
+    b.on(p.glassDark, e, 0.8, e.length - 0.8, 15.2, 16.45, 0.24, 0.03);
+    b.on(p.concretePale, e, 0.8, e.length - 0.8, 15.05, 15.2, 0.24, 0.16);
+    b.uprights(p.frame, e, 15.2, 16.45, 1.4, 0.06, 0.05, 0.26, 0.8, e.length - 0.8);
+    b.uprights(p.aluminium, e, foot, 16.6, 11.2, 0.12, 0.12, 0.26, 6.2, e.length - 1);
   }
-  block(b, p.concretePale, wing, 13.7, { roof: p.roof, coping: p.concreteDark, rows: [[10.9, 12.5]], near: [[-373.4, 486], [-361, 494.6]], bay: 3, pier: 1.2 });
-  const north = b.face(wing, -361, 476.8), g = b.ground(-361, 475.4);
-  b.doors(north, 11, g, 3.4, 2.5, 0.26);
-  canopy(b, p.concreteDark, [[-368, 473.8], [-356.4, 473.8], [-356.4, 476.8], [-368, 476.8]], g + 3.1, 0.3, [[-367.4, 474.2], [-357, 474.2]], p.concretePale);
-  b.sign('RECREATION GYM', b.face(hall, -334, 474.4), 15, 13.6, 0.8, '#3c4043', 0.56);
-  rail(b, p.rail, b.run([-374.6, 495], [-374.6, 478]), b.ground(-374.6, 487));
-  return b.done();
-}
-
-/** Hipped roof block over a rectangle: a ridge along its longer side. */
-function hip(b: Build, x: number, z: number, w: number, d: number, yaw: number, eave: number, ridge: number, ends = true) {
-  const p = b.p, long = w > d, run = Math.min(w, d) / 2 - 0.05, inset = ends ? run : 0.1;
-  const top = long ? rect(x, z, w - inset * 2, 0.1, yaw) : rect(x, z, 0.1, d - inset * 2, yaw);
-  b.skirt(p.shingle, rect(x, z, w, d, yaw), top, eave, ridge);
-}
-
-/** 409 University Center: brown shingle hips and exposed timber corner frames. */
-export function university409(context: FacadeContext): FacadeResult {
-  const b = new Build(context), p = b.p, t = tones(b), yaw = 0.16;
-  const main: Ring = [[249.4, 219], [287, 212.8], [290.4, 234.6], [255.2, 240.4]], south: Ring = [[258.6, 241], [284.6, 236.8], [287, 252.6], [261.2, 256.8]];
-  const g = b.ground(268, 214);
-  for (const [ring, near] of [[main, undefined], [south, [[274, 254.7], [285.8, 244.7], [260, 249]]]] as ReadonlyArray<readonly [Ring, Ring | undefined]>) {
-    block(b, t.timberDark, ring, -0.5, { rows: [[g + 0.9, g + 3]], near, bay: 3.2, pier: 1, lites: 2, coping: t.timberDark, roof: p.shingle });
+  block(b, infill, wing, 13.7, { roof: p.concreteDark, coping: p.concretePale, rows: [[10.9, 12.5]], near: [[-371.2, 486], [-361, 494.5]], bay: 3, pier: 1.2 });
+  for (const e of b.edges(wing)) b.on(p.concretePale, e, 0, e.length, 12.95, 13.65, 0.24, 0.1);
+  const north = b.face(wing, -361, 476.7), g = b.ground(-361, 475.4);
+  b.doors(north, 9.2, g, 3.4, 2.5, 0.26);
+  canopy(b, p.concreteDark, [[-367, 473.6], [-355.8, 473.6], [-355.8, 476.7], [-367, 476.7]], g + 3.1, 0.3, [[-366.4, 474.1], [-356.4, 474.1]], p.concretePale);
+  // Notice board and planter beside the entrance.
+  b.on(p.frame, north, 14.2, 16.6, g + 0.9, g + 2.2, 0.26, 0.1);
+  b.on(p.white, north, 14.3, 16.5, g + 1, g + 2.1, 0.36, 0.02);
+  b.sign('RECREATION GYM', b.face(hall, -334, 474.5), 16, 13.6, 0.8, '#3c4043', 0.72);
+  // Fire doors of the hall to the north and the east.
+  for (const [x, z, u] of [[-334, 474.5, 4], [-334, 474.5, 27.6], [-317.8, 490, 11.5], [-317.8, 490, 22.8]] as const) {
+    const e = b.face(hall, x, z), y = b.ground(...b.at(e, u, 1));
+    b.doors(e, u, y, 1.9, 2.3, 0.3);
+    b.on(p.concreteDark, e, u - 1.4, u + 1.4, y + 2.6, y + 2.78, 0.26, 1.1);
   }
-  hip(b, 255.6, 227.6, 13.4, 26, yaw, -0.6, 2.5);
-  hip(b, 283.6, 223, 13.4, 26, yaw, -0.6, 2.5);
-  hip(b, 269.6, 224.6, 24, 11, yaw, 0.2, 2.3, false);
-  hip(b, 272.8, 247, 29, 16.6, yaw, -0.6, 2.8);
-  b.plant(p.unit, rect(270.8, 234.4, 11, 4.4, yaw), -0.6, 0.9);
-  for (const [x, z] of [[252, 222], [285, 217], [257, 237], [287.6, 231], [265, 246], [280, 243]] as const) b.box(p.shingle, x, z, 0.4, 2.2, 1.6, 1.6, yaw);
-  // Open timber porch frames at the corners.
-  for (const [x, z] of [[248.6, 217.6], [262.6, 214.4], [274.6, 212.4], [288, 210.8], [291.8, 235.4], [253.4, 242.6], [259.6, 257.8], [288.4, 253.4]] as const) {
-    const y = b.ground(x, z), size = 1.7;
-    for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) b.box(t.timberDark, x + sx * size / 2, z + sz * size / 2, y - 0.5, -0.4, 0.24, 0.24, yaw);
-    b.box(t.timberDark, x, z, -0.7, -0.4, size + 0.6, size + 0.6, yaw);
-    b.collide(x, z, y, -0.4, size, size, yaw);
+  b.plant(p.unit, rect(-361, 487, 5, 3.4, 0), 13.3, 1.4);
+  for (const [x, z] of [[-343, 482], [-343, 499], [-326, 482], [-326, 499], [-334.5, 491]] as const) {
+    b.cylinder(p.aluminium, x, z, 17.2, 17.9, 0.5);
+    b.cylinder(p.aluminium, x, z, 17.9, 18.2, 0.85, 0.5);
   }
-  const north = b.face(main, 268, 216);
-  b.doors(north, north.length * 0.5, g, 2.4, 2.5, 0.26);
-  b.sign('409 UNIVERSITY CENTER', north, north.length * 0.5, g + 3.35, 0.36, '#e8dcc6', 0.3);
-  return b.done();
-}
-
-/** 965 University Center: a flat white pavilion with two shingled pyramid lanterns. */
-export function university965(context: FacadeContext): FacadeResult {
-  const b = new Build(context), p = b.p, yaw = 0.12;
-  const ring: Ring = [[263, 427.6], [281, 424.8], [280.4, 417.4], [295.6, 414.8], [298, 435.6], [284.6, 437.4], [284, 435], [264, 437.6]];
-  const g = b.ground(272, 440);
-  block(b, p.plaster, ring, -3.1, { rows: [[g + 0.9, g + 2.5]], bay: 3, pier: 1.3, lites: 2, roof: p.roofWhite });
-  const eave = offsetRing(ring, 0.9);
-  b.prism(p.roofWhite, p.white, eave, -3.35, -3.05);
-  b.skirt(p.shingle, rect(288.6, 430.4, 8, 8, yaw), rect(288.6, 430.4, 0.3, 0.3, yaw), -3, -0.4);
-  b.skirt(p.shingle, rect(269.4, 433, 4.2, 4.2, yaw), rect(269.4, 433, 0.2, 0.2, yaw), -3, -1.3);
-  const south = b.face(ring, 291, 436.5);
-  b.doors(south, south.length / 2, b.ground(...b.at(south, south.length / 2, 1.4)), 2.4, 2.4, 0.26);
-  b.sign('965', south, 2, -4, 0.6, '#46494b', 0.3);
+  rail(b, p.rail, b.run([-372.4, 495], [-372.4, 478]), b.ground(-372.4, 487));
   return b.done();
 }

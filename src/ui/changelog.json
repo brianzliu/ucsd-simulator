@@ -1,15 +1,37 @@
 [
   {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "title": "Step inside",
+    "highlights": ["Marshall Field is open again", "Triton Center’s round building is a moving LED display", "Walk into Geisel, Price Center, Data Science and more", "Scooter lanes beside Ridge Walk", "Sun God Lawn rebuilt", "Real buildings across Warren, Revelle, Muir and Scripps", "See about a third farther across campus"],
     "changes": [
+      { "text": "The round building at Triton Center lights up with a moving LED display, and the lamp on Revelle’s tall pole blinks its Morse message.", "by": ["brianzliu"] },
+      { "text": "Marshall Field is open again: the big lawn across Ridge Walk from Coalition, with its gravel garden, curved benches, bicycle racks and the Kumeyaay Community Garden.", "by": ["brianzliu"] },
       { "text": "Walk into Geisel Library, Price Center, the bookstore, Center Hall, Jacobs Hall, Fallen Star, Computer Science, OceanView and the Sixth College dining hall. Look for doors with an Open sign.", "by": ["brianzliu"] },
-      { "text": "See the real rooms through their windows as you walk past. Geisel's glass is a mirror by day and lights up on every floor at night.", "by": ["brianzliu"] }
+      { "text": "Walk into the Data Science Building: a two-storey hall, seminar rooms, a tutors’ room and a gallery, with a Galton board to play with.", "by": ["brianzliu"] },
+      { "text": "See the real rooms through their windows as you walk past. Geisel's glass is a mirror by day and lights up on every floor at night.", "by": ["brianzliu"] },
+      { "text": "Warren College housing now looks like Warren: stepped apartments with galleries and stairs you can climb, the yellow Douglas gateway, Canyon Vista’s terraces and the amphitheatre.", "by": ["brianzliu"] },
+      { "text": "Warren Lecture Hall, the Data Science Institute, the Center for Memory and Recording Research and the engineering laboratories have their real fronts, stairs, galleries and gardens.", "by": ["brianzliu"] },
+      { "text": "The Theatre District was rebuilt. Walk up the ramp behind the Forum’s mirrored wall and out onto its balcony, or up to the Weiss Theatre terrace.", "by": ["brianzliu"] },
+      { "text": "Solis Hall, the residence halls from Narrative to Voice and the Extension offices beside Marshall were rebuilt, with their courts, walks and stairs.", "by": ["brianzliu"] },
+      { "text": "Cross the footbridge from Ridge Walk’s side over Scholars Drive and walk straight into OceanView’s dining room.", "by": ["brianzliu"] },
+      { "text": "Ridge Walk has its scooter lanes, with painted crossings and people riding in them. Scholars Drive and Voigt Drive have a green lane on each side.", "by": ["brianzliu"] },
+      { "text": "Triton Center was rebuilt from new photographs: the welcome center drum, Student Health with its outdoor stairs, the Strauss and the administration building on its columns.", "by": ["brianzliu"] },
+      { "text": "The Scripps sheds, RIMAC Annex, Triton soccer and softball stands, Canyonview and the East Campus Office Building now look like the real ones.", "by": ["brianzliu"] },
+      { "text": "Climb the outside stairs of Tuolumne, walk onto Pangea’s upper parking deck, and find five more Stuart Collection works, among them Kiki Smith’s Standing. Blocked walks and stairs across campus are open.", "by": ["brianzliu"] },
+      { "text": "You can see about a third farther across campus.", "by": ["brianzliu"] },
+      { "text": "Sun God Lawn, the Mandeville garden and the eucalyptus grove are rebuilt, with a new Sun God and full-size violet fences.", "by": ["brianzliu"] },
+      { "text": "Scripps Institution of Oceanography: the shore buildings, Isaacs, Spiess, Keck and the Marine Conservation Facility now look like the real ones, with decks and stairs you can climb.", "by": ["brianzliu"] },
+      { "text": "Revelle and Muir look like themselves: the Fleet halls with stairs you can climb, Natural Sciences, Galbraith’s roof, Argo and Blake with their courts, and new entrances and roofs across Muir.", "by": ["brianzliu"] },
+      { "text": "The Robinson complex, the Supercomputer Center, Social Sciences and the Spanos performance center now look like the real buildings. Eleanor Roosevelt College has its Earth Hall landings, the Mesa Verde gateway and planted courts.", "by": ["brianzliu"] },
+      { "text": "The School of Medicine looks like itself: walk through the Stein rotunda, the redwood court of the Medical Teaching Facility and the red court of the telemedicine building, and find Kiki Smith’s Standing.", "by": ["brianzliu"] },
+      { "text": "The old Student Center, the Pub, Student Health, Career Services and the International Center now look like themselves.", "by": ["brianzliu"] },
+      { "text": "Climb the steel stair at the Visual Arts Facility, and walk through Pepper Canyon Hall’s court. The Pepper Canyon apartments have outside stairs, balconies and porches.", "by": ["brianzliu"] }
     ]
   },
   {
     "date": "2026-12-26",
     "title": "Open to everyone",
+    "highlights": ["The project is open source", "Play by touch on a phone", "Loading needs far less memory"],
     "changes": [
       { "text": "The project is open source. Anyone can detail a building and be named in the credits.", "by": ["brianzliu"] },
       { "text": "Loading needs far less memory, so phones and Safari are less likely to reload the page.", "by": ["brianzliu"] },
@@ -23,6 +45,7 @@
   {
     "date": "2026-12-25",
     "title": "Trolleys, basketball and beach days",
+    "highlights": ["Ride the trolley and the campus buses", "Basketball at LionTree Arena", "Sports on the fields, people at the beach"],
     "changes": [
       { "text": "Ride the Blue Line trolley and the Triton Transit buses, with live arrival boards and announcements in English and Spanish.", "by": ["brianzliu"] },
       { "text": "Walk into LionTree Arena during a basketball game, and sit in the student section.", "by": ["brianzliu"] },

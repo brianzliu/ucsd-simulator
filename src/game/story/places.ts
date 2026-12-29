@@ -73,9 +73,9 @@ export const PLACES = {
 
   // Stuart Collection
   sun_god: art('sun_god'),
-  sungod_edge: art('sun_god', 10, 8),
-  sungod_side: art('sun_god', 14, -6),
-  sungod_lawn: art('sun_god', 26, 14),
+  sungod_edge: art('sun_god', -9, 7),
+  sungod_side: art('sun_god', -14, -7),
+  sungod_lawn: art('sun_god', -27, -5),
   violet_v: art('violet_v'),
   v_aligned: art('violet_v', 26, 17),
   v_path: art('violet_v', 30, 26),

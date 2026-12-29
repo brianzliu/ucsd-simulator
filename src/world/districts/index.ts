@@ -15,6 +15,7 @@ import { seventh } from './seventh';
 import { sio } from './sio';
 import { surfaceLots } from '../surfaceLots';
 import { theatre } from './theatre';
+import { triton } from './triton';
 import { warren } from './warren';
 import { westMesa } from './westMesa';
 
@@ -34,7 +35,7 @@ export interface DistrictModule {
 }
 
 export const DISTRICT_MODULES: readonly DistrictModule[] = [
-  marshall, muir, revelle, warren, sio, central, pepperCanyon, health, north, seventh, theatre, coast, eastSide, westMesa, surfaceLots,
+  marshall, muir, revelle, warren, sio, central, pepperCanyon, health, north, seventh, theatre, coast, eastSide, westMesa, triton, surfaceLots,
 ];
 
 export function districtFacade(id: string): FacadeBuilder | undefined {

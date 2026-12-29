@@ -72,10 +72,6 @@ interface Shed { /** Defaults to the surveyed footprint. */ ring?: Ring; top: nu
 
 /** Service buildings with no reference photograph: measured masses in plain finishes. */
 const SHEDS: Record<string, Shed> = {
-  osm_east_campus_office_building_370126097: {
-    ring: [[916.6, 528.1], [931.1, 549.5], [935.5, 546.5], [941.8, 555.8], [991.4, 522.3], [970.4, 491.6]], top: 2.4, wall: 'precast',
-    rows: [[-9.6, -7.6], [-5.4, -3.4], [-1.2, 0.8]], door: [943.5, 509.8], plant: rect(954, 524, 26, 14, 0.59), roof: 'roofWhite',
-  },
   osm_east_campus_utility_plant_455148510: {
     ring: [[1059.9, 523.1], [1144.4, 463.1], [1149.8, 470.8], [1159.7, 463.7], [1167, 474], [1156.8, 481.2], [1161.7, 488.1], [1081.8, 544.9], [1076.8, 537.8], [1075.4, 538.8], [1069.7, 530.7], [1066.8, 532.8]],
     top: -9.5, wall: 'concrete', door: [1102, 493], plant: rect(1118, 502, 46, 14, 0.61), roof: 'gravel',
@@ -101,10 +97,7 @@ const SHEDS: Record<string, Shed> = {
   osm_bldg_725275251: { ring: [[1114.4, 410.7], [1120.6, 405.9], [1127.5, 416], [1121.6, 420.2]], top: -3, wall: 'precast', roof: 'roofWhite' },
 };
 
-// Temporary School of Medicine huts and the housing office.
-for (const [id, top] of [['guava_964484490', -1.4], ['holly_964484491', -1.9], ['laurel_964484494', -2.6], ['jacaranda_964484492', -2.6], ['magnolia_964484493', -2.6], ['kalmia_964484495', -2], ['residential_services_building_234850953', -3.2]] as const) {
-  SHEDS[`osm_${id}`] = { top, wall: 'precast', rows: [[top - 2.4, top - 1.1]], roof: 'roofWhite' };
-}
+SHEDS.osm_residential_services_building_234850953 = { top: -3.2, wall: 'precast', rows: [[-5.6, -4.3]], roof: 'roofWhite' };
 
 const shed: FacadeBuilder = (context) => {
   const b = new Build(context), p = b.p, { ring = footprint(context), top, wall, rows = [], door, plant, roof = 'gravel' } = SHEDS[context.spec.id];

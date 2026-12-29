@@ -153,7 +153,7 @@ export function createGroundCarpet(world: THREE.Group, terrain: THREE.Object3D):
   const soils: Array<{ mesh: THREE.Mesh; capture: THREE.Material }> = [];
   terrain.getObjectByName('ucsd_terrain_mesh')!.children.forEach((mesh) => soils.push({ mesh: mesh as THREE.Mesh, capture: soil }));
   const visit = (object: THREE.Object3D): void => {
-    if (object === terrain || object.name === 'ucsd_foliage' || object.name === 'door_mats_light') return;
+    if (object === terrain || object.name === 'ucsd_foliage' || object.name === 'door_mats_light' || object.userData.light) return;
     if (object instanceof THREE.Mesh && !Array.isArray(object.material)) {
       const kind = object.material.userData.surfaceKind;
       if ((kind === 'lawn' || kind === 'mulch' || kind === 'earth') && !(object instanceof THREE.InstancedMesh)) {

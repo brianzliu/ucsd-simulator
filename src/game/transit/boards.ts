@@ -106,7 +106,7 @@ export class ArrivalBoards {
       const { x, z, tx, tz } = line.sample(stop.at + along);
       return { x: x - tz * aside, z: z + tx * aside };
     };
-    for (const aside of [2.9, 3.3, 3.8, 4.4, 5.2]) for (const along of [7.2, 8.4, 9.6, 10.8, 2.6, 1.4, 0.2, 12, 14, -4]) {
+    for (const aside of [2.9, 3.3, 3.8, 4.4, 5.2, 6, 6.8]) for (const along of [7.2, 8.4, 9.6, 10.8, 2.6, 1.4, 0.2, 12, 14, -4]) {
       const { x, z } = place(along, aside), y = sampleWalkingGround(x, z);
       if (Math.abs(y - stop.y) > 0.9) continue;
       if (roads?.near(x, z, 16).some(({ road, distance }) => distance < road.half + 0.55)) continue;

@@ -21,11 +21,33 @@ ground from the 1 m DEM, and plan positions from the Esri World Imagery orthopho
 | https://images.architizer.com (McCarthy `UCSD_PS_*`) | A different UCSD garage | Rejected |
 | https://subwaynut.com/california/san_diego_trolley/uc_san_diego_central_campus/index.php; Commons: `UCSD_Central_Campus_Station_Entrance.jpg` | Station, plaza and apartments behind | Checked the existing station, which was kept; apartment stucco, roofs, balconies |
 
+## Added for the 2026 rebuild
+
+| Source | Shows | Used for |
+| --- | --- | --- |
+| Commons: `VAF PPT AERIAL.jpg` | Visual Arts Facility from the air, new | Roof folds, eaves, lane canopy, piers |
+| Commons: `VAF ppt-UCSD VAF EL EX PIC 2.jpg` | Steel stair, block tower, translucent gable canopy | Stair and canopy between Buildings 4 and 5 |
+| Commons: `VAF PPT EL FACSTUDIOS PIC.jpg` | Canyon side at dusk | Paired windows, lower doors, thin canopy |
+| Commons: `VAF PPT EXT STUDIO PIC.jpg` | Court between the sheds | Latticed eaves, doors, wall lights, V struts |
+| Commons: `VAF PPT EL STR PIC (1).jpg` | Canyon corner | Timber prow, concrete steps |
+| Commons: `VAF PPT EL ENTRY PIC.jpg` | Lane front | Curved canopy on round piers, slatted block piers |
+| https://live.staticflickr.com/2290/2171204620_d2c1ac4132_b.jpg, `2229/2171205168_53a892119c` | Performance studio door, gallery doors | Lettering, blue panels, door colours, cylinder lights |
+| https://live.staticflickr.com/5148/5644941673_d42425e8fe_b.jpg | Pepper Canyon Hall court | Broad stair, galleries, trees, lamps, benches |
+| https://live.staticflickr.com/105/253003313_2558c3f3a0_b.jpg | Pepper Canyon apartments | Stucco, columns, brown bands, open timber stair |
+| https://hdhughousing.ucsd.edu (Pepper Canyon East and Matthews map, village page) | Unit types and names | Which blocks are houses and which are walk-ups |
+| Esri World Imagery tiles, zoom 20 | All roofs | Ridges, beam ends, skylights, wells, quad paving, umbrellas |
+
 ## Inferred
 
-- Pepper Canyon Hall north and east sides repeat the photographed bands. The east-side stair is not modelled.
+- Pepper Canyon Hall: ground-floor windows and doors on the north and east sides, and the form and exact place of the outside east stair. No photograph shows that side. Court stair, galleries and roof wells follow a photograph and the aerial, with estimated sizes.
 - Prebys west and south walls have plain concrete with sparse windows.
 - The Building 6 mural is colour shapes in the photographed palette, not a copy. Building 4 is simplified the same way.
-- Visual Arts Buildings 1, 3 and 5 window positions, and Gilman sides other than the south.
-- Pepper Canyon apartments share one unit design. Blocks east of the car park come from footprints alone.
+- Visual Arts: window positions in Buildings 1 and 3, the number and order of coloured doors, the exact course of the stair between Buildings 4 and 5, and the position of the performance door on the south shed.
+- Gilman sides other than the south.
+- Apartments: one photograph shows part of one walk-up. Window layout, balcony and stair positions, door colours, and the patios and fins of the Matthews houses are estimated. Blocks east of the car park come from their footprints.
+- The Lodge, Foodworx and Pepper Canyon Market: roofs, skylights, umbrellas and the blue awning are read from the air. Walls, windows, doors and signs are estimated.
 - Lobby door positions at Rya and Vela.
+
+## The two single-storey commons
+
+The hall by the tennis courts and the low gable by the road have no known name or photograph. Plans, ridges, roof sheets, vents and tables are read on the aerial. Walls, doors, windows and the hood are estimated after Foodworx and the apartments.

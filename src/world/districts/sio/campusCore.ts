@@ -2,38 +2,9 @@ import * as THREE from 'three';
 import type { FacadeBuilder, PlanPoint } from '../facadeKit';
 import { edgesOf, orientRing } from '../facadeKit';
 import { block, own, plant } from './blocks';
-import { groundAsl, offsetRing, rect, Site, turned } from './kit';
+import { Fittings, Grid } from './grid';
+import { groundAsl, Site, turned } from './kit';
 import type { Vec3 } from './kit';
-
-/** Ritter Hall: stucco laboratories under a clay-tile skirt roof, joined to a five-storey concrete range. */
-export const buildRitter: FacadeBuilder = (context) => {
-  const { site, door } = own(context), { m } = site;
-  const stucco = site.tone(0xe2d5bd), concrete = site.pattern('panels', 0xbdb8ac), frame = m.plain(0x4d5557, 0.6);
-  const west = rect(-1516.9, 1752.7, -1482.6, 1769.4);
-  block(site, {
-    ring: west, floors: [10.2, 14, 17.8], top: 21.2, wall: stucco, windows: 'punched', frame, sill: 0.95, head: 2.6, pitch: 3.4, width: 1.9, cols: 2,
-    roof: site.tone(0x8f8a80), parapet: 0.2, doors: [{ ...door, width: 2.4, height: 2.5, canopy: site.tone(0xd9cdb6) }],
-  });
-  // Clay-tile skirt around the mechanical well.
-  const tile = site.pattern('tile', 0xa4573a), eave = offsetRing(west, 0.75), rim = offsetRing(west, -2.4);
-  for (const [i, edge] of edgesOf(eave).entries()) {
-    const c = rim[i], d = rim[(i + 1) % rim.length];
-    site.slab(tile, [[edge.a[0], 21.1, edge.a[1]], [edge.b[0], 21.1, edge.b[1]], [d[0], 23.4, d[1]], [c[0], 23.4, c[1]]], 0.2, stucco);
-  }
-  site.band(stucco, rim, 21, 23.45, -0.2, 0.2);
-  plant(site, 21.2, [[-1508, 1761, 6, 4, 2], [-1498, 1761, 5, 5, 1.7], [-1489, 1761, 4, 4, 2.1]]);
-
-  const east = rect(-1480.2, 1735.6, -1466, 1768.4);
-  block(site, {
-    ring: east, floors: [10.3, 14.2, 18.1, 22, 25.9], top: 29.6, wall: concrete, windows: 'ribbon', frame, sill: 1, head: 2.6, pitch: 1.6, end: 1.1,
-    roof: site.tone(0xd9d6cd), band: { material: site.tone(0xc9c4b8), out: 0.35, below: 0.3, above: 0.85 }, shortest: 6,
-  });
-  block(site, { ring: rect(-1481.8, 1765.7, -1470.7, 1772.2), floors: [10.4, 14.2, 18.1, 22, 25.9], top: 30.4, wall: stucco, windows: 'punched', frame, pitch: 9, width: 1.2, roof: site.tone(0xc9c4b8) });
-  site.box(stucco, -1481.4, 1755.7, 9, 21, 4.6, 6);
-  plant(site, 29.6, [[-1473, 1745, 7, 9, 2.4], [-1473, 1758, 5, 5, 1.8]]);
-  site.text('Ritter Hall', -1490.9, 20.4, 1769.5, 0, 0.55, '#4b4136');
-  return site.finish();
-};
 
 /** Eckart Building: aggregate concrete library stepping down the slope under rooflight trays. */
 export const buildEckart: FacadeBuilder = (context) => {
@@ -50,13 +21,19 @@ export const buildEckart: FacadeBuilder = (context) => {
     const x = -1410.6 + i * 6.3, z = 1535.4 + i * 1.7, y = 35.2 + i * 0.55;
     site.prism(smooth, turned(x, z, 35, 5.6, yaw), y - 0.4, y + 0.7);
     site.prism(site.glazing(0x4a5b61), turned(x - 1.7, z - 0.5, 32, 1.4, yaw), y + 0.7, y + 1.25);
+    // Deep beams cross every tray, so the roof reads as a grid from the hill.
+    for (let k = -4; k <= 4; k++) site.box(smooth, x + 0.302 * k * 4.2, z - 0.953 * k * 4.2, y + 0.5, y + 1.4, 0.4, 6.1, yaw);
   }
   const east: PlanPoint[] = [[-1380.5, 1506.5], [-1369.1, 1509.6], [-1375.8, 1533], [-1372, 1536.1], [-1385.5, 1576.7], [-1396.3, 1572.3], [-1393.9, 1564.1], [-1380.8, 1523], [-1387.3, 1521.1]];
   block(site, {
     ring: east, floors: [38.4], top: 42.6, wall: aggregate, windows: 'ribbon', frame, sill: 0.9, head: 2.8, pitch: 1.5, end: 1.2, shortest: 5, roof: pale,
     band: { material: smooth, out: 0.4, below: 0.4, above: 0.7 }, doors: [{ ...door, width: 2.4, height: 2.5, canopy: smooth }],
   });
-  plant(site, 42.6, [[-1378, 1520, 4, 6, 1.8], [-1382, 1553, 5, 8, 2.2]], yaw);
+  // White roof with the walled plant yard at its north end.
+  const g = new Grid(site, [-1380.5, 1506.5], [-0.302, 0.953]), f = new Fittings(g);
+  for (const [s, t] of [[[1, 12.6], [-10.4, -10]], [[12.4, 12.8], [-10.4, -1]], [[1, 1.4], [-10.4, -1]]] as [[number, number], [number, number]][]) g.box(smooth, s, t, [42.5, 44.6]);
+  f.handler([2.4, 6.4], [-8.4, -5], 42.55, 1.8, 3); f.handler([7.6, 11.4], [-8.6, -6], 42.55, 1.6, 2); g.box(f.metal, [3, 11.6], [-3.6, -2.8], [43, 43.7]);
+  f.vents(42.55, [[30, -4, 0.5, 0.3], [38, -3, 0.5, 0.3], [47, -5, 0.6, 0.3], [56, -4, 0.5, 0.3]]);
   return site.finish();
 };
 
@@ -77,120 +54,6 @@ export const buildSverdrup: FacadeBuilder = (context) => {
   site.text('SVERDRUP HALL', -1453.9, 17.05, 1868.75, 0, 0.42, '#3c4648');
   return site.finish();
 };
-
-/** Sumner Auditorium: fan-shaped hall and the open colonnade beside it. */
-export const buildSumner: FacadeBuilder = (context) => {
-  const { site } = own(context);
-  const cream = site.tone(0xe3d6bb), roof = site.tone(0xe9e7df), dark = site.m.plain(0x474a48, 0.6);
-  const hall: PlanPoint[] = [[-1427.4, 1794.4], [-1427.4, 1812.8], [-1439.7, 1807.4], [-1441.8, 1805.2], [-1441.8, 1802.1], [-1439.1, 1799.9]];
-  site.walls(hall, 22.8, cream, (edge) => edge.normal[0] > 0.9 ? [{ u0: 6.2, u1: 12.2, y0: 18.05, y1: 20.8, cols: 4, frame: dark, door: true }] : [], { depth: 0.25 });
-  const at = (p: PlanPoint, y: number): Vec3 => [p[0], y, p[1]];
-  // Roof falls from the stage to the foyer.
-  const top = offsetRing(orientRing(hall), 0.5).map((p) => at(p, 23.9 - (p[0] + 1442) * 0.07));
-  site.slab(roof, top, 0.7, cream);
-  for (const edge of edgesOf(orientRing(hall))) site.onEdge(cream, edge, 0, edge.length, 22, 22.95, -0.3, 0.3);
-  // Colonnade: rectangular piers in two rows beneath one long canopy.
-  const canopy = rect(-1428.4, 1792.3, -1417, 1841.4);
-  site.prism(cream, canopy, 21.6, 22.3);
-  site.prism(roof, offsetRing(canopy, -0.3), 22.3, 22.36);
-  for (let i = 0; i <= 8; i++) {
-    const z = 1793.2 + i * 5.9;
-    for (const x of [-1427.4, -1418]) {
-      if (x < -1420 && z > 1794 && z < 1813.5) continue;
-      site.box(cream, x, z, groundAsl(x, z) - 0.6, 21.6, 0.75, 0.4, 0, true);
-    }
-    site.box(cream, -1422.7, z, 21.35, 21.6, 10, 0.4);
-  }
-  site.text('Sumner Auditorium', -1427.2, 21.1, 1803.6, Math.PI / 2, 0.38, '#5a5043');
-  return site.finish();
-};
-
-/** Kaplan Laboratory and Experimental Aquarium. */
-export const buildKaplan: FacadeBuilder = (context) => {
-  const { site, ring, door } = own(context);
-  block(site, {
-    ring, floors: [11.1, 14.7], top: 18.2, wall: site.tone(0xddd0b8), windows: 'punched', frame: site.m.plain(0x4d5557, 0.6), pitch: 3.5, width: 2, cols: 2, shortest: 8,
-    roof: site.pattern('seam', 0x93a2ad, 0.55, 0.15), eave: { out: 0.6, thick: 0.4, fascia: site.tone(0xcabfa9) }, doors: [{ ...door, width: 2, height: 2.4 }],
-  });
-  return site.finish();
-};
-
-/** Scholander Hall: sage-panelled tower with a tall glazed stair and a cream block whose upper floor leans out. */
-export const buildScholander: FacadeBuilder = (context) => {
-  const { site, door } = own(context), { m } = site;
-  const sage = site.pattern('boardsV', 0x9aa793), cream = site.tone(0xe6d5ac), dark = m.plain(0x2b3133, 0.5), roof = site.tone(0xcfccc2);
-  const tower: PlanPoint[] = [[-1518, 1679.1], [-1521.9, 1690.2], [-1507.4, 1695.6], [-1503.4, 1684.1]];
-  const front = edgesOf(orientRing(tower)).reduce((best, edge) => edge.normal[0] < best.normal[0] ? edge : best);
-  block(site, {
-    ring: tower, floors: [10, 13.8, 17.6], top: 21.6, wall: sage, windows: 'ribbon', frame: dark, pitch: 1.6, shortest: 12, roof, y0: 8.4,
-    edge: (edge, usual) => edge.index === front.index ? [{ u0: edge.length / 2 - 2.6, u1: edge.length / 2 + 2.6, y0: 9.9, y1: 20.8, cols: 3, rows: 6, frame: dark }] : usual,
-  });
-  const lower: PlanPoint[] = [[-1507.4, 1695.6], [-1519.3, 1691.1], [-1523.7, 1703.8], [-1520.6, 1704.8], [-1514.9, 1702.8], [-1509, 1703.1], [-1506.2, 1695.3]];
-  block(site, { ring: lower, floors: [10], top: 13.6, wall: cream, windows: 'punched', frame: dark, sill: 1.2, head: 2.4, pitch: 3.6, width: 1.5, shortest: 6, roof });
-  block(site, {
-    ring: offsetRing(orientRing(lower), 0.9), floors: [13.9], top: 17.9, wall: cream, windows: 'ribbon', frame: dark, sill: 1, head: 2.5, pitch: 1.5, shortest: 6, roof, y0: 13.4,
-  });
-  const range: PlanPoint[] = [[-1503.4, 1684.1], [-1489.2, 1689], [-1493, 1699.9], [-1506.2, 1695.3]];
-  block(site, { ring: range, floors: [13.4], top: 17.6, wall: cream, windows: 'punched', frame: dark, pitch: 3.4, width: 2, cols: 2, roof, doors: [{ ...door, width: 2, height: 2.4 }] });
-  plant(site, 21.6, [[-1512, 1688, 5, 4, 1.8]], 0.35);
-  return site.finish();
-};
-
-/** Center for Coastal Studies, stepping down the bluff beside the pier. */
-export const buildCoastalStudies: FacadeBuilder = (context) => {
-  const { site, ring, door } = own(context), { m } = site;
-  const cream = site.tone(0xe5dcc6), slat = site.pattern('boardsH', 0x9a6a48), frame = m.plain(0x5c4a3b, 0.7);
-  block(site, {
-    ring, floors: [5.6, 9.3, 13], top: 16.4, wall: cream, windows: 'ribbon', frame, sill: 0.95, head: 2.6, pitch: 1.5, end: 1, roof: site.tone(0xefede6),
-    eave: { out: 1.1, thick: 0.4, fascia: cream, soffit: slat }, posts: { material: slat, pitch: 5.4, size: 0.3 }, doors: [{ ...door, width: 2.2, height: 2.4, canopy: slat }],
-  });
-  for (const edge of edgesOf(ring)) for (const floor of [9.3, 13]) site.onEdge(slat, edge, 1, edge.length - 1, floor - 0.1, floor + 0.85, 0, 0.12);
-  return site.finish();
-};
-
-/** New Scripps administration: single-storey dark board-and-batten offices around Old Scripps. */
-export const buildAdministration: FacadeBuilder = (context) => {
-  const { site } = own(context), { m } = site;
-  const board = site.pattern('boardsV', 0x5d4636), trim = m.plain(0x3f3128, 0.8), roof = site.tone(0x84705f), soffit = site.pattern('boardsH', 0x6e5341);
-  const common = { wall: board, windows: 'punched' as const, frame: trim, sill: 1, head: 2.3, pitch: 3.2, width: 1.6, cols: 2, depth: 0.16, roof, eave: { out: 0.9, thick: 0.34, fascia: trim, soffit } };
-  block(site, { ...common, ring: rect(-1561, 1767.8, -1535.5, 1779.4), floors: [9.8], top: 12.6, doors: [{ x: -1546.2, z: 1767.8, width: 2, height: 2.2 }] });
-  block(site, { ...common, ring: rect(-1561, 1779.4, -1546.9, 1804.9), floors: [9.8], top: 12.55 });
-  block(site, { ...common, ring: rect(-1546.9, 1794.1, -1539, 1805.1), floors: [9.9], top: 12.5 });
-  // White-roofed car shelter in the north-east corner.
-  site.box(m.plain(0xe9e8e2, 0.7), -1532.6, 1775.6, 12.5, 12.75, 5.6, 7.2);
-  for (const [x, z] of [[-1535, 1772.4], [-1530.2, 1772.4], [-1535, 1778.8], [-1530.2, 1778.8]]) site.box(trim, x, z, 9.4, 12.5, 0.15, 0.15, 0, true);
-  return site.finish();
-};
-
-/** Director's Office: low flat-roofed pavilion with a railed sea deck. */
-export const buildDirector: FacadeBuilder = (context) => {
-  const { site, ring, door } = own(context), { m } = site;
-  const board = site.pattern('boardsV', 0x6a5140), trim = m.plain(0x453529, 0.8), deck = site.pattern('boardsH', 0x9b8a76);
-  block(site, {
-    ring, floors: [9.75], top: 12.6, wall: board, windows: 'ribbon', frame: trim, sill: 0.4, head: 2.3, pitch: 1.4, shortest: 3, depth: 0.16, roof: site.tone(0xa3a29c),
-    eave: { out: 0.7, thick: 0.34, fascia: trim }, doors: [{ ...door, width: 1.8, height: 2.2 }],
-  });
-  site.box(deck, -1561.4, 1806.6, 8.2, 9.78, 10.6, 3, 0, true, true);
-  site.box(deck, -1566.4, 1813.2, 8.2, 9.78, 2.8, 14, 0, true, true);
-  site.rail([[-1556.2, 9.78, 1805.2], [-1567.7, 9.78, 1805.2], [-1567.7, 9.78, 1820.1], [-1565.2, 9.78, 1820.1]], m.plain(0x6b5a4a, 0.85), { infill: 'pickets', height: 1 });
-  return site.finish();
-};
-
-/** Marine Science Development Center sheds: low, brown-roofed, buff walls. */
-const shed = (floor: number, top: number, metal: boolean, floors = [floor]): FacadeBuilder => (context) => {
-  const { site, ring, door } = own(context), { m } = site;
-  const buff = site.tone(0xcfbf9f), trim = m.plain(0x5b4a3c, 0.8);
-  block(site, {
-    ring, floors, top, wall: buff, windows: 'punched', frame: trim, sill: 1.1, head: 2.4, pitch: 3.8, width: 1.8, cols: 2, shortest: 5,
-    roof: metal ? site.pattern('seam', 0xa9afb0, 0.5, 0.2) : site.tone(0x7c6756), eave: { out: 0.7, thick: 0.35, fascia: trim }, doors: [{ ...door, width: 2.4, height: 2.5 }],
-    edge: (edge, usual) => metal && edge.length > 20 ? [...usual.filter((o) => o.u0 < edge.length * 0.5), { u0: edge.length * 0.58, u1: edge.length * 0.58 + 4, y0: 10.9, y1: 14.2, fill: m.plain(0x8b8f8d, 0.6), door: true }] : usual,
-  });
-  return site.finish();
-};
-export const buildMsdcA = shed(9.3, 15.6, false, [9.3, 12.6]);
-export const buildMsdcB = shed(10, 13.4, false);
-export const buildMsdcC = shed(11.6, 15, false);
-export const buildMsdcD = shed(10.7, 15, true);
 
 /** Seawater tank beside Scholander Hall: round wall, water moat and pleated conical cover. */
 export const buildTank: FacadeBuilder = (context) => {

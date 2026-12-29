@@ -41,8 +41,14 @@ export const leichtag: FacadeBuilder = (context) => {
     b.clad(p.concretePale, e, top, top + 0.16, u0, u1 ?? e.length, 0.4, -0.05);
     return e;
   };
-  const end = stone(slab, 110.6, 497, 24.4, 4.2, 5);
-  b.sign('Leichtag Biomedical Research', end, end.length / 2, 21.6 + 1.6, 1.15, '#4b4a48', 0.34, '600 92px Georgia, serif');
+  // East end: four small windows to a floor, and a blank bay beside the galleries.
+  const end = b.face(slab, 110.6, 497), north = end.dir[1] < 0, blank = 8.2, tall = 5;
+  const [w0, w1] = north ? [tall, end.length - blank] : [blank, end.length - tall];
+  b.openings(p.limestone, end, b.foot(slab), 24.4, { rows: FLOORS.map((y) => [y + 1.45, y + 2.55]), bay: 3.25, pier: 1.25, end: 0.4, u0: w0, u1: w1, frame: p.frame, lites: 2 });
+  b.clad(p.limestone, end, b.foot(slab), north ? 25.4 : 24.6, 0, w0);
+  b.clad(p.limestone, end, b.foot(slab), north ? 24.6 : 25.4, w1, end.length);
+  b.clad(p.concretePale, end, 24.4, 24.52, w0, w1, 0.35);
+  b.sign('Leichtag Biomedical Research', end, (w0 + w1) / 2, 23.2, 1.15, '#4b4a48', 0.34, '600 92px Georgia, serif');
   stone(slab, 78, 483.6, ROOF, 4.4, 2, 0, 4.4);
   const south = b.face(slab, 78, 509.5);
   b.clad(p.limestone, south, b.foot(slab), ROOF, 50, south.length, 0.3);

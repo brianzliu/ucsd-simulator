@@ -86,7 +86,7 @@ export function stewartAnnex(context: FacadeContext): FacadeResult {
 /** Main Gym: twelve concrete folds spanning the hall, carried on forked fins with brown aggregate panels between. */
 export function mainGym(context: FacadeContext): FacadeResult {
   const site = MuirSite.forBuilding(context), p = palette(site);
-  const shell = site.materials.plain(0xd8cfb9, 0.85), gravel = site.materials.masonry(0xa8937c);
+  const shell = site.materials.plain(0xd8cfb9, 0.85), gravel = site.materials.masonry(0xc4ab8c);
   const pitch = 4.86, first = 416.6, ridge = 24.35, valley = 22.55;
   const crest = (z: number) => {
     const phase = Math.abs(((z - first) / pitch % 1 + 1.5) % 1 - 0.5) * 2;
@@ -118,7 +118,17 @@ export function mainGym(context: FacadeContext): FacadeResult {
       for (const k of [-1, 0, 1]) face.box(p.glass, [c + k * half * 0.66 - half * 0.31, c + k * half * 0.66 + half * 0.31], [floor + 0.1, floor + 2.55], [0, 0.06]);
     });
     face.box(p.board, u, [floor + 2.7, floor + 3], [0, 0.12]);
-    if (face.side === 'n' || face.side === 's') return;
+    // Aggregate panels: a joint at mid height and one over every column line.
+    face.box(p.joint, u, [16.95, 17.01], [0, 0.012]);
+    if (face.side === 'n' || face.side === 's') {
+      // The end walls are divided by plain columns under the edge of the folded roof.
+      for (let i = 0; i <= bays; i++) {
+        const c = Math.min(u[1] - 0.25, Math.max(u[0] + 0.25, u[0] + length * i / bays));
+        face.box(shell, [c - 0.22, c + 0.22], [7.6, 21.8], [0, 0.45]);
+      }
+      face.box(shell, u, [21.3, 22], [0, 0.5]);
+      return;
+    }
     // Glazed trapezoids fill each fold, over the panels. Forked fins rise to the valleys.
     const zs: number[] = [];
     for (let k = -1; k < 14; k++) { const v = first + pitch * (k + 0.5); if (v > u[0] - 0.4 && v < u[1] + 0.4) zs.push(v); }
@@ -142,7 +152,10 @@ export function mainGym(context: FacadeContext): FacadeResult {
   site.steps(p.board, 'x', [425.6, 460.6], [-308, 11.45], [-311.4, 12.7]);
   const front = site.face('e', -314.6);
   natatorium(site, p);
-  front.sign('GYMNASIUM', 431, 16.4, 0.5, 0.05);
+  // The northern bay is closed by board-marked concrete with the name on it.
+  front.box(p.board, [428.9, 433.5], [12.7, 15.75], [0, 0.16]);
+  front.sign('GYMNASIUM', 431.2, 14.9, 0.4, 0.2);
+  for (const u of [449.6, 454.4]) for (const d of [-1.05, 0, 1.05]) front.box(p.frame, [u + d - 0.05, u + d + 0.05], [12.7, 15.35], [0, 0.12]);
   front.box(p.glass, [440.4, 445.2], [12.75, 15.3], [0, 0.1]);
   for (const u of [440.4, 441.6, 442.8, 444, 445.2]) front.box(p.frame, [u - 0.05, u + 0.05], [12.7, 15.35], [0, 0.16]);
   return site.finish();

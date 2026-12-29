@@ -3,14 +3,17 @@ import { edgesOf, orientRing } from '../facadeKit';
 import { block, own, plant, solar } from './blocks';
 import { groundAsl, offsetRing, rect } from './kit';
 import type { Opening, Vec3 } from './kit';
+import { Fittings, Grid } from './grid';
+import type { Site } from './kit';
+import { steelAndRedwood } from './spiess';
 
 /** Nierenberg Hall: grey board-formed trays with chamfered corners, buff stair towers and a low podium. */
 export const buildNierenberg: FacadeBuilder = (context) => {
   const { site, door } = own(context), { m } = site;
-  const grey = site.pattern('boardForm', 0x8f8c85), buff = site.tone(0xbfa98a), frame = m.plain(0x2f3335, 0.5), roof = site.tone(0xe6e4dd);
+  const grey = site.pattern('boardForm', 0x8f8c85), buff = site.tone(0xbfa98a), frame = m.plain(0x2f3335, 0.5), roof = site.tone(0x948a7b, 0.96);
   const podium: PlanPoint[] = [[-1265, 1411], [-1247.3, 1411.2], [-1247.3, 1454.2], [-1281.7, 1454.2], [-1282.5, 1405.8], [-1272, 1395.7], [-1264.2, 1395.6]];
   block(site, {
-    ring: podium, floors: [62.1], top: 66, wall: buff, windows: 'punched', frame, sill: 0.9, head: 2.6, pitch: 8.4, width: 6.4, cols: 7, roof: site.tone(0xb9b1a2), parapet: 0.5,
+    ring: podium, floors: [62.1], top: 66, wall: buff, windows: 'punched', frame, sill: 0.9, head: 2.6, pitch: 8.4, width: 6.4, cols: 7, roof, glass: site.glazing(0x25474e), parapet: 0.5,
     band: { material: buff, out: 0.7, below: 0.9, above: 0 },
   });
   // Chamfered upper block over a recessed dark skin.
@@ -18,7 +21,7 @@ export const buildNierenberg: FacadeBuilder = (context) => {
   const floors = [62.3, 66.4, 70.3, 74.2], top = 78;
   block(site, {
     ring: offsetRing(orientRing(tower), -0.5), floors, top, wall: grey, windows: 'ribbon', frame, sill: 0.95, head: 3.4, pitch: 1.35, end: 0.05, shortest: 1.6, depth: 0.3, roof,
-    glass: site.glazing(0x1b2224), parapet: 0.1, doors: [{ ...door, width: 2.6, height: 2.6, canopy: grey }],
+    glass: site.glazing(0x25474e), parapet: 0.1, doors: [{ ...door, width: 2.6, height: 2.6, canopy: grey }],
   });
   for (const floor of [...floors.slice(1), top]) site.band(grey, tower, floor - 0.55, floor + (floor === top ? 1.5 : 0.95), -0.25, 0.75);
   // Stair towers rise past the roof with sloped heads.
@@ -26,39 +29,15 @@ export const buildNierenberg: FacadeBuilder = (context) => {
     site.box(buff, x, z, 60.5, 80.2, w, d, 0, true);
     site.slab(buff, [[x - w / 2, 82.2, z - d / 2], [x + w / 2, 80.2, z - d / 2], [x + w / 2, 80.2, z + d / 2], [x - w / 2, 82.2, z + d / 2]], 2.05);
   }
-  plant(site, top, [[-1275, 1370, 9, 7, 2.2], [-1259, 1373, 5, 12, 1.8], [-1259, 1398, 5, 6, 1.6]]);
+  // Roofs from the aerial: brown gravel with square rooflights in rows, fans and a duct on the podium.
+  const f = new Fittings(new Grid(site, [0, 0]));
+  for (const [x, z] of [[-1277, 1367], [-1270, 1367], [-1263, 1367], [-1258.6, 1371.6], [-1261, 1382], [-1258.6, 1386.6], [-1258.6, 1393.6], [-1258.6, 1401]]) f.skylight([x - 0.6, x + 0.6], [z - 0.6, z + 0.6], top, 0.4);
+  for (let z = 1407; z < 1452; z += 7.2) for (const x of [-1277.4, -1269.6]) if (z > 1412 || x < -1272) f.skylight([x - 0.6, x + 0.6], [z - 0.6, z + 0.6], 65.95, 0.4);
+  f.handler([-1283.4, -1280.4], [1366, 1370.6], top, 1.6, 2); f.handler([-1275.2, -1272.6], [1417, 1421.4], 65.95, 1.4, 2); f.handler([-1269.4, -1265.4], [1441, 1443], 65.95, 1.2, 2);
+  site.box(f.metal, -1272, 1430, 66.3, 66.8, 0.7, 30); site.box(f.metal, -1262, 1437.4, 66.3, 66.8, 19, 0.6);
+  f.vents(65.95, [[-1268.4, 1414, 0.8, 0.6], [-1268.4, 1418.4, 0.8, 0.6], [-1268.4, 1430, 0.8, 0.6], [-1267.6, 1436, 0.9, 0.9], [-1265.4, 1436, 0.9, 0.9], [-1255.4, 1436, 0.9, 0.9], [-1253.2, 1436, 0.9, 0.9]]);
+  f.vents(top, [[-1256.6, 1370, 0.9, 0.7], [-1256.6, 1378, 0.8, 0.5], [-1254.6, 1404, 0.8, 0.5]]);
   site.text('Nierenberg Hall', -1257.9, 78.9, 1412.02, 0, 0.95, '#d9d3c6', '600 100px Palatino, Georgia, serif');
-  return site.finish();
-};
-
-/** Shellback Way runs under Spiess Hall here (NAIP shows the road on both sides of the link): [west, east] in world x. */
-export const SPIESS_PASSAGE = [-1247.6, -1237.2] as const;
-
-/** The part of a ring west (-1) or east (1) of a north-south line. */
-const beside = (ring: readonly PlanPoint[], line: number, side: -1 | 1): PlanPoint[] => ring.flatMap((a, i) => {
-  const b = ring[(i + 1) % ring.length], inA = (a[0] - line) * side > 0, inB = (b[0] - line) * side > 0;
-  const cut: PlanPoint = [line, a[1] + (b[1] - a[1]) * (line - a[0]) / (b[0] - a[0] || 1)];
-  return [...inA ? [a] : [], ...inA !== inB ? [cut] : []];
-});
-
-/** Spiess Hall: buff walls below a grey upper band. Its upper floors bridge Shellback Way. */
-export const buildSpiess: FacadeBuilder = (context) => {
-  const { site, ring, door } = own(context), g = groundAsl(door.x, door.z);
-  const buff = site.tone(0xc6b391), grey = site.tone(0x8d9190), frame = site.m.plain(0x33383a, 0.5);
-  const [west, east] = SPIESS_PASSAGE, z0 = 1330.13, z1 = 1342.1;
-  // Underside of the link, 3.9 m over the crown of the road.
-  const link = groundAsl((west + east) / 2, z0) + 3.9;
-  const style = { wall: buff, windows: 'ribbon', frame, sill: 1, head: 2.7, pitch: 1.5, end: 0.9, shortest: 5, roof: site.tone(0xdcdad3) } as const;
-  block(site, { ...style, ring, floors: [g + 7.9], top: g + 11.8, y0: link, parapet: 0.8 });
-  const lower = [g + 0.1, g + 4].filter((floor) => floor + 2.7 < link - 0.1), doors = [{ ...door, width: 2.4, height: 2.5, canopy: grey }];
-  const wings = [beside(ring, west, -1), beside(ring, east, 1)];
-  wings.forEach((wing, i) => block(site, { ...style, ring: wing, floors: lower, top: link, parapet: 0, doors: (i === 0) === door.x < west ? doors : [] }));
-  site.box(site.tone(0xa9a08c), (west + east) / 2, (z0 + z1) / 2, link - 0.12, link + 0.02, east - west + 0.2, z1 - z0);
-  for (const x of [west + 2.6, east - 2.6]) site.box(site.m.plain(0xf3ead2, 0.5), x, (z0 + z1) / 2, link - 0.18, link - 0.11, 0.3, 1.5);
-  site.band(grey, ring, g + 10.7, g + 12.65, 0, 0.18);
-  const long = edgesOf(ring).reduce((best, edge) => edge.length > best.length ? edge : best);
-  site.text('Spiess Hall  8820', (long.a[0] + long.b[0]) / 2 + long.normal[0] * 0.24, g + 11.7, (long.a[1] + long.b[1]) / 2 + long.normal[1] * 0.24, long.yaw, 0.7, '#ece7db');
-  plant(site, g + 11.8, [[-1258, 1342, 8, 5, 2], [-1236, 1342, 6, 5, 1.6]]);
   return site.finish();
 };
 
@@ -167,55 +146,52 @@ export const buildHydraulics: FacadeBuilder = (context) => {
     site.slab(steel, [at(i, z0 - 1.4), at(i + 1, z0 - 1.4), at(i + 1, z1 + 1.4), at(i, z1 + 1.4)], 0.3, trim);
     for (const z of [z0 + 0.05, z1 - 0.05]) site.faces(board, [[at(i, z, -0.25), at(i + 1, z, -0.25), [at(i + 1, z)[0], spring - 0.1, z], [at(i, z)[0], spring - 0.1, z]]]);
   }
+  // Service end: roller doors to the yard, and two ridge vents seen on the aerial.
+  const f = new Fittings(new Grid(site, [0, 0]));
+  for (const x of [-1360.4, -1354.8]) f.shutter(f.metal, 's', z1, [x, x + 4], [groundAsl(x + 2, z1 + 1), groundAsl(x + 2, z1 + 1) + 3.6]);
+  for (const z of [1340, 1346.6]) site.box(trim, -1356.5, z, spring + 3.6, spring + 4.4, 0.6, 3);
+  for (const x of [x0 + 0.5, x1 - 0.5]) for (const z of [1345, 1358, 1371]) site.box(steel, x + (x < -1360 ? -0.62 : 0.62), z, 46.5, spring, 0.12, 0.12);
   for (const z of [z0 - 0.05, z1 + 0.05]) for (const x of [-1372, -1364.2, -1356.4]) site.box(site.glazing(), x, z, spring + 0.6, spring + 2.8, 5.6, 0.1);
   return site.finish();
 };
 
-const RED = 0x9a3a28;
-/** Keck Center for Ocean Atmosphere Research: red steel frames with rod braces and cedar infill. */
-const keck = (floors: number[], top: number): FacadeBuilder => (context) => {
-  const { site, ring, door } = own(context), { m } = site;
-  const cedar = site.pattern('boardsH', 0xb98352), red = m.plain(RED, 0.6), rod = m.plain(0xc3c8c9, 0.4, 0.4), frame = m.plain(0x55595a, 0.5);
+/** Keck Center for Ocean Atmosphere Research, built with Spiess Hall: redwood boards in an olive steel frame. */
+interface Keck { floors: number[]; top: number; lights?: readonly (readonly [x: number, z: number])[]; roof?: (site: Site, f: Fittings) => void }
+const keck = ({ floors, top, lights = [], roof }: Keck): FacadeBuilder => (context) => {
+  const { site, ring, door } = own(context), { m } = site, f = new Fittings(new Grid(site, [0, 0]));
+  const { board, steel, rod, slat, glass } = steelAndRedwood(site), frame = m.plain(0x34362f, 0.55, 0.1), ribbed = site.pattern('seam', 0x8b867a, 0.75), buff = site.tone(0xc4b290);
   block(site, {
-    ring, floors, top, wall: cedar, windows: 'punched', frame, sill: 0.9, head: 2.5, pitch: 5.4, width: 3.2, cols: 3, end: 0.4, roof: site.tone(0xd3cfc4), shortest: 5,
-    eave: { out: 0.8, thick: 0.35, fascia: red }, doors: [{ ...door, width: 2, height: 2.4, canopy: red }], posts: { material: red, pitch: 5.4, size: 0.3 },
+    ring, floors, top, wall: board, windows: 'punched', frame, glass, sill: 0.9, head: 2.7, pitch: 4.8, width: 3.9, cols: 3, end: 0.3, roof: ribbed, shortest: 5,
+    eave: { out: 0.7, thick: 0.3, fascia: steel }, doors: [{ ...door, width: 2, height: 2.4, canopy: steel }], posts: { material: steel, pitch: 4.8, size: 0.22 },
   });
-  for (const edge of edgesOf(ring)) if (edge.length > 10) {
-    site.onEdge(red, edge, 0, edge.length, top - 0.55, top - 0.1, 0, 0.26);
-    const n = Math.round(edge.length / 5.4);
-    for (let i = 0; i < n; i += 3) {
-      const p = (u: number, y: number): Vec3 => [edge.a[0] + edge.dir[0] * u + edge.normal[0] * 0.3, y, edge.a[1] + edge.dir[1] * u + edge.normal[1] * 0.3];
-      const a = edge.length * i / n, b = edge.length * (i + 1) / n;
-      site.beam(rod, p(a, floors[0] + 0.3), p(b, top - 0.4), 0.05, 0.05, 'cylinder');
-      site.beam(rod, p(b, floors[0] + 0.3), p(a, top - 0.4), 0.05, 0.05, 'cylinder');
-    }
-    for (let i = 0; i < n; i++) for (const floor of floors) {
-      const u = edge.length * (i + 0.5) / n;
-      site.onEdge(red, edge, u - 1.8, u + 1.8, floor + 2.66, floor + 2.74, 0, 0.8);
+  for (const edge of edgesOf(ring)) if (edge.length > 5) {
+    for (const y of [...floors.slice(1), top]) site.onEdge(steel, edge, 0, edge.length, y - 0.4, y - 0.08, 0, 0.2);
+    site.onEdge(buff, edge, 0, edge.length, floors[0] - 1, floors[0] + 0.45, 0, 0.08);
+    const n = Math.max(1, Math.round(edge.length / 4.8)), w = edge.length / n, p = (u: number, y: number): Vec3 => [edge.a[0] + edge.dir[0] * u + edge.normal[0] * 0.26, y, edge.a[1] + edge.dir[1] * u + edge.normal[1] * 0.26];
+    for (let i = 0; i < n; i++) for (const [level, floor] of floors.entries()) {
+      const a = w * i + 0.15, b = w * (i + 1) - 0.15, high = (floors[level + 1] ?? top) - 0.45;
+      if (edge.length > 12 && i % 3 === 0) { site.beam(rod, p(a, floor + 0.2), p(b, high), 0.045); site.beam(rod, p(b, floor + 0.2), p(a, high), 0.045); }
+      // Slatted steel sunshade on two brackets.
+      for (let k = 0; k < 4; k++) site.onEdge(slat, edge, a + 0.2, b - 0.2, floor + 2.8, floor + 2.85, 0.16 + k * 0.2, 0.1);
+      for (const u of [a + 0.4, b - 0.4]) site.onEdge(steel, edge, u - 0.03, u + 0.03, floor + 2.7, floor + 2.8, 0, 0.95);
     }
   }
+  // Square rooflights with a glazed north slope, placed from the aerial.
+  const yaw = edgesOf(ring).reduce((best, e) => e.length > best.length ? e : best).yaw, y = top + 0.3;
+  for (const [x, z] of lights) { site.box(steel, x, z, y, y + 0.45, 1.9, 1.9, yaw); site.box(site.glazing(0x55686c), x, z, y + 0.45, y + 0.52, 1.7, 1.7, yaw); }
+  roof?.(site, f);
   return site.finish();
 };
-export const buildKeck1 = keck([68.2, 71.8], 75.2);
-export const buildKeck2 = keck([68.4, 72, 75.6], 79);
-export const buildKeck3 = keck([68.1], 71.5);
-
-/** Hillside laboratories without a clear published photo: plain storeys in the redwood and concrete used beside them. */
-const plain = (options: { floors: number[]; top: number; redwood: boolean }): FacadeBuilder => (context) => {
-  const { site, ring, door } = own(context), { m } = site;
-  const board = site.pattern('boardsV', 0x7b4d35), concrete = site.pattern('boardForm', 0xb9ae9c), dark = m.plain(0x45342a, 0.8), wood = options.redwood;
-  block(site, {
-    ring, floors: options.floors, top: options.top, wall: wood ? board : concrete, windows: 'ribbon', frame: dark, sill: 0.95, head: 2.55, pitch: 1.5, end: 1, shortest: 4.5,
-    roof: site.tone(0xc6c1b5), depth: 0.3, doors: [{ ...door, width: 2.2, height: 2.4, canopy: wood ? dark : concrete }],
-    ...wood ? { eave: { out: 1.1, thick: 0.38, fascia: dark, soffit: board }, posts: { material: dark, pitch: 4.6, size: 0.2 } }
-      : { band: { material: concrete, out: 0.4, below: 0.35, above: 0.8 } },
-  });
-  return site.finish();
-};
-export const buildMarineConservation = plain({ floors: [60.2, 64.2, 68.2], top: 72, redwood: false });
-export const buildIsaacs = plain({ floors: [51.2, 55, 58.8], top: 62.4, redwood: true });
-export const buildDrillingWest = plain({ floors: [49.2], top: 53.1, redwood: true });
-export const buildDrillingEast = plain({ floors: [50.7, 54.3], top: 57.8, redwood: true });
-export const buildDrillingC = plain({ floors: [50.3], top: 53.9, redwood: true });
-export const buildOdp = plain({ floors: [50.7], top: 54.6, redwood: true });
-export const buildHubbsConference = plain({ floors: [19.4, 23.8], top: 27.6, redwood: true });
+export const buildKeck1 = keck({ floors: [68.05, 71.8], top: 75.2, lights: [...Array.from({ length: 8 }, (_, i): [number, number] => [-1231.5 + i * 3.6, 1270.7 - i * 0.8]), [-1229.5, 1274.4], [-1222.5, 1272.9], [-1215.5, 1271.3], [-1208.3, 1269.7]],
+  roof: (_, f) => { f.vents(75.5, [[-1235, 1270, 0.8, 0.35], [-1232.6, 1268, 0.7, 0.3], [-1225.4, 1266.2, 0.7, 0.3], [-1217.4, 1263, 0.6, 0.25]]); } });
+/** Two pavilions on the slope, each under a low folded roof. */
+export const buildKeck2 = keck({ floors: [68.4, 72, 75.6], top: 79, roof: (site) => {
+  const ribbed = site.pattern('seam', 0x7f7b71, 0.75), buff = site.tone(0x9a958a);
+  for (const [z0, z1, skew] of [[1279.4, 1291.8, 1.4], [1294, 1306.4, 0]]) {
+    site.slab(ribbed, [[-1206.4 + skew, 79.6, z0], [-1198.4 + skew, 80.7, z0], [-1198.4 + skew, 80.7, z1], [-1206.4 + skew, 79.6, z1]], 0.24, buff);
+    site.slab(ribbed, [[-1199.4 + skew, 80.1, z0 + 1], [-1191.6 + skew, 79.5, z0 + 1], [-1191.6 + skew, 79.5, z1 - 0.6], [-1199.4 + skew, 80.1, z1 - 0.6]], 0.24, buff);
+    site.box(site.glazing(0x55686c), -1198.5 + skew, (z0 + z1) / 2, 79.9, 80.5, 0.12, z1 - z0 - 1.6);
+    site.box(buff, -1199 + skew, (z0 + z1) / 2, 79.3, 80, 14, z1 - z0 - 1.6);
+  }
+} });
+export const buildKeck3 = keck({ floors: [68.15], top: 71.9, lights: [...Array.from({ length: 8 }, (_, i): [number, number] => [-1229.4, 1291 + i * 3.6]), [-1225, 1291], [-1225, 1298.2], [-1225, 1305.4], [-1225, 1312.6]] });

@@ -75,7 +75,10 @@ const GROUND_COLOUR_GLSL = /* glsl */ `
       vec4 d = gdSample(p, dx, dy, ${GROUND_LAYERS.lawn}.0, 1.35);
       vec4 broad = gdSample(p.yx + 71.0, dx.yx, dy.yx, ${GROUND_LAYERS.lawn}.0, 9.5);
       float light = mix(d.x, 1.0, 0.12) * mix(1.0, broad.x, 0.32);
-      o.colour = warmCool(gdLawnTint(p, fields.y) * light, d.w, 0.9);
+      // New turf is one even green with faint mowing lines. The brightness of the aerial, full there, marks it.
+      float mown = 0.035 * smoothstep(-0.25, 0.25, sin(p.x * 1.45 + 0.2 * sin(p.y * 0.05))) - 0.0175;
+      vec3 turf = mix(gdLawnTint(p, fields.y), gdLinear(vec3(0.335, 0.425, 0.18)) * (1.0 + mown), 0.85 * smoothstep(0.9, 0.99, fields.z));
+      o.colour = warmCool(turf * light, d.w, 0.9);
       o.relief = d.yz * 0.85;
     } else if (kind == 1) {
       vec4 d = gdSample(p, dx, dy, ${GROUND_LAYERS.gravel}.0, 0.62);
@@ -149,8 +152,7 @@ const GROUND_COLOUR_GLSL = /* glsl */ `
     return o;
   }
 
-  Shade shadeTerrain(vec3 w, vec3 n) {
-    vec2 dx = dFdx(w.xz), dy = dFdy(w.xz);
+  Shade shadeTerrain(vec3 w, vec3 n, vec2 dx, vec2 dy) {
     float foot = max(0.5 * (length(dx) + length(dy)), 1e-4);
     Ground g = classifyGround(w, n);
     Shade s = shadeGround(g.kind, w, n, g.fields, dx, dy, foot);
@@ -207,7 +209,7 @@ export function createTerrainMaterial(oceanY: number, splat: { minX: number; min
 
   const material = new THREE.MeshStandardMaterial({ roughness: 0.94, metalness: 0 });
   material.name = 'campus_ground';
-  material.customProgramCacheKey = () => 'ucsd_ground_v6';
+  material.customProgramCacheKey = () => 'ucsd_ground_v7';
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
@@ -223,7 +225,15 @@ export function createTerrainMaterial(oceanY: number, splat: { minX: number; min
         ${groundClassGlsl(oceanY)}
         ${GROUND_COLOUR_GLSL}`)
       .replace('#include <color_fragment>', `
-        Shade ground = shadeTerrain(vGroundPos, normalize(vGroundNormal));
+        // Ground that the haze hides completely is only the colour of the haze.
+        #ifdef USE_FOG
+          bool hazed = -vFogView.z >= fogFar;
+        #else
+          const bool hazed = false;
+        #endif
+        vec2 groundDx = dFdx(vGroundPos.xz), groundDy = dFdy(vGroundPos.xz);
+        Shade ground = Shade(vec3(0.5), vec2(0.0));
+        if (!hazed) ground = shadeTerrain(vGroundPos, normalize(vGroundNormal), groundDx, groundDy);
         diffuseColor.rgb = ground.colour;`)
       .replace('#include <normal_fragment_maps>', `
         normal = normalize(normal + (viewMatrix * vec4(ground.relief.x, 0.0, ground.relief.y, 0.0)).xyz * 0.75);`);

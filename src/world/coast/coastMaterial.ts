@@ -315,7 +315,7 @@ export function applyCoastMaterial(shader: THREE.WebGLProgramParametersWithUnifo
     .replace('#include <project_vertex>', 'vCoastPos = position;\nvCoastNormal = normal;\n#include <project_vertex>');
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <clipping_planes_pars_fragment>', `#include <clipping_planes_pars_fragment>\n${COAST_GLSL}`)
-    .replace('#include <alphamap_fragment>', '#include <alphamap_fragment>\ncoastSurface(diffuseColor.rgb);')
+    .replace('#include <alphamap_fragment>', '#include <alphamap_fragment>\nif (!hazed) coastSurface(diffuseColor.rgb);')
     .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, gCoastRough, gCoastWeight);')
     .replace('#include <clearcoat_normal_fragment_begin>', 'normal = coastNormal(normal);\n#include <clearcoat_normal_fragment_begin>')
     // Relief must not catch sun on ground that faces away from it. This also hides the shadow map's stair-steps at grazing light.

@@ -41,7 +41,10 @@ export const wongAvery: FacadeBuilder = (context) => {
       const u0 = e.length * i / n, u1 = e.length * (i + 1) / n;
       const [x] = b.at(e, (u0 + u1) / 2);
       if (joined && x > 43 && x < 81) continue;
-      lattice(b, e, u0 + 0.4, u1 - 0.4, g + 1.5, 3.4);
+      if (i % 2 === 0) { lattice(b, e, u0 + 0.4, u1 - 0.4, g + 1.5, 3.4); continue; }
+      // Screens alternate with solid exposed-aggregate panels.
+      b.on(p.aggregate, e, u0 + 0.4, u1 - 0.4, g + 1.5, 3.4, -0.1, 0.2);
+      for (let k = 1; k < 4; k++) { const u = u0 + 0.4 + (u1 - u0 - 0.8) * k / 4; b.on(p.concretePale, e, u - 0.05, u + 0.05, g + 1.5, 3.4, 0.1, 0.03); }
     }
     b.on(p.aluminium, e, 0, e.length, 3.4, 3.52, -0.1, 0.24);
     for (let u = 1.7; u < e.length; u += 1.72) b.on(p.frame, e, u - 0.04, u + 0.04, 3.5, head(u), -0.06, 0.1);

@@ -5,6 +5,7 @@ import { Build } from './kit';
 import { campusLots, garageDecks } from './lots';
 import { mesaBridge } from './mesaBridge';
 import { garage } from './services';
+import { schoolOfMedicine } from './medicine';
 
 /** Name wall: a concrete plinth with a lettered slab. */
 export function monument(b: Build, x: number, z: number, yaw: number, width: number, lines: readonly string[], {
@@ -42,14 +43,12 @@ export function bollards(b: Build, from: readonly [number, number], to: readonly
   }
 }
 
-/** Loose, low planting: overlapping mounds rather than a clipped hedge. */
-export function planting(b: Build, from: readonly [number, number], to: readonly [number, number], bloom?: THREE.Material) {
-  const length = Math.hypot(to[0] - from[0], to[1] - from[1]), n = Math.round(length / 0.85);
+/** Loose, low planting: overlapping bushes rather than a clipped hedge. */
+export function planting(b: Build, from: readonly [number, number], to: readonly [number, number], size = 0.55) {
+  const n = Math.round(Math.hypot(to[0] - from[0], to[1] - from[1]) / (size * 1.6));
   for (let i = 0; i <= n; i++) {
-    const r = 0.42 + ((i * 37) % 11) * 0.025, off = ((i * 53) % 7 - 3) * 0.09, t = i / n;
-    const x = from[0] + (to[0] - from[0]) * t + off, z = from[1] + (to[1] - from[1]) * t + off, g = b.ground(x, z);
-    b.cylinder(b.p.hedge, x, z, g - 0.1, g + r * 1.1, r, r * 0.35, 7);
-    if (bloom && i % 2) b.cylinder(bloom, x, z, g + r * 1.1, g + r * 1.35, 0.14, 0.05, 5);
+    const r = size * (0.8 + ((i * 37) % 11) * 0.045), off = ((i * 53) % 7 - 3) * 0.09, t = i / Math.max(1, n);
+    b.shrub(from[0] + (to[0] - from[0]) * t + off, from[1] + (to[1] - from[1]) * t + off, r, r * 1.7);
   }
 }
 
@@ -64,9 +63,10 @@ export function healthLandscape(_textures: unknown, materials: DistrictMaterials
   // Leichtag café terrace.
   for (const [x, z] of [[63, 517.2], [68.5, 519], [74, 517.4], [80, 518.6], [86, 517]] as const) umbrella(b, x, z);
   // Library beds.
-  planting(b, [42.6, 649], [42.6, 692], p.flower);
+  planting(b, [42.6, 649], [42.6, 692]);
   planting(b, [46, 697.6], [77, 697.6]);
-  planting(b, [34.2, 612], [34.2, 635], p.flower);
+  planting(b, [34.2, 612], [34.2, 635]);
+  schoolOfMedicine(b);
   eastCampus(b);
   b.done();
   const group = batch.finish(), bridge = mesaBridge(materials), cars = [campusLots(materials), ...garageDecks(materials)];
@@ -97,7 +97,7 @@ function eastCampus(b: Build) {
   // Sulpizio lobby garden.
   monument(b, 1139, 262, 0.8, 3.4, ['UC San Diego Sulpizio Family', 'Cardiovascular Center'], { height: 1.1, base: 0.15, size: 0.3 });
   for (const [x, z] of [[1113.6, 268], [1118, 265.4], [1121.6, 262.4], [1115.6, 272.6]] as const) umbrella(b, x, z, p.red);
-  planting(b, [1108, 279], [1128, 268], p.red);
+  planting(b, [1108, 279], [1128, 268]);
   bollards(b, [1128, 279], [1141, 270], 2.2);
   // Thornton turning circle.
   bollards(b, [1166, 306], [1176, 318], 2.4);

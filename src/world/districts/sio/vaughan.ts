@@ -1,6 +1,7 @@
 import type { FacadeBuilder, PlanPoint } from '../facadeKit';
 import { edgesOf, orientRing } from '../facadeKit';
-import { block, plant } from './blocks';
+import { block } from './blocks';
+import { Fittings, Grid } from './grid';
 import { groundAsl, Site } from './kit';
 import type { Opening } from './kit';
 
@@ -11,7 +12,7 @@ export const buildVaughan: FacadeBuilder = (context) => {
   const site = Site.facade(context), { m } = site;
   const block8 = site.pattern('block', 0xb3ada2), concrete = site.tone(0xa9a69e), copper = m.plain(0x7d4a2c, 0.6);
   const shade = m.plain(0x8a6a4c, 0.8), steel = m.plain(0xa9afb1, 0.5, 0.25), roof = site.tone(0xd8d5cb), pale = m.plain(0xe8ebe6, 0.4);
-  const frame = copper;
+  const frame = copper, g = new Grid(site, [0, 0]), f = new Fittings(g), bar = m.plain(0xeceeea, 0.5, 0.1);
 
   // Laboratory range on the hill side.
   const labs: PlanPoint[] = [[-1439.4, 1719], [-1439.3, 1731.9], [-1425.5, 1731.4], [-1425.4, 1734.9], [-1421, 1734.9], [-1421, 1743.5],
@@ -26,7 +27,16 @@ export const buildVaughan: FacadeBuilder = (context) => {
     floors: [17.5, 21.3], top: 25, wall: block8, windows: 'punched', frame, sill: 1, head: 2.6, pitch: 4, width: 2.4, cols: 2, shortest: 4, roof,
     coping: concrete, band: { material: concrete, out: 0.06, below: 0.35, above: 0.1 },
   });
-  plant(site, 28.2, [[-1434, 1740, 5, 7, 2.2], [-1433, 1760, 5, 9, 2.6], [-1420, 1747.5, 4, 4, 1.6]]);
+  // Laboratory plant, after the aerial: two exhaust groups on their duct spine, and pipes on sleepers beside the atrium roofs.
+  for (const [z0, z1] of [[1739.8, 1747], [1772.4, 1781.4]] as const) {
+    g.box(f.metal, [-1430.8, -1429.2], [z0 - 5, z1 + 4], [28.4, 29.3]); g.box(bar, [-1430.9, -1429.1], [z0, z1], [29.3, 30.1]);
+    for (let z = z0 + 0.8; z < z1; z += 1.9) { g.box(f.metal, [-1433.6, -1430.8], [z - 0.55, z + 0.55], [28.5, 29.5]); g.column(f.metal, -1433, z, [29.5, 32.2], 0.75); g.column(f.dark, -1433, z, [32.2, 32.24], 0.62); }
+  }
+  f.handler([-1429, -1427.8], [1735, 1744], 28.2, 1.4, 3); f.handler([-1426.4, -1424.8], [1769, 1774], 28.2, 1.2, 2); f.handler([-1426.4, -1424.8], [1775.6, 1780.6], 28.2, 1.2, 2); f.handler([-1431.8, -1430.4], [1755.4, 1757.4], 28.2, 1, 1);
+  f.handler([-1431.8, -1430.4], [1762.4, 1764.4], 28.2, 1, 1); f.handler([-1437, -1428], [1784, 1785.6], 28.2, 0.9, 4);
+  for (const z of [1735, 1749.6, 1763]) for (const x of [-1438.8, -1438.2, -1437.6]) site.beam(bar, [x, 28.45, z], [x, 28.45, z + 7.4], 0.22, 0.22, 'cylinder');
+  for (let z = 1723; z < 1784; z += 4.4) g.column(f.metal, -1435.2, z, [28.2, 28.75], 0.1);
+  f.vents(25, [[-1424, 1772, 1.2, 0.4], [-1419, 1779, 0.8, 0.3], [-1412, 1780, 0.6, 0.2]]);
 
   // Office bars, each turned to the sea, with copper-framed bays and hung sunshades.
   const bars: PlanPoint[][] = [
@@ -54,7 +64,14 @@ export const buildVaughan: FacadeBuilder = (context) => {
   for (const [i, z0] of [1721.5, 1742, 1761.5].entries()) {
     const z1 = z0 + 18;
     site.slab(pale, [[-1453.4 + (i ? 1.6 : 0), 26.1, z0], [-1440.4, 28.6, z0], [-1440.4, 28.6, z1], [-1446.6, 27.4, z1]], 0.12, steel);
-    for (let k = 0; k <= 4; k++) { const z = z0 + (z1 - z0) * k / 4; site.beam(steel, [-1451 + k * 1.05, 26.4 + k * 0.2, z], [-1440.4, 28.4, z], 0.1, 0.18); }
+    // White steel lattice that carries the roof sheets: closely set blades crossed by three purlins.
+    const foot = (z: number) => -1453.2 + (i ? 1.6 : 0) + (z - z0) * 0.36;
+    for (let k = 0; k <= 13; k++) {
+      const z = z0 + (z1 - z0) * k / 13, x = foot(z), north = Math.max(z0 - 0.3, z - 2.4);
+      site.beam(bar, [x, 26.55 + (z - z0) * 0.07, z], [-1440.5, 29.05, north], 0.12, 0.3);
+    }
+    for (const t of [0.08, 0.4, 0.72]) site.beam(bar, [foot(z0) + (-1440.5 - foot(z0)) * t, 26.4 + 2.5 * t, z0], [foot(z1) + (-1440.5 - foot(z1)) * t, 27.5 + 1.4 * t, z1], 0.12, 0.2);
+    for (const z of [z0 + 0.2, (z0 + z1) / 2, z1 - 0.2]) site.column(steel, foot(z) + 0.4, z, 24.9, 26.5 + (z - z0) * 0.07, 0.16);
   }
   for (const floor of LEVELS.slice(1)) {
     site.box(concrete, -1441.6, 1751, floor - 0.25, floor, 1.9, 58);
@@ -72,6 +89,9 @@ export const buildVaughan: FacadeBuilder = (context) => {
       { u0: edge.length / 2 - 2.6, u1: edge.length / 2 + 2.6, y0: 20.7, y1: 24, cols: 4, rows: 1, frame },
     ],
   });
+  // Louvres over the open bay behind the name wall.
+  for (let k = 0; k < 12; k++) site.beam(shade, [-1456.4 + k * 0.17, 26.7, 1787.9 + k * 0.55], [-1452.6 + k * 0.17, 26.7, 1786.3 + k * 0.55], 0.08, 0.3);
+  f.bikes(-1458.6, 1777.4, 5, 't');
   if (front) {
     const mid = front.length / 2;
     for (const y of [13.5, 16.8, 20.1, 23.9]) site.onEdge(concrete, front, 0, front.length, y - 0.14, y + 0.14, 0, 0.05);

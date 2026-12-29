@@ -2,12 +2,41 @@ import * as THREE from 'three';
 import type { FacadeBuilder, FacadeEdge, PlanPoint } from '../facadeKit';
 import { orientRing } from '../facadeKit';
 import { palette, surface, type Palette } from './palette';
-import { bays, insetRing, Site } from './site';
+import { bays, insetRing, Site, type Rect } from './site';
 
 /** Aggregate balustrade panels in a dark frame, the shared end-balcony detail of Bonner and Mayer. */
 function balustrade(s: Site, p: Palette, e: FacadeEdge, u0: number, u1: number, y: number) {
   s.on(p.frame, e, u0, u1, y + 1, y + 1.06, -0.2, 0.1);
   for (const [a, b] of bays(u1 - u0, 3.2)) s.on(p.aggregate, e, u0 + a + 0.05, u0 + b - 0.05, y + 0.14, y + 0.96, -0.2, 0.1);
+}
+
+/** Rooftop plant between two kerbs, screened by a row of upright louvre blades across it. */
+function louvreSpine(s: Site, p: Palette, [x0, x1, z0, z1]: Rect, y: number, top: number, pitch: number) {
+  const alongX = x1 - x0 > z1 - z0, [lo, hi] = alongX ? [x0, x1] : [z0, z1], [a, b] = alongX ? [z0, z1] : [x0, x1], mid = (a + b) / 2;
+  const put = (m: THREE.Material, u0: number, u1: number, v0: number, v1: number, y0: number, y1: number) => s.box(m, alongX ? [u0, u1, v0, v1] : [v0, v1, u0, u1], y0, y1);
+  put(p.dark, lo + 1, hi - 1, a + 1.6, b - 1.6, y, y + 0.05);
+  for (const v of [a + 0.9, b - 1.1]) {
+    put(p.cream, lo, hi, v, v + 0.2, y, y + 0.35);
+    put(p.aluminium, lo, hi, v + 0.02, v + 0.18, top - 0.9, top - 0.75);
+  }
+  for (const [u0] of bays(hi - lo, pitch)) {
+    put(p.cream, lo + u0, lo + u0 + 0.14, a, b, top - 0.75, top);
+    for (const v of [a + 0.92, b - 1.06]) put(p.aluminium, lo + u0, lo + u0 + 0.12, v, v + 0.12, y, top - 0.75);
+  }
+  // Fans, coils and ducts on the floor of the well.
+  for (const [i, [u0, u1]] of bays(hi - lo - 4, 5.2).entries()) {
+    const c = lo + 2 + (u0 + u1) / 2, h = y + 0.9 + (i * 0.37) % 0.7;
+    put(i % 3 ? p.aluminium : p.white, c - 1.3, c + 1.1, mid - 1.4, mid + 0.9, y, h);
+    put(p.spandrel, c + 1.3, c + 2.1, mid - 0.6, mid + 1.4, y, h - 0.3);
+  }
+  put(p.aluminium, lo + 2, hi - 2, mid + 1.5, mid + 1.9, y + 0.5, y + 0.9);
+}
+
+/** Photovoltaic rows flat on a roof: dark modules in aluminium joints. */
+function solarField(s: Site, p: Palette, [x0, x1, z0, z1]: Rect, y: number) {
+  s.box(p.aluminium, [x0, x1, z0, z1], y + 0.14, y + 0.2);
+  const rows = Math.round((z1 - z0) / 1.7), depth = (z1 - z0) / rows;
+  for (let r = 0; r < rows; r++) for (const [u0, u1] of bays(x1 - x0, 3.1)) s.box(p.solar, [x0 + u0 + 0.05, x0 + u1 - 0.05, z0 + depth * r + 0.05, z0 + depth * (r + 1) - 0.05], y + 0.2, y + 0.25);
 }
 
 /** Bonner Hall: aggregate panels and window ribbons between white slabs, open balconies at the ends. */
@@ -67,9 +96,17 @@ export const bonnerHall: FacadeBuilder = (context) => {
   }
 
   // Louvred plant spine, lift tower and the one-storey west wing.
-  s.box(p.aluminium, [-258.2, -252.2, 521.5, 592], 25.5, 27.2);
-  for (let z = 522; z < 592; z += 1.6) s.box(p.roof, [-259, -251.4, z, z + 0.25], 25.5, 28.1);
-  s.box(p.cream, [-252, -235.2, 547.2, 553.6], 8, 28.6);
+  s.box(surface(0x9a9186), [x0 - 1, x1 + 1, n0, n1 - 0.1], 25.55, 25.57);
+  s.box(p.roof, [-266.5, -259.6, 566, 575.7], 25.57, 25.59);
+  louvreSpine(s, p, [-259.5, -250.3, 518.4, 594.6], 25.57, 28.3, 1.45);
+  for (const [x, z] of [[-268.5, 524], [-266, 548], [-268, 586], [-244, 530], [-243, 572], [-245, 590]] as const) {
+    s.column(p.aluminium, x, z, 0.16, 25.55, 26.3);
+    s.box(p.aluminium, [x + 1, x + 1.7, z, z + 0.6], 25.55, 26);
+  }
+  s.box(p.cream, [-252, -235.2, 547.2, 553.6], 8, 28.1);
+  s.box(p.cream, [-243.6, -236, 547.2, 550.2], 28.1, 29.35);
+  for (const y of [14.5, 18.15, 21.8, 25.4]) for (const r of [[-252, -235.2, 547.17, 547.2], [-252, -235.2, 553.6, 553.63], [-235.2, -235.17, 547.2, 553.6]] as const) s.box(p.tan, r, y - 0.03, y + 0.03);
+  for (const y of [11.6, 15.6, 19.2, 22.8]) s.on(p.darkGlass, s.face('e', -235.2, 547.2, 553.6), 2.4, 4, y, y + 1.6, 0, 0.04);
   s.box(p.cream, [-279.4, x0, 545.6, 576.6], 8, 17.8);
   s.box(p.gravel, [-279.4, x0, 545.6, 576.6], 17.8, 18.1);
 
@@ -84,18 +121,25 @@ export const bonnerHall: FacadeBuilder = (context) => {
 /** Mayer Hall: the 1963 bar with its blue-grey curtain wall, and the curved 2009 addition (MBT). */
 export const mayerHall: FacadeBuilder = (context) => {
   const s = Site.of(context), p = palette(context.materials), m = context.materials;
-  const terracotta = surface(0xa8846a), brown = m.plain(0x857467, 0.75);
-  const [x0, x1, z0, z1] = [-277.3, -204, 631, 657.8];
+  const terracotta = surface(0xa8846a), brown = m.plain(0x857467, 0.75), blind = m.plain(0xb9c0c4, 0.8);
+  const [x0, x1, z0, z1] = [-273.6, -204, 631, 657.8];
   const floors = [14.45, 18.05, 21.7, 25.3, 28.6];
 
   s.box(p.dark, [x0, x1, z0 + 2.4, z1 - 2.2], 8.8, 18);
   s.box(p.glass, [x0 + 0.3, x1, z0 + 0.35, z1 - 0.35], 18, 28.5);
-  s.box(p.cream, [-283.2, -203.2, z0 - 1.6, z1 + 2.2], 28.6, 29.05);
-  s.box(p.roof, [-282.6, -203.6, z0 - 1.1, z1 + 1.7], 29.05, 29.1);
+  s.box(p.cream, [-279.3, -203.2, z0 - 1.6, z1 + 2.2], 28.6, 29.05);
+  s.box(p.roof, [-278.8, -203.6, z0 - 1.1, z1 + 1.7], 29.05, 29.1);
   s.box(p.cream, [x0 - 0.3, x0 + 0.3, z0 - 0.3, z1 + 0.3], 9, 28.6);
-  for (const y of floors.slice(0, 4)) s.box(p.cream, [-282.8, x1, z0 - (y > 15 ? 0.6 : 0), z1 + (y > 15 ? 0.6 : 0)], y - 0.35, y);
+  for (const y of floors.slice(0, 4)) s.box(p.cream, [-278.8, x1, z0 - (y > 15 ? 0.6 : 0), z1 + (y > 15 ? 0.6 : 0)], y - 0.35, y);
   for (const e of [s.face('n', z0, x0, x1), s.face('s', z1, x0, x1)]) {
     for (let i = 1; i < 4; i++) s.ribbon(e, floors[i], floors[i + 1] - (i < 3 ? 0.35 : 0), p.blueSpandrel, 0.95, p.aluminium, 1.5, -0.3);
+    for (let i = 1; i < 4; i++) {
+      const head = floors[i + 1] - (i < 3 ? 0.35 : 0);
+      s.on(p.spandrel, e, 0, e.length, head - 0.5, head, -0.3, 0.05);
+      s.on(p.aluminium, e, 0, e.length, head - 0.55, head - 0.48, -0.3, 0.09);
+      s.on(p.aluminium, e, 0, e.length, (floors[i] + 0.95 + head - 0.5) / 2 + 0.35, (floors[i] + 0.95 + head - 0.5) / 2 + 0.41, -0.3, 0.08);
+      for (const [k, [u0, u1]] of bays(e.length, 1.5).entries()) if ((k * 7 + i * 3) % 11 < 3) s.on(blind, e, u0 + 0.06, u1, floors[i] + 1.6, head - 0.5, -0.3, 0.03);
+    }
     const north = e.normal[1] < 0;
     for (const [u0, u1] of bays(e.length, 6.1)) {
       s.on(p.cream, e, u0, u0 + 0.45, 8.8, 17.7, -0.5, 0.45);
@@ -105,23 +149,22 @@ export const mayerHall: FacadeBuilder = (context) => {
     }
   }
   // Open west balconies under the floating roof.
-  const westEnd = s.face('w', -282.8, z0, z1);
+  const westEnd = s.face('w', -278.8, z0, z1);
   for (const y of floors.slice(1, 4)) {
     balustrade(s, p, westEnd, 0.2, westEnd.length - 0.2, y);
-    balustrade(s, p, s.face('n', z0, -282.8, x0), 0.2, 5.3, y);
-    balustrade(s, p, s.face('s', z1, -282.8, x0), 0.2, 5.3, y);
+    balustrade(s, p, s.face('n', z0, -278.8, x0), 0.2, 5, y);
+    balustrade(s, p, s.face('s', z1, -278.8, x0), 0.2, 5, y);
     for (const z of [637, 645, 653]) {
-      s.box(p.cream, [-282.6, x0, z - 0.2, z + 0.2], y - 0.85, y - 0.35);
+      s.box(p.cream, [-278.6, x0, z - 0.2, z + 0.2], y - 0.85, y - 0.35);
       s.on(p.dark, s.face('w', x0 - 0.3, z0, z1), z - z0 - 1, z - z0 + 1, y, y + 2.3, 0, 0.05);
     }
   }
-  for (const z of [637, 645, 653]) s.box(p.cream, [-281.1, -280.6, z - 0.25, z + 0.25], 12, 28.6);
+  for (const z of [637, 645, 653]) s.box(p.cream, [-277.2, -276.7, z - 0.25, z + 0.25], 12, 28.6);
 
   // Roof louvres and photovoltaic rows seen in the aerial.
-  s.box(p.aluminium, [-280, -205, 642.5, 649], 29.05, 30.2);
-  for (let x = -280; x < -205; x += 1.5) s.box(p.roof, [x, x + 0.25, 641.6, 649.8], 29.05, 31);
-  s.box(p.solar, [-272, -211, 632.6, 638.2], 29.3, 29.42);
-  s.box(p.solar, [-279, -210.5, 652, 658], 29.3, 29.42);
+  louvreSpine(s, p, [-277.2, -206.4, 640.3, 649.6], 29.1, 32, 1.45);
+  solarField(s, p, [-269.6, -208.2, 631.2, 636.9], 29.1);
+  solarField(s, p, [-277.6, -207.2, 650.4, 658.8], 29.1);
 
   // 2009 addition: stair screen at the curved north tip, curtain wall along the drive.
   const curve: PlanPoint[] = [[-217.3, 598.6], [-211.6, 595.8], [-206, 599.6], [-200.4, 606.6], [-194.8, 614], [-190, 620.4], [-186, 626.4], [-182.6, 633.4], [-180.9, 641], [-180.3, 651], [-180.6, 663], [-182, 675.2]];
@@ -166,11 +209,11 @@ export const mayerHall: FacadeBuilder = (context) => {
   }
   s.box(p.aluminium, [-203, -187.5, 641, 659], 29.6, 32.6);
   s.box(p.aluminium, [-205, -199.5, 613, 624], 29.6, 32.4);
-  s.box(p.solar, [-201.5, -188.5, 662, 671], 30, 30.15);
+  solarField(s, p, [-201.5, -186.4, 662, 673], 29.6);
 
   s.solid([x0, x1, z0 + 2.2, z1 - 2], 8, 29);
   s.solid([x0, x1, z0, z1], 17.8, 29);
-  s.solid([-282.8, x0, z0, z1], 14, 14.45, true);
+  s.solid([-278.8, x0, z0, z1], 14, 14.45, true);
   s.solidRing(insetRing(ring, 1.6), 6, 29);
   return { colliders: s.finish() };
 };

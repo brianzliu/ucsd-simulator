@@ -1,9 +1,12 @@
 import { letGo } from '../engine/letGo';
 import { handheld } from '../engine/device';
+import { PagedMesh, PIECE_METERS, type PagePart } from '../engine/pagedMesh';
 import * as THREE from 'three';
 
-/** Pieces whose centres share a square this wide are joined, so whole squares can still be culled. */
-const TILE_METERS = 192;
+/** Pieces whose centres share a square this wide are kept side by side, so whole squares can still be culled. */
+const TILE_METERS = 96;
+/** Squares share a page while its corners can be counted in 16 bits. */
+const PAGE_CORNERS = 65535;
 /** Repeated parts are drawn as plain triangles below this total. */
 const BAKED_TRIANGLES = 6000;
 /** Moments at which moving parts are sampled to find them. */
@@ -26,9 +29,9 @@ export type Upload = (item: THREE.BufferGeometry | THREE.Texture) => void;
 /** Lets the browser clear away what the last piece of work left behind, and draw. */
 export type Rest = () => Promise<void> | void;
 
-interface Piece { paint: THREE.Color | null; pieceColours: boolean; geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; start: number; count: number }
-interface Batch { material: THREE.Material; attributes: string[]; pieces: Piece[]; indices: number }
-interface TileBatch extends Batch { castShadow: boolean; receiveShadow: boolean; renderOrder: number }
+interface Piece { paint: THREE.Color | null; pieceColours: boolean; geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; start: number; count: number; level: number }
+/** What draws the same, by map square (`alongCurve`). */
+interface Look { area: string; material: THREE.Material; attributes: string[]; glows: boolean; castShadow: boolean; receiveShadow: boolean; renderOrder: number; squares: Map<number, Piece[]> }
 
 const digits = new Float64Array(1), bits = new Uint32Array(digits.buffer);
 let high = 0, low = 0;
@@ -57,8 +60,19 @@ function stateOf(object: THREE.Object3D): number {
   return (high >>> 0) * 2 ** 20 + (low >>> 12);
 }
 
-function findMoving(roots: readonly THREE.Object3D[], callbacks: readonly Animate[]): Set<THREE.Object3D> {
-  const moving = new Set<THREE.Object3D>(), seen = new Map<THREE.Object3D, number>();
+/** What the callbacks change about a material, such as the light of a lamp that blinks, as one number. */
+function glowOf(material: THREE.Material): number {
+  const { color, emissive, emissiveIntensity = 0 } = material as Partial<THREE.MeshStandardMaterial>;
+  high = 2166136261 | 0;
+  low = 374761393;
+  mix(material.opacity); mix(material.visible ? 1 : 0); mix(emissiveIntensity);
+  for (const tint of [color, emissive]) if (tint) { mix(tint.r); mix(tint.g); mix(tint.b); }
+  return (high >>> 0) * 2 ** 20 + (low >>> 12);
+}
+
+/** Finds the objects the callbacks move, and adds the materials they change to `changing`. */
+function findMoving(roots: readonly THREE.Object3D[], callbacks: readonly Animate[], changing: Set<THREE.Material>): Set<THREE.Object3D> {
+  const moving = new Set<THREE.Object3D>(), seen = new Map<THREE.Object3D | THREE.Material, number>();
   if (!callbacks.length) return moving;
   for (const seconds of SAMPLE_SECONDS) {
     for (const animate of callbacks) animate(seconds);
@@ -66,6 +80,12 @@ function findMoving(roots: readonly THREE.Object3D[], callbacks: readonly Animat
       const state = stateOf(object), before = seen.get(object);
       if (before === undefined) seen.set(object, state);
       else if (before !== state) moving.add(object);
+      if (!(object instanceof THREE.Mesh)) return;
+      for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
+        const glow = glowOf(material), last = seen.get(material);
+        if (last === undefined) seen.set(material, glow);
+        else if (last !== glow) changing.add(material);
+      }
     });
   }
   return moving;
@@ -107,8 +127,15 @@ function lookOf(material: THREE.Material, emissive: ReadonlySet<THREE.Material>)
   return parts.join('|');
 }
 
+/** Place of a map square along a curve that keeps neighbours together (Morton order). */
+function alongCurve(column: number, row: number): number {
+  let place = 0;
+  for (let bit = 0; bit < 12; bit++) place += ((column + 2048 >> bit & 1) + (row + 2048 >> bit & 1) * 2) * 4 ** bit;
+  return place;
+}
+
 /**
- * Joins static meshes into one mesh per material and map square.
+ * Joins static meshes into pages of one material, in which every map square can still be drawn by itself.
  * The campus has some 8,000 separate pieces, and drawing them one by one costs more than the triangles do.
  * Skips whatever moves (`userData.moves` marks a group that `callbacks` do not always move), bends, is see-through, switches detail or has a shader that reads local positions.
  *
@@ -120,8 +147,10 @@ export class StaticBatcher {
   private readonly group = new THREE.Group();
   private readonly paints = new Map<string, THREE.Material>();
   private readonly looks = new Map<THREE.Material, string>();
-  private readonly batches = new Map<string, TileBatch>();
+  private readonly batches = new Map<string, Look>();
   private readonly moving = new Set<THREE.Object3D>();
+  /** Materials that callbacks change. A copy or a look-alike would not change with them. */
+  private readonly changing = new Set<THREE.Material>();
   /** Geometry waiting to be joined, and its size. */
   private readonly waiting = new Set<THREE.BufferGeometry>();
   private bytes = 0;
@@ -134,7 +163,7 @@ export class StaticBatcher {
 
   /** Notes what `callbacks` move in these parts. Call it before `add`. */
   watch(parts: readonly THREE.Object3D[], callbacks: readonly Animate[]): void {
-    for (const object of findMoving(parts, callbacks)) this.moving.add(object);
+    for (const object of findMoving(parts, callbacks, this.changing)) this.moving.add(object);
   }
 
   /** `part` hangs directly on the world. `keep` stays apart. */
@@ -146,9 +175,11 @@ export class StaticBatcher {
   }
 
   private collect(part: THREE.Object3D, glowing: ReadonlySet<THREE.Material>, keep?: THREE.Object3D): void {
-    const { paints, looks, batches, moving } = this, joined: THREE.Mesh[] = [];
-    const centre = new THREE.Vector3();
+    const { paints, looks, batches, moving, changing } = this, joined: THREE.Mesh[] = [];
+    const centre = new THREE.Vector3(), span = new THREE.Vector3();
     part.updateWorldMatrix(true, true);
+    for (const material of changing) looks.set(material, material.uuid);
+    if (changing.size) glowing = new Set([...glowing, ...changing]);
 
     const paintFor = (look: string, from: THREE.Material): THREE.Material => {
       let paint = paints.get(look);
@@ -187,9 +218,11 @@ export class StaticBatcher {
         instanced.getMatrixAt(i, matrix);
         return matrix.premultiply(instanced.matrixWorld);
       }) : [mesh.matrixWorld];
+      const longest = Math.max(...geometry.boundingBox!.getSize(span));
       for (const matrix of places) {
         geometry.boundingBox!.getCenter(centre).applyMatrix4(matrix);
-        const tile = `${Math.floor(centre.x / TILE_METERS)},${Math.floor(centre.z / TILE_METERS)}`;
+        const square = alongCurve(Math.floor(centre.x / TILE_METERS), Math.floor(centre.z / TILE_METERS));
+        const metres = longest * matrix.getMaxScaleOnAxis(), level = PIECE_METERS.findIndex((least) => metres >= least);
         for (const { start, count: size, materialIndex } of groups) {
           const material = materials[materialIndex ?? 0], count = Math.min(size, total - start);
           if (!material || count <= 0) continue;
@@ -200,14 +233,15 @@ export class StaticBatcher {
           const attributes = VARYING.filter((name) => geometry.attributes[name] && (textured || !(name.startsWith('uv') || name === 'tangent'))
             && (name !== 'color' || (material.vertexColors && !paint)));
           const shape = attributes.map((name) => name + geometry.attributes[name].itemSize).join();
-          const key = [area, tile, look, shape, mesh.castShadow, mesh.receiveShadow, mesh.renderOrder].join('|');
+          const key = [area, look, shape, mesh.castShadow, mesh.receiveShadow, mesh.renderOrder].join('|');
           let batch = batches.get(key);
           if (!batch) batches.set(key, batch = {
-            material: paint ? paintFor(look, material) : material, attributes, pieces: [], indices: 0,
-            castShadow: mesh.castShadow, receiveShadow: mesh.receiveShadow, renderOrder: mesh.renderOrder,
+            area, material: paint ? paintFor(look, material) : material, attributes, glows: glowing.has(material),
+            castShadow: mesh.castShadow, receiveShadow: mesh.receiveShadow, renderOrder: mesh.renderOrder, squares: new Map(),
           });
-          batch.pieces.push({ paint, pieceColours: material.vertexColors, geometry, matrix, start, count });
-          batch.indices += count;
+          let pieces = batch.squares.get(square);
+          if (!pieces) batch.squares.set(square, pieces = []);
+          pieces.push({ paint, pieceColours: material.vertexColors, geometry, matrix, start, count, level });
         }
       }
       joined.push(mesh);
@@ -244,17 +278,29 @@ export class StaticBatcher {
     this.waiting.clear();
     this.bytes = 0;
     await this.rest();
-    for (const [key, batch] of this.batches) {
-      const mesh = new THREE.Mesh(joinPieces(batch), batch.material);
-      mesh.name = `${key.slice(0, key.indexOf('|'))}_batch`;
-      mesh.castShadow = batch.castShadow;
-      mesh.receiveShadow = batch.receiveShadow;
-      mesh.renderOrder = batch.renderOrder;
-      this.group.add(mesh);
+    for (const [key, look] of this.batches) {
       this.batches.delete(key);
-      this.upload(mesh.geometry);
-      corners += batch.indices;
-      if (corners > CORNERS_PER_REST) { corners = 0; await this.rest(); }
+      const welded: Welded = new Map();
+      let page: Piece[][] = [], room = 0;
+      const close = async (): Promise<void> => {
+        if (!page.length) return;
+        const mesh = joinPage(look, page, welded);
+        this.group.add(mesh);
+        this.upload(mesh.geometry);
+        corners += mesh.geometry.index!.count;
+        page = [];
+        room = 0;
+        if (corners > CORNERS_PER_REST) { corners = 0; await this.rest(); }
+      };
+      for (const [, pieces] of [...look.squares].sort(([a], [b]) => a - b)) {
+        const size = weldPieces(look.attributes, pieces, welded).reduce((sum, { kept }) => sum + kept.length, 0);
+        if (room + size > PAGE_CORNERS) await close();
+        // The longest come first, so that a far square can be drawn without its small pieces.
+        page.push(pieces.sort((a, b) => a.level - b.level));
+        room += size;
+      }
+      await close();
+      for (const known of welded.values()) for (const { map, kept } of known.values()) letGo(map, kept);
     }
     for (const geometry of this.apart) {
       geometry.computeBoundingSphere();
@@ -272,12 +318,18 @@ export class StaticBatcher {
     world.add(this.group);
     world.updateMatrixWorld(true);
     dropEmpty(world, moving);
-    const settle = (object: THREE.Object3D): void => {
-      if (object.userData.moves) return;
-      if (!moving.has(object)) object.matrixAutoUpdate = false;
-      object.children.forEach(settle);
+    /** Whether nothing in here moves. The renderer then need not go through it in every frame to place it. */
+    const settle = (object: THREE.Object3D, carried: boolean): boolean => {
+      if (object.userData.moves) return false;
+      const moves = moving.has(object);
+      if (!moves) object.matrixAutoUpdate = false;
+      let still = !moves && !carried;
+      for (const child of object.children) still = settle(child, moves || carried) && still;
+      if (still) object.updateMatrixWorld = () => {};
+      return still;
     };
-    settle(world);
+    world.matrixAutoUpdate = false;
+    for (const part of world.children) settle(part, false);
     slotTable = new Uint32Array(1 << 12);
     knownCorners = new Uint32Array(1 << 12);
   }
@@ -294,10 +346,12 @@ export async function joinPatches(group: THREE.Object3D, tileMeters: number, upl
   }
   for (const [first, ...others] of tiles.values()) {
     if (!others.length) { releaseAfterUpload(first.geometry); upload(first.geometry); continue; }
-    const material = first.material as THREE.Material, attributes = Object.keys(first.geometry.attributes);
+    const attributes = Object.keys(first.geometry.attributes);
     const pieces = [first, ...others].map(({ geometry }) => (
-      { paint: null, pieceColours: false, geometry, matrix: IDENTITY, start: 0, count: geometry.index?.count ?? geometry.attributes.position.count }));
-    first.geometry = joinPieces({ material, attributes, pieces, indices: pieces.reduce((sum, { count }) => sum + count, 0) });
+      { paint: null, pieceColours: false, geometry, matrix: IDENTITY, start: 0, count: geometry.index?.count ?? geometry.attributes.position.count, level: 0 }));
+    const welded: Welded = new Map();
+    first.geometry = joinPieces(attributes, pieces, weldPieces(attributes, pieces, welded));
+    for (const known of welded.values()) for (const { map, kept } of known.values()) letGo(map, kept);
     for (const mesh of others) mesh.removeFromParent();
     others.length = 0;
     // Nothing else uses the arrays of a patch.
@@ -334,6 +388,8 @@ function releaseAfterUpload(geometry: THREE.BufferGeometry): void {
 }
 
 interface Corners { map: Uint32Array; kept: Uint32Array }
+/** By geometry and stretch, so that copies of a part are welded once. */
+type Welded = Map<THREE.BufferGeometry, Map<string, Corners>>;
 
 /** Reused by every `weld`, and left empty after it. */
 let slotTable = new Uint32Array(1 << 12), knownCorners = new Uint32Array(1 << 12);
@@ -383,19 +439,46 @@ function weld(geometry: THREE.BufferGeometry, names: readonly string[], start: n
   return { map, kept: used };
 }
 
-/** Joins pieces into one geometry: directions and colours take 16 bits each, which looks the same as plain numbers. On a phone directions take 8 bits, which saves 50 MB. */
-function joinPieces({ attributes, pieces, indices }: Batch): THREE.BufferGeometry {
-  const geometry = new THREE.BufferGeometry();
-  const first = pieces[0].geometry;
-  const welded = new Map<THREE.BufferGeometry, Map<string, Corners>>();
-  const corners = pieces.map(({ geometry: source, start, count, paint, pieceColours }) => {
+function weldPieces(attributes: readonly string[], pieces: readonly Piece[], welded: Welded): Corners[] {
+  return pieces.map(({ geometry, start, count, paint, pieceColours }) => {
     const names = paint && pieceColours ? [...attributes, 'color'] : attributes, key = `${start},${count},${names}`;
-    let known = welded.get(source);
-    if (!known) welded.set(source, known = new Map());
+    let known = welded.get(geometry);
+    if (!known) welded.set(geometry, known = new Map());
     let found = known.get(key);
-    if (!found) known.set(key, found = weld(source, names, start, count));
+    if (!found) known.set(key, found = weld(geometry, names, start, count));
     return found;
   });
+}
+
+/** Joins whole map squares, each with its pieces from long to short. */
+function joinPage(look: Look, squares: readonly Piece[][], welded: Welded): PagedMesh {
+  const pieces = squares.flat(), corners = weldPieces(look.attributes, pieces, welded);
+  const geometry = joinPieces(look.attributes, pieces, corners), positions = geometry.attributes.position as THREE.BufferAttribute;
+  const box = new THREE.Box3(), corner = new THREE.Vector3();
+  let which = 0, index = 0, vertex = 0;
+  const parts = squares.map((square): PagePart => {
+    const start = index, ends: number[] = [];
+    box.makeEmpty();
+    for (const { level, count } of square) {
+      while (ends.length < level) ends.push(index);
+      index += count;
+      for (const last = vertex + corners[which++].kept.length; vertex < last; vertex++) box.expandByPoint(corner.fromBufferAttribute(positions, vertex));
+    }
+    while (ends.length < PIECE_METERS.length) ends.push(index);
+    return { start, ends, sphere: box.getBoundingSphere(new THREE.Sphere()) };
+  });
+  const mesh = new PagedMesh(geometry, look.material, parts, look.glows);
+  mesh.name = `${look.area}_batch`;
+  mesh.castShadow = look.castShadow;
+  mesh.receiveShadow = look.receiveShadow;
+  mesh.renderOrder = look.renderOrder;
+  return mesh;
+}
+
+/** Joins pieces into one geometry: directions and colours take 16 bits each, which looks the same as plain numbers. On a phone directions take 8 bits, which saves 50 MB. */
+function joinPieces(attributes: readonly string[], pieces: readonly Piece[], corners: readonly Corners[]): THREE.BufferGeometry {
+  const geometry = new THREE.BufferGeometry();
+  const first = pieces[0].geometry, indices = pieces.reduce((sum, { count }) => sum + count, 0);
   const vertices = corners.reduce((sum, { kept }) => sum + kept.length, 0);
   const sizes = attributes.map((name) => first.attributes[name].itemSize);
   const arrays = attributes.map((name, slot) => (name === 'normal' ? new (handheld ? Int8Array : Int16Array)(vertices * 4) : new Float32Array(vertices * sizes[slot])));
@@ -449,7 +532,6 @@ function joinPieces({ attributes, pieces, indices }: Batch): THREE.BufferGeometr
   attributes.forEach((name, slot) => geometry.setAttribute(name, name === 'normal' ? new THREE.BufferAttribute(arrays[slot], 4, true)
     : name === 'color' && sizes[slot] === 3 ? colourAttribute(arrays[slot] as Float32Array) : new THREE.BufferAttribute(arrays[slot], sizes[slot])));
   if (colours) geometry.setAttribute('color', colourAttribute(colours));
-  for (const { map, kept } of new Set(corners)) letGo(map, kept);
   geometry.setIndex(new THREE.BufferAttribute(index, 1));
   geometry.computeBoundingSphere();
   releaseAfterUpload(geometry);

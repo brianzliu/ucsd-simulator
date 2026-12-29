@@ -14,7 +14,7 @@ function radyLook(s: Site) {
   };
   const stone = s.pattern('panels', 0xcbc0ab), brown = s.pattern('panels', 0x7f6c62, 0.55, 0.15);
   const base: WallLook = { wall: stone, frame, glass, dark, metal, roof, cells, parapet: 0.3 };
-  return { stone, brown, base, upper: { ...base, wall: brown }, wood: s.pattern('boardsH', 0x7c4228), white: m.plain(0xdcdcd6, 0.6), paving: s.pattern('paving', 0xc6bca8), column: m.plain(0xb9bab6, 0.4, 0.35) };
+  return { stone, brown, base, upper: { ...base, wall: brown }, wood: s.pattern('boardsH', 0x7c4228), white: m.plain(0xdcdcd6, 0.6), paving: s.tone(0xc6bca8), column: m.plain(0xb9bab6, 0.4, 0.35) };
 }
 type Look = ReturnType<typeof radyLook>;
 const FLOORS = [18.9, 23.2, 27.5, 31.9] as const;
@@ -25,7 +25,8 @@ function openStair(s: Site, look: Look, x0: number, x1: number, zNear: number, l
     const y = up(levels[i]);
     s.box(look.white, x0 - 0.9, zNear + south * 1.5, y - 0.22, y, 1.9, 3, 0, true, true);
     s.rail([[x0 - 1.8, y, zNear + south * 2.95], [x0, y, zNear + south * 2.95]], look.base.metal, { rails: 4 });
-    s.rail([[x0 - 1.8, y, zNear + south * 0.1], [x0 - 1.8, y, zNear + south * 2.95]], look.base.metal, { rails: 4 });
+    // The lowest landing is open at its end, where the flight from the court arrives.
+    if (i) s.rail([[x0 - 1.8, y, zNear + south * 0.1], [x0 - 1.8, y, zNear + south * 2.95]], look.base.metal, { rails: 4 });
     if (i === levels.length - 1) continue;
     const mid = (levels[i] + levels[i + 1]) / 2;
     s.box(look.white, x1 + 0.8, zNear + south * 1.5, up(mid) - 0.22, up(mid), 1.6, 3, 0, true, true);

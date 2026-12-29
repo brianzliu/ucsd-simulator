@@ -16,7 +16,7 @@ export type Side = 'n' | 's' | 'e' | 'w';
 
 const FORMWORK_GLSL = /* glsl */ `
   if (abs(vPsNormal.y) < 0.5) {
-    vec2 q = psProject(vPsWorld, vPsNormal);
+    vec2 q = psProject(vPsWorld, abs(vPsNormal));
     float b = q.x / MUIR_BOARD; float width = fwidth(b); float f = fract(b);
     float seen = 1.0 - smoothstep(0.35, 1.1, width);
     float line = 1.0 - smoothstep(0.02, 0.08 + width, min(f, 1.0 - f));
@@ -57,8 +57,9 @@ export function boardMarked(
 
 /** Muir's glazing is dark bronze and sits deep in the wall, so it reflects less than a curtain wall. */
 function darkGlass(materials: DistrictMaterials) {
-  const glass = materials.glass(0x26333c, 0xa88a5c);
-  glass.envMapIntensity = 0.55;
+  const glass = materials.glass(0x2a3a45, 0x9c9480);
+  glass.envMapIntensity = 0.24; // the shared sky map reads brown on shaded walls
+  glass.metalness = 0.1;
   return glass;
 }
 
@@ -269,6 +270,42 @@ export class MuirSite {
       lay([c - 0.08, c + 0.08], [deck - 0.42, deck + 0.98], 0.04);
     }
     if (axis === 'x') this.block(u, [deck, deck + 1.1], [at - 0.06, at + 0.06]); else this.block([at - 0.06, at + 0.06], [deck, deck + 1.1], u);
+  }
+
+  /**
+   * Flat roof below its parapet: a pale membrane, an upstand along every wall with a metal cap, and plant standing on it.
+   * `units` are [x, z, width, depth, height].
+   */
+  roofscape(wall: THREE.Material, ring: Ring, deck: number, crown: number, units: readonly (readonly [number, number, number, number, number])[] = []) {
+    const { materials } = this, felt = materials.masonry(0xefebe2), metal = materials.plain(0xa7a9a6, 0.6, 0.3), cap = materials.plain(0x8b867c, 0.7, 0.2);
+    this.prism(felt, ring, [deck - 0.04, deck]);
+    for (const { side, at, u } of sidesOf(ring)) {
+      const face = this.face(side, at);
+      face.box(wall, u, [deck - 0.1, crown], [-0.28, 0]);
+      face.box(cap, [u[0] - 0.03, u[1] + 0.03], [crown, crown + 0.05], [-0.31, 0.03]);
+    }
+    for (const [i, [x, z, w, d, h]] of units.entries()) {
+      this.box(metal, [x - w / 2, x + w / 2], [deck, deck + 0.18], [z - d / 2, z + d / 2]);
+      this.box(i % 2 ? metal : felt, [x - w / 2 + 0.1, x + w / 2 - 0.1], [deck + 0.18, deck + h], [z - d / 2 + 0.1, z + d / 2 - 0.1]);
+      this.box(this.pal.frame, [x - w / 2 + 0.25, x + w / 2 - 0.25], [deck + h * 0.35, deck + h * 0.8], [z - d / 2 + 0.07, z + d / 2 - 0.07]);
+      this.box(metal, [x + w / 2, x + w / 2 + 1.1], [deck + 0.25, deck + 0.42], [z - 0.09, z + 0.09]);
+    }
+  }
+
+  /** Double glass doors with a transom under a concrete canopy, lit from the soffit. Returns the floor height. */
+  entrance(side: Side, at: number, u: number, { width = 2, canopy = 2.2, height = 2.75 }: { width?: number; canopy?: number; height?: number } = {}) {
+    const { axis, out } = SIDE[side], face = this.face(side, at), { board, frame, glass, soffit } = this.pal, reach = canopy + 0.4;
+    const ground = axis === 'x' ? sampleElevation(u, at + out) : sampleElevation(at + out, u), half = width / 2;
+    face.box(frame, [u - half - 0.12, u + half + 0.12], [ground - 0.3, ground + 2.72], [0, 0.06]);
+    for (const s of [-1, 1]) face.box(glass, [Math.min(u + s * 0.05, u + s * (half - 0.04)), Math.max(u + s * 0.05, u + s * (half - 0.04))], [ground + 0.12, ground + 2.1], [0, 0.09]);
+    face.box(glass, [u - half + 0.04, u + half - 0.04], [ground + 2.2, ground + 2.64], [0, 0.09]);
+    for (const s of [-0.14, 0.1]) face.box(this.materials.plain(0xb4b7b8, 0.4, 0.5), [u + s, u + s + 0.04], [ground + 0.85, ground + 1.35], [0.09, 0.16]);
+    if (canopy) {
+      face.box(board, [u - half - 0.7, u + half + 0.7], [ground + height, ground + height + 0.32], [0, reach]);
+      face.box(soffit, [u - half - 0.5, u + half + 0.5], [ground + height - 0.03, ground + height], [0.1, reach - 0.2]);
+      face.box(this.materials.glass(0xefe6d2, 0xffd08a), [u - 0.35, u + 0.35], [ground + height - 0.07, ground + height - 0.02], [reach / 2 - 0.35, reach / 2 + 0.35]);
+    }
+    return ground;
   }
 
   finish(): FacadeResult {

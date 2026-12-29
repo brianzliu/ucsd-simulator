@@ -83,6 +83,7 @@ export class Build {
   readonly p: HealthPalette;
   private readonly boxes = new Map<THREE.Material, THREE.Matrix4[]>();
   private readonly solids = new Map<THREE.Material, THREE.BufferGeometry[]>();
+  private readonly shrubs: THREE.Matrix4[] = [];
   private readonly dummy = new THREE.Object3D();
 
   constructor(private readonly c: Pick<FacadeContext, 'origin' | 'baseY' | 'batch' | 'materials'> & { spec: { id: string } }) {
@@ -220,6 +221,47 @@ export class Build {
     list.push(flat.translate(-this.c.origin.x, -this.c.baseY, -this.c.origin.z));
   }
 
+  /** Any geometry in world metres, merged with the other solids of its material. */
+  geometry(material: THREE.Material, geometry: THREE.BufferGeometry) { this.solid(material, geometry); }
+
+  /** A bush of the given half width and height. The world swaps it for a real plant (`vegetation/authoredPlants.ts`). */
+  shrub(x: number, z: number, halfWidth: number, height: number, y = this.ground(x, z)) {
+    this.dummy.position.set(x - this.c.origin.x, y + height * 0.47 - this.c.baseY, z - this.c.origin.z);
+    this.dummy.rotation.set(0, x * 7 + z, 0);
+    this.dummy.scale.set(halfWidth, height / 2, halfWidth);
+    this.dummy.updateMatrix();
+    this.shrubs.push(this.dummy.matrix.clone());
+  }
+
+  /** Steps climbing from `from` to `to`, `width` wide, each one walkable, with solid sides. */
+  stair(material: THREE.Material, from: Vec3, to: Vec3, width: number, floating = false) {
+    const [dx, dy, dz] = [to[0] - from[0], to[1] - from[1], to[2] - from[2]], run = Math.hypot(dx, dz);
+    const n = Math.max(1, Math.round(dy / 0.175)), yaw = Math.atan2(dx, dz);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n, top = from[1] + dy * (i + 1) / n, low = floating ? top - 0.32 : from[1] - 0.4;
+      this.box(material, from[0] + dx * t, from[2] + dz * t, low, top, width, run / n + 0.02, yaw);
+      this.collide(from[0] + dx * t, from[2] + dz * t, low, top, width, run / n + 0.02, yaw, true);
+    }
+  }
+
+  /** Metal guard with pickets between two points at floor level. */
+  guard(material: THREE.Material, from: Vec3, to: Vec3, { step = 0.16, height = 1.07, solid = true } = {}) {
+    const n = Math.max(1, Math.round(Math.hypot(to[0] - from[0], to[2] - from[2]) / step));
+    const at = (t: number, y: number): Vec3 => [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t + y, from[2] + (to[2] - from[2]) * t];
+    for (const y of [0.1, height]) this.bar(material, at(0, y), at(1, y), 0.05);
+    for (let i = 0; i <= n; i++) { const [x, y, z] = at(i / n, 0); this.box(material, x, z, y + 0.1, y + height, 0.025, 0.025); }
+    if (solid) this.fence(from, to, height);
+  }
+
+  /** Collider along a guard, stepped if it climbs. */
+  fence(from: Vec3, to: Vec3, height = 1.1) {
+    const parts = Math.max(1, Math.ceil(Math.abs(to[1] - from[1]) / 0.6)), run = Math.hypot(to[0] - from[0], to[2] - from[2]);
+    for (let i = 0; i < parts; i++) {
+      const t = (i + 0.5) / parts, y = from[1] + (to[1] - from[1]) * t;
+      this.collide(from[0] + (to[0] - from[0]) * t, from[2] + (to[2] - from[2]) * t, y - 0.1, y + height, run / parts, 0.12, -Math.atan2(to[2] - from[2], to[0] - from[0]));
+    }
+  }
+
   /** Vertical prism over a plan ring. */
   prism(cap: THREE.Material, side: THREE.Material, ring: Ring, y0: number, y1: number, holes: readonly Ring[] = []) {
     const shape = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
@@ -336,6 +378,12 @@ export class Build {
     this.c.batch.add(mesh);
   }
 
+  /** Any object, positioned in world metres. */
+  place(object: THREE.Object3D, x: number, y: number, z: number) {
+    object.position.set(x - this.c.origin.x, y - this.c.baseY, z - this.c.origin.z);
+    this.c.batch.add(object);
+  }
+
   collide(x: number, z: number, y0: number, y1: number, w: number, d: number, yaw = 0, walkableTop = false) {
     this.colliders.push({
       id: `${this.c.spec.id}_h${this.colliders.length}`, cx: x, cz: z, cy: (y0 + y1) / 2,
@@ -407,6 +455,12 @@ export class Build {
     for (const [material, list] of this.solids) {
       const merged = mergeGeometries(list);
       if (merged) this.c.batch.add(new THREE.Mesh(merged, material));
+    }
+    if (this.shrubs.length) {
+      const mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), this.p.hedge, this.shrubs.length);
+      this.shrubs.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
+      mesh.instanceMatrix.needsUpdate = true;
+      this.c.batch.add(mesh);
     }
     return { colliders: this.colliders };
   }

@@ -9,10 +9,15 @@ import { perlman, sulpizio, sulpizioCanopy, thornton } from './health/hospitals'
 import { housing } from './health/housing';
 import { jacobs } from './health/jacobs';
 import { healthLandscape } from './health/landscape';
+import { eastCampusOffice } from './health/officeBuilding';
 import { medicalEducation } from './health/met';
 import { campusPointParking, sheds, garages } from './health/services';
 import { skaggs } from './health/skaggs';
-import { cottages, medicalTeaching, researchServices, stein } from './health/som';
+import { cottages } from './health/cottages';
+import { medicalTeaching } from './health/mtf';
+import { researchServices } from './health/som';
+import { stein } from './health/stein';
+import { trailers } from './health/trailers';
 import { spinalNorth, spinalSouth, vaCanopy, vaMedicalCenter } from './health/va';
 
 /** Health sciences: the School of Medicine, East Campus hospitals and VA Medical Center exteriors. */
@@ -37,7 +42,9 @@ export const health: DistrictModule = {
     osm_perlman_ambulatory_care_center_31841369: perlman,
     osm_altman_clinical_and_translational_re_8725479: actri,
     osm_campus_point_parking_structure_6729677: campusPointParking,
+    osm_east_campus_office_building_370126097: eastCampusOffice,
     ...sheds,
+    ...trailers,
     osm_va_medical_center_449875234: vaMedicalCenter,
     osm_bldg_1036043050: vaCanopy,
     osm_spinal_cord_injury_building_39337936: spinalNorth,

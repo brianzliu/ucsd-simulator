@@ -16,7 +16,7 @@ const [N, E, S] = [Math.PI, Math.PI / 2, 0];
 
 const SURVEY: Record<string, Survey> = {
   osm_mandell_weiss_theatre_31819876: { height: 11.8, stories: 3, door: [-354.2, 1104.8, -2.61], text: 'La Jolla Playhouse’s 1983 proscenium house, in grey plaster and redwood.' },
-  osm_mandell_weiss_forum_947605124: { height: 9.6, stories: 2, door: [-314.6, 1022.4, S], text: 'Antoine Predock’s thrust-stage theatre behind a mirrored wall in the eucalyptus grove.' },
+  osm_mandell_weiss_forum_947605124: { height: 9.6, stories: 2, door: [-320.6, 1026, S], text: 'Antoine Predock’s thrust-stage theatre behind a mirrored wall in the eucalyptus grove.' },
   osm_sheila_and_hughes_potiker_theatre_335148528: { height: 12.8, stories: 3, door: [-303.6, 1070.7, -2.65], text: 'Black-box theatre and Jacobs Center for La Jolla Playhouse, with its box office and café plaza.' },
   osm_theodore_and_adele_shank_theatre_947605125: { height: 4.6, stories: 1, door: [-306.6, 968.9, N] },
   osm_molli_and_arthur_wagner_dance_buildi_31816001: { height: 7.2, stories: 2, door: [-232, 1027.9, 2.79], text: 'Dance studios strung along a tall curved wall in the grove.' },
@@ -47,9 +47,9 @@ const SURVEY: Record<string, Survey> = {
   osm_bldg_39390496: { height: 26.4, stories: 1, text: 'Thermal energy storage tank of the central utilities plant.' },
   osm_bldg_892822220: { height: 4 },
   osm_bldg_651638363: { height: 7.5, stories: 1 },
-  osm_409_university_center_31816327: { height: 6.6, stories: 1, door: [268, 214.7, 2.98] },
-  osm_965_university_center_566764805: { height: 3.1, stories: 1, door: [291.5, 437.4, 0.13] },
-  osm_ucsd_extended_studies_1125916343: { height: 27.4, stories: 7, door: [283.6, 1073, 3.1] },
+  osm_409_university_center_31816327: { height: 6.6, stories: 1, door: [270.6, 218.2, 2.98] },
+  osm_965_university_center_566764805: { height: 3.1, stories: 1, door: [288.2, 438, 0.13] },
+  osm_ucsd_extended_studies_1125916343: { height: 27.4, stories: 7, door: [303.8, 1119.6, S] },
   osm_rita_atkinson_residences_120908913: { height: 25.6, stories: 9, door: [227.8, 915.6, N] },
   osm_che_caf_collective_1468611685: { height: 2.8, stories: 1, door: [-160.2, 924.2, S] },
   osm_bldg_1382049857: { height: 3.4, ring: [[-514.4, 935], [-498.8, 935], [-498.8, 944.2], [-514.4, 944.2]], text: 'Meditation pavilion in the bamboo garden.' },

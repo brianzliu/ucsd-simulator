@@ -28,6 +28,8 @@ export interface ParkingOptions {
 
 const PAINTS = [0xe4e6e6, 0xd0d3d4, 0x9ea3a7, 0x55595d, 0x2b2e32, 0x2f4a78, 0x8b2a2c, 0xb9ad97, 0x4f6660].map((c) => new THREE.Color(c));
 const WIDTH = 2.7, DEPTH = 5.4;
+/** Farther than this the wheels and lamps of a car are a pixel or two, and are left out. */
+const PLAIN_METERS = 300;
 
 type Point = readonly [x: number, y: number, z: number];
 /** White stands for the paint and takes the colour of the instance. Every other colour is kept as it is. */
@@ -77,6 +79,8 @@ function car(shape: { waist: number; roof: number; hood: number; cowl: number; f
     };
     for (const [u0, u1] of i % 2 ? i === 1 ? [[0.07, 0.44], [0.48, 0.92]] : [[0.08, 0.52], [0.56, 0.93]] : [[0.06, 0.94]]) quad(WINDOW, on(u0, 0.12), on(u1, 0.12), on(u1, 0.94), on(u0, 0.94));
   }
+  // Everything from here on is too small to see from afar.
+  const plain = parts.reduce((sum, { attributes }) => sum + attributes.position.count, 0);
   for (const z of [-1, 1]) {
     block(LAMP, 2.17, hood - 0.23, z * 0.62, 0.16, 0.12, 0.34);
     block(TAIL, -2.2, waist - 0.24, z * 0.66, 0.12, 0.17, 0.28);
@@ -90,6 +94,7 @@ function car(shape: { waist: number; roof: number; hood: number; cowl: number; f
   block(LAMP, -2.27, 0.62, 0, 0.03, 0.13, 0.32);
   const merged = mergeGeometries(parts);
   for (const part of parts) part.dispose();
+  merged.userData.plain = plain;
   return merged;
 }
 
@@ -107,6 +112,7 @@ function carPaint(): THREE.MeshStandardMaterial {
   return material;
 }
 
+const eye = new THREE.Vector3();
 let shapes: THREE.BufferGeometry[] | undefined, enamel: THREE.MeshStandardMaterial | undefined;
 
 /** Stall lines, parked cars and lamp standards. Each area draws its cars with one mesh per body type. */
@@ -176,6 +182,14 @@ export function parkCars(rows: readonly ParkingRow[], materials: DistrictMateria
     paint.forEach((c, i) => mesh.setColorAt(i, c));
     mesh.castShadow = material !== line;
     mesh.receiveShadow = true;
+    if (geometry.userData.plain) {
+      mesh.computeBoundingSphere();
+      const { center, radius } = mesh.boundingSphere!;
+      mesh.onBeforeRender = (_renderer, _scene, camera) => {
+        geometry.setDrawRange(0, eye.setFromMatrixPosition(camera.matrixWorld).distanceTo(center) - radius > PLAIN_METERS ? geometry.userData.plain : Infinity);
+      };
+      mesh.onAfterRender = () => geometry.setDrawRange(0, Infinity);
+    }
     group.add(mesh);
   }
   group.name = id;

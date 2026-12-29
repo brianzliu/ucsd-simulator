@@ -27,7 +27,7 @@ const WIDTHS = {
   north_torrey_pines_rd: 9.4, north_torrey_pines_rd_northbound: 9,
   gilman_drive: 9, gilman_drive_eastbound: 8.5, villa_la_jolla_dr: 9, voigt_drive: 12.5,
   scholars_drive_north: 11, scholars_drive_south: 10, matthews_lane: 8,
-  osm_hopkins_drive_225072239: 11.5, osm_hopkins_drive_165682898: 10, osm_theatre_district_drive_37968237: 10,
+  osm_hopkins_drive_225072239: 11.5, osm_hopkins_lane_159385503: 10.4, osm_hopkins_drive_165682898: 10, osm_theatre_district_drive_37968237: 10,
   osm_la_jolla_farms_road_6016428: 9, osm_expedition_way_38065756: 9, osm_expedition_way_37967035: 9,
   osm_biomedical_sciences_way_1053509167: 9.5, osm_biological_grade_6041776: 7, osm_pepper_canyon_drive_558890431: 10,
   osm_villa_la_jolla_drive_103096491: 11, osm_villa_la_jolla_drive_103096490: 9,
@@ -40,7 +40,7 @@ const WIDTHS = {
 /** Lanes laid in concrete, read from NAIP. */
 const PAVED = new Set(['osm_muir_lane_783441135']); // carries the Ridge Walk paving across
 /** Metres the pavement's middle lies to the right of a mapped line that follows one lane; eased out at the ends. */
-const SHIFTS = { north_torrey_pines_rd: 1.3 };
+const SHIFTS = { north_torrey_pines_rd: 1.3, osm_hopkins_lane_159385503: 0.8 };
 /** Roads whose PATHS line was wrong or missing: re-routed through these OSM nodes (world metres). */
 const REROUTED = {
   // The hand-entered line ran 220 m west of the street, through the School of Medicine.

@@ -23,7 +23,7 @@ const DEFAULT_SETTINGS: GraphicsSettings = {
 };
 
 /** The nearest a slow machine brings the haze, as a share of the chosen view distance. */
-const NEAREST_VIEW = 0.55;
+const NEAREST_VIEW = 0.45;
 /** Seconds of smooth play before the view opens up again. Doubles each time that turns out to be too much. */
 const REOPEN_SECONDS = 6;
 const MAX_GAME_PIXELS = 1920 * 1080;
@@ -166,6 +166,9 @@ export class CampusRenderer {
     const probe = new THREE.CubeCamera(0.4, 300, target);
     probe.position.copy(jacobs.localToWorld(new THREE.Vector3(-24, 23.2, 5.5)));
     for (const material of glass) material.visible = false;
+    // The picture ends after 300 m, short of the sky. The dome is drawn at any distance, so it has to be left out.
+    const sky = scene.getObjectByName('SkyDome');
+    if (sky) sky.visible = false;
     try {
       probe.update(this.webglRenderer, scene);
     } catch (error) {
@@ -174,6 +177,7 @@ export class CampusRenderer {
       return;
     } finally {
       for (const material of glass) material.visible = true;
+      if (sky) sky.visible = true;
     }
     for (const material of glass) {
       material.envMap = target.texture;

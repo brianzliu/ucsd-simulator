@@ -15,7 +15,7 @@ function salkLook(s: Site) {
       v: { width: 0.35, gap: 5.4, sill: 0.6, head: 0.6 }, G: { width: 5, gap: 0.4, sill: 0.05, head: 0.9, cols: 4, rows: 3, flex: true },
     },
   };
-  return { concrete, look, teak: s.pattern('boardsV', 0xa8743f), travertine: s.pattern('paving', 0xd6ccb8) };
+  return { concrete, look, teak: s.pattern('boardsV', 0xa8743f), travertine: s.tone(0xd6ccb8) };
 }
 type Look = ReturnType<typeof salkLook>;
 
@@ -166,7 +166,7 @@ export function salkPlaza(m: DistrictMaterials) {
     const g = groundAsl(x, z); s.column(trunk, x, z, g - 0.2, g + 1.1, 0.12, true); shrub(s, leaf, x, g + 0.75, z, 1.15, 1.85, i * 31 + j * 7, 40);
   }
   // Brick court.
-  const brick = s.pattern('paving', 0x9d5746);
+  const brick = s.tone(0x9d5746);
   s.drape(brick, box4(-703, -669.6, -664, -646.8), 0.06, 2); for (const z of [-664, -652]) s.box(travertine, -684, z, up(-1.4), up(-0.55), 15, 1, 0, true);
   for (const x of [-700, -667]) planter(s, concrete, s.ground('mulch', 0x6d543d), box4(x - 1.4, -661, x + 1.4, -655), 0.5);
   s.text('Salk Institute for Biological Studies', -697.06, up(6.9), -693, -Math.PI / 2, 0.6, '#4c4a45');

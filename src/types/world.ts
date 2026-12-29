@@ -51,6 +51,8 @@ export interface DoorPortalSpec {
   label: string;
   /** Offset in building-local meters from building center at ground elevation */
   localOffset: [number, number, number];
+  /** World height of the floor outside the door, where that is not the ground: a porch, a deck or a bridge. Replaces the middle offset. */
+  floorY?: number;
   /** Facing angle in radians (local) */
   facingYawRad: number;
   /** Future interior scene identifier (used by InteriorLoader in future milestones) */
@@ -137,6 +139,8 @@ export interface PathSpec {
   crossing?: 'marked' | 'unmarked';
   /** A route across paving that another module draws: people follow it, but it has no ribbon of its own. */
   onPaving?: boolean;
+  /** A lane for scooters, boards and bicycles. Walkers keep off it. */
+  wheels?: boolean;
   /** Set on every vehicle road (see roadAlignments.json). Its points are already smoothed. */
   road?: RoadSpec;
 }
@@ -144,6 +148,12 @@ export interface PathSpec {
 export interface RoadSpec {
   class: string;
   lanes?: number;
+  /** Width in metres of a two-way cycle track along the left side of the points. The lanes for cars share the rest. */
+  cycleTrack?: number;
+  /** Width in metres of the bicycle lane along each kerb, on streets where scooterLanes/roadLanes.ts paints both lanes. */
+  bikeLanes?: number;
+  /** The middle of the street is a single broken line up to here, in metres along the points. */
+  brokenCentreTo?: number;
   /** Traffic runs along the points only: one side of a divided street, or a ramp. */
   oneWay?: boolean;
   /** Concrete pavement instead of asphalt. */
@@ -168,7 +178,10 @@ export interface StuartArtworkSpec {
   year: number;
   coord: GeoCoord;
   elevationOffset?: number;
-  kind: 'sun_god' | 'fallen_star' | 'bear' | 'snake_path' | 'lead_trees' | 'violet_v';
+  /** Metres from which it counts as found, 26 if left out. */
+  radiusMeters?: number;
+  /** `elsewhere`: a building or a district draws it, and this entry only puts it on the map and lets people find it. */
+  kind: 'sun_god' | 'fallen_star' | 'bear' | 'snake_path' | 'lead_trees' | 'violet_v' | 'elsewhere';
   description: string;
 }
 

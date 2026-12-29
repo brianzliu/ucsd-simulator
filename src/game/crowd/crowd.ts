@@ -4,25 +4,27 @@ import { drawn } from '../../engine/quality';
 import type { PedestrianState } from '../../types/game';
 import type { ColliderBox, PathSpec, WorldCoord } from '../../types/world';
 import { PATHS } from '../../world/campusData';
+import { ridgeRide } from '../../world/scooterLanes/paths';
+import { roadRides } from '../../world/scooterLanes/roadLanes';
 import { sampleWalkingGround } from '../../world/walkingGround';
 import { createPedestrianIdentity } from '../characterAppearance';
 import { Person } from '../people/person';
 import type { PoseName } from '../people/poses';
-import { buildBicycle, buildLaptop, buildSkateboard, type Prop } from '../people/props';
+import { buildBicycle, buildLaptop, buildScooter, buildSkateboard, type Prop } from '../people/props';
 import { clamp } from '../people/quat';
 import { Rider } from '../people/riding';
 import { BAGS, type Look, seededRandom, TOPS } from '../people/wardrobe';
 import { ColliderSpatialHash, sampleWalkableElevation } from '../physics';
-import { type CompiledRoute, sampleRoute } from '../routes';
+import { compileRoute, type CompiledRoute, sampleRoute } from '../routes';
 import { Corridor, wallPush } from './corridor';
 import { Populace } from './populace';
-import { type Body2D, type ChatGroup, type Surroundings, Walker } from './walker';
+import { type Body2D, type ChatGroup, type Motor, type Surroundings, Walker } from './walker';
 
 type Role = PedestrianState['role'];
 
 const MAIN_ROUTES: { id: string; count: number }[] = [
-  { id: 'library_walk', count: 22 }, { id: 'ridge_walk', count: 20 }, { id: 'warren_mall', count: 14 },
-  { id: 'snake_path', count: 5 }, { id: 'scripps_boardwalk', count: 5 },
+  { id: 'library_walk', count: 22 }, { id: 'ridge_walk', count: 13 }, { id: 'ridge_ride', count: 7 }, { id: 'warren_mall', count: 14 },
+  { id: 'lane_ride_scholars_drive_north', count: 7 }, { id: 'lane_ride_voigt_drive', count: 3 }, { id: 'lane_ride_scholars_drive_south', count: 3 }, { id: 'snake_path', count: 5 }, { id: 'scripps_boardwalk', count: 5 },
 ];
 const WALK_SURFACES = ['concrete', 'red_paver', 'ridge_paver', 'cobble', 'asphalt_walk'];
 const OFFICER_NAVY = 0x16243d;
@@ -42,15 +44,19 @@ export function deterministicRand(seed: number): number {
   return x - Math.floor(x);
 }
 
-function chooseRole(roll: number, wheels: boolean): Role {
+/** `wheels` says who may ride here: some do, everyone does in a scooter lane, and nobody on the walk beside one. */
+type Wheels = 'none' | 'some' | 'all' | 'boards';
+function chooseRole(roll: number, wheels: Wheels): Role {
+  if (wheels === 'all') return roll < 0.38 ? 'cyclist' : roll < 0.62 ? 'skater' : 'student';
   if (roll > 0.93) return 'parking_officer';
   if (roll > 0.84) return 'professor';
-  if (wheels && roll > 0.74) return 'cyclist';
-  if (roll > 0.64) return 'skater';
+  if (wheels === 'some' && roll > 0.74) return 'cyclist';
+  if (wheels !== 'none' && roll > 0.64) return 'skater';
   return roll > 0.5 ? 'runner' : 'student';
 }
 
-function choosePace(role: Role, roll: number): number {
+function choosePace(role: Role, roll: number, scooter: boolean): number {
+  if (scooter) return 4.4 + roll * 1.4;
   switch (role) {
     case 'cyclist': return 4.6 + roll * 1.4;
     case 'skater': return 3.4 + roll * 1.3;
@@ -92,6 +98,9 @@ export class Crowd {
   private readonly populace: Populace | null = null;
 
   constructor(routes: Map<string, CompiledRoute>, colliders?: ColliderBox[]) {
+    routes = new Map(routes).set('ridge_ride', compileRoute(ridgeRide(PATHS)));
+    const streets = roadRides(PATHS);
+    for (const ride of streets) routes.set(ride.id, compileRoute(ride));
     this.group.name = 'ucsd_pedestrians';
     this.grid = colliders ? new ColliderSpatialHash(colliders, 8) : null;
     this.around = { grid: this.grid, others: this.bodies, player: null, playerHead: new THREE.Vector3() };
@@ -101,6 +110,7 @@ export class Crowd {
       if (!made) corridors.set(id, (made = new Corridor(routes.get(id)!, this.grid)));
       return made;
     };
+    const lanes = new Set(['ridge_ride', ...streets.map((ride) => ride.id), ...PATHS.filter((p) => p.wheels).map((p) => p.id)]);
     let count = 0;
     for (const entry of this.plan(routes)) {
       if (!routes.has(entry.id)) continue;
@@ -110,7 +120,9 @@ export class Crowd {
       const first = this.walkers.length;
       for (let i = 0; i < entry.count; i++) {
         const greeter = entry.id === 'library_walk' && i === entry.count - 1;
-        this.spawn(++count, way, greeter, MAIN_ROUTES.some((r) => r.id === entry.id) || routes.get(entry.id)!.totalLength >= 250);
+        const wheels = lanes.has(way.route.id) ? 'all' : way.route.id === 'ridge_walk' ? 'none'
+          : MAIN_ROUTES.some((r) => r.id === entry.id) || routes.get(entry.id)!.totalLength >= 250 ? 'some' : 'boards';
+        this.spawn(++count, way, greeter, wheels);
       }
       if (entry.count >= 5) this.gather(this.walkers.slice(first), way);
     }
@@ -127,7 +139,7 @@ export class Crowd {
     const plan = [...MAIN_ROUTES];
     const named = new Set(plan.map((r) => r.id));
     const cells = new Map<string, number>();
-    const long = PATHS.filter((p: PathSpec) => !named.has(p.id) && !p.stairs && WALK_SURFACES.includes(p.surface))
+    const long = PATHS.filter((p: PathSpec) => !named.has(p.id) && !p.stairs && !/^scooter_lane_(marshall|sixth|revelle|urey)$/.test(p.id) && WALK_SURFACES.includes(p.surface))
       .map((p) => routes.get(p.id)).filter((r): r is CompiledRoute => Boolean(r && r.totalLength >= 80))
       .sort((a, b) => b.totalLength - a.totalLength);
     for (const route of long) {
@@ -137,7 +149,7 @@ export class Crowd {
       if (used >= 2) continue;
       cells.set(cell, used + 1);
       plan.push({ id: route.id, count: route.totalLength > 550 ? 3 : route.totalLength > 220 ? 2 : 1 });
-      if (plan.length >= 90) break;
+      if (plan.length >= 84) break;
     }
     return plan;
   }
@@ -174,43 +186,48 @@ export class Crowd {
     this.byId.delete(w.state.id);
   }
 
-  private spawn(n: number, way: Corridor, greeter: boolean, wheels: boolean): void {
+  private spawn(n: number, way: Corridor, greeter: boolean, wheels: Wheels): void {
     const seed = n * 13.7;
     const [r1, r2, r3, r4] = [0, 1.1, 2.3, 3.7].map((k) => deterministicRand(seed + k));
     const id = `ped_${n}`;
-    const role: Role = greeter ? 'student' : chooseRole(r4, wheels);
+    const role: Role = greeter ? 'student' : chooseRole(r4, wheels), scooter = wheels === 'all' && role === 'student';
     const random = seededRandom(`${id}:crowd`);
     const look = lookFor(role, id, random);
+    if (scooter) Object.assign(look, { helmet: random() < 0.4 ? HELMETS[Math.floor(random() * HELMETS.length)] : null, headphones: null });
     if (greeter) Object.assign(look, { top: 0xf4be00, bag: null, cap: null, headphones: null });
-    const w = this.add(id, role, way, greeter ? 0 : choosePace(role, r2), look, random);
+    const w = this.add(id, role, way, greeter ? 0 : choosePace(role, r2, scooter), look, random);
     if (greeter) {
       w.activity = 'post';
       w.place(GREETER.x, GREETER.z, sampleWalkingGround(GREETER.x, GREETER.z), GREETER.yaw);
       return;
     }
-    if (role === 'cyclist' || role === 'skater') this.mount(w, role, random);
+    if (scooter || role === 'cyclist' || role === 'skater') this.mount(w, scooter ? 'scooter' : role, random);
     else if (role !== 'runner') {
       const roll = random();
       const pose: PoseName = roll < 0.13 ? 'phone' : roll < 0.24 && look.bag ? 'straps' : roll < 0.38 ? 'pocket' : 'stand';
       w.walkPose = pose;
     }
     w.along = way.from + r1 * way.length;
-    w.direction = r2 > 0.5 ? 1 : -1;
+    w.direction = way.loop || r2 > 0.5 ? 1 : -1;
     // Keep right, more or less, as people on a shared walk do.
     const half = Math.max(0.5, Math.min(way.route.widthMeters * 0.36, 4.5));
-    w.side = w.direction * (0.15 + 0.85 * r3) * half;
+    // In a lane each half has its own direction.
+    w.side = w.direction * (way.loop ? 0 : wheels === 'all' ? way.route.widthMeters / 4 : (0.15 + 0.85 * r3) * half);
     const at = { x: 0, z: 0, dirX: 0, dirZ: 1 };
     way.point(w.along, way.side(w.along, w.side), at);
     w.place(at.x, at.z, way.heightAt(w.along) + 0.1, Math.atan2(at.dirX * w.direction, at.dirZ * w.direction));
   }
 
-  private mount(w: Walker, role: Role, random: () => number): void {
+  private mount(w: Walker, on: Role | 'scooter', random: () => number): void {
     w.rider = new Rider(w.person);
-    w.body.radius = role === 'cyclist' ? 0.5 : 0.4;
-    if (role === 'cyclist') {
+    w.body.radius = on === 'cyclist' ? 0.5 : 0.4;
+    if (on === 'cyclist') {
       const bike = buildBicycle(BIKES[Math.floor(random() * BIKES.length)]);
       w.prop = bike;
       w.crank = bike.crank;
+    } else if (on === 'scooter') {
+      w.prop = buildScooter();
+      w.scooter = true;
     } else w.prop = buildSkateboard();
     this.props.push(w.prop);
     w.person.group.add(w.prop.group);
@@ -333,6 +350,9 @@ export class Crowd {
       }
     }
   }
+
+  /** Tells the riders in the street lanes where the cars and buses are. */
+  set street(motors: readonly Motor[]) { this.around.street = motors; }
 
   states(): PedestrianState[] { return this.walkers.map((w) => w.state); }
   find(id: string): Walker | undefined { return this.byId.get(id); }

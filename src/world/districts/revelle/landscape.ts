@@ -153,6 +153,36 @@ function fountain(s: Site, group: THREE.Group, m: DistrictMaterials) {
   return update;
 }
 
+/** Courts of the Fleet: angled concrete seats by the lawn, serpentine seat walls, red umbrellas and a shade sail. */
+function fleetCourts(s: Site, p: Palette, m: DistrictMaterials) {
+  const slab = (x: number, z: number, w: number, d: number, high: number, yaw = 0) => {
+    const y = sampleElevation(x, z);
+    s.turned(p.concrete, x, z, w, d, y - 0.4, y + high, yaw);
+    s.solidTurned(x, z, w, d, y - 0.4, y + high, yaw, true);
+  };
+  for (const [x, z] of [[-408.5, 759.5], [-409.4, 764.7], [-410.4, 769.5], [-411.9, 774.5], [-413.4, 779.5]]) {
+    slab(x, z, 1.9, 0.55, 0.45, 0.2);
+    slab(x - 0.75, z + 0.95, 0.55, 1.5, 0.45, 0.2);
+  }
+  for (const [x, z0, z1, side] of [[-427, 791, 801, 1], [-410.5, 795, 802.5, -1]]) {
+    const at = (t: number) => [x + side * Math.sin(t * Math.PI * 1.6) * 1.1, z0 + (z1 - z0) * t] as const;
+    for (let i = 0; i < 9; i++) {
+      const a = at(i / 9), b = at((i + 1) / 9);
+      slab((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.42, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.12, 0.5, Math.atan2(b[0] - a[0], b[1] - a[1]));
+    }
+  }
+  const cone = new THREE.ConeGeometry(1, 1, 8, 1, true), red = m.plain(0xb23a2c, 0.8);
+  red.side = THREE.DoubleSide;
+  for (const [x, z] of [[-459, 791.8], [-400, 796.6]]) {
+    const y = sampleElevation(x, z);
+    s.shape(cone, red, x, y + 2.45, z, [1.35, 0.5, 1.35]);
+    s.column(p.aluminium, x, z, 0.03, y, y + 2.6);
+    s.column(p.cream, x, z, 0.5, y + 0.7, y + 0.75);
+    for (const [dx, dz] of [[0.85, 0], [-0.85, 0], [0, 0.85], [0, -0.85]]) s.box(p.dark, [x + dx - 0.2, x + dx + 0.2, z + dz - 0.2, z + dz + 0.2], y + 0.4, y + 0.46);
+    s.solid([x - 0.5, x + 0.5, z - 0.5, z + 0.5], y - 0.5, y + 0.75);
+  }
+}
+
 /** White walls holding up the terraces round the sunken court between Bonner and Mayer. */
 function court(s: Site, p: Palette) {
   const [n, f] = COURT_STAIR.entry, top = 14.6, floor = 10.15;
@@ -219,9 +249,10 @@ export function revelleLandscape(m: DistrictMaterials): DistrictLandscape {
   umbrellas(s, p, m);
   const water = fountain(s, batch.group, m);
   court(s, p);
+  fleetCourts(s, p, m);
   tataRamp(s, p);
   laJollaProject(s);
-  const morse = buildMorsePole(s, batch.group);
+  buildMorsePole(s, batch.group);
   const colliders = s.finish();
-  return { group: batch.finish(), colliders, animatedCallbacks: [water, morse] };
+  return { group: batch.finish(), colliders, animatedCallbacks: [water] };
 }

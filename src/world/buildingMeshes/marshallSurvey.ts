@@ -96,8 +96,14 @@ function projectedEntrances(spec: BuildingSpec, survey: Survey) {
 
 export function updateMarshallBuilding(spec: BuildingSpec): BuildingSpec {
   const survey = getSurvey(spec.id);
-  if (!survey) return spec;
   const origin = geoToWorld(spec.coord);
+  if (!survey) {
+    const door = MARSHALL_DOORS[spec.id];
+    if (!door) return spec;
+    const turn = spec.rotationDeg * Math.PI / 180, dx = door.point[0] - origin.x, dz = door.point[1] - origin.z;
+    const localOffset: [number, number, number] = [dx * Math.cos(turn) - dz * Math.sin(turn), 0, dx * Math.sin(turn) + dz * Math.cos(turn)];
+    return { ...spec, doorPortals: spec.doorPortals.map((portal, i) => i ? portal : { ...portal, label: door.label, localOffset, facingYawRad: door.yaw - turn }) };
+  }
   const allPoints = survey.ground.flatMap((ring) => worldRing(ring));
   const xs = allPoints.map(([x]) => x);
   const zs = allPoints.map(([, z]) => z);
@@ -112,6 +118,12 @@ export function updateMarshallBuilding(spec: BuildingSpec): BuildingSpec {
     localOffset: [x - origin.x + nx * 1.08, 0, z - origin.z + nz * 1.08],
     facingYawRad: Math.atan2(nx, nz),
   }));
+  // Doors above the ground, such as at a footbridge, are not in the survey. The surveyed building is not turned, so they are.
+  const turn = spec.rotationDeg * Math.PI / 180;
+  for (const portal of spec.doorPortals) {
+    const [x, y, z] = portal.localOffset;
+    if (y > 2 || portal.floorY !== undefined) doorPortals.push({ ...portal, localOffset: [x * Math.cos(turn) + z * Math.sin(turn), y, z * Math.cos(turn) - x * Math.sin(turn)], facingYawRad: portal.facingYawRad + turn });
+  }
   const [footprint, ...additionalFootprints] = survey.ground.map(coordRing);
   const tallest = survey.volumes.reduce((max, volume) => volume.height > max.height ? volume : max);
   return {

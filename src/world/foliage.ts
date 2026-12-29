@@ -275,9 +275,7 @@ export function buildCampusFoliage(
     // Keep trees out of CMRR, Powell Lab, WLH outer shell, HDSI, and the sunlit Warren Mall lawns.
     const inCmrr = x >= 169 && x <= 238 && z >= 29 && z <= 90;
     const inPowell = x >= 242 && x <= 264 && z >= 34 && z <= 74;
-    const inWlhShell =
-      x >= 275 && x <= 344 && z >= 25 && z <= 105 &&
-      !(x >= 315 && x <= 326.5 && z >= 46.5 && z <= 73);
+    const inWlhShell = x >= 275 && x <= 342.5 && z >= 25 && z <= 105 && !(x >= 334 && z >= 63);
     const inHdsi = x >= 344 && x <= 388 && z >= 31 && z <= 103;
     const inNorthLawn = x >= 214 && x <= 273 && z >= -2 && z <= 10;
     const inCheckerLawns = x >= 273 && x <= 299 && z >= -1.5 && z <= 25;
@@ -385,7 +383,7 @@ export function buildCampusFoliage(
       const commonSpecies = globalCount.indexOf(Math.max(...globalCount));
       const growRng = mulberry32(8157);
       const blockedAt = (x: number, z: number): boolean =>
-        insideBuilding(x, z, 1.6) ||
+        insideBuilding(x, z, 1.6) || clearance.toBuilding(x, z) < 0.8 ||
         northernPaths.some(({ a, b, halfWidth }) => {
           const dx = b.x - a.x;
           const dz = b.z - a.z;
@@ -582,7 +580,7 @@ export function buildCampusFoliage(
 
     // Accent California Fan Palms outside the surveyed central-courtyard area.
     const accentPalmCoords: Array<[number, number]> = [
-      [-205, 255], [-248, 255], [-305, 702], [-358, 702],
+      [-305, 702], [-358, 702],
     ];
     for (const [px, pz] of accentPalmCoords) {
       const py = sampleElevation(px, pz);

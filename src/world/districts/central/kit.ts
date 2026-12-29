@@ -300,7 +300,7 @@ export function lined(m: DistrictMaterials, color: number, { pitch = 0.17, angle
       base.call(made, shader, renderer);
       shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', /* glsl */ `
   if (abs(vPsNormal.y) < 0.5) {
-    vec2 jq = psProject(vPsWorld, vPsNormal);
+    vec2 jq = psProject(vPsWorld, abs(vPsNormal));
     vec2 jb = vec2(jq.x * ${c} + jq.y * ${s}, jq.y) / ${step};
     vec2 jw = fwidth(jb), jf = fract(jb);
     vec2 jl = (1.0 - smoothstep(vec2(0.03), vec2(0.09) + jw, min(jf, 1.0 - jf))) * (1.0 - smoothstep(vec2(0.3), vec2(1.0), jw));

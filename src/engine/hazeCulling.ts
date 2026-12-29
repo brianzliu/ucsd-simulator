@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { reach } from './pagedMesh';
 
 interface Item { mesh: THREE.Mesh; still: boolean; x: number; y: number; z: number; radius: number }
 
@@ -38,6 +39,7 @@ export class HazeCulling {
 
   update(camera: THREE.PerspectiveCamera, hazeMeters: number): void {
     camera.updateMatrixWorld();
+    reach.meters = hazeMeters;
     const { x, y, z } = camera.getWorldDirection(this.forward);
     const limit = this.forward.dot(this.point.setFromMatrixPosition(camera.matrixWorld)) + hazeMeters;
     for (const item of this.items) {

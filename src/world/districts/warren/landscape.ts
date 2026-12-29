@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { BuildingSpec } from '../../../types/world';
 import { sampleElevation } from '../../terrain';
 import { edgesOf, FacadeBatch, type DistrictMaterials, type FacadeContext, type PlanPoint } from '../facadeKit';
+import { buildHousingGrounds } from './housing/grounds';
 import { Site, lettering } from './kit';
 
 /** Raised diamonds on the mall's dark aggregate cells: centre and half-diagonal, metres. */
@@ -129,23 +130,11 @@ export function buildLandscape(_textures: unknown, m: DistrictMaterials) {
     s.collide((ax + bx) / 2, (az + bz) / 2, top(ax, az) - 2.4, top(ax, az), length, 0.15, -Math.atan2(bz - az, bx - ax));
   });
 
-  // Canyon Vista amphitheatre and the two sand courts on the residential green.
-  for (let r = 0; r < 7; r++) for (let k = 0; k < 11; k++) {
-    const a = 0.98 + k * 0.088;
-    const radius = 9 + r * 1.25;
-    const [x, z] = [434.5 + Math.cos(a) * radius, -326 + Math.sin(a) * radius];
-    const g = s.ground(434.5 + Math.cos(1.42) * radius, -326 + Math.sin(1.42) * radius);
-    s.box(concrete, x, z, g - 0.8, g + 0.34, 0.45, radius * 0.09, -a);
-  }
-  for (const [ax, az, bx, bz] of [[460.5, -305.5, 467.3, -313.5], [476.5, -290, 485.5, -299.5]]) {
-    const g = s.ground((ax + bx) / 2, (az + bz) / 2);
-    for (const [x, z] of [[ax, az], [bx, bz]]) { s.bar(steel, [x, g - 0.4, z], [x, g + 2.5, z], 0.1); }
-    for (const y of [1.5, 1.95, 2.43]) s.bar(white, [ax, g + y, az], [bx, g + y, bz], 0.03, 0.05);
-  }
-
+  const housing = buildHousingGrounds(m);
   const { colliders = [] } = s.done();
   const group = batch.finish();
   group.name = 'warren_landscape';
   group.traverse((o) => { if (o instanceof THREE.Mesh && o.material === water) o.castShadow = false; });
-  return { group, colliders };
+  group.add(housing.group);
+  return { group, colliders: [...colliders, ...housing.colliders] };
 }

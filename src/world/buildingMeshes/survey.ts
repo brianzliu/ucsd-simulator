@@ -5,7 +5,6 @@ import { geoToWorld } from '../projection';
 import { sampleElevation } from '../terrain';
 import { PRICE_WEST_STORES } from '../priceWestStores';
 import { marshallSurveyVolumes } from './marshallSurvey';
-import { tritonCenterVolumes } from './tritonCenterSurvey';
 
 type Point = readonly [number, number];
 
@@ -14,8 +13,6 @@ export function surveyedVolumes(site: BuildingSpec) {
   if (northCampus) return northCampus;
   const marshall = marshallSurveyVolumes(site);
   if (marshall) return marshall;
-  const triton = tritonCenterVolumes(site);
-  if (triton) return triton;
   const origin = geoToWorld(site.coord);
   const yaw = site.rotationDeg * Math.PI / 180;
   const cos = Math.cos(yaw);

@@ -115,12 +115,15 @@ export const pangeaParking: FacadeBuilder = (context) => {
   s.slab(floor, aisle, 0.4); s.ramp([-517.4, up(7.5), -364.1], [-476, up(11), -364.1], 16.4);
   s.prism(floor, box4(-476, -372.9, -463.6, -355.6), up(10.7), up(11)); s.deck(box4(-476, -372.9, -463.6, -355.6), up(10.5), up(11), 3);
   const north = edgesOf(orientRing([[-463.6, -372.9], [-463.5, -355], [-517.4, -355], [-517.4, -372.3]])).filter((e) => faces(e) !== 's' && faces(e) !== 'w');
-  for (const e of north) { s.onEdge(concrete, e, 0, e.length, up(-2), up(faces(e) === 'e' ? 11 : 7.3), -0.3, 0.3); s.collide((e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2, up(-2), up(faces(e) === 'e' ? 11 : 7.3), e.length, 0.3, e.yaw); }
+  for (const e of north) { s.onEdge(concrete, e, 0, e.length, up(-2), up(faces(e) === 'e' ? 11 : 7.3), -0.3, 0.3); s.collide((e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2, up(-2), up(faces(e) === 'e' ? 10.6 : 7.3), e.length, 0.3, e.yaw); }
   s.faces(concrete, [[[-517.4, up(7), -372.4], [-476, up(7), -372.85], [-476, up(12), -372.85], [-517.4, up(8.5), -372.4]], [[-476, up(7), -372.85], [-463.6, up(7), -372.95], [-463.6, up(12), -372.95], [-476, up(12), -372.85]]]);
   s.collide(-490.5, -372.7, up(7), up(12.4), 54, 0.3);
   // Parapets with the college's lavender band.
   const wall = (pts: readonly PlanPoint[], y: number) => { for (let i = 0; i + 1 < pts.length; i++) { const [a, b] = [pts[i], pts[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), yaw = Math.atan2(a[1] - b[1], b[0] - a[0]), cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2; s.box(concrete, cx, cz, up(y - 0.4), up(y + 1.05), L, 0.3, yaw, true); s.box(band, cx, cz, up(y + 0.62), up(y + 0.8), L + 0.04, 0.36, yaw); } };
-  wall([[-517.4, -372.3], [-554.9, -372], [-554.6, -311], [-517.2, -311.2]], 7.5); wall([[-517.2, -311.2], [-478.8, -311.4], [-479, -316.8], [-463.2, -317], [-463.6, -346]], 11); wall([[-517.3, -354.6], [-517.2, -311.2]], 11); wall([[-516, -355.4], [-482, -355.4]], 11);
+  wall([[-517.4, -372.3], [-554.9, -372], [-554.6, -311], [-517.2, -311.2]], 7.5); wall([[-517.2, -311.2], [-478.8, -311.4], [-479, -316.8], [-463.2, -317], [-463.6, -355.4]], 11); wall([[-463.6, -362], [-463.6, -372.6]], 11); wall([[-517.3, -354.6], [-517.2, -311.2]], 11); wall([[-516, -355.4], [-482, -355.4]], 11);
+  // The drive in from Scholars Drive passes under the trellis onto the upper deck.
+  const kerb = -456.2, gate = up(11), out = groundAsl(kerb, -358.95) + 0.02;
+  s.slab(floor, [[kerb, out, -361.55], [-463.7, gate, -361.55], [-463.7, gate, -356.35], [kerb, out, -356.35]], 2.2, concrete); s.ramp([kerb, out, -358.95], [-463.7, gate, -358.95], 5.2);
   // Trellis walk along the drive between two stair pavilions.
   for (const [x, z] of [[-458.4, -367.4], [-458.4, -321.4]] as const) {
     s.prism(concrete, box4(x - 4.4, z - 2.4, x + 4.4, z + 2.4), up(14.7), up(15.1));

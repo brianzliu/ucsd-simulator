@@ -6,6 +6,7 @@ import grounds from './grounds.json';
 import { buildCrossing } from './igpp';
 import { Frame, groundAsl, rect, Site } from './kit';
 import type { Vec3 } from './kit';
+import { canyonGrounds } from './seaweedCanyon';
 
 const plan = (points: number[][]) => points as unknown as PlanPoint[];
 const on = ([x, z]: PlanPoint, lift = 0): Vec3 => [x, groundAsl(x, z) + lift, z];
@@ -25,7 +26,7 @@ export const SCRIPPS_DRIVES = [...DRIVES, ...grounds.walks]
 /** Shore, walks, drives, lawns and outdoor fittings of the Scripps campus and Birch Aquarium. */
 export function buildScrippsLandscape(materials: DistrictMaterials): DistrictLandscape {
   const site = Site.ground('scripps_grounds', materials), { m } = site;
-  const asphalt = site.ground('asphalt', 0x5d5d5c), concrete = site.pattern('paving', 0xc2b8a6), earth = site.ground('earth', 0x978667);
+  const asphalt = site.ground('asphalt', 0x5d5d5c), concrete = site.tone(0xc2b8a6), earth = site.ground('earth', 0x978667);
   const lawn = site.ground('lawn', 0x54803a), bed = site.ground('mulch', 0x77704a), scored = site.pattern('panels', 0xc9b497);
   const wall = site.pattern('boardForm', 0xbdb09c), cast = site.tone(0xc6bba6), steel = m.plain(0x9ea5a7, 0.55, 0.15), timber = m.plain(0x8b6a4c, 0.85), line = m.plain(0xd9d8d0, 0.8);
 
@@ -36,6 +37,7 @@ export function buildScrippsLandscape(materials: DistrictMaterials): DistrictLan
   // Car parks and service yards.
   const lots: PlanPoint[][] = [
     [[-1496, 1558], [-1463, 1558], [-1463, 1588], [-1494, 1585]], rect(-1513.5, 1738.6, -1482.5, 1751.8), rect(-1295, 1236, -1262, 1262),
+    [[-1514.4, 1636], [-1506, 1638], [-1507, 1658], [-1514.6, 1661]],
   ];
   for (const lot of lots) site.drape(asphalt, orientRing(lot), 0.07);
   const stalls = (x0: number, z0: number, count: number, dx: number, dz: number, ex: number, ez: number) => {
@@ -124,6 +126,7 @@ export function buildScrippsLandscape(materials: DistrictMaterials): DistrictLan
 
   buildCrossing(site);
   buildBirchPlaza(site);
+  canyonGrounds(site);
   const { colliders = [] } = site.finish();
   return { group: site.batch.finish(), colliders };
 }

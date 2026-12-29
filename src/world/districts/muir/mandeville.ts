@@ -11,6 +11,7 @@ const palette = (site: MuirSite) => ({
   wood: boardMarked(site.materials, 0x8a4a30, { board: 0.11, tone: 0.5, line: 0.35, stain: 0.3 }),
   beam: site.materials.plain(0x84472e, 0.9),
   beige: site.materials.plain(0xc9ba9c, 0.92),
+  cream: site.materials.plain(0xe2dccb, 0.88),
   steel: site.materials.plain(0xb4b2ab, 0.55, 0.3),
 });
 type Palette = ReturnType<typeof palette>;
@@ -202,12 +203,20 @@ function courts(site: MuirSite, p: Palette) {
   // Edge of the east deck above the service court.
   edge('e', -220.8, [326, 361.8]);
 
-  // Pale light monitors that rise through the deck and serve the lower studios.
+  // Cream light monitors that rise through the terraces and serve the lower studios: 2.3 m square and about 2 m high on the
+  // 2026 aerial. Their glazing is not on any photograph found; it is drawn on the shaded side, as on the roofs above.
   const monitors: [number, number][] = [
-    ...[-280.6, -272, -264.2, -256.4, -248.6, -240.8, -233].map((x): [number, number] => [x, 333.8]),
-    [-224, 334.6], [-224, 343.8], [-224, 351.4], [-280.6, 343], [-280.6, 350.6],
+    ...[-281.4, -272.5, -264.8, -257.3, -249.7, -242, -234.5].map((x): [number, number] => [x, 333.9]),
+    [-225.2, 332.8], [-225.4, 342], [-225.4, 349.7], [-281.4, 343], [-281.4, 350.4],
   ];
-  for (const [x, z] of monitors) site.mass(p.beige, [x - 1.25, x + 1.25], [12.4, 15.7], [z - 1.25, z + 1.25]);
+  for (const [x, z] of monitors) {
+    site.mass(p.cream, [x - 1.13, x + 1.13], [12.4, 14.95], [z - 1.13, z + 1.13]);
+    site.box(p.cream, [x - 1.2, x + 1.2], [14.95, 15.07], [z - 1.2, z + 1.2]);
+    const north = site.face('n', z - 1.13);
+    north.box(p.glass, [x - 0.92, x + 0.92], [13.55, 14.78], [0, 0.03]);
+    for (const u of [x - 0.95, x, x + 0.95]) north.box(p.frame, [u - 0.03, u + 0.03], [13.5, 14.82], [0, 0.06]);
+    for (const y of [13.5, 14.78]) north.box(p.frame, [x - 0.98, x + 0.98], [y, y + 0.06], [0, 0.06]);
+  }
 }
 
 export function mandevilleCenter(context: FacadeContext): FacadeResult {

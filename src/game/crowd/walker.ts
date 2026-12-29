@@ -23,10 +23,16 @@ export interface Surroundings {
   others: readonly Body2D[];
   player: Body2D | null;
   playerHead: THREE.Vector3;
+  /** Cars and buses on the streets, which the riders in the street lanes look out for. */
+  street?: readonly Motor[];
 }
+
+/** Where the middle of a car or bus is, which way it points, how far its ends are, its speed, and whether its doors are open. */
+export interface Motor { x: number; z: number; yaw: number; reach: number; speed: number; boarding: boolean }
 
 const push = { x: 0, z: 0 };
 const spot = { x: 0, z: 0, dirX: 0, dirZ: 1 };
+const bend = { x: 0, z: 0, dirX: 0, dirZ: 1 };
 const PAUSE_POSES: readonly PoseName[] = ['phone', 'phone', 'stand', 'pocket', 'think', 'straps'];
 
 export class Walker {
@@ -49,6 +55,8 @@ export class Walker {
   prop: Prop | null = null;
   rider: Rider | null = null;
   crank: THREE.Object3D | null = null;
+  /** Rides a scooter rather than a board. */
+  scooter = false;
   dapTimer = 0;
   dapYaw = 0;
   waveTimer = 0;
@@ -199,16 +207,17 @@ export class Walker {
     corridor.point(this.along, 0, spot);
     const progress = ((body.x - spot.x) * spot.dirX + (body.z - spot.z) * spot.dirZ) * this.direction;
     const before = this.along;
-    this.along = clamp(this.along + this.direction * Math.max(clamp(progress, -0.3, 1.2), this.speed * dt * 0.3), corridor.from, corridor.to);
+    this.along = corridor.wrap(this.along + this.direction * Math.max(clamp(progress, -0.3, 1.2), this.speed * dt * 0.3));
     const end = this.direction > 0 ? corridor.to : corridor.from;
-    if (Math.abs(end - this.along) < 0.8 + this.speed * 0.4 && !lead) this.turnBack();
-    const ahead = clamp(this.along + this.direction * (1.5 + this.speed * 0.75), corridor.from, corridor.to);
+    if (Math.abs(end - this.along) < 0.8 + this.speed * 0.4 && !lead && !corridor.loop) this.turnBack();
+    const ahead = corridor.wrap(this.along + this.direction * (1.5 + this.speed * 0.75));
     corridor.point(ahead, corridor.side(ahead, this.side), spot);
     let wx = spot.x - body.x, wz = spot.z - body.z;
     const far = Math.hypot(wx, wz) || 1;
     wx /= far; wz /= far;
 
-    const slow = this.avoid(around, wx, wz);
+    let slow = this.avoid(around, wx, wz);
+    if (corridor.loop && around.street) slow = Math.min(slow, this.behindBus(around.street), this.beforeTurn(corridor, around.street));
     wx += steer.x; wz += steer.z;
     const turn = wrapAngle(Math.atan2(wx, wz) - this.yaw);
     const quick = this.rider ? 2.4 : 3.6;
@@ -227,8 +236,35 @@ export class Walker {
       }
     }
     this.stuck = Math.abs(this.along - before) < this.pace * dt * 0.12 ? this.stuck + dt : 0;
-    if (this.stuck > 4 && !lead) { this.turnBack(); this.stuck = 0; }
+    if (this.stuck > 4 && !lead && !corridor.loop) { this.turnBack(); this.stuck = 0; }
     this.advance(dt, around, slow);
+  }
+
+  /** Slows down for a bus at its stop, because people step across the lane there. */
+  private behindBus(street: readonly Motor[]): number {
+    let slow = 1;
+    for (const { x, z, yaw, reach, boarding } of street) {
+      if (!boarding) continue;
+      const dx = x - this.body.x, dz = z - this.body.z;
+      if (Math.abs(dx) > 40 || Math.abs(dz) > 40 || Math.cos(yaw - this.yaw) < 0.6) continue;
+      const sin = Math.sin(yaw), cos = Math.cos(yaw), gap = dx * sin + dz * cos - reach;
+      if (gap > -1 && Math.abs(dx * cos - dz * sin) < 4) slow = Math.min(slow, clamp((gap - 1.5) / 9, 0, 1));
+    }
+    return slow;
+  }
+
+  /** At the end of a street lane, waits until the road is empty before crossing to the other side. */
+  private beforeTurn(corridor: Corridor, street: readonly Motor[]): number {
+    corridor.point(this.along, 0, bend);
+    const { dirX, dirZ } = bend, bends = (metres: number) => { corridor.point(corridor.wrap(this.along + metres), 0, bend); return bend.dirX * dirX + bend.dirZ * dirZ; };
+    // Only while still in the lane: once across the line, a rider keeps going.
+    if (bends(6) > 0.8 || bends(1) < 0.96) return 1;
+    bends(11);
+    for (const { x, z, yaw, reach, speed } of street) {
+      const dx = bend.x - x, dz = bend.z - z, sin = Math.sin(yaw), cos = Math.cos(yaw), gap = dx * sin + dz * cos;
+      if (Math.abs(dx * cos - dz * sin) < 9 && gap > -reach - 6 && gap < reach + Math.max(9, speed * 7)) return 0;
+    }
+    return 1;
   }
 
   private turnBack(): void {
@@ -309,6 +345,7 @@ export class Walker {
       this.rolled += speed * dt;
       const motion = { speed, rolled: this.rolled, time: this.clock, lean: this.lean, grounded: true, vertical: 0 };
       if (this.crank) { this.rider.bicycle(motion); this.crank.rotation.x = this.rolled / 0.92; }
+      else if (this.scooter) this.rider.scooter(motion);
       else this.rider.skateboard(dt, motion, true);
       for (const wheel of this.prop!.wheels) wheel.rotation.x += (speed * dt) / this.prop!.wheelRadius;
     }

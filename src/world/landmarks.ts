@@ -1,3 +1,5 @@
+import { buildSunGodStatue } from './sunGod/statue';
+import { buildVioletForms } from './sunGod/violet';
 import { makeSurfaceProcedural, SURFACE_TEXTURE_MEAN } from '../engine/proceduralSurface';
 import * as THREE from 'three';
 import type {
@@ -97,7 +99,7 @@ function makeCurtainGlassMat(
 function enableShadows(obj: THREE.Object3D, cast = true, receive = true): void {
   obj.traverse((child) => {
     if (child instanceof THREE.Mesh) {
-      child.castShadow = cast;
+      child.castShadow = cast && !child.userData.noShadow;
       child.receiveShadow = receive;
     }
   });
@@ -1480,7 +1482,7 @@ export function buildGalbraithHall(
  */
 export function buildStuartArtwork(
   spec: StuartArtworkSpec,
-  textures: UcsdTextureSet
+  _textures: UcsdTextureSet
 ): LandmarkBuildResult {
   const group = new THREE.Group();
   group.name = `stuart_${spec.id}`;
@@ -1493,220 +1495,9 @@ export function buildStuartArtwork(
   group.position.set(wp.x, groundY, wp.z);
 
   switch (spec.kind) {
-    case 'sun_god': {
-      // High concrete arch + vibrant glossy electric-blue, fiery-red, bright-yellow & black winged bird
-      // Positioned at the east end of Sun God Lawn and rotated to face WNW across the lawn toward Muir College.
-      group.rotation.y = -1.72;
-      const concreteMat = makeConcreteMat(textures, 2, 2, 0xd8d3c8);
-      const arch = new THREE.Shape();
-      arch.moveTo(-2.25, -0.35);
-      arch.lineTo(-2.25, 3.0);
-      arch.absarc(0, 3.0, 2.25, Math.PI, 0, true);
-      arch.lineTo(2.25, -0.35);
-      arch.lineTo(1.4, -0.35);
-      arch.lineTo(1.4, 3.0);
-      arch.absarc(0, 3.0, 1.4, 0, Math.PI, false);
-      arch.lineTo(-1.4, -0.35);
-      arch.closePath();
-      const archMesh = new THREE.Mesh(
-        new THREE.ExtrudeGeometry(arch, { depth: 1.25, bevelEnabled: false, curveSegments: 14 }),
-        concreteMat,
-      );
-      archMesh.position.z = -0.625;
-      group.add(archMesh);
-
-      const leafGeometry = new THREE.IcosahedronGeometry(1, 1);
-      const vines = [
-        new THREE.MeshStandardMaterial({ color: 0x2f4a1e, roughness: 0.96 }),
-        new THREE.MeshStandardMaterial({ color: 0x3d5a24, roughness: 0.93 }),
-        new THREE.MeshStandardMaterial({ color: 0x24401c, roughness: 0.91 }),
-      ];
-      for (const side of [-1, 1]) {
-        for (let n = 0; n < 18; n++) {
-          const t = (n + 0.5) / 18;
-          const ivy = new THREE.Mesh(leafGeometry, vines[n % 3]);
-          const phase = Math.max(0, t - 0.43) * 2.7;
-          ivy.position.set(side * (1.88 * Math.cos(phase) + 0.12 * Math.cos(n * 2)),
-            t < 0.43 ? t / 0.43 * 3.0 : 3.0 + 1.95 * Math.sin(phase),
-            Math.sin(n * 2.4) * 0.78);
-          ivy.scale.set(0.46, 0.42, 0.36);
-          group.add(ivy);
-        }
-      }
-
-      // Dense low shrub bed wrapping the arch base (sun-god.jpg / lawn-1.jpg show the bird
-      // rising out of a planted mass, with no paving apron around it)
-      const bedShrubMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        roughness: 0.94,
-        flatShading: true,
-      });
-      const bedGeo = new THREE.IcosahedronGeometry(1, 1);
-      const bedColors = [0x27441f, 0x33552a, 0x1e3619, 0x3d5f2f, 0x2c4a22];
-      const bedInst = new THREE.InstancedMesh(bedGeo, bedShrubMat, 58);
-      const bedDummy = new THREE.Object3D();
-      const bedColor = new THREE.Color();
-      let bedSeed = 20260831;
-      for (let i = 0; i < 58; i++) {
-        bedSeed = (bedSeed * 1664525 + 1013904223) >>> 0;
-        const r1 = bedSeed / 4294967296;
-        bedSeed = (bedSeed * 1664525 + 1013904223) >>> 0;
-        const r2 = bedSeed / 4294967296;
-        bedSeed = (bedSeed * 1664525 + 1013904223) >>> 0;
-        const r3 = bedSeed / 4294967296;
-        const ang = r1 * Math.PI * 2;
-        const rad = 2.0 + r2 * 2.9;
-        const px = Math.cos(ang) * rad * 1.2;
-        const pz = Math.sin(ang) * rad * 0.95;
-        const taller = pz < -0.6 ? 0.32 : 0;
-        const s = 0.5 + r3 * 0.45 + taller;
-        bedDummy.position.set(px, 0.15 + s * 0.4, pz);
-        bedDummy.rotation.set(r3 * 0.5, r1 * Math.PI, r2 * 0.5);
-        bedDummy.scale.set(s * 1.2, s * 0.82, s * 1.05);
-        bedDummy.updateMatrix();
-        bedInst.setMatrixAt(i, bedDummy.matrix);
-        bedColor.setHex(bedColors[i % bedColors.length]);
-        bedInst.setColorAt(i, bedColor);
-      }
-      bedInst.instanceMatrix.needsUpdate = true;
-      if (bedInst.instanceColor) bedInst.instanceColor.needsUpdate = true;
-      bedInst.castShadow = true;
-      bedInst.receiveShadow = true;
-      group.add(bedInst);
-
-      // Glossy fiberglass Sun God bird sculpture atop arch: outstretched painted wings,
-      // red head, blue torso with concentric chest target and a gold sunburst crown.
-      const blueMat = new THREE.MeshStandardMaterial({ color: 0x0b62d8, roughness: 0.18, metalness: 0.12 });
-      const redMat = new THREE.MeshStandardMaterial({ color: 0xe21f1f, roughness: 0.18, metalness: 0.12 });
-      const yellowMat = new THREE.MeshStandardMaterial({ color: 0xffcf1a, roughness: 0.2, metalness: 0.1 });
-      const orangeMat = new THREE.MeshStandardMaterial({ color: 0xf07a12, roughness: 0.2, metalness: 0.1 });
-      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf3f0e6, roughness: 0.28, metalness: 0.06 });
-      const blackMat = new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.3, metalness: 0.1 });
-      const goldMat = new THREE.MeshStandardMaterial({ color: 0xffc23a, roughness: 0.2, metalness: 0.92 });
-
-      const birdGroup = new THREE.Group();
-      birdGroup.position.set(0, 5.2, 0);
-
-      // Legs planted on the arch crown
-      for (const side of [-1, 1]) {
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 1.2, 10), blueMat);
-        leg.position.set(side * 0.5, 0.6, 0);
-        birdGroup.add(leg);
-        const foot = new THREE.Mesh(new THREE.SphereGeometry(0.34, 10, 8), yellowMat);
-        foot.position.set(side * 0.5, 0.06, 0.12);
-        foot.scale.set(1, 0.6, 1.25);
-        birdGroup.add(foot);
-      }
-
-      // Torso
-      const torso = new THREE.Mesh(new THREE.SphereGeometry(1.15, 16, 14), blueMat);
-      torso.position.set(0, 1.95, 0);
-      torso.scale.set(1.02, 1.3, 0.9);
-      birdGroup.add(torso);
-
-      // Painted chest target (black outline, then red / orange / yellow / white rings)
-      const chestRing = (r: number, z: number, mat: THREE.Material) => {
-        const disc = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), mat);
-        disc.position.set(0, 2.05, z);
-        disc.scale.set(1, 1, 0.18);
-        birdGroup.add(disc);
-      };
-      chestRing(1.02, 0.74, blackMat);
-      chestRing(0.95, 0.8, redMat);
-      chestRing(0.72, 0.88, orangeMat);
-      chestRing(0.5, 0.94, yellowMat);
-      chestRing(0.22, 0.98, whiteMat);
-
-      // Red head, yellow face, eye and hooked beak
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.78, 14, 12), redMat);
-      head.position.set(0, 3.55, 0.18);
-      birdGroup.add(head);
-
-      const face = new THREE.Mesh(new THREE.SphereGeometry(0.58, 12, 10), yellowMat);
-      face.position.set(0, 3.57, 0.62);
-      face.scale.set(1, 1, 0.35);
-      birdGroup.add(face);
-
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), blackMat);
-      eye.position.set(0, 3.72, 0.92);
-      birdGroup.add(eye);
-
-      const beak = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.95, 8), redMat);
-      beak.rotation.x = Math.PI * 0.5;
-      beak.position.set(0, 3.3, 1.05);
-      birdGroup.add(beak);
-
-      // Gold sunburst crown fanning above the head
-      for (let i = 0; i < 13; i++) {
-        const t = i / 12;
-        const ang = THREE.MathUtils.degToRad(-88 + t * 176);
-        const len = 1.7 + Math.cos((t - 0.5) * Math.PI) * 0.85;
-        const ray = new THREE.Mesh(new THREE.ConeGeometry(0.18, len, 5), goldMat);
-        const rr = 0.64 + len * 0.44;
-        ray.position.set(Math.sin(ang) * rr, 3.66 + Math.cos(ang) * rr, 0.03);
-        ray.rotation.z = -ang;
-        birdGroup.add(ray);
-      }
-
-      // Sweeping painted wings with concentric oval motifs
-      for (const side of [-1, 1]) {
-        const wing = new THREE.Group();
-        wing.position.set(side * 0.85, 2.45, 0);
-        wing.rotation.z = side * 0.3;
-        wing.rotation.y = side * -0.12;
-        wing.scale.setScalar(1.15);
-
-        const main = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), whiteMat);
-        main.scale.set(2.2, 1.1, 0.3);
-        main.position.set(side * 1.55, 0.1, 0);
-        wing.add(main);
-
-        const shoulder = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), blueMat);
-        shoulder.scale.set(0.95, 1.0, 0.34);
-        shoulder.position.set(side * 0.35, 0.05, 0.02);
-        wing.add(shoulder);
-
-        const outer = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), blueMat);
-        outer.scale.set(1.2, 0.88, 0.32);
-        outer.position.set(side * 3.2, 0.28, 0);
-        wing.add(outer);
-
-        const tip = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 10), redMat);
-        tip.scale.set(0.85, 0.62, 0.3);
-        tip.position.set(side * 4.0, 0.55, 0);
-        wing.add(tip);
-
-        const oval = (r: number, sx: number, sy: number, px: number, py: number, pz: number, mat: THREE.Material) => {
-          const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mat);
-          m.scale.set(sx, sy, 0.1);
-          m.position.set(side * px, py, pz);
-          wing.add(m);
-        };
-        oval(1.12, 1.22, 0.8, 2.0, 0.16, 0.19, blackMat);
-        oval(1.0, 1.15, 0.72, 2.0, 0.18, 0.23, orangeMat);
-        oval(0.72, 1.05, 0.62, 2.0, 0.18, 0.27, redMat);
-        oval(0.44, 1.0, 0.55, 2.0, 0.18, 0.31, blueMat);
-        oval(0.2, 1.0, 0.5, 2.0, 0.18, 0.34, yellowMat);
-
-        birdGroup.add(wing);
-      }
-
-      group.add(birdGroup);
-
-      colliders.push({
-        id: 'stuart_sun_god_arch',
-        cx: wp.x,
-        cy: groundY + 3.0,
-        cz: wp.z,
-        halfW: 2.9,
-        halfH: 3.0,
-        halfD: 1.5,
-        rotY: -1.72,
-        walkableTop: false,
-        tag: 'sun_god',
-      });
+    case 'sun_god':
+      buildSunGodStatue(group, colliders);
       break;
-    }
 
     case 'bear': {
       // Profile fitted to the Stuart Collection's front and side photographs.
@@ -1853,47 +1644,9 @@ export function buildStuartArtwork(
       break;
     }
 
-    case 'violet_v': {
-      // Robert Irwin's "Two Running Violet V Forms": tall violet steel-mesh fences in eucalyptus grove
-      const poleMat = new THREE.MeshStandardMaterial({
-        color: 0x7b8188, metalness: 0.65, roughness: 0.4,
-      });
-      const panelW = 14;
-      const panelH = 4.9;
-      const wirePoints: number[] = [];
-      for (const slope of [-1, 1]) {
-        for (let offset = -panelH; offset < panelW + panelH; offset += 0.24) {
-          const t0 = Math.max(0, slope > 0 ? -offset : offset - panelW);
-          const t1 = Math.min(panelH, slope > 0 ? panelW - offset : offset);
-          if (t1 <= t0) continue;
-          wirePoints.push(offset + slope * t0 - panelW / 2, t0, 0,
-            offset + slope * t1 - panelW / 2, t1, 0);
-        }
-      }
-      const wire = new THREE.BufferGeometry();
-      wire.setAttribute('position', new THREE.Float32BufferAttribute(wirePoints, 3));
-      const wireMat = new THREE.LineBasicMaterial({ color: 0x584085, transparent: true, opacity: 0.53 });
-      const poleGeometry = new THREE.CylinderGeometry(0.085, 0.11, 7.6, 7);
-      const turn = 0.42;
-      for (const idx of [0, 1]) {
-        const form = new THREE.Group();
-        form.position.set(idx * 16 - 8, 0, idx * 10 - 5);
-        form.rotation.y = idx === 0 ? 0.35 : -0.45;
-        for (const arm of [-1, 1]) {
-          const panel = new THREE.LineSegments(wire, wireMat);
-          panel.position.set(arm * panelW / 2 * Math.cos(turn), 2.7, -panelW / 2 * Math.sin(turn));
-          panel.rotation.y = arm * turn;
-          form.add(panel);
-        }
-        for (const lateral of [-14, -7, 0, 7, 14]) {
-          const pole = new THREE.Mesh(poleGeometry, poleMat);
-          pole.position.set(lateral * Math.cos(turn), 3.8, -Math.abs(lateral) * Math.sin(turn));
-          form.add(pole);
-        }
-        group.add(form);
-      }
+    case 'violet_v':
+      buildVioletForms(group, colliders);
       break;
-    }
 
     case 'fallen_star':
       // Fallen Star is built integrally atop Jacobs Hall (jacobs_fallen_star)

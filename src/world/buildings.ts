@@ -1148,8 +1148,7 @@ function buildStandardBuilding(
   return { group, colliders };
 }
 
-/** World position and direction of every entrance. `doorMats.ts` draws them. */
-/** Where the doors are. Known as soon as the ground is, before the buildings stand. */
+/** World position and direction of every entrance, which `doorMats.ts` draws. Known as soon as the ground is, before the buildings stand. */
 export function placeDoorPortals(buildings: BuildingSpec[]): DoorPortalWorld[] {
   return buildings.flatMap((building) => {
     const center = geoToWorld(building.coord, 0), rotY = THREE.MathUtils.degToRad(building.rotationDeg);
@@ -1159,7 +1158,7 @@ export function placeDoorPortals(buildings: BuildingSpec[]): DoorPortalWorld[] {
       const x = center.x + offset.x, z = center.z + offset.z;
       const ground = building.landmarkKind === 'scripps_pier' ? PIER_DECK_Y : sampleElevation(x, z);
       const onRoof = spec.id === 'jacobs_hall_roof_lift' || spec.id === 'jacobs_hall_fallen_star';
-      const y = (onRoof ? ROOF_Y : spec.id === 'geisel_east_entrance' ? Math.max(ground, GEISEL_EAST_BRIDGE_Y) : ground) + spec.localOffset[1];
+      const y = spec.floorY ?? (onRoof ? ROOF_Y : spec.id === 'geisel_east_entrance' ? Math.max(ground, GEISEL_EAST_BRIDGE_Y) : ground) + spec.localOffset[1];
       return { spec, buildingName: building.name, worldPos: { x, y, z }, worldYawRad: rotY + spec.facingYawRad };
     });
   });
@@ -1410,14 +1409,10 @@ function getSharedPathMaterial(
       }), 'earth', SURFACE_TEXTURE_MEAN.coastalSandstone);
       break;
     case 'ridge_paver':
-      mat = new THREE.MeshStandardMaterial({
-        map: getRepeatedTex(textures.ridgeWalkPavers, 1, 1),
-        roughness: 0.78,
-        metalness: 0.03,
-        polygonOffset: true,
-        polygonOffsetFactor: -2,
-        polygonOffsetUnits: -2,
-      });
+      // Ridge Walk is plain pale concrete in the aerials and photographs (areas/ridge_walk/refs/SOURCES.md).
+      mat = makeSurfaceProcedural(new THREE.MeshStandardMaterial({
+        color: 0xcbc5b8, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+      }), 'hard');
       break;
     case 'snake_slate':
       mat = new THREE.MeshStandardMaterial({

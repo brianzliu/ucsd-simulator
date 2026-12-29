@@ -5,6 +5,7 @@ import { geoToWorld } from './projection';
 import { campusClearance, type OutdoorClearance } from './outdoorClearance';
 import { createKitMaterial, scatter, solid, type Spot } from './propKit';
 import { SolidGrid, SpotFinder, type GroundCover } from './spotFinder';
+import { buildDisplayLight } from './districts/triton/mediaMesh';
 import { buildStreetLamps } from './streetLamps';
 import * as furniture from './streetFurniture';
 import { mulberry32 } from './vegetation/atlas';
@@ -51,6 +52,9 @@ function* besidePath(path: PathSpec, step: number, gap: number): Generator<[numb
     travelled += length;
   }
 }
+
+/** Middle of the walk to the main doors of Warren Lecture Hall, which have no portal of their own. */
+const LECTURE_HALL_WALK = { worldPos: { x: 300.7, z: 29 }, worldYawRad: Math.PI };
 
 /** Rows across a walk, about 1 m before each road it meets, with at least 1.6 m between bollards. */
 function roadMouths(path: PathSpec, clearance: OutdoorClearance, solids: SolidGrid): Spot[] {
@@ -148,7 +152,10 @@ export function buildCampusProps(
   });
   put('shuttle_sign', furniture.stopSign(), claimAll(shelters.map(({ x, z }) => [x, z] as const), 0.3, 6), [0.06, 2.7, 0.06]);
 
-  const racks = claimAll(survey.bikeRacks as Mapped, 1.45, 14);
+  // The racks of Solis Hall stand along its west wall, in districts/marshall/solisGrounds.ts.
+  // The survey maps the rack of the Spanos centre in the middle of the building. It stands on the patio, off the narrow walk along the east side.
+  const racks = claimAll((survey.bikeRacks as Mapped).filter(([, , place]) => place !== 'Solis Hall')
+    .map((rack) => rack[2] === 'Spanos Athletic Performance Center' ? [-274.4, -996.5, rack[2]] as const : rack), 1.45, 14);
   put('bike_rack', furniture.bikeRack(), racks, [1.3, 0.85, 0.35]);
   const bikes: Spot[] = [];
   for (const rack of racks) {
@@ -195,8 +202,8 @@ export function buildCampusProps(
   // Authored plazas bring their own benches, so the inferred ones stay off their decks.
   // To one side of a door, so nothing lands in the straight walk up to it.
   const besideDoor = ({ spec, worldPos, worldYawRad }: DoorPortalWorld): [number, number] => {
-    // Bins to the right of this door would hide the building's name.
-    const side = spec.buildingId === 'cog_sci_building' ? -4.5 : 4;
+    // Bins to the right of these doors would hide the building's name.
+    const side = spec.buildingId === 'cog_sci_building' || spec.buildingId === 'osm_center_for_magnetic_recording_resear_31817156' ? -4.5 : 4;
     return [worldPos.x + Math.cos(worldYawRad) * side, worldPos.z - Math.sin(worldYawRad) * side];
   };
   // Bins stand near main entrances and benches along the wider walks. Neither layer is mapped by the campus survey.
@@ -209,7 +216,17 @@ export function buildCampusProps(
     seats.push([x, z]);
     return true;
   };
-  put('bench', furniture.bench(), claimAll(walks.flatMap((path) => [...besidePath(path, 46, 1.15)]).filter(([x, z]) => !solids.isDeck(x, z) && aloneAsSeat(x, z)), 0.95, 1.5), [0.88, 0.46, 0.28, true]);
+  // A walk that ends at a door can put its bench on the paving in front of it: such a bench moves out to the side.
+  const outOfApproach = ([x, z]: [number, number]): [number, number] => {
+    for (const { worldPos, worldYawRad: yaw } of [...doors, LECTURE_HALL_WALK]) {
+      const dx = x - worldPos.x, dz = z - worldPos.z, ahead = dx * Math.sin(yaw) + dz * Math.cos(yaw), aside = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+      if (ahead < 0 || ahead > 16 || Math.abs(aside) > 3.4) continue;
+      const shift = (aside < 0 ? -4 : 4) - aside;
+      return [x + Math.cos(yaw) * shift, z - Math.sin(yaw) * shift];
+    }
+    return [x, z];
+  };
+  put('bench', furniture.bench(), claimAll(walks.flatMap((path) => [...besidePath(path, 46, 1.15)]).map(outOfApproach).filter(([x, z]) => !solids.isDeck(x, z) && aloneAsSeat(x, z)), 0.95, 1.5), [0.88, 0.46, 0.28, true]);
   const roads = paths.filter((path) => HYDRANT_ROADS.has(path.id));
   put('hydrant', furniture.hydrant(), claimAll(roads.flatMap((path) => [...besidePath(path, 120, 1.2)]), 0.3, 3), [0.15, 0.7, 0.15]);
 
@@ -220,6 +237,7 @@ export function buildCampusProps(
   const lamps = buildStreetLamps(paths, clearance, solids);
   group.add(lamps.group);
   colliders.push(...lamps.colliders);
+  group.add(buildDisplayLight((x, z) => solids.groundAt(x, z)));
 
   return {
     group,
