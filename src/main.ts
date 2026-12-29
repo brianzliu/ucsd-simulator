@@ -33,7 +33,12 @@ import { isTouch } from './ui/touch';
 import { TouchControls } from './ui/touchControls';
 import { StoryUi } from './ui/story/storyUi';
 import { hasOwnName } from './world/buildingNames';
+import { ROOMS } from './interiors/catalog';
 import { InteriorStage } from './interiors/interiorStage';
+import { SITES } from './interiors/sites';
+import { LIFT } from './interiors/site';
+import { LiveOutside } from './interiors/liveOutside';
+import { WindowViews } from './interiors/windowViews';
 import { ArenaSound } from './game/arenaSound';
 import { enterBuildingPortal, registerInteriorCell, type InteriorCellHandle } from './world/interiorBridge';
 import { BUILDINGS, DISTRICTS } from './world/campusData';
@@ -334,10 +339,34 @@ async function bootstrap(): Promise<void> {
     hud.showToast(muted ? 'Sound off' : 'Sound on');
   });
 
+  const windowViews = new WindowViews(SITES, renderer.webglRenderer);
+  scene.add(windowViews.group);
   // Rooms that can be walked into take the place of the campus while the player is inside.
+  const outdoors = [world.group, traffic.getGroup(), skyDome.mesh, windowViews.group];
+  const haze = new HazeCulling(world.group);
+  const liveOutside = new LiveOutside(outdoors, haze, lightingRig);
   const stage = new InteriorStage({
-    scene, player, camera: cameraController, host: appEl, outdoors: [world.group, traffic.getGroup(), skyDome.mesh],
-    onChange: (_, door) => { director.shelter = door; },
+    scene, player, camera: cameraController, host: appEl, outdoors,
+    onChange: (cell, door) => { director.shelter = door; if (cell) { windowViews.rest(handheld); liveOutside.open(); } else liveOutside.close(); },
+    doors: world.portals,
+    photograph: (cell) => {
+      if (!handheld && drawn.level !== 'light') liveOutside.prepare(cell);
+      const body = player.getMesh();
+      body.visible = false;
+      for (const outlook of cell.outlooks ?? []) {
+        skyDome.mesh.position.copy(outlook.at);
+        outlook.capture(renderer.webglRenderer, scene);
+      }
+      body.visible = true;
+    },
+  });
+  for (const site of SITES) registerInteriorCell({
+    interiorSceneId: site.id, displayName: site.title, status: 'ready',
+    load: async (portal) => {
+      const cell = await (await ROOMS[site.id]()).open({ from: portal.spec.id, pause: async () => {}, say: (title, text) => hud.showToast(title, text) });
+      release(cell.group);
+      return cell;
+    },
   });
   const arenaSound = new ArenaSound(() => audio.desk());
   registerInteriorCell({
@@ -584,7 +613,6 @@ async function bootstrap(): Promise<void> {
 
   // 12. Main Fixed-Clamped Simulation Loop
   renderer.enableAdaptiveQuality();
-  const haze = new HazeCulling(world.group);
   if (interactive && handheld) releaseCanvases(renderer.webglRenderer, scene, Object.values(textures));
   if (interactive) await loading.stage('view');
   const gameFov = camera.fov;
@@ -618,7 +646,7 @@ async function bootstrap(): Promise<void> {
 
     if (!held && !rider.riding) {
       player.update(dt, cameraController.getYaw(), stage.colliders ?? world.colliders, stage.portals ?? world.portals);
-      world.doorMats.update(dt, player.getState().position, player.getState().nearbyPortal?.spec.id ?? null);
+      if (!stage.inside) world.doorMats.update(dt, player.getState().position, player.getState().nearbyPortal?.spec.id ?? null);
     } else player.idle(dt);
 
     const state = player.getState();
@@ -627,7 +655,12 @@ async function bootstrap(): Promise<void> {
       if (!rider.riding) cameraController.update(dt, state.position, stage.colliders ?? world.colliders);
       director.applyPhoneCamera();
     }
-    traffic.update(dt, splashActive ? startCamera.focus : state.position);
+    if (stage.inside && !splashActive) {
+      // People pass outside the windows, but nothing out there is heard or met from in here.
+      if (liveOutside.showing) traffic.update(dt, { ...state.position, y: state.position.y - LIFT });
+      traffic.rest(state.position);
+    }
+    else traffic.update(dt, splashActive ? startCamera.focus : state.position);
     if (!splashActive) rider.update(dt, held);
     touchControls.update(held, rider.riding || director.engine.isCameraUp());
     if (!splashActive) {
@@ -648,7 +681,7 @@ async function bootstrap(): Promise<void> {
     );
 
     hud.setHint(held ? null : stage.hint);
-    hud.setIndoors(stage.place);
+    hud.setIndoors(stage.place, stage.note);
     if (stage.place) state.currentDistrictLabel = stage.place;
     hud.setPointerLocked(cameraController.isPointerLocked());
     if (!splashActive) hud.update(
@@ -688,7 +721,10 @@ async function bootstrap(): Promise<void> {
       lightingRig.fog.near *= startCamera.clear;
       lightingRig.fog.far *= startCamera.clear;
     }
-    if (!stage.inside) haze.update(camera, lightingRig.fog.far);
+    if (!stage.inside) {
+      haze.update(camera, lightingRig.fog.far);
+      windowViews.update(dt, camera, lighting);
+    } else liveOutside.draw(renderer.webglRenderer, camera, skyDome.mesh);
     skyDome.update(lighting, camera.position);
     renderer.setTimeOfDayLighting(lighting);
     renderer.render(dt);

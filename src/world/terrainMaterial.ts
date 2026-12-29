@@ -85,10 +85,6 @@ const GROUND_COLOUR_GLSL = /* glsl */ `
       float slab = 1.0 - smoothstep(-0.5 * foot, 0.5 * foot, tar);
       vec3 concrete = mix(gdLinear(vec3(0.60, 0.585, 0.555)), gdLinear(vec3(0.70, 0.685, 0.65)), stain);
       vec3 asphalt = mix(gdLinear(vec3(0.27, 0.275, 0.28)), gdLinear(vec3(0.36, 0.36, 0.355)), 0.5 + (stain - 0.5) * 0.35);
-      // Saw-cut joints every 1.5 m, each slab poured in a slightly different tone.
-      vec2 cell = p / 1.5, seam = (0.5 - abs(fract(cell) - 0.5)) * 1.5;
-      float cut = 1.0 - smoothstep(0.004, 0.006 + foot, min(seam.x, seam.y));
-      concrete *= (0.97 + 0.06 * gdHash(floor(cell))) * (1.0 - 0.45 * cut * min(1.0, 0.008 / foot));
       o.colour = mix(asphalt * mix(1.0, d.x, 0.8), concrete * mix(1.0, d.x, 0.3), slab) * (0.96 + 0.08 * cool);
       o.relief = d.yz * mix(0.35, 0.12, slab);
     } else if (kind == 2) {

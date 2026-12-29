@@ -11,7 +11,7 @@ import { GROUND_DETAIL_GLSL, GROUND_LAYERS, groundDetailUniforms } from './groun
  * also take the scanned detail of the campus ground (groundDetail.ts), and lawns and mulch lean towards its
  * colour, so an authored lawn matches the one beside it.
  */
-export type ProceduralSurfaceKind = 'lawn' | 'hard' | 'slabs' | 'asphalt' | 'earth' | 'mulch';
+export type ProceduralSurfaceKind = 'lawn' | 'hard' | 'asphalt' | 'earth' | 'mulch';
 
 /** Linear mean colour of the canvas textures these materials used to multiply (textures.ts). */
 export const SURFACE_TEXTURE_MEAN = {
@@ -55,13 +55,6 @@ const SURFACE_GLSL = /* glsl */ `
     if (near > 0.0 && abs(vPsNormal.y) > 0.6) m *= mix(1.0, gdSample(p, dx, dy, GRAVEL_LAYER, 0.62).x, 0.24 * near);
     return col * m;
   }
-  // Poured concrete with saw-cut joints every 1.5 m.
-  vec3 psSlabs(vec3 col, vec2 p, vec2 dx, vec2 dy, float dist) {
-    vec2 cell = p / 1.5, seam = (0.5 - abs(fract(cell) - 0.5)) * 1.5;
-    float foot = max(0.5 * (length(dx) + length(dy)), 1e-4);
-    float cut = (1.0 - smoothstep(0.004, 0.006 + foot, min(seam.x, seam.y))) * min(1.0, 0.008 / foot);
-    return psHard(col, p, dx, dy, dist) * (0.97 + 0.06 * psHash(floor(cell))) * (1.0 - 0.45 * cut);
-  }
   vec3 psAsphalt(vec3 col, vec2 p, vec2 dx, vec2 dy, float dist) {
     float patchy = psFbm(p * 0.12 + 2.1); float wear = psFbm(p * 0.6 + 6.3);
     float aggregate = psNoise(p * 11.0) * 0.5 + psNoise(p * 29.0) * 0.5; float near = 1.0 - smoothstep(8.0, 35.0, dist);
@@ -89,7 +82,7 @@ const SURFACE_GLSL = /* glsl */ `
 `;
 
 const FN: Record<ProceduralSurfaceKind, string> = {
-  lawn: 'psLawn', hard: 'psHard', slabs: 'psSlabs', asphalt: 'psAsphalt', earth: 'psEarth', mulch: 'psMulch',
+  lawn: 'psLawn', hard: 'psHard', asphalt: 'psAsphalt', earth: 'psEarth', mulch: 'psMulch',
 };
 
 /**

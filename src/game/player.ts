@@ -316,6 +316,8 @@ export class StudentController {
     this.placeBody();
   }
 
+  get sitting(): boolean { return this.seated !== null; }
+
   /** Sits the player down until they move or jump, or stands them up again. */
   takeSeat(seat: SeatedAt | null): void {
     const { position } = this.state;
@@ -583,14 +585,15 @@ export class StudentController {
 
   private updateNearbyPortal(portals: DoorPortalWorld[]): void {
     let nearest: DoorPortalWorld | null = null;
-    let nearestDist = 4.6;
+    let nearestDist = Infinity;
 
     for (let i = 0; i < portals.length; i++) {
       const p = portals[i];
       const d2d = distanceMeters2D(this.state.position, p.worldPos);
       const dy = Math.abs(this.state.position.y - p.worldPos.y);
-      if (d2d < nearestDist && dy < 4.5) {
-        nearestDist = d2d;
+      // A lift has a marker on each floor, one above the other, so height counts too.
+      if (d2d < 4.6 && dy < 4.5 && d2d + dy < nearestDist) {
+        nearestDist = d2d + dy;
         nearest = p;
       }
     }

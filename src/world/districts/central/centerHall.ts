@@ -173,6 +173,11 @@ export const centerHall: FacadeBuilder = (context) => {
   const NORTH = [[39.5, 335.3], 0.1605] as const;
   s.frame(...NORTH);
   wing(s, 31.9, 'balcony', 5.5, 31.9);
+  // The arcade floor lies 0.9 m over the walk here. A landing and four steps lead up to the door of the lobby.
+  const door = 2.66, sideways = 3.3;
+  s.box(c.concrete, [door - sideways / 2, door + sideways / 2, -2.1, 0], FLOOR - 1.5, FLOOR + 0.02);
+  s.solid([door - sideways / 2, door + sideways / 2, -2.1, 0], FLOOR - 1.5, FLOOR + 0.02, true);
+  s.steps(c.concrete, [door, FLOOR + 0.02, -2.1], [door, s.ground(door, -3.7) + 0.12, -3.7], sideways);
   // East pavilion under its hipped roof, open to an upper stair court.
   const pav: Rect = [31.9, 47.6, 3.1, 18.5], foot = s.foot(pav);
   s.box(c.stucco, pav, foot, THIRD + 1.5);

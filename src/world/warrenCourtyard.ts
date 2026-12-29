@@ -32,7 +32,7 @@ export function buildWarrenCourtyard(_textures: UcsdTextureSet): { group: THREE.
   // it wins the depth test over higher grass/mulch layers at oblique camera angles.
   const baseConcrete = makeSurfaceProcedural(new THREE.MeshStandardMaterial({
     color: 0xe6dfd3, roughness: 0.92,
-  }), 'slabs', SURFACE_TEXTURE_MEAN.sidewalkConcrete);
+  }), 'hard', SURFACE_TEXTURE_MEAN.sidewalkConcrete);
   const inset = makeSurfaceProcedural(new THREE.MeshStandardMaterial({
     color: 0xc2bbb1, roughness: 0.91,
     polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,

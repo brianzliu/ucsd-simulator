@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { SITES } from '../interiors/sites';
+import { WindowViews } from '../interiors/windowViews';
 import type { ColliderBox } from '../types/world';
 import type { BuiltUcsdWorld } from '../world/worldBuilder';
 import { ColliderSpatialHash, sampleWalkableElevation } from '../game/physics';
@@ -77,6 +79,8 @@ function numbers(values: unknown[], label: string): asserts values is number[] {
 
 export function installWorldInspector({ world, scene, camera, renderer, lightingRig, updateSky }: InspectorOptions) {
   const grid = new ColliderSpatialHash(world.colliders);
+  const windows = new WindowViews(SITES, renderer.webglRenderer);
+  scene.add(windows.group);
   let hour = 12.5;
   let seconds = 0;
   let lighting = computeTimeOfDayLighting(hour);
@@ -309,7 +313,9 @@ export function installWorldInspector({ world, scene, camera, renderer, lighting
     switch (command.op) {
       case 'cam':
       case 'shot':
-        return setView(command);
+        setView(command);
+        await windows.settle(camera, lighting);
+        return setView({});
       case 'perf':
         return perf(command.frames);
       case 'pick':

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -11,6 +11,18 @@ import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const startupTimeout = 120_000;
+
+async function waitForTurn() {
+  const lock = path.join(tmpdir(), 'ucsd-campus-page.lock');
+  const unlock = () => { try { if (readFileSync(lock, 'utf8') === String(process.pid)) unlinkSync(lock); } catch { /* Already gone. */ } };
+  for (;;) {
+    try { writeFileSync(lock, String(process.pid), { flag: 'wx' }); process.once('exit', unlock); return unlock; } catch {
+      let holder = 0;
+      try { holder = Number(readFileSync(lock, 'utf8')); process.kill(holder, 0); } catch { if (holder) try { unlinkSync(lock); } catch { /* Somebody else was quicker. */ } }
+      await delay(1500);
+    }
+  }
+}
 
 function chromeExecutable(explicit) {
   const candidates = explicit ? [explicit] : [
@@ -113,6 +125,8 @@ export async function openWorldSession({
   if (![width, height].every((n) => Number.isInteger(n) && n >= 320 && n <= 3840)) {
     throw new Error('The viewport width and height must be integers between 320 and 3840.');
   }
+  // The campus takes some gigabytes, so scripts that load it wait for one another. The interior lab is small.
+  const unlock = pagePath.includes('interior-lab') || process.env.CAMPUS_LOCK === '0' ? () => {} : await waitForTurn();
   const executable = chromeExecutable(browserPath);
   const workspace = await mkdtemp(path.join(tmpdir(), 'ucsd-world-live-'));
   let server, chrome, cdp;
@@ -140,6 +154,7 @@ export async function openWorldSession({
         await server?.close();
       } finally {
         await rm(workspace, { recursive: true, force: true });
+        unlock();
       }
     })();
   }

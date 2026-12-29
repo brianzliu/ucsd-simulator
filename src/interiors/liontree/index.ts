@@ -139,7 +139,7 @@ export function openLionTree(sound: ArenaSound, say: (title: string, text: strin
   group.userData = { game, show, squad };
   say('LionTree Arena', `Follow the Student Section sign from the lobby, or take a seat down a side aisle.${isTouch() ? '' : ' Hold U for the trident.'}`);
   return {
-    interiorSceneId: 'liontree_arena', title: 'LionTree Arena', group, colliders, exitPortals: portals,
+    interiorSceneId: 'liontree_arena', title: 'LionTree Arena', note: 'UC San Diego v USC', group, colliders, exitPortals: portals,
     spawnCoord: world(0, CONCOURSE, -30.6), spawnYawRad: YAW,
     interact(portal: DoorPortalWorld, player: StudentController): boolean {
       if (portal === skip) { game.skip(); return true; }

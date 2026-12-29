@@ -14,10 +14,21 @@ export const SITE_LIFT = 0.06;
 const CHEEK = 0.2, RAIL_HEIGHT = 0.92, NOSING = 0.06;
 
 interface Flight { id: string; top: number[][]; low: number[][]; y: number[]; risers: number; rails: string; cheeks: string; mid?: number }
-const FLIGHTS = site.flights as Flight[];
+/** The door of OceanView stands 3 m over the walk, west of what the site scan covers. The stairs down the bank are made up. */
+const OCEANVIEW: { flights: Flight[]; decks: Deck[] } = {
+  flights: [
+    { id: 'oceanview_door_upper', top: [[-470.6, -240.7], [-466, -240.7]], low: [[-470.6, -243.6], [-466, -243.6]], y: [13.49, 11.81], risers: 10, rails: 'both', cheeks: 'both', mid: 1 },
+    { id: 'oceanview_door_lower', top: [[-470.6, -245], [-466, -245]], low: [[-470.6, -247.6], [-466, -247.6]], y: [11.81, 10.26], risers: 9, rails: 'both', cheeks: 'both', mid: 1 },
+  ],
+  decks: [
+    { id: 'oceanview_door_top', ring: [[-470.8, -238.4], [-465.8, -238.4], [-465.8, -240.7], [-470.8, -240.7]], y: 13.49, solid: 12.4, guards: [[[-470.7, -238.6], [-470.7, -240.7]], [[-465.9, -238.6], [-465.9, -240.7]]] },
+    { id: 'oceanview_door_landing', ring: [[-470.8, -243.6], [-465.8, -243.6], [-465.8, -245], [-470.8, -245]], y: 11.81, solid: 10.3, guards: [[[-470.7, -243.6], [-470.7, -245]], [[-465.9, -243.6], [-465.9, -245]]] },
+  ],
+};
+const FLIGHTS: Flight[] = [...site.flights as Flight[], ...OCEANVIEW.flights];
 /** `solid` is the underside; a thin deck leaves the ground below it open. `guards` replaces the rails found from the drop. */
 interface Deck { id: string; ring: number[][]; y: number; solid: number; guards?: number[][][] }
-const DECKS = site.decks as Deck[];
+const DECKS: Deck[] = [...site.decks as Deck[], ...OCEANVIEW.decks];
 export type Point3 = readonly [number, number, number];
 
 /** Collects boxes for one InstancedMesh per material. */

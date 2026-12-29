@@ -104,7 +104,8 @@ export function surveyedVolumes(site: BuildingSpec) {
       return ring;
     }
 
-    const entrances = site.doorPortals.map(({ id, localOffset }) => {
+    // Two more doors are up on the roof garden.
+    const entrances = site.doorPortals.filter(({ id }) => !/_(roof_lift|fallen_star)$/.test(id)).map(({ id, localOffset }) => {
       const [x, , z] = localOffset;
       return { id, x, z, ground: sampleElevation(origin.x + x, origin.z + z) - datum };
     });
