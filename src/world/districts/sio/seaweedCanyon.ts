@@ -168,6 +168,10 @@ export const coralina: FacadeBuilder = (context) => {
   const deck = f.rect(-29.6, b.t1, 29.8, b.t1 + 2.9), wallRing = f.rect(-26, b.t1 + 2.6, 30.1, b.t1 + 2.95), foot = Math.min(lowest(deck), lowest(wallRing)) - 0.8;
   site.prism(site.tone(0xc9c1b1), deck, foot, walk); site.deck(deck, foot, walk, 1);
   site.prism(block, wallRing, foot, walk + 0.1); site.band(soffit, wallRing, walk + 0.1, walk + 0.18, -0.36, 0.42);
+  // Slope from the drive up to the north end of the walk.
+  const low = groundAsl(...f.at(-36, b.t1 + 1.45)) + 0.02;
+  site.slab(site.tone(0xc9c1b1), [f.p(-36, low, b.t1), f.p(-29.55, walk, b.t1), f.p(-29.55, walk, b.t1 + 2.9), f.p(-36, low, b.t1 + 2.9)], 0.9);
+  site.ramp(f.p(-36, low, b.t1 + 1.45), f.p(-29.6, walk, b.t1 + 1.45), 2.9);
   const [sx, sz] = f.at(2, b.t1 + 2.78);
   site.collide(sx, sz, foot, walk + 0.15, 56, 0.36, f.yaw);
   site.rail([f.p(-25.8, walk + 0.12, b.t1 + 2.78), f.p(29.9, walk + 0.12, b.t1 + 2.78), f.p(29.9, walk + 0.12, b.t1 + 0.2)], galvanised, { rails: 2, spacing: 1.9, size: 0.055, height: 0.98 });
