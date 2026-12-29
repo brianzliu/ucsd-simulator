@@ -75,7 +75,10 @@ const GROUND_COLOUR_GLSL = /* glsl */ `
       vec4 d = gdSample(p, dx, dy, ${GROUND_LAYERS.lawn}.0, 1.35);
       vec4 broad = gdSample(p.yx + 71.0, dx.yx, dy.yx, ${GROUND_LAYERS.lawn}.0, 9.5);
       float light = mix(d.x, 1.0, 0.12) * mix(1.0, broad.x, 0.32);
-      o.colour = warmCool(gdLawnTint(p, fields.y) * light, d.w, 0.9);
+      // New turf is one even green with faint mowing lines. The brightness of the aerial, full there, marks it.
+      float mown = 0.035 * smoothstep(-0.25, 0.25, sin(p.x * 1.45 + 0.2 * sin(p.y * 0.05))) - 0.0175;
+      vec3 turf = mix(gdLawnTint(p, fields.y), gdLinear(vec3(0.335, 0.425, 0.18)) * (1.0 + mown), 0.85 * smoothstep(0.9, 0.99, fields.z));
+      o.colour = warmCool(turf * light, d.w, 0.9);
       o.relief = d.yz * 0.85;
     } else if (kind == 1) {
       vec4 d = gdSample(p, dx, dy, ${GROUND_LAYERS.gravel}.0, 0.62);

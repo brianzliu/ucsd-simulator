@@ -13,7 +13,7 @@ The [MIT License](LICENSE) covers this project's own code. The material below ke
 | [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9) | Checking positions, and tracing by hand what the basemap leaves blank. No pictures are included | See the publisher |
 | [San Diego MTS](https://www.sdmts.com) and Triton Transit public data | Bus loops and stops | See each publisher |
 
-Files made from OpenStreetMap include `data/raw/osm_ucsd.json`, `src/world/osmBuildings.ts`, `src/world/osmPaths.ts`, `src/world/roadAlignments.json`, `src/world/walkAlignments.json` and the outdoor survey. These stay under the ODbL.
+Files made from OpenStreetMap include `data/raw/osm_ucsd.json`, `src/world/osmBuildings.ts`, `src/world/osmPaths.ts`, `src/world/roadAlignments.json`, `src/world/walkAlignments.json`, `src/world/marshallField/site.json` and the outdoor survey. These stay under the ODbL.
 
 ## Models, textures, sound and type
 

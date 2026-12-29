@@ -4,6 +4,7 @@
     "title": "Step inside",
     "highlights": ["Walk into Geisel, Price Center, Data Science and more", "Scooter lanes beside Ridge Walk", "Triton Center and Sun God Lawn rebuilt", "Real buildings across Warren, Revelle, Muir and Scripps", "See about a third farther across campus"],
     "changes": [
+      { "text": "Marshall Field is open again: the big lawn across Ridge Walk from Coalition, with its gravel garden, curved benches, bicycle racks and the Kumeyaay Community Garden.", "by": ["brianzliu"] },
       { "text": "Walk into Geisel Library, Price Center, the bookstore, Center Hall, Jacobs Hall, Fallen Star, Computer Science, OceanView and the Sixth College dining hall. Look for doors with an Open sign.", "by": ["brianzliu"] },
       { "text": "Walk into the Data Science Building: a two-storey hall, seminar rooms, a tutors’ room and a gallery, with a Galton board to play with.", "by": ["brianzliu"] },
       { "text": "See the real rooms through their windows as you walk past. Geisel's glass is a mirror by day and lights up on every floor at night.", "by": ["brianzliu"] },

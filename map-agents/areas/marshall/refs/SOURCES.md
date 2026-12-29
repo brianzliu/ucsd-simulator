@@ -44,3 +44,13 @@ Estimated:
 ## Oceanview footbridge
 
 Line: OpenStreetMap way 77707337 and Esri World Imagery (viewed only). The call box at its east end is listed by the campus as "Marshall Pedestrian Bridge". Heights: the dining floor at the west end and the lidar ground at the east end. Estimated: the piers, the girders, the railing pattern, and the exact place and look of the doors into the dining room.
+
+## Marshall Field (December 2026)
+
+| Source | What it shows | Used for |
+| --- | --- | --- |
+| OpenStreetMap ways 38089842, 1597344281 to 1597344289, mapped on 24 December 2026 (© OpenStreetMap contributors, ODbL) | The field, the racks, the gravel garden, the bed with benches, the Kumeyaay Community Garden, the bins | Every outline in `src/world/marshallField/site.json` |
+| A photograph from the roof of the Public Engagement Building, looking north, supplied by the project owner (not in the repository) | The finished field, still fenced | Drain, catch basin, stepping stones, planting rows, bins, benches and turf colour. The camera was solved from building corners at x -339.6, z 47.6, and agrees with the map to about 4 m |
+| [Marshall College page](https://marshall.ucsd.edu/about-us/ridge-walk-north-living-and-learning-neighborhood/index.html) | | That the field reopens on the west side of Ridge Walk |
+
+Estimated: plant kinds, sizes of the drain and basin, the height of the benches, and the ground, which is the older lidar (level within 0.4 m where the hall stood). The temporary orange fence in the photograph is left out.

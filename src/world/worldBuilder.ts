@@ -31,6 +31,7 @@ import { buildSeventhLandscape } from './seventhLandscape';
 import { buildMarshallLandscape } from './marshallLandscape';
 import { sinkTerrainUnderSite } from './marshallSite';
 import { buildScooterLanes, plantScooterLanes } from './scooterLanes';
+import { buildMarshallField, MARSHALL_FIELD_TREES, plantMarshallField } from './marshallField';
 import { buildSunGodSite, plantSunGodBeds, SUN_GOD_TREES } from './sunGod';
 import { buildTritonCenterLandscape } from './tritonCenterLandscape';
 import { DISTRICT_MODULES } from './districts';
@@ -181,6 +182,13 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   groundCover.cover(scooterLanes.ground);
   await finish(scooterLanes.group, [tracedCover]);
 
+  // Marshall Field's south gardens and bicycle racks.
+  const marshallField = buildMarshallField();
+  group.add(tagSource(marshallField.group, 'module:marshallField'));
+  colliders.push(...tagColliders(marshallField.colliders, 'module:marshallField'));
+  groundCover.cover(marshallField.ground);
+  await finish(marshallField.group, [tracedCover]);
+
   // 6. Triton Center plaza, terrace steps, planting, furniture and trees
   const tritonLandscape = buildTritonCenterLandscape(textures);
   group.add(tritonLandscape.group);
@@ -210,7 +218,7 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
 
   await onStage('plants');
   // 8. Surveyed trees and understory
-  const foliageResult = buildCampusFoliage(GROVES, PATHS, buildingsResult.portals, [...marshallLandscape.trees, ...CENTER_HALL_TREES, ...THEATRE_TREES, ...COGNITIVE_SCIENCE_TREES, ...LECTURE_HALL_TREES, ...SUN_GOD_TREES], colliders, groundCover);
+  const foliageResult = buildCampusFoliage(GROVES, PATHS, buildingsResult.portals, [...marshallLandscape.trees, ...CENTER_HALL_TREES, ...THEATRE_TREES, ...COGNITIVE_SCIENCE_TREES, ...LECTURE_HALL_TREES, ...SUN_GOD_TREES, ...MARSHALL_FIELD_TREES], colliders, groundCover);
   group.add(foliageResult.group);
   colliders.push(...foliageResult.colliders);
 
@@ -239,6 +247,7 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   for (const [kind, plants] of Object.entries(marshallLandscape.bedPlants)) authoredPlants[kind as AuthoredKind].push(...plants);
   for (const [kind, plants] of Object.entries(plantSunGodBeds(colliders))) authoredPlants[kind as AuthoredKind].push(...plants);
   for (const [kind, plants] of Object.entries(plantScooterLanes(colliders))) authoredPlants[kind as AuthoredKind].push(...plants);
+  for (const [kind, plants] of Object.entries(plantMarshallField())) authoredPlants[kind as AuthoredKind].push(...plants);
   // Traced plazas, lawns and beds bring their own planting, so the surveyed beds stop at their edge.
   foliageResult.plantUnderstory(propsResult.colliders, authoredPlants, [pathCover, tracedCover]);
   await rest();
