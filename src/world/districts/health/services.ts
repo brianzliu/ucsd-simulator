@@ -72,10 +72,6 @@ interface Shed { /** Defaults to the surveyed footprint. */ ring?: Ring; top: nu
 
 /** Service buildings with no reference photograph: measured masses in plain finishes. */
 const SHEDS: Record<string, Shed> = {
-  osm_east_campus_office_building_370126097: {
-    ring: [[916.6, 528.1], [931.1, 549.5], [935.5, 546.5], [941.8, 555.8], [991.4, 522.3], [970.4, 491.6]], top: 2.4, wall: 'precast',
-    rows: [[-9.6, -7.6], [-5.4, -3.4], [-1.2, 0.8]], door: [943.5, 509.8], plant: rect(954, 524, 26, 14, 0.59), roof: 'roofWhite',
-  },
   osm_east_campus_utility_plant_455148510: {
     ring: [[1059.9, 523.1], [1144.4, 463.1], [1149.8, 470.8], [1159.7, 463.7], [1167, 474], [1156.8, 481.2], [1161.7, 488.1], [1081.8, 544.9], [1076.8, 537.8], [1075.4, 538.8], [1069.7, 530.7], [1066.8, 532.8]],
     top: -9.5, wall: 'concrete', door: [1102, 493], plant: rect(1118, 502, 46, 14, 0.61), roof: 'gravel',

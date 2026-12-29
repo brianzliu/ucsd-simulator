@@ -43,7 +43,7 @@ const SURVEY: Record<string, Survey> = {
   osm_magnolia_964484493: { door: [271, 852.3, N] },
   osm_kalmia_964484495: { door: [248, 843, S] },
   osm_spinal_cord_injury_building_1294794937: { height: 11, stories: 2, door: [608.6, 709.5, S] },
-  osm_east_campus_office_building_370126097: { height: 13, stories: 3, door: [943, 509, 3.73] },
+  osm_east_campus_office_building_370126097: { height: 13, stories: 3, door: [960.4, 497.2, 3.74] },
   osm_east_campus_utility_plant_455148510: { height: 8, stories: 2, door: [1101.8, 492.6, 3.76] },
 };
 
