@@ -154,7 +154,9 @@ export function buildRimacGrounds(_textures?: UcsdTextureSet): THREE.Group {
   }
 
   surface('RIMAC sports turf', mapped('RIMAC turf perimeter'), grass, .11);
-  surface('Triton softball infield', mapped('softball infield'), dirt, .15);
+  // Skinned infield as mown and dragged on the aerial: round, and dirt right up to the padded wall and the dugouts.
+  surface('Triton softball infield', [[-252.4, -566], [-249.6, -566], [-249, -552.7], [-243, -552.6], [-239, -554.6], [-234, -555.5], [-229, -555.2], [-224, -553], [-220, -550], [-216.5, -545.5], [-215, -540],
+    [-215, -536], [-216.4, -530], [-216.6, -524.3], [-205, -524.2], [-205, -522], [-218.6, -519.2], [-233.6, -519.2], [-234.9, -517.5], [-243.4, -517.4], [-252.3, -525.3], [-252.5, -549]], dirt, .15);
   const outfield = mapped('softball perimeter');
   const boundary = outfield.slice(0,5);
   for (let i = 0; i+1 < boundary.length; i++) {

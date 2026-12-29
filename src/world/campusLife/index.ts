@@ -123,7 +123,8 @@ export function buildCampusLife(colliders: readonly ColliderBox[], portals: read
     dugouts: [{ from: dug(1031.6, -10.6), to: dug(1036.8, 1.6), out: dug(1040, -4), heading: headingTo(home, 1034, -4, 1058, -12) }, { from: dug(1076.4, 12), to: dug(1088, 6.4), out: dug(1079, 3), heading: headingTo(home, 1082, 9, 1066, -16) }],
   }));
 
-  const plate = new Field(-250, -526, Math.atan2(35, -33), sampleWalkingGround);
+  // Where the chalk lines meet on the aerial, clear of the padded wall.
+  const plate = new Field(-242.6, -528.2, Math.atan2(35, -33), sampleWalkingGround);
   add(new Diamond({
     name: 'triton_softball', kind: 'softball_player', field: plate, base: 18.29, mound: 13.11, fence: 60, softball: true,
     teams: [TEAMS.tritonSoftball, TEAMS.fullertonSoftball],
