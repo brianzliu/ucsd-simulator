@@ -16,6 +16,7 @@ import { buildKaplan, buildRitter } from './sio/ritter';
 import { buildScholander } from './sio/scholander';
 import { buildIsaacs } from './sio/isaacs';
 import { buildMarineConservation } from './sio/marineConservation';
+import { coralina, eelgrass, kelp, limu, rockweed } from './sio/seaweedCanyon';
 import { buildSpiess } from './sio/spiess';
 import { buildSumner } from './sio/sumner';
 import {
@@ -71,6 +72,11 @@ export const sio: DistrictModule = {
     osm_deep_sea_drilling_east_31817469: buildDrillingEast,
     osm_deep_sea_drilling_building_c_31844763: buildDrillingC,
     osm_odp_core_building_379782036: buildOdp,
+    osm_eelgrass_379782063: eelgrass,
+    osm_kelp_31843033: kelp,
+    osm_limu_31818092: limu,
+    osm_rockweed_379782064: rockweed,
+    osm_coralina_379782062: coralina,
     osm_birch_aquarium_39315120: buildBirch,
     osm_nigella_hillgarth_education_center_1010774418: buildEducation,
     osm_nigella_hillgarth_education_center_1010769834: buildEducationLow,

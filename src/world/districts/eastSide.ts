@@ -8,7 +8,9 @@ import { temple } from './eastSide/temple';
 import { PLANS, typical } from './eastSide/typical';
 import { eastSideLandscape } from './eastSide/landscape';
 
-const planned: Record<string, FacadeBuilder> = Object.fromEntries(Object.entries(PLANS).map(([id, plan]): [string, FacadeBuilder] => [id, (context) => {
+/** Drawn with the rest of the campus service yard (westMesa/serviceYard.ts). */
+const ELSEWHERE = ['osm_csc_fleet_services_31810081', 'osm_bldg_444171236'];
+const planned: Record<string, FacadeBuilder> = Object.fromEntries(Object.entries(PLANS).filter(([id]) => !ELSEWHERE.includes(id)).map(([id, plan]): [string, FacadeBuilder] => [id, (context) => {
   const b = new Build(context);
   typical(b, plan, footprint(context));
   return b.done();

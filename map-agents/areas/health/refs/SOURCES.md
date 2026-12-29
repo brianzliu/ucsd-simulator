@@ -47,3 +47,13 @@ What is estimated in the School of Medicine:
 - Trailers: plans, roofs and the places of ramps and units come from the aerial. Siding, windows and doors are typical ones.
 - Central Research Services: the dock, plant and canopies are measured. The panels, windows and roller doors are inferred.
 - "Standing": the place, column, pool and pose follow the photograph and the aerial. The figure is a plain stand-in, and the trickle of water is left out.
+
+## East Campus Office Building
+
+| Source | What it shows | Used for |
+| --- | --- | --- |
+| https://www.khsswest.com/projects/uc-san-diego-east-campus-medical-office-building/ | North corner at dusk, by a professional photographer | Canopy, columns, glass, entrance, concrete panels, shutters, benches, bamboo |
+| https://cwdriver.com (East Campus Office Building project page) | North corner from two distances | Slats, screen, lawns, walk |
+| Esri World Imagery (viewed only) | Roof | Canopy outline, louvred enclosure and its units |
+
+Estimated: the south-west and south-east walls, which repeat the photographed panels; the width of the glass along the front (about 16 m); canopy height; which panes are frosted; the slat gaps.

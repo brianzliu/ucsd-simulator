@@ -19,6 +19,7 @@ const STAND_INS: Record<string, { kind: AuthoredKind; foot: [number, number]; si
   marshall_ornamental_grass: { kind: 'grass', foot: [0.5, 0.02], size: [0.75, 1.1], mixed: true },
   marshall_white_flowers: { kind: 'paleBloom', foot: [0, 0.75], size: [0.75, 1.05] },
   seventh_planting_grass: { kind: 'grass', foot: [0, 0.02], size: [0.7, 1.05], mixed: true },
+  scripps_planting_grass: { kind: 'grass', foot: [0, 0.02], size: [0.75, 1.25], mixed: true },
   triton_planting_grass: { kind: 'grass', foot: [0, 0.05], size: [0.7, 1.05] },
   triton_planting_agave: { kind: 'agave', foot: [0, 0.02], size: [0.9, 1.3] },
 };

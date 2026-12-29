@@ -20,6 +20,8 @@ interface Block {
   /** Roofed porches on posts. */
   porches?: readonly (readonly [x0: number, z0: number, x1: number, z1: number])[];
   roof: number; metal?: boolean;
+  /** Units pushed together under one flat roof: battens over their joints, as x or z lines. */
+  joints?: { axis: 'x' | 'z'; at: readonly number[] };
   vents?: readonly PlanPoint[];
 }
 
@@ -41,6 +43,15 @@ const BLOCKS: Record<string, Block> = {
   osm_m_31841321: { letter: 'M', kind: 'trailer', ground: 7.7, height: 3.3, roof: 0xe2e1d8, door: [-504, -166.2], ring: [[-502.1, -166.2], [-517.9, -166.2], [-517.9, -174], [-502.1, -174]] },
   osm_o_west_1581730799: { letter: 'O', kind: 'trailer', ground: 11.35, height: 3.5, roof: 0xa9b3ae, metal: true, door: [-473.5, -107.5], flip: true, ring: [[-481.1, -120], [-473.6, -120.1], [-473.5, -101.8], [-481, -101.8]] },
   osm_o_east_1581730800: { letter: 'O', kind: 'trailer', ground: 11.8, height: 3.5, roof: 0xa9b3ae, metal: true, door: [-459.5, -112.65], ring: [[-473.6, -120.1], [-455, -120.2], [-454.9, -112.7], [-473.5, -112.6]] },
+  osm_a_1112668821: { letter: 'A', kind: 'office', ground: 8.15, height: 3.3, roof: 0xe6e4de, door: [-536.2, -46.85], porches: [[-537.9, -53.2, -534.5, -46.9], [-541, -55.6, -530.6, -53.2]], vents: [[-541.8, -41.2], [-535.4, -39.4], [-531, -42.6]],
+    ring: [[-542.7, -48.5], [-542.6, -46.8], [-533.2, -46.9], [-533.2, -48.5], [-527.7, -48.6], [-527.6, -37.3], [-546.4, -37], [-546.5, -48.5]] },
+  osm_c_1581730804: { letter: 'C', kind: 'office', ground: 8.1, height: 3.3, roof: 0xe9e8e4, door: [-518.6, -60.2], porches: [[-521.6, -62.2, -518.7, -58.2]], vents: [[-515, -61], [-508.4, -67.4], [-506, -58.5], [-511.4, -75.4]],
+    ring: [[-520, -70.9], [-511.8, -70.9], [-511.8, -79.4], [-503.2, -79.4], [-503.1, -53.1], [-508.9, -53.1], [-508.9, -55.7], [-518.6, -55.7], [-518.6, -64.8], [-519.9, -64.8]] },
+  osm_f_31841108: { letter: 'F', kind: 'office', ground: 8, height: 3.3, roof: 0xd9d6cd, door: [-526.35, -72.6], porches: [[-526.3, -80, -523.7, -70.4], [-539.2, -79.6, -536.4, -70.6]], vents: [[-531.6, -72.8], [-528.6, -77], [-532.6, -69.8], [-530.8, -69.8]],
+    ring: [[-536.2, -66.1], [-536.4, -80.4], [-526.4, -80.5], [-526.3, -66.2]] },
+  osm_bldg_782902694: { letter: '', kind: 'trailer', ground: 8.75, height: 3.3, roof: 0xdedbd3, door: [-551.93, -29], joints: { axis: 'x', at: [-556] }, ring: [[-559.7, -44.5], [-552.2, -44.6], [-551.7, -15], [-559.2, -14.9]] },
+  osm_bldg_782902693: { letter: '', kind: 'trailer', ground: 9.2, height: 3.5, roof: 0xe4e2dc, door: [-541.4, -25.8], joints: { axis: 'z', at: [-22.2, -18.55, -14.9] }, vents: [[-544.8, -20.4], [-544.8, -13], [-530.6, -20.4], [-530.6, -13]], ring: [[-526.9, -25.8], [-548.6, -25.8], [-548.6, -11.3], [-526.9, -11.3]] },
+  osm_bldg_782902692: { letter: '', kind: 'trailer', ground: 9.25, height: 3.3, roof: 0xdfdcd4, door: [-523.5, -19], flip: true, joints: { axis: 'x', at: [-519.6] }, vents: [[-520.8, -9]], ring: [[-523.5, -28.2], [-515.7, -28.2], [-515.7, -6.4], [-523.5, -6.4]] },
   osm_p_628631363: { letter: 'P', kind: 'trailer', ground: 11.8, height: 3.5, roof: 0xeeeeea, metal: true, door: [-462.6, -102.35], ring: [[-470.5, -109.8], [-470.4, -102.3], [-454.9, -102.4], [-454.9, -109.9]] },
 };
 
@@ -110,7 +121,11 @@ function block(site: Site, mat: Paints, b: Block) {
     site.band(mat.skirt, ring, g - 0.5, floor - 0.05, 0, 0.03);
     const xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]), w = Math.max(...xs) - Math.min(...xs), d = Math.max(...zs) - Math.min(...zs);
     const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cz = (Math.max(...zs) + Math.min(...zs)) / 2, along = w > d;
-    site.pitched(roof, cx, cz, Math.max(w, d) + 0.35, Math.min(w, d) + 0.5, along ? 0 : Math.PI / 2, top - 0.02, 0.28, b.letter === 'M', mat.fascia, mat.siding, 0.16);
+    if (b.joints) {
+      const { axis, at } = b.joints, eave = offsetRing(ring, 0.28), y = top - 0.1;
+      site.prism(mat.fascia, eave, y - 0.24, y); site.prism(roof, offsetRing(eave, -0.05), y, y + 0.05);
+      for (const v of at) axis === 'x' ? site.box(mat.post, v, cz, y + 0.05, y + 0.13, 0.22, d + 0.5) : site.box(mat.post, cx, v, y + 0.05, y + 0.13, w + 0.5, 0.22);
+    } else site.pitched(roof, cx, cz, Math.max(w, d) + 0.35, Math.min(w, d) + 0.5, along ? 0 : Math.PI / 2, top - 0.02, 0.28, b.letter === 'M', mat.fascia, mat.siding, 0.16);
     site.band(mat.fascia, ring, top - 0.22, top - 0.05, 0, 0.1);
     for (const edge of edgesOf(ring)) {
       if (edge.length < longest - 1) {
@@ -141,7 +156,7 @@ function block(site: Site, mat: Paints, b: Block) {
   const edge = edgesOf(ring).find((e) => on(e) !== undefined);
   if (!edge) return;
   const u = on(edge)!, n = edge.normal, [x, z] = b.door;
-  site.text(b.letter, x + n[0] * 0.05 + edge.dir[0] * 1.5, floor + 1.7, z + n[1] * 0.05 + edge.dir[1] * 1.5, Math.atan2(n[0], n[1]), 0.42, '#e9e6da', undefined, '#4b5a63');
+  if (b.letter) site.text(b.letter, x + n[0] * 0.05 + edge.dir[0] * 1.5, floor + 1.7, z + n[1] * 0.05 + edge.dir[1] * 1.5, Math.atan2(n[0], n[1]), 0.42, '#e9e6da', undefined, '#4b5a63');
   if (office) return;
   // Landing with a ramp along the wall and a black railing.
   const at = (s: number, out: number): readonly [number, number, number] => [edge.a[0] + edge.dir[0] * (u + s) + n[0] * out, floor - 0.02, edge.a[1] + edge.dir[1] * (u + s) + n[1] * out];
@@ -182,6 +197,11 @@ export function extensionGrounds(site: Site, materials: DistrictMaterials): void
   walk(-543.2, -107.2, -540.6, -80.6, 'z');
   walk(-540.4, -107.2, -513.8, -104.8, 'x');
   walk(-540.4, -82.9, -513.8, -80.5, 'x');
+  // Round the four joined classrooms at the north end the posts stand clear of the doors.
+  const shade = (x0: number, z0: number, x1: number, z1: number, along: 'x' | 'z', eastOnly = false) => {
+    site.trellis(mat.timber, mat.timber, x0, z0, x1, z1, groundAsl((x0 + x1) / 2, (z0 + z1) / 2) + 2.75, along, { posts: 3.6, pitch: 0.34, eastOnly });
+  };
+  shade(-551.6, -28.4, -549, -7.6, 'z', true); shade(-548.9, -28.6, -526.6, -26.2, 'x'); shade(-526.5, -28.4, -523.9, -8.4, 'z'); shade(-551.6, -10.8, -523.9, -7.8, 'x', true);
   walk(-480.9, -101.4, -475.5, -98.2, 'x');
 
   // White sail over the court and a green one beside it.

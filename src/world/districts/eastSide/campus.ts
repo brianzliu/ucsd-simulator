@@ -2,74 +2,13 @@ import type { FacadeBuilder, PlanPoint } from '../facadeKit';
 import { Build, footprint, offsetRing, type Ring } from '../health/kit';
 import { circle, Frame, lay, post } from './place';
 
-/* UC San Diego's own buildings on the edges of campus. */
+/* UC San Diego's own buildings on the edges of campus. The Scripps stores are in sio/seaweedCanyon.ts. */
 
 const builder = (make: (b: Build, ring: Ring) => void): FacadeBuilder => (context) => {
   const b = new Build(context);
   make(b, footprint(context));
   return b.done();
 };
-
-/** Eelgrass: dark metal store with one sloping roof that runs out over a loading dock towards Coralina. */
-const eelgrass = builder((b) => {
-  const p = b.p, f = new Frame(b, -1086.5, 1754, -0.985), skin = b.m.plain(0x877d6c, 0.8), edge = b.m.plain(0xa39c72, 0.6), roof = b.m.masonry(0xc4c0b2);
-  const top = (v: number) => -47.4 - 0.08 * v, height = (x: number, z: number) => top(f.local(x, z)[1]);
-  const body = f.ring(-24.6, 24.6, -6.4, 11.6), foot = b.foot(body);
-  b.prism(skin, skin, body, foot, top(11.6) - 0.3);
-  for (const e of b.edges(body)) {
-    const head = (u: number) => height(...b.at(e, u) as [number, number]) - 0.3;
-    b.wall(skin, e, () => foot, head, -0.02, 0.1, 6);
-    for (let u = 1.2; u < e.length; u += 1.2) b.on(p.dark, e, u - 0.02, u + 0.02, foot, head(u), 0.05, 0.05);
-    b.block(e, foot, top(0));
-  }
-  b.sheet(roof, f.ring(-25.2, 25.2, -13, 12.2), 0.12, height);
-  b.sheet(edge, f.ring(-25.3, 25.3, -13.1, 12.3), 0.24, (x, z) => height(x, z) - 0.1);
-  const [, , front] = f.walls(-24.6, 24.6, -6.4, 11.6), g = f.ground(0, -9);
-  for (let u = -24; u <= 24; u += 6) {
-    const [x0, z0] = f.at(u, -6.4), [x1, z1] = f.at(u, -12.8);
-    b.bar(edge, [x0, top(-6.4) - 0.45, z0], [x1, top(-12.8) - 0.4, z1], 0.14, 0.3);
-  }
-  for (const u of [6, 14, 30, 38]) { b.on(p.greySiding, front, u - 1.8, u + 1.8, g, g + 3.4, 0.05, 0.08); b.courses(p.rail, front, g + 0.3, g + 3.4, 0.5, 0.03, 0.15, 0, u - 1.8, u + 1.8); }
-  for (const u of [10, 22, 34, 45]) b.on(p.charcoal, front, u - 0.5, u + 0.5, g, g + 2.1, 0.05, 0.1);
-  const [, east, , west] = f.walls(-24.6, 24.6, -6.4, 11.6);
-  for (const e of [east, west]) {
-    b.on(p.dark, e, 3.4, 5.2, foot + 4, foot + 5, 0.08, 0.06);
-    for (const u of [6.6, 8.2]) b.on(p.aluminium, e, u, u + 0.35, foot + 1.4, foot + 5, 0.08, 0.16);
-  }
-  b.sign('2275  Eelgrass', west, 13, foot + 4, 0.35, '#d9d5c4', 0.14);
-});
-
-/** Rockweed: the matching store, with a very low gable and a dock on the yard side. */
-const rockweed = builder((b) => {
-  const p = b.p, f = new Frame(b, -1076, 1833.4, 0), skin = b.m.plain(0x877d6c, 0.8), edge = b.m.plain(0xa39c72, 0.6), roof = b.m.masonry(0xc9c5b6);
-  const body = f.ring(-7.6, 11.6, -24.6, 24.8), foot = b.foot(body), height = (x: number) => -48.6 - Math.abs(x + 1074) * 0.055;
-  b.body(skin, body, -49.4);
-  for (const [u0, u1] of [[-12.2, 2], [2, 12]] as const) {
-    b.sheet(roof, f.ring(u0, u1, -25, 25.2), 0.12, height);
-    b.sheet(edge, f.ring(u0 - 0.05, u1 + 0.05, -25.1, 25.3), 0.24, (x) => height(x) - 0.1);
-  }
-  for (const e of b.edges(body)) for (let u = 1.2; u < e.length; u += 1.2) b.on(p.dark, e, u - 0.02, u + 0.02, foot, -49.5, 0, 0.05);
-  const [south, , north, dock] = f.walls(-7.6, 11.6, -24.6, 24.8), g = f.ground(-9, 0);
-  for (const u of [5, 13, 27, 35, 44]) { b.on(p.greySiding, dock, u - 1.8, u + 1.8, g, g + 3.4, 0, 0.09); b.courses(p.rail, dock, g + 0.3, g + 3.4, 0.5, 0.03, 0.12, 0, u - 1.8, u + 1.8); }
-  for (const e of [north, south]) b.on(p.dark, e, 4, 6, foot + 5, foot + 6, 0, 0.06);
-  b.sign('2215  Rockweed', north, 14, g + 3.6, 0.35, '#d9d5c4', 0.08);
-});
-
-/** Older stores and workshops: split-face block, flat roof and a painted metal edge. */
-const blockStore = (top: number, trim: number) => builder((b, ring) => {
-  const p = b.p, wall = b.m.masonry(0xc6b095), joint = b.m.masonry(0xb39d83), edge = b.m.plain(trim, 0.6), foot = b.body(wall, ring, top, { roof: b.m.masonry(0xc2bdae) });
-  for (const e of b.edges(ring)) {
-    b.courses(joint, e, foot + 0.4, top, 0.8, 0.05, 0.03);
-    b.clad(edge, e, top - 0.35, top + 0.2, 0, e.length, 0.3);
-    if (e.length < 8) continue;
-    for (let u = 4; u < e.length - 2; u += 7) {
-      const g = b.ground(...b.at(e, u, 1) as [number, number]), wide = Math.round(u / 7) % 2 === 0;
-      if (top - g < 2.8) continue;
-      b.on(wide ? p.greySiding : p.slate, e, u - (wide ? 1.6 : 0.5), u + (wide ? 1.6 : 0.5), g - 0.2, g + (wide ? 2.9 : 2.1), 0, 0.09);
-      if (u + 4.6 < e.length) b.on(p.glassDark, e, u + 2.8, u + 4.2, top - 1.5, top - 0.7, 0, 0.06);
-    }
-  }
-});
 
 /** Coast Apartments: two storeys under a wide flat roof, reached from white-railed walkways. */
 const coastBlock = (courtX = -878, courtZ = 1158) => builder((b, ring) => {
@@ -275,8 +214,6 @@ const hillel = builder((b, ring) => {
 
 const coast = coastBlock();
 export const campusBuildings: Record<string, FacadeBuilder> = {
-  osm_eelgrass_379782063: eelgrass, osm_rockweed_379782064: rockweed,
-  osm_coralina_379782062: blockStore(-47, 0x3f6f9f), osm_kelp_31843033: blockStore(-49.7, 0x8c8575), osm_limu_31818092: blockStore(-50.2, 0x3f6f9f),
   osm_bldg_39337285: coast, osm_bldg_39337286: coast, osm_bldg_39337288: coast, osm_bldg_39337289: coast, osm_bldg_39337291: coast,
   osm_fire_station_52_1316224302: fireStation, osm_bldg_1353960172: grandstand, osm_bldg_1353960174: clubhouse, osm_bldg_1524220247: hillel,
 };

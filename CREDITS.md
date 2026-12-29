@@ -24,7 +24,7 @@ Files made from OpenStreetMap include `data/raw/osm_ucsd.json`, `src/world/osmBu
 | [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) | Voice that recorded the trolley announcements | Apache 2.0 |
 | [Radio Canada Big](https://fonts.google.com/specimen/Radio+Canada+Big) | Typeface | [SIL OFL 1.1](public/fonts/radio-canada-big-OFL.txt) |
 
-Reference photographs guided the shapes and colours of buildings. They are not included here. Each area lists its sources in `map-agents/areas/<area>/refs/SOURCES.md`.
+Reference photographs guided the shapes and colours of buildings. They are not included here. Pages of landLAB, ucsdtritons.com, KHS&S, C.W. Driver and Archinect were only viewed. Each area lists its sources in `map-agents/areas/<area>/refs/SOURCES.md`.
 
 ## Software
 

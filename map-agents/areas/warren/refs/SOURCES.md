@@ -63,3 +63,12 @@ Roof blocks, heights and gallery positions of the housing are measured from the 
 - The walls, windows, doors, colour and sign of the Student Activity Center. Only its outline and roof steps are measured.
 - The glazing of the lower Canyon Vista pavilion. Its trellises are red as in the aerial; a 2019 photograph shows some in grey.
 - Picnic tables, umbrellas, bike racks, and the boulders and swale of the Douglas court.
+
+## Canyonview Aquatic and Climbing Center
+
+| Source | What it shows | Used for |
+| --- | --- | --- |
+| https://recreation.ucsd.edu (Canyonview facility page and drone view) | Both pools, the climbing hall, roof collectors and the entrance bay | Volumes, collector racks, pictures in the entrance bay, lean-tos, pergola |
+| https://ucsdtritons.com/facilities (Canyonview) | Pool side | Doors, name board, stands |
+
+Estimated: the subjects of the small pictures in the entrance bay (simple shapes in the photographed colours), windows of the office wing, and the vending machine, bench and bins.

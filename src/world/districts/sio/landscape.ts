@@ -6,6 +6,7 @@ import grounds from './grounds.json';
 import { buildCrossing } from './igpp';
 import { Frame, groundAsl, rect, Site } from './kit';
 import type { Vec3 } from './kit';
+import { canyonGrounds } from './seaweedCanyon';
 
 const plan = (points: number[][]) => points as unknown as PlanPoint[];
 const on = ([x, z]: PlanPoint, lift = 0): Vec3 => [x, groundAsl(x, z) + lift, z];
@@ -125,6 +126,7 @@ export function buildScrippsLandscape(materials: DistrictMaterials): DistrictLan
 
   buildCrossing(site);
   buildBirchPlaza(site);
+  canyonGrounds(site);
   const { colliders = [] } = site.finish();
   return { group: site.batch.finish(), colliders };
 }

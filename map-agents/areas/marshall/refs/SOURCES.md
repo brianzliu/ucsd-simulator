@@ -54,3 +54,7 @@ Line: OpenStreetMap way 77707337 and Esri World Imagery (viewed only). The call 
 | [Marshall College page](https://marshall.ucsd.edu/about-us/ridge-walk-north-living-and-learning-neighborhood/index.html) | | That the field reopens on the west side of Ridge Walk |
 
 Estimated: plant kinds, sizes of the drain and basin, the height of the benches, and the ground, which is the older lidar (level within 0.4 m where the hall stood). The temporary orange fence in the photograph is left out.
+
+## Offices A, C and F and the joined classrooms
+
+Plans come from OpenStreetMap, heights from the lidar, and porches, roof joints, vents and pergolas from the aerial. Siding, windows, door positions, letters and ramps are estimated after the offices next to them that visitors photographed. The three classroom blocks have no known letter, so they carry none.

@@ -87,6 +87,8 @@ interface Pattern {
   joint: number; dark: number; vary: number;
   /** Offset alternate courses by half a unit. */
   bond?: boolean;
+  /** Rain streaks and faded patches, as a share of the colour. */
+  wear?: number;
 }
 
 const PATTERNS = {
@@ -99,6 +101,12 @@ const PATTERNS = {
   shingle: { along: 0.17, up: 0.19, joint: 0.014, dark: 0.3, vary: 0.24, bond: true },
   ashlar: { along: 0.8, up: 0.4, joint: 0.014, dark: 0.16, vary: 0.13, bond: true },
   smallTile: { along: 0.4, up: 0.4, joint: 0.014, dark: 0.14, vary: 0.02 },
+  /** Pre-finished wall panels: the joints are modelled, so only weather shows. */
+  sheetMetal: { along: 0, up: 0, joint: 0, dark: 0, vary: 0, wear: 0.16 },
+  /** Roof panels between standing seams, seen from any distance without shimmer. */
+  roofPan: { along: 0.92, up: 0, joint: 0.085, dark: 0.34, vary: 0.025, wear: 0.14 },
+  ribbed: { along: 0.3, up: 0, joint: 0.045, dark: 0.32, vary: 0.02, wear: 0.16 },
+  splitFace: { along: 0.4, up: 0.2, joint: 0.014, dark: 0.3, vary: 0.1, bond: true, wear: 0.14 },
   tile: { along: 0.26, up: 0.36, joint: 0.06, dark: 0.34, vary: 0.18 },
 } satisfies Record<string, Pattern>;
 export type PatternKind = keyof typeof PATTERNS;
@@ -132,6 +140,11 @@ export function patterned(materials: DistrictMaterials, kind: PatternKind, color
         varying vec3 vSioWorld;
         varying vec3 vSioNormal;
         float sioHash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float sioNoise(vec2 p) {
+          vec2 i = floor(p), f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(sioHash(i), sioHash(i + vec2(1.0, 0.0)), f.x), mix(sioHash(i + vec2(0.0, 1.0)), sioHash(i + vec2(1.0, 1.0)), f.x), f.y);
+        }
         float sioJoint(float c, float pitch, float width) {
           float aa = fwidth(c) + 1e-4;
           float d = abs(fract(c / pitch) - 0.5) * pitch;
@@ -154,6 +167,7 @@ export function patterned(materials: DistrictMaterials, kind: PatternKind, color
           float near = 1.0 - smoothstep(25.0, 90.0, length(vViewPosition));
           diffuseColor.rgb *= 1.0 + ${f(p.vary)} * (sioHash(cell) - 0.5) * 2.0 * near;
           diffuseColor.rgb *= 1.0 - ${f(p.dark)} * joint;
+          ${p.wear ? `diffuseColor.rgb *= 1.0 + ${f(p.wear)} * (0.55 * sioNoise(vec2(u * 2.6, v * 0.3)) + 0.45 * sioNoise(vec2(u, v) * 0.45) - 0.5) * (0.35 + 0.65 * near);` : ''}
         }`);
   };
   material.customProgramCacheKey = () => `sio_${kind}`;
