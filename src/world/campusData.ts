@@ -1102,6 +1102,16 @@ const SIXTH_UNMODELLED_UPPER_STAIRS = new Set([
   'osm_steps_1164023346', 'osm_steps_1164023348',
 ]);
 
+/** Mapped steps that the drawn buildings and terraces cover. The ground below is nearly level, so only scraps of treads stuck out of their walls. */
+const OVERBUILT_STAIRS = new Set([
+  'osm_steps_139958505', // terrace of the Student Center
+  'osm_steps_769202620', // corner of Atkinson Hall
+  'osm_steps_1036975551', 'osm_steps_1036975564', // terraces of Price Center East
+  'osm_steps_1069084349', // wall of the Computer Science and Engineering Building
+  'osm_steps_1122512059', // corner of Asante Hall
+  'osm_steps_1126381483', // ramp of the Conrad Prebys Music Center
+]);
+
 /** Walks and stairs of the Ridge Walk North site that OpenStreetMap has gained since the snapshot (trace/site/build_walks.py). */
 const MARSHALL_SITE_PATHS: PathSpec[] = marshallWalks.map(({ id, width, points, onPaving, stairs, steps }: {
   id: string; width: number; points: number[][]; onPaving?: boolean; stairs?: boolean; steps?: number }): PathSpec => ({
@@ -1507,7 +1517,7 @@ const RAW_PATHS: PathSpec[] = [
     // flat under each (< 0.3 m change for 14-28 mapped risers), so they climb to upper terraces or
     // bridges that are not modelled. Draped at grade they were stair-shaped blocks pressed against the
     // walls and could not be walked. See map-agents/areas/sixth/README.md.
-    !SIXTH_UNMODELLED_UPPER_STAIRS.has(p.id)).map((p) => {
+    !OVERBUILT_STAIRS.has(p.id) && !SIXTH_UNMODELLED_UPPER_STAIRS.has(p.id)).map((p) => {
     const geiselStart = GEISEL_OSM_PATH_STARTS[p.id];
     if (geiselStart) p = { ...p, points: [worldToGeo(...geiselStart), ...p.points.slice(1)] };
     const geiselEnd = GEISEL_OSM_PATH_ENDS[p.id];
