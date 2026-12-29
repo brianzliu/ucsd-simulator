@@ -28,7 +28,7 @@ export const ROAD_LANES = site as Record<string, StreetLanes>;
 /** Where the middle line of a street changes from one broken line to two. */
 const BROKEN_CENTRE_TO: Record<string, number> = { scholars_drive_north: 250 };
 
-const TEAL = 0x3c7a66, BRIGHT = 0x7fbf5a, GUTTER = 0x9d998d, WHITE = 0xe4e4de;
+const TEAL = 0x376656, BRIGHT = 0x7fbf5a, GUTTER = 0x9d998d, WHITE = 0xe4e4de;
 const EDGE = 0.12, BLOCK = 1.35, PITCH = 3.7;
 
 /** A road by distance along it and metres to the right of its middle. */
@@ -76,10 +76,10 @@ export function paintRoadLanes(fields: Paint, paint: Paint, paths: readonly Path
       const band = (to: Paint, [from, end]: number[], a: number, b: number) => to.ribbon(course.at, from, end, way * a, way * b);
       fields.use(GUTTER);
       for (const span of [...solid, ...blocks, ...bright, ...bare]) band(fields, span, outer, half);
-      fields.use(TEAL);
+      fields.use(TEAL, 0.45);
       for (const span of solid) band(fields, span, inner, outer);
       for (const [from, to] of blocks) for (let s = from; s + BLOCK <= to + 0.05; s += PITCH) band(fields, [s, s + BLOCK], inner, outer);
-      fields.use(BRIGHT);
+      fields.use(BRIGHT, 0.15);
       for (const span of bright) band(fields, span, inner, outer);
       paint.use(WHITE);
       const edges = lanes.buffer ? [inner, inner - lanes.buffer] : [inner];

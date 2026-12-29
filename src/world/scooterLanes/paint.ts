@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import type { XZ } from '../drape';
 
+const ASPHALT = new THREE.Color(0x4b4c4d);
+
 export type Height = (x: number, z: number) => number;
 
 /** Paint on the ground as flat shapes, so every edge stays sharp. All shapes share one mesh. */
@@ -8,14 +10,17 @@ export class Paint {
   private readonly position: number[] = [];
   private readonly tint: number[] = [];
   private readonly color = new THREE.Color();
+  private wear = 0;
 
   constructor(private readonly height: Height) {}
 
-  use(hex: number): this { this.color.setHex(hex); return this; }
+  /** `wear` is how far the paint may fade into the asphalt, in patches. */
+  use(hex: number, wear = 0): this { this.color.setHex(hex); this.wear = wear; return this; }
 
   private corner([x, z]: XZ): void {
     this.position.push(x, this.height(x, z), z);
-    this.tint.push(this.color.r, this.color.g, this.color.b);
+    const { r, g, b } = this.color, fade = this.wear * (0.5 + 0.5 * Math.sin(x * 2.1 + z * 0.31) * Math.sin(z * 0.23 - x * 0.7));
+    this.tint.push(r + (ASPHALT.r - r) * fade, g + (ASPHALT.g - g) * fade, b + (ASPHALT.b - b) * fade);
   }
 
   /** A convex outline small enough to lie flat, in either direction. */

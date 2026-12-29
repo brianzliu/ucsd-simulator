@@ -24,6 +24,10 @@ const LANE_LIFT = 0.1, WALK_LIFT = 0.165;
 const BED_LIFT = 0.07;
 /** An open end of a lane sinks over this length until it is flush with the paving there. */
 const SINK = 4, FLUSH = 0.03, FAN = 9;
+/** South of the Revelle lane the plaza begins at once, across its whole width. */
+const PLAZA = 15;
+/** Beds along the far side of a lane, as wide as this, that part it from the terraces. */
+const FAR_STRIP: Record<string, number> = { marshall: 1.6 };
 const WHITE = 0xe4e4de, GREEN = 0x86bd5c, TACTILE = 0xd9a32c;
 const NORTH: XZ = [0, -1], SOUTH: XZ = [0, 1];
 /** Bars of a slow zone from its outer end inwards: where each begins, as a share of the zone, and how much it fills. */
@@ -79,13 +83,18 @@ function ground(): THREE.Group {
       const edge = stretch(lane, from, to).map(([x, z]): XZ => [x - lane.width / 2 + 0.02, z]);
       beds.add([[lane.walk - 0.1, from], ...edge, [lane.walk - 0.1, to]], { cell: 1, color: mulch, height: (x, z) => sampleElevation(x, z) + sunk(lane, z, BED_LIFT) });
     }
+    const strip = FAR_STRIP[lane.id];
+    if (strip) for (const [from, to] of asphalt(lane)) {
+      const run = stretch(lane, from, to), side = (s: number) => run.map(([x, z]): XZ => [x + s, z]);
+      beds.add([...side(lane.width / 2 - 0.02), ...side(lane.width / 2 + strip).reverse()], { cell: 1, color: mulch, height: (x, z) => sampleElevation(x, z) + LANE_LIFT + 0.005 });
+    }
     // Paving that leads from Ridge Walk down to an open end, so nobody drops off the edge of the walk. It starts under the walk.
     const [[, first], [, last]] = [lane.line[0], lane.line[lane.line.length - 1]];
     for (const [z, way] of [[first, -1], [last, 1]]) {
       if (lane.id === 'marshall' || way > 0 && (lane.id === 'sixth' || lane.id === 'theatre')) continue;
-      const x = middle(lane, z), far = x + lane.width / 2;
-      paving.add([[lane.walk - 1.5, z], [far, z], [x, z + way * FAN], [lane.walk - 1.5, z + way * FAN]], { cell: 0.75, color: concrete, height: (px, pz) =>
-        sampleElevation(px, pz) + THREE.MathUtils.lerp(WALK_LIFT - 0.02, FLUSH, THREE.MathUtils.clamp(Math.hypot(Math.max(0, px - lane.walk) / (x - lane.width / 2 - lane.walk), Math.max(0, Math.abs(pz - z) / FAN - 0.6) / 0.4), 0, 1)) });
+      const x = middle(lane, z), far = x + lane.width / 2, plaza = lane.id === 'revelle' && way > 0, reach = way * (plaza ? PLAZA : FAN);
+      paving.add([[lane.walk - 1.5, z], [far, z], [plaza ? far : x, z + reach], [lane.walk - 1.5, z + reach]], { cell: 0.75, color: concrete, height: (px, pz) =>
+        sampleElevation(px, pz) + THREE.MathUtils.lerp(WALK_LIFT - 0.02, FLUSH, THREE.MathUtils.clamp(Math.hypot(Math.max(0, px - lane.walk) / (x - lane.width / 2 - lane.walk), Math.max(0, Math.abs(pz - z) / Math.abs(reach) - 0.6) / 0.4), 0, 1)) });
     }
   }
   // The open paving at both ends of the Marshall lane, between Ridge Walk and the plazas.
@@ -165,7 +174,7 @@ export function buildScooterLanes(paths: readonly PathSpec[]): { group: THREE.Gr
 }
 
 /** Beds on the far side of a lane that the aerial shows full of shrubs, as z, and how wide they are. */
-const FAR_BEDS: Record<string, { rows: number[][]; width: number }> = { revelle: { rows: [[486.5, 508.5], [528, 576]], width: 3.2 } };
+const FAR_BEDS: Record<string, { rows: number[][]; width: number }> = { marshall: { rows: [[-125.5, -112.3], [-107, -92.5], [-88.6, -63.7], [-61, -34]], width: 1.4 }, revelle: { rows: [[486.5, 508.5], [528, 576]], width: 3.2 } };
 
 /** Whether a point lies in a solid or within `room` of it. */
 function touches({ cx, cz, halfW, halfD, rotY }: ColliderBox, x: number, z: number, room: number): boolean {
