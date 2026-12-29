@@ -163,23 +163,26 @@ export function checkWalks(world: Solids, grid: ColliderSpatialHash, report: Wal
 
   // --- Sloped colliders: flights of stairs, ramps and climbing bridges. Those that touch make one climb. ---
   if (!wanted('climb')) return;
-  const slopes = world.colliders.filter((box) => box.walkableTop && box.rampSlopeZ && Math.abs(box.rampSlopeZ) * box.halfD * 2 > 0.35 && within(bounds, { x: box.cx, z: box.cz }));
+  const slopes = world.colliders.filter((box) => box.walkableTop && box.rampSlopeZ && Math.abs(box.rampSlopeZ) * box.halfD * 2 > 0.35 && within(bounds, { x: box.cx, z: box.cz }))
+    .sort((a, b) => a.cy - b.cy);
   const ends = (box: ColliderBox): [low: WorldCoord, high: WorldCoord] => {
     const slope = box.rampSlopeZ!, at = (z: number, extra = 0): WorldCoord => ({ x: box.cx + (z + extra) * Math.sin(box.rotY), z: box.cz + (z + extra) * Math.cos(box.rotY), y: box.cy + box.halfH + z * slope });
     const up = Math.sign(slope);
     return [at(-up * box.halfD, -up * 0.5), at(up * box.halfD, up * 0.5)];
   };
   /** Where earlier climbs were reached: the next flight of the same stair starts from there. */
-  const known: WorldCoord[] = [];
+  const known: WorldCoord[] = [], missed: ColliderBox[] = [], tight: { high: WorldCoord; fault: Fault }[] = [];
   for (const box of slopes) {
     report.stage(`climb ${box.id}`);
     const [low, high] = ends(box), name = `${box.source ?? ''} ${box.id}`;
     if (/car|vehicle|truck|kerb|curb|road_bridge/i.test(name)) continue;
     count('climbs');
+    // The rest of a stair that nobody can get onto says nothing new.
+    if (missed.some((other) => other.source === box.source && Math.hypot(other.cx - box.cx, other.cz - box.cz) < 12)) { count('climbs beyond a missed one'); continue; }
     const middle: WorldCoord = { x: box.cx, z: box.cz, y: box.cy + box.halfH }, starts = [...around(middle, 4, 120), ...known.filter((at) => Math.hypot(at.x - middle.x, at.z - middle.z, at.y - middle.y) < 12).slice(-6)];
     if (!starts.length) { count('climbs far from any path'); continue; }
-    const way = walker.find(starts, middle, { reach: 0.8, radius: 60, limit: 14_000 });
-    if (!way.found) { faults.push({ kind: 'climb', id: name, at: spot(middle), detail: `not reached; ${spot(low).join(', ')} up to ${spot(high).join(', ')}; closest ${spot(way.closest).join(', ')}` }); continue; }
+    const way = walker.find(starts, middle, { reach: 0.8, radius: Math.max(...starts.map((at) => flat(at, middle))) + 30, limit: 40_000 });
+    if (!way.found) { missed.push(box); faults.push({ kind: 'climb', id: name, at: spot(middle), detail: `not reached; ${spot(low).join(', ')} up to ${spot(high).join(', ')}; closest ${spot(way.closest).join(', ')}` }); continue; }
     known.push(way.found);
     const top = walker.go(way.found, high.x, high.z, 0.7);
     if (top) known.push(top);
@@ -190,6 +193,8 @@ export function checkWalks(world: Solids, grid: ColliderSpatialHash, report: Wal
     const c = Math.cos(box.rotY), s = Math.sin(box.rotY);
     const off = ({ x, z }: WorldCoord) => { const dx = x - box.cx, dz = z - box.cz; return Math.abs(dx * c - dz * s) > box.halfW || Math.abs(dx * s + dz * c) > box.halfD; };
     const start = top ?? high, door = world.portals.some(({ worldPos: p }) => flat(p, high) < 5 && Math.abs(p.y - high.y) < 1.5);
-    if (!door) { const free = walker.room(start, off, 6); if (free < 6) faults.push({ kind: 'dead-end', id: name, at: spot(high), detail: `${free.toFixed(1)} m² at the top; foot ${spot(low).join(', ')}` }); }
+    if (!door) { const free = walker.room(start, off, 6); if (free < 6) tight.push({ high, fault: { kind: 'dead-end', id: name, at: spot(high), detail: `${free.toFixed(1)} m² at the top; foot ${spot(low).join(', ')}` } }); }
   }
+  // Most of these are the middle of a longer stair.
+  for (const { high, fault } of tight) if (!known.some((at) => flat(at, high) < 3 && at.y > high.y + 0.2 && at.y < high.y + 2.5)) faults.push(fault);
 }
