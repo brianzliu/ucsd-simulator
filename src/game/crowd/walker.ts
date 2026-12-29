@@ -23,15 +23,16 @@ export interface Surroundings {
   others: readonly Body2D[];
   player: Body2D | null;
   playerHead: THREE.Vector3;
-  /** Buses at a stop, which riders in the lane beside them wait for. */
-  buses?: readonly Halted[];
+  /** Cars and buses on the streets, which the riders in the street lanes look out for. */
+  street?: readonly Motor[];
 }
 
-/** A vehicle with its doors open: where its middle is, which way it points and how far its ends are. */
-export interface Halted { x: number; z: number; yaw: number; reach: number }
+/** Where the middle of a car or bus is, which way it points, how far its ends are, its speed, and whether its doors are open. */
+export interface Motor { x: number; z: number; yaw: number; reach: number; speed: number; boarding: boolean }
 
 const push = { x: 0, z: 0 };
 const spot = { x: 0, z: 0, dirX: 0, dirZ: 1 };
+const bend = { x: 0, z: 0, dirX: 0, dirZ: 1 };
 const PAUSE_POSES: readonly PoseName[] = ['phone', 'phone', 'stand', 'pocket', 'think', 'straps'];
 
 export class Walker {
@@ -216,7 +217,7 @@ export class Walker {
     wx /= far; wz /= far;
 
     let slow = this.avoid(around, wx, wz);
-    if (corridor.loop && around.buses) slow = Math.min(slow, this.behindBus(around.buses));
+    if (corridor.loop && around.street) slow = Math.min(slow, this.behindBus(around.street), this.beforeTurn(corridor, around.street));
     wx += steer.x; wz += steer.z;
     const turn = wrapAngle(Math.atan2(wx, wz) - this.yaw);
     const quick = this.rider ? 2.4 : 3.6;
@@ -240,15 +241,30 @@ export class Walker {
   }
 
   /** Slows down for a bus at its stop, because people step across the lane there. */
-  private behindBus(buses: readonly Halted[]): number {
+  private behindBus(street: readonly Motor[]): number {
     let slow = 1;
-    for (const { x, z, yaw, reach } of buses) {
+    for (const { x, z, yaw, reach, boarding } of street) {
+      if (!boarding) continue;
       const dx = x - this.body.x, dz = z - this.body.z;
       if (Math.abs(dx) > 40 || Math.abs(dz) > 40 || Math.cos(yaw - this.yaw) < 0.6) continue;
       const sin = Math.sin(yaw), cos = Math.cos(yaw), gap = dx * sin + dz * cos - reach;
       if (gap > -1 && Math.abs(dx * cos - dz * sin) < 4) slow = Math.min(slow, clamp((gap - 1.5) / 9, 0, 1));
     }
     return slow;
+  }
+
+  /** At the end of a street lane, waits until the road is empty before crossing to the other side. */
+  private beforeTurn(corridor: Corridor, street: readonly Motor[]): number {
+    corridor.point(this.along, 0, bend);
+    const { dirX, dirZ } = bend, bends = (metres: number) => { corridor.point(corridor.wrap(this.along + metres), 0, bend); return bend.dirX * dirX + bend.dirZ * dirZ; };
+    // Only while still in the lane: once across the line, a rider keeps going.
+    if (bends(6) > 0.8 || bends(1) < 0.96) return 1;
+    bends(11);
+    for (const { x, z, yaw, reach, speed } of street) {
+      const dx = bend.x - x, dz = bend.z - z, sin = Math.sin(yaw), cos = Math.cos(yaw), gap = dx * sin + dz * cos;
+      if (Math.abs(dx * cos - dz * sin) < 9 && gap > -reach - 6 && gap < reach + Math.max(9, speed * 7)) return 0;
+    }
+    return 1;
   }
 
   private turnBack(): void {

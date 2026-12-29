@@ -1,7 +1,9 @@
 /** The ways trains and buses go, with their stops and how fast each metre may be taken. */
 import { alongBlueLine, BLUE_LINE_TRACK_CENTER_M, blueLineTrack, sampleBlueLine, TROLLEY_STATIONS } from '../../world/blueLineAlignment';
+import { PATHS } from '../../world/campusData';
 import { geoToWorld } from '../../world/projection';
 import { roadNetwork } from '../../world/roadNetwork';
+import { clearRoadLanes } from '../../world/scooterLanes/roadLanes';
 import { sampleElevation } from '../../world/terrain';
 import busRoutes from './busRoutes.json';
 
@@ -64,7 +66,8 @@ function trolleyLine(way: 1 | -1): Line {
 
 function busLine({ id, name, stops, points }: (typeof busRoutes.loops)[number]): Line {
   const n = points.length / 2, xs: number[] = [], zs: number[] = [], s = [0], roads = roadNetwork();
-  for (let i = 0; i < n; i++) { xs.push(points[i * 2]); zs.push(points[i * 2 + 1]); }
+  const route = Array.from({ length: n }, (_, i): [number, number] => [points[i * 2], points[i * 2 + 1]]);
+  for (const [px, pz] of clearRoadLanes(PATHS, route)) { xs.push(px); zs.push(pz); }
   // The kerb lane as drawn has the corners of the street map; a bus swings through them.
   const x = xs.map((v, i) => (xs[(i + n - 2) % n] + xs[(i + n - 1) % n] * 2 + v * 3 + xs[(i + 1) % n] * 2 + xs[(i + 2) % n]) / 9);
   const z = zs.map((v, i) => (zs[(i + n - 2) % n] + zs[(i + n - 1) % n] * 2 + v * 3 + zs[(i + 1) % n] * 2 + zs[(i + 2) % n]) / 9);

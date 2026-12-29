@@ -18,7 +18,7 @@ import { ColliderSpatialHash, sampleWalkableElevation } from '../physics';
 import { compileRoute, type CompiledRoute, sampleRoute } from '../routes';
 import { Corridor, wallPush } from './corridor';
 import { Populace } from './populace';
-import { type Body2D, type ChatGroup, type Halted, type Surroundings, Walker } from './walker';
+import { type Body2D, type ChatGroup, type Motor, type Surroundings, Walker } from './walker';
 
 type Role = PedestrianState['role'];
 
@@ -351,8 +351,8 @@ export class Crowd {
     }
   }
 
-  /** Tells the riders in the street lanes which buses stand at a stop. */
-  set buses(halted: readonly Halted[]) { this.around.buses = halted; }
+  /** Tells the riders in the street lanes where the cars and buses are. */
+  set street(motors: readonly Motor[]) { this.around.street = motors; }
 
   states(): PedestrianState[] { return this.walkers.map((w) => w.state); }
   find(id: string): Walker | undefined { return this.byId.get(id); }

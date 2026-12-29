@@ -53,6 +53,17 @@ class Course {
     return [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
   }
 
+  /** How far along and how far right of the middle a point is, if it lies beside the road. */
+  nearest(x: number, z: number): { s: number; aside: number } | null {
+    let best = 100, found: { s: number; aside: number } | null = null;
+    for (let i = 1; i < this.line.length; i++) {
+      const [ax, az] = this.line[i - 1], ex = this.line[i][0] - ax, ez = this.line[i][1] - az, length = Math.hypot(ex, ez) || 1;
+      const t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / length ** 2)), px = x - ax - ex * t, pz = z - az - ez * t, far = px * px + pz * pz;
+      if (far < best) { best = far; found = t === 0 && i === 1 || t === 1 && i === this.line.length - 1 ? null : { s: this.s[i - 1] + t * length, aside: (pz * ex - px * ez) / length }; }
+    }
+    return found;
+  }
+
   readonly at = (s: number, aside: number): XZ => {
     const [x, z] = this.middle(s), [dx, dz] = this.heading(s);
     return [x - dz * aside, z + dx * aside];
@@ -101,6 +112,27 @@ export function paintRoadLanes(fields: Paint, paint: Paint, paths: readonly Path
       paint.ribbon((along, aside) => course.at(along + lag * aside, aside), s - 1.5, s + 1.5, u - 0.28, u + 0.28, 1.5);
     }
   }
+}
+
+/** Half of a bus with its mirrors, and a little air. */
+const BUS_ROOM = 1.4;
+
+/** Moves the points of a closed bus route in from the kerb, off the bicycle lanes. */
+export function clearRoadLanes(paths: readonly PathSpec[], points: readonly XZ[]): XZ[] {
+  const n = points.length, roads = Object.entries(ROAD_LANES).flatMap(([id, { width, kerb }]) => {
+    const path = paths.find((candidate) => candidate.id === id);
+    return path ? [{ course: new Course(path), most: path.widthMeters / 2 - kerb - width - BUS_ROOM }] : [];
+  });
+  return points.map(([x, z], i) => {
+    const a = points[(i + n - 1) % n], b = points[(i + 1) % n], length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    for (const { course, most } of roads) {
+      const near = course.nearest(x, z);
+      if (!near) continue;
+      const { s, aside } = near, [dx, dz] = course.heading(s), way = (dx * (b[0] - a[0]) + dz * (b[1] - a[1])) / length;
+      if (Math.abs(way) > 0.94 && aside * way > most && aside * way < most + 3) return course.at(s, Math.sign(way) * most);
+    }
+    return [x, z];
+  });
 }
 
 /** Down one lane of a street and back up the other, turning across the road at both ends. Only the crowd uses these. */
