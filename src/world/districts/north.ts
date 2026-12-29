@@ -8,6 +8,7 @@ import { hopkinsParking, pangeaParking } from './north/parking';
 import { ottersonHall, wellsFargoHall } from './north/rady';
 import { socialSciences, supercomputerCenter } from './north/supercomputer';
 import { salkEastNorth, salkEastSouth, salkNorth, salkPlaza, salkSouth } from './north/salk';
+import { rimacAnnex } from './north/rimacAnnex';
 import { sanfordConsortium, spanosPerformance, spanosTraining, torreyPinesNorth, torreyPinesSouth } from './north/torreyPines';
 import { asanteHall, barHall, cuzcoHall, earthHall, genevaHall, kathmanduHall, mesaVerde, residenceHall } from './north/ercHalls';
 
@@ -62,6 +63,7 @@ export const north: DistrictModule = {
     osm_bldg_31839360: salkSouth,
     osm_bldg_31842306: salkEastNorth,
     osm_bldg_31844209: salkEastSouth,
+    osm_rimac_annex_280216854: rimacAnnex,
     hopkins_parking: hopkinsParking,
     osm_pangea_parking_structure_165682124: pangeaParking,
   },

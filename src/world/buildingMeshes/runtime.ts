@@ -73,8 +73,7 @@ export function placeSurveyMesh(mesh: LoadedSurveyMesh, spec: BuildingSpec, base
   const root = mesh.group;
   root.position.set(origin.x, origin.y, origin.z);
   root.rotation.y = yaw;
-  if (typeof document !== 'undefined' && (spec.district === 'sixth' || spec.id === 'rimac_arena' ||
-    spec.id === 'osm_rimac_annex_280216854')) {
+  if (typeof document !== 'undefined' && (spec.district === 'sixth' || spec.id === 'rimac_arena')) {
     root.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
