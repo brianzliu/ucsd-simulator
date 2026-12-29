@@ -73,8 +73,17 @@ for road_id, road in roads.items():
         segments[road_id].append((a, b, math.dist(a, b)))
 
 
-def lane(road):
+# Width of the cycle track on the left of the mapped line, as in src/world/scooterLanes/paths.ts.
+TRACKS = {"osm_hopkins_drive_225072239": 3.4}
+
+
+def lane(road_id, way):
+    """Metres to the driver's right of the mapped line."""
+    road = roads[road_id]
     half = road["width"] / 2
+    if road_id in TRACKS:
+        middle = TRACKS[road_id] / 2
+        return middle * way + (half - middle) / 2
     if road.get("oneWay"):
         return 0 if road.get("lanes", 1) < 2 else half / 2
     return max(1.8, min(2.6, half * 0.42))
@@ -93,7 +102,7 @@ def candidates(point, dirx, dirz):
             q = a[0] + ux * t, a[1] + uz * t
             d = math.dist(q, point)
             if d < REACH and (best is None or d < best[0]):
-                s, off = (1 if cos > 0 else -1), lane(roads[road_id])
+                s, off = (1 if cos > 0 else -1), lane(road_id, 1 if cos > 0 else -1)
                 best = d, (q[0] - uz * s * off, q[1] + ux * s * off)
         if best: found.append((best[0] / 5, road_id, best[1]))
     return found

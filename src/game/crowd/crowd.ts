@@ -5,6 +5,7 @@ import type { PedestrianState } from '../../types/game';
 import type { ColliderBox, PathSpec, WorldCoord } from '../../types/world';
 import { PATHS } from '../../world/campusData';
 import { ridgeRide } from '../../world/scooterLanes/paths';
+import { roadRides } from '../../world/scooterLanes/roadLanes';
 import { sampleWalkingGround } from '../../world/walkingGround';
 import { createPedestrianIdentity } from '../characterAppearance';
 import { Person } from '../people/person';
@@ -17,13 +18,13 @@ import { ColliderSpatialHash, sampleWalkableElevation } from '../physics';
 import { compileRoute, type CompiledRoute, sampleRoute } from '../routes';
 import { Corridor, wallPush } from './corridor';
 import { Populace } from './populace';
-import { type Body2D, type ChatGroup, type Surroundings, Walker } from './walker';
+import { type Body2D, type ChatGroup, type Motor, type Surroundings, Walker } from './walker';
 
 type Role = PedestrianState['role'];
 
 const MAIN_ROUTES: { id: string; count: number }[] = [
   { id: 'library_walk', count: 22 }, { id: 'ridge_walk', count: 13 }, { id: 'ridge_ride', count: 7 }, { id: 'warren_mall', count: 14 },
-  { id: 'snake_path', count: 5 }, { id: 'scripps_boardwalk', count: 5 },
+  { id: 'lane_ride_scholars_drive_north', count: 7 }, { id: 'lane_ride_voigt_drive', count: 3 }, { id: 'lane_ride_scholars_drive_south', count: 3 }, { id: 'snake_path', count: 5 }, { id: 'scripps_boardwalk', count: 5 },
 ];
 const WALK_SURFACES = ['concrete', 'red_paver', 'ridge_paver', 'cobble', 'asphalt_walk'];
 const OFFICER_NAVY = 0x16243d;
@@ -98,6 +99,8 @@ export class Crowd {
 
   constructor(routes: Map<string, CompiledRoute>, colliders?: ColliderBox[]) {
     routes = new Map(routes).set('ridge_ride', compileRoute(ridgeRide(PATHS)));
+    const streets = roadRides(PATHS);
+    for (const ride of streets) routes.set(ride.id, compileRoute(ride));
     this.group.name = 'ucsd_pedestrians';
     this.grid = colliders ? new ColliderSpatialHash(colliders, 8) : null;
     this.around = { grid: this.grid, others: this.bodies, player: null, playerHead: new THREE.Vector3() };
@@ -107,7 +110,7 @@ export class Crowd {
       if (!made) corridors.set(id, (made = new Corridor(routes.get(id)!, this.grid)));
       return made;
     };
-    const lanes = new Set(['ridge_ride', ...PATHS.filter((p) => p.wheels).map((p) => p.id)]);
+    const lanes = new Set(['ridge_ride', ...streets.map((ride) => ride.id), ...PATHS.filter((p) => p.wheels).map((p) => p.id)]);
     let count = 0;
     for (const entry of this.plan(routes)) {
       if (!routes.has(entry.id)) continue;
@@ -146,7 +149,7 @@ export class Crowd {
       if (used >= 2) continue;
       cells.set(cell, used + 1);
       plan.push({ id: route.id, count: route.totalLength > 550 ? 3 : route.totalLength > 220 ? 2 : 1 });
-      if (plan.length >= 90) break;
+      if (plan.length >= 84) break;
     }
     return plan;
   }
@@ -205,11 +208,11 @@ export class Crowd {
       w.walkPose = pose;
     }
     w.along = way.from + r1 * way.length;
-    w.direction = r2 > 0.5 ? 1 : -1;
+    w.direction = way.loop || r2 > 0.5 ? 1 : -1;
     // Keep right, more or less, as people on a shared walk do.
     const half = Math.max(0.5, Math.min(way.route.widthMeters * 0.36, 4.5));
     // In a lane each half has its own direction.
-    w.side = w.direction * (wheels === 'all' ? way.route.widthMeters / 4 : (0.15 + 0.85 * r3) * half);
+    w.side = w.direction * (way.loop ? 0 : wheels === 'all' ? way.route.widthMeters / 4 : (0.15 + 0.85 * r3) * half);
     const at = { x: 0, z: 0, dirX: 0, dirZ: 1 };
     way.point(w.along, way.side(w.along, w.side), at);
     w.place(at.x, at.z, way.heightAt(w.along) + 0.1, Math.atan2(at.dirX * w.direction, at.dirZ * w.direction));
@@ -347,6 +350,9 @@ export class Crowd {
       }
     }
   }
+
+  /** Tells the riders in the street lanes where the cars and buses are. */
+  set street(motors: readonly Motor[]) { this.around.street = motors; }
 
   states(): PedestrianState[] { return this.walkers.map((w) => w.state); }
   find(id: string): Walker | undefined { return this.byId.get(id); }

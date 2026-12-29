@@ -26,8 +26,8 @@ REACHES = [
          crossings=[(512.0, 513.6), (523.0, 525.2)], bars=[(594.2, 585.2)]),
     dict(id='urey', name='Ridge Walk scooter lane, Urey Hall', find=(-291, 633, -284, 668.2), ends=(633.2, 668.0), walk=-290.2, east=-285.0,
          crossings=[], bars=[(633.9, 640), (665.2, 659)]),
-    dict(id='theatre', name='Ridge Walk scooter lane, Theatre District', find=(-347, 851, -342, 948), ends=(851.5, 947.8), walk=-348.8, east=-342.4, kind='Sidewalk',
-         crossings=[(872.3, 876.8)], beds=[(851.5, 872.3), (883.0, 944.9)], bars=[(850.4 + 1.4, 859.4), (943.4, 934.2)]),
+    dict(id='theatre', name='Ridge Walk scooter lane, Theatre District', find=(-347, 851, -342, 948), ends=(851.5, 944.6), walk=-348.8, east=-342.4, kind='Sidewalk',
+         crossings=[(872.3, 876.8)], beds=[(851.5, 872.3), (883.0, 944.6)], bars=[(850.4 + 1.4, 859.4), (943.4, 934.2)]),
 ]
 
 

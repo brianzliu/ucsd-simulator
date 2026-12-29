@@ -96,6 +96,15 @@ export class Corridor {
     return s ? s.way ??= Object.create(this, { from: { value: s.from }, to: { value: s.to } }) as Corridor : null;
   }
 
+  /** One way round and round, as in the bicycle lanes of a street. */
+  get loop(): boolean { return this.route.id.startsWith('lane_ride_'); }
+
+  /** Metres along it, carried over the seam of a loop. */
+  wrap(along: number): number {
+    if (!this.loop) return Math.max(this.from, Math.min(this.to, along));
+    return this.from + (((along - this.from) % this.length) + this.length) % this.length;
+  }
+
   get length(): number { return this.to - this.from; }
 
   heightAt(along: number): number {

@@ -30,7 +30,9 @@ const WALL_WIDTH = 0.28;
 /** Material codes carried by `aKind.w`. */
 const ASPHALT = 0, CONCRETE = 1, KERB = 2;
 /** Centre line codes carried by `aKind.x`. */
-const NO_LINE = 0, DOUBLE_YELLOW = 1, DASHED_LANES = 2;
+const NO_LINE = 0, DOUBLE_YELLOW = 1, DASHED_LANES = 2, CYCLE_TRACK = 3;
+/** Two-way streets whose edge lines are painted elsewhere, with a double or a broken middle line. */
+const PLAIN_EDGES = 4, PLAIN_EDGES_BROKEN = 5;
 
 const markedClasses = new Set(['primary', 'secondary', 'tertiary', 'unclassified']);
 
@@ -40,6 +42,8 @@ function layoutOf({ road, widthMeters }: PathSpec, closed: boolean): { line: num
   const lanes = Math.min(road?.lanes ?? usual, usual);
   // Residential streets and roundabouts have no lane lines.
   if (closed || !markedClasses.has(type)) return { line: NO_LINE, lanes: 1, bikes: 0 };
+  if (road?.cycleTrack) return { line: CYCLE_TRACK, lanes: 2, bikes: road.cycleTrack };
+  if (road?.bikeLanes) return { line: PLAIN_EDGES, lanes, bikes: road.bikeLanes };
   const bikes = type !== 'unclassified' && widthMeters / 2 - 1.7 >= (oneWay ? lanes * 3 / 2 : 3.1) ? 1.7 : 0;
   return { line: oneWay ? DASHED_LANES : widthMeters >= 6.5 ? DOUBLE_YELLOW : NO_LINE, lanes, bikes };
 }
@@ -57,7 +61,7 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         // vRoad: metres right of the centre, metres along, half width, metres to the nearest junction.
-        // vKind: line layout, lanes, bike lane width, material. vStop: junction ahead (1) or behind (-1), draws a stop bar.
+        // vKind: line layout, lanes, bike lane or cycle track width, material. vStop: junction ahead (1) or behind (-1), draws a stop bar.
         varying vec4 vRoad; varying vec4 vKind; varying vec2 vStop;
         // Coverage of a painted band, kept from shimmering when it is thinner than a pixel.
         float roadBand(float offset, float halfWidth, float pixel) {
@@ -77,8 +81,11 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
           }
           if (kind < 1.5) {
             float side = vRoad.x, half_ = vRoad.z, lanes = floor(vKind.y + 0.5), line = floor(vKind.x + 0.5);
+            bool plainEdges = line > 3.5, broken = line > 4.5;
+            if (plainEdges) line = 1.0;
             // Tyre paths polish each lane; oil darkens its middle.
-            float laneWidth = max(2.6, 2.0 * (half_ - vKind.z) / max(1.0, lanes));
+            bool track = line > 2.5;
+            float laneWidth = track ? half_ - vKind.z * 0.5 : max(2.6, 2.0 * (half_ - vKind.z) / max(1.0, lanes));
             float inLane = abs(fract((side + half_ - vKind.z) / laneWidth) - 0.5) * laneWidth;
             float wheel = exp(-pow((inLane - 0.85) / 0.28, 2.0));
             diffuseColor.rgb *= 1.0 + (line > 0.5 ? 0.07 : 0.03) * wheel - 0.05 * exp(-pow(inLane / 0.35, 2.0));
@@ -86,23 +93,29 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
             float white = 0.0, yellow = 0.0;
             if (line > 0.5) {
               float dash = step(fract(vRoad.y / 12.0), 0.3);
-              if (line < 1.5) {
-                yellow = max(roadBand(side - 0.12, 0.055, px), roadBand(side + 0.12, 0.055, px));
+              if (track) {
+                // Cars share the right side of a painted buffer, bicycles the left.
+                float mid = side - vKind.z * 0.5, gap = side + half_ - vKind.z;
+                yellow = max(roadBand(mid - 0.12, 0.055, px), roadBand(mid + 0.12, 0.055, px));
+                yellow = max(yellow, roadBand(gap + vKind.z * 0.5, 0.05, px) * step(fract(vRoad.y / 4.0), 0.3));
+                white = max(roadBand(gap, 0.06, px), roadBand(gap - 0.5, 0.06, px));
+              } else if (line < 1.5) {
+                yellow = broken ? roadBand(side, 0.06, px) * dash : max(roadBand(side - 0.12, 0.055, px), roadBand(side + 0.12, 0.055, px));
                 if (lanes > 3.5) white = roadBand(abs(side) - (half_ - vKind.z) * 0.5, 0.055, px) * dash;
               } else if (lanes > 1.5) {
                 float at = (side + half_ - vKind.z) / laneWidth, k = floor(at + 0.5);
                 if (k > 0.5 && k < lanes - 0.5) white = roadBand((at - k) * laneWidth, 0.055, px) * dash;
               }
-              if (vKind.z > 0.5) {
+              if (vKind.z > 0.5 && !track && !plainEdges) {
                 float edge = line > 1.5 ? side - (half_ - vKind.z) : abs(side) - (half_ - vKind.z);
                 white = max(white, roadBand(edge, 0.075, px));
               }
-              if (line > 1.5) yellow = max(yellow, roadBand(side + half_ - 0.35, 0.055, px));
+              if (line > 1.5 && !track) yellow = max(yellow, roadBand(side + half_ - 0.35, 0.055, px));
             }
             white *= open; yellow *= open;
             // Stop bar across the lanes that face the junction.
             float bar = roadBand(vRoad.w - 0.7, 0.2, fwidth(vRoad.w)) * step(0.5, vStop.x) * step(abs(side), half_ - 0.3);
-            bar *= line > 1.5 ? step(0.0, vStop.y) : step(0.25, side * vStop.y);
+            bar *= track ? step(0.25, (side - vKind.z * 0.5) * vStop.y) * step(0.6, side + half_ - vKind.z) : line > 1.5 ? step(0.0, vStop.y) : step(0.25, side * vStop.y);
             white = max(white, bar);
             float worn = 0.72 + 0.28 * smoothstep(0.3, 0.6, psNoise(vPsWorld.xz * 5.0));
             diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.61, 0.57), white * worn);
@@ -304,7 +317,7 @@ function layRoad(network: RoadNetwork, road: Road, walks: WalkIndex, fills: read
 
   const base = spec.road?.concrete ? CONCRETE : ASPHALT;
   const attributes = (row: Row, u: number): [number[], number[], number[]] =>
-    [[u, row.s, half, row.mark], [line, lanes, bikes, base], [row.stop, row.ahead]];
+    [[u, row.s, half, row.mark], [line === PLAIN_EDGES && row.s < (spec.road?.brokenCentreTo ?? 0) ? PLAIN_EDGES_BROKEN : line, lanes, bikes, base], [row.stop, row.ahead]];
 
   // Carriageway: fixed columns across the road, plus an outer strip on each side for the corner flares.
   const rails = Array.from({ length: columns + 1 }, (_, j) => rail(() => (j / columns * 2 - 1) * half));

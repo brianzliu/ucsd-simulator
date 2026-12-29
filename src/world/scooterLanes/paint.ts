@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import type { XZ } from '../drape';
 
+const ASPHALT = new THREE.Color(0x4b4c4d);
+
 export type Height = (x: number, z: number) => number;
 
 /** Paint on the ground as flat shapes, so every edge stays sharp. All shapes share one mesh. */
@@ -8,14 +10,17 @@ export class Paint {
   private readonly position: number[] = [];
   private readonly tint: number[] = [];
   private readonly color = new THREE.Color();
+  private wear = 0;
 
   constructor(private readonly height: Height) {}
 
-  use(hex: number): this { this.color.setHex(hex); return this; }
+  /** `wear` is how far the paint may fade into the asphalt, in patches. */
+  use(hex: number, wear = 0): this { this.color.setHex(hex); this.wear = wear; return this; }
 
   private corner([x, z]: XZ): void {
     this.position.push(x, this.height(x, z), z);
-    this.tint.push(this.color.r, this.color.g, this.color.b);
+    const { r, g, b } = this.color, fade = this.wear * (0.5 + 0.5 * Math.sin(x * 2.1 + z * 0.31) * Math.sin(z * 0.23 - x * 0.7));
+    this.tint.push(r + (ASPHALT.r - r) * fade, g + (ASPHALT.g - g) * fade, b + (ASPHALT.b - b) * fade);
   }
 
   /** A convex outline small enough to lie flat, in either direction. */
@@ -49,6 +54,19 @@ export class Paint {
     return this;
   }
 
+  /** A band between two offsets from a line, in one piece along bends. `at` gives the point at a distance and offset. */
+  ribbon(at: (along: number, aside: number) => XZ, from: number, to: number, a: number, b: number, step = 2.3): this {
+    const pieces = Math.max(1, Math.ceil((to - from) / step)), s = (k: number) => from + (to - from) * k / pieces;
+    for (let k = 0; k < pieces; k++) this.shape([at(s(k), a), at(s(k), b), at(s(k + 1), b), at(s(k + 1), a)]);
+    return this;
+  }
+
+  /** Two nested angles that point along the way of traffic, before and after a speed table. */
+  chevron(at: XZ, heading: XZ): this {
+    const angle = (half: number, tip: number, foot: number, w: number): XZ[][] => [-1, 1].map((s): XZ[] => [[0, tip], [s * half, foot], [s * (half - w), foot], [0, tip - w * 2]]);
+    return this.symbol(at, heading, [...angle(0.85, 0.9, -0.9, 0.3), ...angle(0.32, -0.2, -0.9, 0.3)]);
+  }
+
   /** Puts a symbol drawn in metres (u right, v ahead) at a point, seen upright by someone who travels along `heading`. */
   private symbol(at: XZ, heading: XZ, rings: ReadonlyArray<readonly XZ[]>): this {
     const [hx, hz] = heading;
@@ -67,12 +85,12 @@ export class Paint {
 
   cyclist(at: XZ, heading: XZ): this { return this.symbol(at, heading, CYCLIST); }
 
-  mesh(name: string): THREE.Mesh {
+  mesh(name: string, material?: THREE.Material): THREE.Mesh {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(this.position, 3));
     geometry.setAttribute('color', new THREE.Float32BufferAttribute(this.tint, 3));
     geometry.computeVertexNormals();
-    const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ name: 'lane paint', vertexColors: true, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+    const mesh = new THREE.Mesh(geometry, material ?? new THREE.MeshStandardMaterial({ name: 'lane paint', vertexColors: true, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
     mesh.name = name;
     mesh.receiveShadow = true;
     return mesh;
