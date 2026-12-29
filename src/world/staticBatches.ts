@@ -60,8 +60,19 @@ function stateOf(object: THREE.Object3D): number {
   return (high >>> 0) * 2 ** 20 + (low >>> 12);
 }
 
-function findMoving(roots: readonly THREE.Object3D[], callbacks: readonly Animate[]): Set<THREE.Object3D> {
-  const moving = new Set<THREE.Object3D>(), seen = new Map<THREE.Object3D, number>();
+/** What the callbacks change about a material, such as the light of a lamp that blinks, as one number. */
+function glowOf(material: THREE.Material): number {
+  const { color, emissive, emissiveIntensity = 0 } = material as Partial<THREE.MeshStandardMaterial>;
+  high = 2166136261 | 0;
+  low = 374761393;
+  mix(material.opacity); mix(material.visible ? 1 : 0); mix(emissiveIntensity);
+  for (const tint of [color, emissive]) if (tint) { mix(tint.r); mix(tint.g); mix(tint.b); }
+  return (high >>> 0) * 2 ** 20 + (low >>> 12);
+}
+
+/** Finds the objects the callbacks move, and adds the materials they change to `changing`. */
+function findMoving(roots: readonly THREE.Object3D[], callbacks: readonly Animate[], changing: Set<THREE.Material>): Set<THREE.Object3D> {
+  const moving = new Set<THREE.Object3D>(), seen = new Map<THREE.Object3D | THREE.Material, number>();
   if (!callbacks.length) return moving;
   for (const seconds of SAMPLE_SECONDS) {
     for (const animate of callbacks) animate(seconds);
@@ -69,6 +80,12 @@ function findMoving(roots: readonly THREE.Object3D[], callbacks: readonly Animat
       const state = stateOf(object), before = seen.get(object);
       if (before === undefined) seen.set(object, state);
       else if (before !== state) moving.add(object);
+      if (!(object instanceof THREE.Mesh)) return;
+      for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
+        const glow = glowOf(material), last = seen.get(material);
+        if (last === undefined) seen.set(material, glow);
+        else if (last !== glow) changing.add(material);
+      }
     });
   }
   return moving;
@@ -132,6 +149,8 @@ export class StaticBatcher {
   private readonly looks = new Map<THREE.Material, string>();
   private readonly batches = new Map<string, Look>();
   private readonly moving = new Set<THREE.Object3D>();
+  /** Materials that callbacks change. A copy or a look-alike would not change with them. */
+  private readonly changing = new Set<THREE.Material>();
   /** Geometry waiting to be joined, and its size. */
   private readonly waiting = new Set<THREE.BufferGeometry>();
   private bytes = 0;
@@ -144,7 +163,7 @@ export class StaticBatcher {
 
   /** Notes what `callbacks` move in these parts. Call it before `add`. */
   watch(parts: readonly THREE.Object3D[], callbacks: readonly Animate[]): void {
-    for (const object of findMoving(parts, callbacks)) this.moving.add(object);
+    for (const object of findMoving(parts, callbacks, this.changing)) this.moving.add(object);
   }
 
   /** `part` hangs directly on the world. `keep` stays apart. */
@@ -156,9 +175,11 @@ export class StaticBatcher {
   }
 
   private collect(part: THREE.Object3D, glowing: ReadonlySet<THREE.Material>, keep?: THREE.Object3D): void {
-    const { paints, looks, batches, moving } = this, joined: THREE.Mesh[] = [];
+    const { paints, looks, batches, moving, changing } = this, joined: THREE.Mesh[] = [];
     const centre = new THREE.Vector3(), span = new THREE.Vector3();
     part.updateWorldMatrix(true, true);
+    for (const material of changing) looks.set(material, material.uuid);
+    if (changing.size) glowing = new Set([...glowing, ...changing]);
 
     const paintFor = (look: string, from: THREE.Material): THREE.Material => {
       let paint = paints.get(look);

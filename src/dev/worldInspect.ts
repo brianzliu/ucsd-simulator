@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { updateAir } from '../engine/lightVolume';
 import { SITES } from '../interiors/sites';
 import { WindowViews } from '../interiors/windowViews';
 import type { ColliderBox } from '../types/world';
@@ -196,6 +197,7 @@ export function installWorldInspector({ world, scene, camera, renderer, lighting
     // Lamp pools and halos follow the lens brightness in their frame callback, so this runs even at a standstill.
     for (let i = 1; i <= frames; i++) for (const animate of world.animatedMeshes) animate(from + (next - from) * i / frames);
     seconds = next;
+    updateAir(seconds, lighting);
   }
 
   /** Mean time to draw the current view, with the GPU drained after every frame. */

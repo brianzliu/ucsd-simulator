@@ -5,6 +5,7 @@ import { onDownload } from './engine/download';
 import { groundDetailUniforms, loadGroundDetail } from './engine/groundDetail';
 import { LightingRig, computeTimeOfDayLighting } from './engine/lighting';
 import { HazeCulling } from './engine/hazeCulling';
+import { updateAir } from './engine/lightVolume';
 import { drawn, loadQuality, QUALITY_LEVELS, saveQuality, setQuality, type QualityLevel } from './engine/quality';
 import { drawsPacked, loadPhoneTextures } from './engine/phoneTextures';
 import { CampusRenderer } from './engine/renderer';
@@ -703,6 +704,7 @@ async function bootstrap(): Promise<void> {
     for (let i = 0; i < world.emissiveWindowMaterials.length; i++) {
       world.emissiveWindowMaterials[i].emissiveIntensity = lighting.windowEmissiveIntensity;
     }
+    updateAir(elapsedSec, lighting);
     stage.update(dt, elapsedSec);
     for (let i = 0; i < world.animatedMeshes.length && !stage.inside; i++) {
       world.animatedMeshes[i](elapsedSec);

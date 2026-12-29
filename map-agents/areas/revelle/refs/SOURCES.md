@@ -31,13 +31,17 @@ Photos were downloaded for comparison only and are kept out of git in `map-agent
 | https://revelle.ucsd.edu/_files/student-life/reslife-presentation-18.pdf, https://revelle.ucsd.edu/_files/about/early-history.pdf, https://hdhughousing.ucsd.edu/_files/room-photos-revelle.pdf | Housing and early campus views | Fleet panels, Keeling screens, Blake court |
 | https://watrydesign.com/insights/uc-san-diego-parking-offers-gateway-to-campus, http://latitude33.com/south-parking-structure/, https://swinerton.com/project/uc-san-diego-parking-structure/ | Osler (South) Parking Structure | Slatted portals, leaning planks, entry sign |
 | https://stuartcollection.ucsd.edu/artist/fleischner.html | La Jolla Project | Stone groups |
-| https://stuartcollection.ucsd.edu/artist/bradford.html | What Hath God Wrought | Pole and lamp |
+| https://stuartcollection.ucsd.edu/artist/bradford.html | What Hath God Wrought | Pole and lamp, 199 feet, flashes its title in Morse code |
+| A frame of the video on that page (YouTube rmDTQOYe6RI) | Its lantern from the air | Red eight-sided lantern that widens upwards, ribs and hoops, peaked roof in two pitches, grey pole. Sizes are read against the pole |
+| https://today.ucsd.edu/story/monumental-sculpture-pays-homage-to-the-first-instant-message (photograph by day) | Its lamp | 300 LEDs, brighter on sunny days and dimmer at night, "fast and slow" |
+| https://sculpturemagazine.art/mixed-messages-mark-bradfords-what-hath-god-wrought (photographs at night and of the foot) | Its light and foot | Cold white light with a violet edge, galvanised pole about 1.05 m thick at the foot |
 
 | https://arccadigest.org/uc-san-diego-designbuild/ (photograph by David Hewitt and Anne Garrison) and the architect's project text (Bohlin Cywinski Jackson, on Architizer) | Natural Sciences Building from the west | Terracotta base and pavilion, glass bay, blade towers with tilted roof plates, sunshades |
 | https://revelle.ucsd.edu/res-life/communities/index.html (the Fleet, Blake court) and the floor plan in reslife-presentation-18.pdf, page 10 | Fleet halls and stair, room layout; Blake galleries and court | Shed roofs, block fins, open stairs, number of bays; Blake court, rails and lime panels |
 
 ## Inferred, no photograph
 
+- What Hath God Wrought: the pace of the code (0.24 s for a dot, about five words a minute) and the thickness of the pole at the top.
 - Gilman Parking: decks and planted tiers from lidar, screens from the architect's written description.
 - Revelle Commons south and west sides, Sixty Four North: the 64 Degrees language continued.
 - Rear and side elevations of Pacific, Tata, Argo, Blake, Keeling and Galbraith repeat the photographed sides.

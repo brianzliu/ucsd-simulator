@@ -42,7 +42,7 @@ function make(m: DistrictMaterials) {
     roofWhite: m.plain(0xf1f1ed, 0.85), bench: m.plain(0x6f6052, 0.85), joint: m.plain(0x94928c, 0.6, 0.2), cream: m.masonry(0xf3e7d0), steelCream: m.plain(0xf0e2c6, 0.6), wallTan: m.masonry(0xdcbd97), slab: m.masonry(0xd3cbbd),
     grey: m.masonry(0xbdb9b0), blackPanel: m.plain(0x4a4f54, 0.5, 0.25), blackRib: m.plain(0x25282b, 0.5, 0.3), mullion: m.plain(0x2a3034, 0.5, 0.25), warmWood: m.plain(0xa8623a, 0.65),
     lamp: m.glass(0xf6ecd4, 0xffdf9e), hazard: m.plain(0xf0c022, 0.6), sky: m.plain(0x4aa7c4, 0.6), veilSteel: m.plain(0xb9b3a6, 0.5, 0.25),
-    veilSheet: perforated(0xcbc4b6, 0.4), roofSheet: perforated(0xc4c6c6, 0.72), clay: m.plain(0xe07a35, 0.65),
+    roofSheet: perforated(0xc4c6c6, 0.72), clay: m.plain(0xe07a35, 0.65),
   };
 }
 export type TritonPalette = ReturnType<typeof make>;
