@@ -157,14 +157,19 @@ export function checkWalks(world: Solids, grid: ColliderSpatialHash, report: Wal
     return picked;
   };
 
+  /** Rooms that can be entered. A second door, such as one on a bridge, is reached through them. */
+  const rooms = new Set<string>(), shut: { room: string; fault: Fault }[] = [];
   if (wanted('door')) for (const { spec, worldPos } of world.portals) {
     if (!within(bounds, worldPos) || LIFTED.has(spec.id)) continue;
     report.stage(`door ${spec.id}`); count('doors');
     const starts = around(worldPos, 10, 200);
     if (!starts.length) { count('doors far from any path'); continue; }
     const { found, closest, cells } = walker.find(starts, worldPos, { reach: 1.4, radius: flat(starts.at(-1)!, worldPos) + 45 });
-    if (!found) faults.push({ kind: 'door', id: `${spec.id}${spec.status === 'ready' ? ' (open)' : ''}`, at: spot(worldPos), detail: `closest ${spot(closest).join(', ')} after ${cells} cells` });
+    if (spec.status === 'ready' && found) rooms.add(spec.interiorSceneId);
+    if (!found) shut.push({ room: spec.status === 'ready' ? spec.interiorSceneId : '', fault: { kind: 'door', id: `${spec.id}${spec.status === 'ready' ? ' (open)' : ''}`, at: spot(worldPos), detail: `closest ${spot(closest).join(', ')} after ${cells} cells` } });
   }
+
+  for (const { room, fault } of shut) if (rooms.has(room)) count('doors reached through their room'); else faults.push(fault);
 
   // --- Sloped colliders: flights of stairs, ramps and climbing bridges. Those that touch make one climb. ---
   if (!wanted('climb')) return;
