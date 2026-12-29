@@ -117,6 +117,7 @@ All campus geometry, physics, traffic routes, radar blips, and portal markers op
 | `src/game/characterAppearance.ts` | `createPedestrianIdentity()`: name and family of a passer-by, shared by the crowd and NPC chat. |
 | `src/game/routes.ts` | `compileRoute()` and `sampleRoute()` for shuttles, cars and walkers. |
 | `public/people/` + `scripts/build_people.py` | Generated bodies, clothes and textures made from CC0 MakeHuman data. Sources and licence are in [docs/people.md](docs/people.md). `scripts/build_beachwear.py` makes `beachwear.bin.gz`, which `beachwear.ts` turns into swimwear for a `Look` with `swim`. |
+| `scripts/world_solids.mjs` | `buildSolidWorld` builds the finished campus in Node in some 20 seconds, without a browser, for checks that need colliders and doors but no picture. |
 | `scripts/walk_check.mjs` + `src/dev/walkCheck.ts` | Walks every footpath, door, stair, ramp and sloping bridge with the physics of the player and lists what cannot be reached. `--bounds=minX,minZ,maxX,maxZ` checks one area. Run it after adding stairs, decks, railings or doors. |
 | `scripts/people_lab.mjs` + `src/dev/people-lab.html` | `measure` reports foot slide, foot height, crowd contacts and frame time. `film <dir>` writes contact sheets. Both include real campus stairs. Run it after changing people, paths or walking ground. |
 | `scripts/gait_bench.mjs` + `src/dev/gaitBench.ts`, `gaitScenes.ts` | The gait alone in Node, without a browser: `measure`, `cycle` (against published joint angles), `trace`, `time` and `film`. |

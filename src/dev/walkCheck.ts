@@ -3,15 +3,19 @@ import type { ColliderBox, WorldCoord } from '../types/world';
 import { PATHS } from '../world/campusData';
 import { geoToWorld } from '../world/projection';
 import { sampleElevation } from '../world/terrain';
-import type { BuiltUcsdWorld } from '../world/worldBuilder';
+import type { DoorPortalWorld } from '../types/world';
 
 /*
  * Can people get there on foot? Walks every footpath, then looks for a way from the paths to every door, stair, ramp
- * and raised deck with the physics of the player, without jumping. Run it with `node scripts/walk_check.mjs`.
+ * and raised deck with the physics of the player, without jumping. `node scripts/walk_check.mjs` runs
+ * this in Node on the campus built by scripts/world_solids.mjs.
  */
 const CELL = 0.5, NEAR = 0.36, SPEED = 6, FALL = 1;
+/** Doors on a roof that people reach by lift. */
+const LIFTED = new Set(['jacobs_hall_roof_lift', 'jacobs_hall_fallen_star']);
 export type Fault = { kind: 'path' | 'detour' | 'door' | 'climb' | 'dead-end'; id: string; at: [number, number, number]; detail: string };
-export interface WalkReport { done: boolean; stage: string; checked: Record<string, number>; faults: Fault[] }
+export interface WalkReport { checked: Record<string, number>; faults: Fault[]; say(fault: Fault): void; stage(name: string): void }
+export interface Solids { colliders: ColliderBox[]; portals: DoorPortalWorld[] }
 type Bounds = [minX: number, minZ: number, maxX: number, maxZ: number];
 
 const flat = (a: WorldCoord, b: WorldCoord) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -114,24 +118,20 @@ function beside(grid: ColliderSpatialHash, at: WorldCoord): string {
     .slice(0, 2).map(({ box }) => `${box.source ?? ''} ${box.id}`).join(' and ') || 'the ground';
 }
 
-/** Runs in short turns, so the page can answer questions about how far it has come. */
-export async function checkWalks(world: BuiltUcsdWorld, grid: ColliderSpatialHash, report: WalkReport, bounds: Bounds, only?: string[]): Promise<void> {
-  const walker = new Walker(grid), { faults, checked } = report, wanted = (kind: string) => !only?.length || only.includes(kind);
-  let turn = performance.now();
-  const rest = async () => { if (performance.now() - turn > 400) { await new Promise((next) => setTimeout(next)); turn = performance.now(); } };
+export function checkWalks(world: Solids, grid: ColliderSpatialHash, report: WalkReport, bounds: Bounds, only?: string[]): void {
+  const walker = new Walker(grid), { checked } = report, faults = { push(fault: Fault) { report.faults.push(fault); report.say(fault); } }, wanted = (kind: string) => !only?.length || only.includes(kind);
   const count = (what: string) => { checked[what] = (checked[what] ?? 0) + 1; };
 
   // --- Paths: from corner to corner, with a small way round whatever stands on them. ---
   const stops: WorldCoord[] = [], cars = /drive|road|_rd|street|lane|way_|freeway|service|parking/i;
   for (const path of PATHS) {
     if (path.surface === 'trolley_track') continue;
-    report.stage = `path ${path.id}`;
+    report.stage(`path ${path.id}`);
     const points = path.points.map((point) => geoToWorld(point)), road = path.surface === 'asphalt' || Boolean(path.road) || cars.test(path.id);
     if (!points.some((point) => within(bounds, point))) continue;
     let at: WorldCoord | null = null;
     if (!road) count('paths');
     for (let i = 0; i < points.length; i++) {
-      await rest();
       const { x, z } = points[i];
       const next: WorldCoord | null = at ? walker.go(at, x, z) : walker.stand(x, z);
       if (next) { at = next; stops.push(next); continue; }
@@ -153,11 +153,11 @@ export async function checkWalks(world: BuiltUcsdWorld, grid: ColliderSpatialHas
     .sort((a, b) => a.far - b.far).slice(0, 6).map(({ stop }) => stop);
 
   if (wanted('door')) for (const { spec, worldPos } of world.portals) {
-    if (!within(bounds, worldPos)) continue;
-    await rest(); report.stage = `door ${spec.id}`; count('doors');
+    if (!within(bounds, worldPos) || LIFTED.has(spec.id)) continue;
+    report.stage(`door ${spec.id}`); count('doors');
     const starts = around(worldPos, 10, 200);
     if (!starts.length) { count('doors far from any path'); continue; }
-    const { found, closest, cells } = walker.find(starts, worldPos, { reach: 1.4 });
+    const { found, closest, cells } = walker.find(starts, worldPos, { reach: 1.4, radius: flat(starts.at(-1)!, worldPos) + 45 });
     if (!found) faults.push({ kind: 'door', id: `${spec.id}${spec.status === 'ready' ? ' (open)' : ''}`, at: spot(worldPos), detail: `closest ${spot(closest).join(', ')} after ${cells} cells` });
   }
 
@@ -172,7 +172,7 @@ export async function checkWalks(world: BuiltUcsdWorld, grid: ColliderSpatialHas
   /** Where earlier climbs were reached: the next flight of the same stair starts from there. */
   const known: WorldCoord[] = [];
   for (const box of slopes) {
-    await rest(); report.stage = `climb ${box.id}`;
+    report.stage(`climb ${box.id}`);
     const [low, high] = ends(box), name = `${box.source ?? ''} ${box.id}`;
     if (/car|vehicle|truck|kerb|curb|road_bridge/i.test(name)) continue;
     count('climbs');

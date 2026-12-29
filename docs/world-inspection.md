@@ -44,4 +44,4 @@ node scripts/walk_check.mjs
 node scripts/walk_check.mjs --bounds=-565,200,-430,360 --only=door,climb --out=/tmp/walks.json
 ```
 
-It walks every footpath, then looks for a way on foot from the paths to every door, stair, ramp and sloping bridge, without jumping. It lists footpaths with something across them, doors and stairs that cannot be reached, and stairs with hardly any room at the top. The whole campus takes some minutes. It exits with an error when a door cannot be reached. In an open session, `{"op":"reach","bounds":[...]}` starts the same walks and `{"op":"reach"}` tells how far they have come.
+It walks every footpath, then looks for a way on foot from the paths to every door, stair, ramp and sloping bridge, without jumping. It lists footpaths with something across them, doors and stairs that cannot be reached, and stairs with hardly any room at the top. The whole campus takes some minutes. It exits with an error when a door cannot be reached. It needs no browser: `scripts/world_solids.mjs` builds the campus in Node in about 20 seconds, with blank pictures. Use `--walk="64,173 74,1.5,174"` to try one route.
