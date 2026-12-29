@@ -122,7 +122,7 @@ export function updateMarshallBuilding(spec: BuildingSpec): BuildingSpec {
   const turn = spec.rotationDeg * Math.PI / 180;
   for (const portal of spec.doorPortals) {
     const [x, y, z] = portal.localOffset;
-    if (y > 2) doorPortals.push({ ...portal, localOffset: [x * Math.cos(turn) + z * Math.sin(turn), y, z * Math.cos(turn) - x * Math.sin(turn)], facingYawRad: portal.facingYawRad + turn });
+    if (y > 2 || portal.floorY !== undefined) doorPortals.push({ ...portal, localOffset: [x * Math.cos(turn) + z * Math.sin(turn), y, z * Math.cos(turn) - x * Math.sin(turn)], facingYawRad: portal.facingYawRad + turn });
   }
   const [footprint, ...additionalFootprints] = survey.ground.map(coordRing);
   const tallest = survey.volumes.reduce((max, volume) => volume.height > max.height ? volume : max);

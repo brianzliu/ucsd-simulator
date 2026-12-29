@@ -151,10 +151,11 @@ export async function buildUcsdWorld(textures: UcsdTextureSet, draft?: BuildingD
   // 4. Stuart Collection Public Artworks
   const stuartGroup = new THREE.Group();
   stuartGroup.name = 'ucsd_stuart_collection';
-  for (let i = 0; i < STUART_ARTWORKS.length; i++) {
-    const art = buildStuartArtwork(STUART_ARTWORKS[i], textures);
-    stuartGroup.add(tagSource(art.group, `stuart:${STUART_ARTWORKS[i].id}`));
-    colliders.push(...tagColliders(art.colliders, `stuart:${STUART_ARTWORKS[i].id}`));
+  for (const work of STUART_ARTWORKS) {
+    if (work.kind === 'elsewhere') continue;
+    const art = buildStuartArtwork(work, textures);
+    stuartGroup.add(tagSource(art.group, `stuart:${work.id}`));
+    colliders.push(...tagColliders(art.colliders, `stuart:${work.id}`));
     emissiveWindowMaterials.push(...art.emissiveMaterials);
     animatedMeshes.push(...art.animatedCallbacks);
   }

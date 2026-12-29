@@ -25,7 +25,8 @@ function openStair(s: Site, look: Look, x0: number, x1: number, zNear: number, l
     const y = up(levels[i]);
     s.box(look.white, x0 - 0.9, zNear + south * 1.5, y - 0.22, y, 1.9, 3, 0, true, true);
     s.rail([[x0 - 1.8, y, zNear + south * 2.95], [x0, y, zNear + south * 2.95]], look.base.metal, { rails: 4 });
-    s.rail([[x0 - 1.8, y, zNear + south * 0.1], [x0 - 1.8, y, zNear + south * 2.95]], look.base.metal, { rails: 4 });
+    // The lowest landing is open at its end, where the flight from the court arrives.
+    if (i) s.rail([[x0 - 1.8, y, zNear + south * 0.1], [x0 - 1.8, y, zNear + south * 2.95]], look.base.metal, { rails: 4 });
     if (i === levels.length - 1) continue;
     const mid = (levels[i] + levels[i + 1]) / 2;
     s.box(look.white, x1 + 0.8, zNear + south * 1.5, up(mid) - 0.22, up(mid), 1.6, 3, 0, true, true);

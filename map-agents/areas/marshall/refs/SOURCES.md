@@ -41,6 +41,10 @@ Estimated:
 - Residence halls: no photograph of their walls was found. Window sizes, stucco colour, railings, the position of every entrance, the canopies with the names, and the windows of the glazed stair halls are estimated. The upper corridors are not modelled. The footbridge railing and piers are estimated.
 - Extension: which bays are glazed, the letters beside the doors, the ramps and landings, and the furniture under the umbrellas. The door positions of B, D, G, M, N, O and P are estimated. Those of E, H, J and K follow their porches in the aerial.
 
+## Peace Hall footbridge
+
+The older bridge from the second floor of Peace to Oceanview Terrace. The aerial and the lidar (`CA_SanDiegoQL2_2014`) show the deck running from wall to wall at 13.2 to 14.05 m. The look of the doors at both ends, the canopy and the passage behind them are estimated; no photograph was found.
+
 ## Oceanview footbridge
 
 Line: OpenStreetMap way 77707337 and Esri World Imagery (viewed only). The call box at its east end is listed by the campus as "Marshall Pedestrian Bridge". Heights: the dining floor at the west end and the lidar ground at the east end. Estimated: the piers, the girders, the railing pattern, and the exact place and look of the doors into the dining room.

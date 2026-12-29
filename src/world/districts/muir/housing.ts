@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { sampleElevation } from '../../terrain';
 import type { FacadeContext, FacadeResult } from '../facadeKit';
 import { type Face, MuirSite, type Range, type Ring, sidesOf } from './kit';
+import { tuolumneStairs } from './tuolumneStairs';
 
 const palette = (site: MuirSite) => ({
   ...site.pal,
@@ -307,9 +308,8 @@ export function tuolumne(context: FacadeContext): FacadeResult {
       } else if (length > 2.6) windowStrip(face, p, middle, 1.25, roof, height);
     });
   }
-  // Shared laundry tower and lounge in the middle of the cluster.
-  site.stand(p.board, [-534.1, -529], 28.2, [311.8, 322.5]);
-  site.box(site.materials.masonry(0xefebe2), [-533.8, -529.3], [28.2, 28.24], [312.1, 322.2]);
+  // Open stair tower and lounge in the middle of the cluster.
+  tuolumneStairs(site, p);
   site.stand(p.board, [-529, -522.4], 19.9, [309.8, 317.6]);
   site.box(site.materials.masonry(0xefebe2), [-528.8, -522.7], [19.9, 19.94], [310.1, 317.3]);
   const lounge = site.face('n', 309.8);

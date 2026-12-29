@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { FacadeBuilder, FacadeContext, FacadeEdge, FacadeResult, PlanPoint } from '../facadeKit';
 import { edgesOf, orientRing } from '../facadeKit';
 import { groundAsl, offsetRing, rect, Site, type Opening } from '../sio/kit';
-import { asl, laceStucco } from './plan';
+import { asl, laceStucco, PEACE_BRIDGE } from './plan';
 
 /*
  * The nine former Marshall Residence Halls, N to V. Every floor holds two suites back to back, one facing north
@@ -26,6 +26,8 @@ interface Hall {
   /** Blank wall between two pairs of windows. */
   paired?: PlanPoint;
   lift?: readonly [x: number, z: number];
+  /** Glazed doors onto the footbridge: a point on the wall and the storey, counted from 0. */
+  bridge?: { at: PlanPoint; storey: number };
   skylights: readonly PlanPoint[];
   fans: readonly PlanPoint[];
   gravel: number;
@@ -50,7 +52,7 @@ const HALLS: Record<string, Hall> = {
     ring: [[-524.6, -265.6], [-523, -265.6], [-523, -269.4], [-521.7, -269.4], [-521.7, -273.8], [-520.7, -273.8], [-520.6, -278], [-510.3, -277.9], [-510.3, -274.6], [-508.8, -274.6], [-508.8, -270.4], [-508.3, -270.4], [-508.3, -270.8], [-507.5, -270.8], [-505, -270.8], [-505, -266.3], [-507.3, -266.3], [-507.3, -260.1], [-508.8, -260.1], [-508.8, -257.7], [-508.8, -255.7], [-510, -255.7], [-510, -251.6], [-520.5, -251.6], [-520.5, -255.8], [-521.9, -255.8], [-521.9, -260.2], [-523.5, -260.2], [-524.6, -260.2]],
   },
   osm_peace_1577965876: {
-    name: 'Peace', roof: 22.1, storeys: 4, gravel: 0xb3ab9c, door: [-483.4, -257.5], glazed: [[-484, -268.5]], lift: [-485, -260], skylights: [[-493.2, -267.4], [-493, -262]], fans: [[-498, -272.6], [-497.8, -254]],
+    name: 'Peace', roof: 22.1, storeys: 4, gravel: 0xb3ab9c, door: [-483.4, -257.5], bridge: { at: [PEACE_BRIDGE.x, -257.5], storey: 1 }, glazed: [[-484, -268.5]], lift: [-485, -260], skylights: [[-493.2, -267.4], [-493, -262]], fans: [[-498, -272.6], [-497.8, -254]],
     high: { roof: 25.25, terraces: [[-495, -271.9, -491, -270], [-495, -259.9, -491, -258.1]],
       ring: [[-496.1, -270], [-491, -270], [-491, -274.4], [-487.8, -274.4], [-487.8, -270], [-486.3, -270], [-486.3, -270.6], [-484, -270.6], [-484, -266.4], [-481.6, -266.4], [-481.6, -257.5], [-486.5, -257.5], [-486.5, -259.7], [-487.6, -259.7], [-487.6, -255.8], [-491, -255.8], [-491, -259.9], [-496.1, -259.9]] },
     ring: [[-503, -266.3], [-501.7, -266.2], [-501.7, -269.8], [-500.4, -269.8], [-500.4, -274], [-499.1, -274], [-499, -278.1], [-489, -278.1], [-489, -274.4], [-487.8, -274.4], [-487.8, -270], [-486.7, -270], [-486.3, -270], [-486.3, -270.6], [-483.9, -270.5], [-484, -266.4], [-482, -266.4], [-481.6, -266.4], [-481.6, -259.9], [-481.6, -257.5], [-482.1, -257.5], [-482.3, -257.5], [-484.9, -257.5], [-486.5, -257.5], [-486.5, -259.7], [-487.6, -259.7], [-487.6, -255.8], [-488.9, -255.8], [-488.9, -251.9], [-499.2, -251.9], [-499.2, -255.9], [-500.6, -255.9], [-500.7, -260], [-502.1, -260], [-502.1, -263.9], [-503, -263.8]],
@@ -167,7 +169,12 @@ function build(context: FacadeContext, hall: Hall): FacadeResult {
   const doorAt = doorEdge ? (hall.door[0] - doorEdge.a[0]) * doorEdge.dir[0] + (hall.door[1] - doorEdge.a[1]) * doorEdge.dir[1] : 0;
   const sill = doorEdge ? groundAsl(hall.door[0] + doorEdge.normal[0] * 0.9, hall.door[1] + doorEdge.normal[1] * 0.9) + 0.04 : 0;
   site.walls(ring, asl(hall.roof - 0.2), mat.wall, (edge) => {
-    const openings = floors.flatMap((floor) => storey(edge, floor));
+    let openings = floors.flatMap((floor) => storey(edge, floor));
+    if (hall.bridge && touches(edge, hall.bridge.at)) {
+      const u = (hall.bridge.at[0] - edge.a[0]) * edge.dir[0] + (hall.bridge.at[1] - edge.a[1]) * edge.dir[1], y0 = asl(floors[hall.bridge.storey] + 0.02);
+      const out: Opening = { u0: Math.max(0.12, u - 1.05), u1: Math.min(edge.length - 0.12, u + 1.05), y0, y1: y0 + 2.4, cols: 2, frame: mat.door, door: true };
+      openings = [out, ...openings.filter((o) => o.u1 < out.u0 - 0.1 || o.u0 > out.u1 + 0.1 || o.y0 > out.y1 + 0.1 || o.y1 < y0 - 0.1)];
+    }
     if (!doorEdge || edge.a !== doorEdge.a) return openings;
     const door: Opening = { u0: doorAt - 0.95, u1: doorAt + 0.95, y0: sill, y1: sill + 2.2, cols: 2, fill: undefined, frame: mat.door, door: true };
     return [door, ...openings.filter((o) => o.u1 < door.u0 - 0.1 || o.u0 > door.u1 + 0.1 || o.y0 > door.y1 + 0.1)];

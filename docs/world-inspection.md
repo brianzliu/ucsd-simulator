@@ -36,3 +36,12 @@ Area presets cover Geisel, Sixth and Marshall. Bounds are `minX,minZ,maxX,maxZ`,
 The checker walks entrance approaches and known stair routes with player physics. It also reports walkable collider edges with drops and samples meshes for ground intersecting paving, near-coplanar paving and large opaque wall faces. Prop checks use collider heights. Each finding identifies a source tag and world coordinates. `--out` writes a JSON report and `--screenshots` adds cropped views for the first findings.
 
 Treat the geometry findings as review leads. Intentional layers, windowless service walls and colliders that simplify irregular walkable surfaces can flag. The checker samples known surfaces and routes, so a clear report applies to those checks. Use `--strict` to exit with an error when findings remain. On a heavily loaded machine, set `WORLD_LIVE_TIMEOUT_MS` (normally 40000 ms, or 180000 ms for a whole-area audit) to give each browser command longer before it times out.
+
+## Check that people can get there
+
+```sh
+node scripts/walk_check.mjs
+node scripts/walk_check.mjs --bounds=-565,200,-430,360 --only=door,climb --out=/tmp/walks.json
+```
+
+It walks every footpath, then looks for a way on foot from the paths to every door, stair, ramp and sloping bridge, without jumping. It lists footpaths with something across them, doors and stairs that cannot be reached, and stairs with hardly any room at the top. The whole campus takes some minutes. It exits with an error when a door cannot be reached. It needs no browser: `scripts/world_solids.mjs` builds the campus in Node in about 20 seconds, with blank pictures. Use `--walk="64,173 74,1.5,174"` to try one route.

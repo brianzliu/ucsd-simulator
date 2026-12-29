@@ -51,6 +51,8 @@ export interface DoorPortalSpec {
   label: string;
   /** Offset in building-local meters from building center at ground elevation */
   localOffset: [number, number, number];
+  /** World height of the floor outside the door, where that is not the ground: a porch, a deck or a bridge. Replaces the middle offset. */
+  floorY?: number;
   /** Facing angle in radians (local) */
   facingYawRad: number;
   /** Future interior scene identifier (used by InteriorLoader in future milestones) */
@@ -170,7 +172,10 @@ export interface StuartArtworkSpec {
   year: number;
   coord: GeoCoord;
   elevationOffset?: number;
-  kind: 'sun_god' | 'fallen_star' | 'bear' | 'snake_path' | 'lead_trees' | 'violet_v';
+  /** Metres from which it counts as found, 26 if left out. */
+  radiusMeters?: number;
+  /** `elsewhere`: a building or a district draws it, and this entry only puts it on the map and lets people find it. */
+  kind: 'sun_god' | 'fallen_star' | 'bear' | 'snake_path' | 'lead_trees' | 'violet_v' | 'elsewhere';
   description: string;
 }
 

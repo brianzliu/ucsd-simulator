@@ -1,6 +1,7 @@
+import type * as THREE from 'three';
 import type { PlanPoint } from '../facadeKit';
 import { groundAsl, type Site, type Vec3 } from '../sio/kit';
-import { asl, laceStucco } from './plan';
+import { asl, laceStucco, PEACE_BRIDGE } from './plan';
 
 /** Ground of the residence halls, traced from the aerial: the oval lawn, garden walls by the road and the footbridge. */
 export function hallGrounds(site: Site): void {
@@ -36,14 +37,29 @@ export function hallGrounds(site: Site): void {
     [[[-545.6, -214.4], [-544.4, -214.6], [-543.5, -215.6], [-543.5, -219.6]], 1.6], [[[-522.9, -205.2], [-522.9, -214]], 2], [[[-504.4, -198.8], [-500.6, -198.8]], 2.4],
   ] as [PlanPoint[], number][]) site.path(concrete, points, width, 0.075);
 
-  // Footbridge from the second floor of Peace to Oceanview Terrace. The deck climbs a little.
-  const x0 = -484, x1 = -481.3, x = (x0 + x1) / 2, from: Vec3 = [x, asl(13.2), -257.35], to: Vec3 = [x, asl(14.05), -238.95];
-  site.beam(concrete, [x, from[1] - 0.17, from[2]], [x, to[1] - 0.17, to[2]], x1 - x0, 0.34);
-  site.ramp(to[1] > from[1] ? from : to, to[1] > from[1] ? to : from, x1 - x0);
-  for (const side of [x0 + 0.08, x1 - 0.08]) site.rail([[side, from[1], from[2]], [side, to[1], to[2]]], rail, { infill: 'pickets', spacing: 2.3, size: 0.045, height: 1.1 });
+  peaceBridge(site, concrete, rail);
+}
+
+/** Footbridge from the second floor of Peace to Oceanview Terrace, wall to wall as in the aerial and the lidar, with doors at both ends. */
+function peaceBridge(site: Site, concrete: THREE.Material, rail: THREE.Material): void {
+  const { m } = site, { x, width, north, south, low, high } = PEACE_BRIDGE, half = width / 2, from: Vec3 = [x, asl(low), north], to: Vec3 = [x, asl(high), south];
+  site.beam(concrete, [x, from[1] - 0.17, from[2]], [x, to[1] - 0.17, to[2]], width, 0.34);
+  site.ramp(from, to, width, true);
+  for (const side of [x - half + 0.08, x + half - 0.08]) site.rail([[side, from[1], north + 0.1], [side, to[1], south - 0.1]], rail, { infill: 'pickets', spacing: 2.3, size: 0.045, height: 1.1 });
   for (const z of [-251.4, -244.6]) {
     const y = from[1] + (to[1] - from[1]) * (z - from[2]) / (to[2] - from[2]), g = groundAsl(x, z);
-    site.box(concrete, x, z, y - 0.75, y - 0.3, x1 - x0 - 0.2, 0.4);
+    site.box(concrete, x, z, y - 0.75, y - 0.3, width - 0.2, 0.4);
     site.column(concrete, x, z, g - 0.6, y - 0.5, 0.5, true);
   }
+
+  // Doors in the north wall of Oceanview Terrace. That the bridge meets the building here is certain; how the doors look is not.
+  const glass = m.glass(0x6794a8, 0xffdfa8), dark = m.plain(0x3b3a37, 0.55, 0.35), y = asl(high);
+  // The surveyed wall bulges out some 8 cm here.
+  const wall = south - 0.09;
+  site.box(dark, x, wall - 0.03, y - 0.02, y + 2.5, 2, 0.06);
+  for (const off of [-0.48, 0.48]) {
+    site.box(glass, x + off, wall - 0.07, y + 0.12, y + 2.32, 0.84, 0.03);
+    site.beam(rail, [x + off * 0.28, y + 0.75, wall - 0.16], [x + off * 0.28, y + 1.35, wall - 0.16], 0.03);
+  }
+  site.box(dark, x, south - 0.6, y + 2.62, y + 2.76, width, 1.2);
 }

@@ -625,6 +625,7 @@ const BASE_BUILDINGS: BuildingSpec[] = [
     doorPortals: [
       portal('oceanview_terrace', 'east', 'Oceanview Terrace Dining Entrance', [-19.04, 0, -5.86], -1.5708),
       portal('oceanview_terrace', 'bridge', 'Oceanview Terrace from the Footbridge', [20.6, 8.2, -12.23], 2.682),
+      { ...portal('oceanview_terrace', 'north_bridge', 'Oceanview Terrace from the Residence Halls', [-17.4, 0, 8.46], -1.5708), floorY: 14.05 },
     ],
     description: 'Marshall College dining hall and ocean-facing terrace.',
   },
@@ -1101,6 +1102,16 @@ const SIXTH_UNMODELLED_UPPER_STAIRS = new Set([
   'osm_steps_1164023346', 'osm_steps_1164023348',
 ]);
 
+/** Mapped steps that the drawn buildings and terraces cover. The ground below is nearly level, so only scraps of treads stuck out of their walls. */
+const OVERBUILT_STAIRS = new Set([
+  'osm_steps_139958505', // terrace of the Student Center
+  'osm_steps_769202620', // corner of Atkinson Hall
+  'osm_steps_1036975551', 'osm_steps_1036975564', // terraces of Price Center East
+  'osm_steps_1069084349', // wall of the Computer Science and Engineering Building
+  'osm_steps_1122512059', // corner of Asante Hall
+  'osm_steps_1126381483', // ramp of the Conrad Prebys Music Center
+]);
+
 /** Walks and stairs of the Ridge Walk North site that OpenStreetMap has gained since the snapshot (trace/site/build_walks.py). */
 const MARSHALL_SITE_PATHS: PathSpec[] = marshallWalks.map(({ id, width, points, onPaving, stairs, steps }: {
   id: string; width: number; points: number[][]; onPaving?: boolean; stairs?: boolean; steps?: number }): PathSpec => ({
@@ -1506,7 +1517,7 @@ const RAW_PATHS: PathSpec[] = [
     // flat under each (< 0.3 m change for 14-28 mapped risers), so they climb to upper terraces or
     // bridges that are not modelled. Draped at grade they were stair-shaped blocks pressed against the
     // walls and could not be walked. See map-agents/areas/sixth/README.md.
-    !SIXTH_UNMODELLED_UPPER_STAIRS.has(p.id)).map((p) => {
+    !OVERBUILT_STAIRS.has(p.id) && !SIXTH_UNMODELLED_UPPER_STAIRS.has(p.id)).map((p) => {
     const geiselStart = GEISEL_OSM_PATH_STARTS[p.id];
     if (geiselStart) p = { ...p, points: [worldToGeo(...geiselStart), ...p.points.slice(1)] };
     const geiselEnd = GEISEL_OSM_PATH_ENDS[p.id];
@@ -1598,6 +1609,54 @@ export const STUART_ARTWORKS: StuartArtworkSpec[] = [
     coord: { lat: 32.878666, lon: -117.238822 },
     kind: 'violet_v',
     description: 'Two towering purple-tinted stainless steel mesh V-walls suspended in the eucalyptus grove.',
+  },
+  {
+    id: 'la_jolla_project',
+    title: 'La Jolla Project',
+    artist: 'Richard Fleischner',
+    year: 1984,
+    coord: worldToGeo(-241, 928),
+    kind: 'elsewhere',
+    description: 'Seventy-one blocks of pink and grey granite on the lawn south of the Humanities Library Building, like a quiet Stonehenge.',
+  },
+  {
+    id: 'vices_and_virtues',
+    title: 'Vices and Virtues',
+    artist: 'Bruce Nauman',
+    year: 1988,
+    // Runs round the top of the Powell laboratory, so it is found from the streets on every side.
+    coord: worldToGeo(251.2, 54),
+    radiusMeters: 45,
+    kind: 'elsewhere',
+    description: 'Seven pairs of neon words, seven feet high, flashing round the top of the Powell Structural Systems Laboratory.',
+  },
+  {
+    id: 'standing',
+    title: 'Standing',
+    artist: 'Kiki Smith',
+    year: 1998,
+    coord: worldToGeo(180.5, 636),
+    kind: 'elsewhere',
+    description: 'A bronze woman with open hands on a column cast from a eucalyptus trunk, above a pool at the School of Medicine.',
+  },
+  {
+    id: 'read_write_think_dream',
+    title: 'READ/WRITE/THINK/DREAM',
+    artist: 'John Baldessari',
+    year: 2001,
+    coord: worldToGeo(0, 33),
+    radiusMeters: 18,
+    kind: 'elsewhere',
+    description: 'Coloured glass and four words over the doors of Geisel Library.',
+  },
+  {
+    id: 'what_hath_god_wrought',
+    title: 'What Hath God Wrought',
+    artist: 'Mark Bradford',
+    year: 2018,
+    coord: worldToGeo(-290.7, 613.5),
+    kind: 'elsewhere',
+    description: 'A pole 195 feet tall whose lamp blinks the first message ever sent by telegraph, in Morse code.',
   },
 ];
 
